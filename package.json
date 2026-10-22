@@ -12,7 +12,9 @@
     "test:e2e": "playwright test",
     "check:content": "node scripts/check-content.ts",
     "check:wording": "node scripts/check-wording.ts",
-    "baseline:readability": "node scripts/readability-baseline.ts"
+    "baseline:readability": "node scripts/readability-baseline.ts",
+    "check:strings": "node scripts/check-strings.ts",
+    "test:e2e:sandbox": "sh scripts/e2e-sandbox.sh"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
@@ -24,6 +26,7 @@
     "@playwright/test": "1.64.1",
     "@preact/preset-vite": "2.10.6",
     "@types/node": "24.19.2",
+    "preact-render-to-string": "6.8.1",
     "text-readability": "1.1.1",
     "typescript": "5.9.3",
     "vite": "8.3.5",
