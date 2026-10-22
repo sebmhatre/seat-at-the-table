@@ -6,6 +6,10 @@ const raw = import.meta.glob('../../content/**/*.yaml', { query: '?raw', import:
 const files: Record<string, any> = {};
 for (const [path, text] of Object.entries(raw)) files[path.replace('../../content/', '')] = parse(text);
 
+// The raw text of every content file, keyed by path (used for the save version stamp).
+export const rawContent: Record<string, string> = Object.fromEntries(
+  Object.entries(raw).map(([path, text]) => [path.replace('../../content/', ''), text]));
+
 const byFolder = (folder: string) =>
   Object.fromEntries(Object.entries(files).filter(([k]) => k.startsWith(folder + '/')).map(([, v]) => [v.id, v]));
 

@@ -1,0 +1,93 @@
+// Game flow: title, story, then the engine's steps (brief, debate, event, roll, outcome, recap), lost seat, ending.
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { content } from '../content/index.ts';
+import { model, type ChoiceResult, type Label } from '../engine/index.ts';
+import { checkSave, clearSave, newSeed, resume, seedFromHash, Session } from '../game/session.ts';
+import { reducedMotion } from '../game/format.ts';
+import { Hud, Scene, StatusStrip } from './parts.tsx';
+import { Brief, Debate, Ending, EventCard, Lost, Outcome, Recap, Roll, Story, Title } from './screens.tsx';
+
+type Phase = 'title' | 'story' | 'play' | 'roll' | 'outcome' | 'lost' | 'end';
+
+export function App() {
+  const [saved, setSaved] = useState(() => { const s = checkSave(); if (s.kind === 'stale') clearSave(); return s; });
+  const hashSeed = useMemo(() => seedFromHash(location.hash), []);
+  // #seed=N starts that game, unless a save of the same game exists (then the title offers Continue).
+  const startSeeded = hashSeed !== null && !(saved.kind === 'ok' && saved.save.seed === hashSeed);
+  const [phase, setPhase] = useState<Phase>(startSeeded ? 'story' : 'title');
+  const [session, setSession] = useState<Session | null>(() => {
+    if (!startSeeded) return null;
+    clearSave();
+    return new Session(hashSeed!);
+  });
+  const [res, setRes] = useState<ChoiceResult | null>(null);
+  const [, setTick] = useState(0);
+  const rerender = () => setTick((t) => t + 1);
+
+  useEffect(() => {
+    try { window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }); } catch { window.scrollTo(0, 0); }
+  }, [phase, session?.engine.st.si, session?.engine.st.era]);
+
+  const canContinue = saved.kind === 'ok' && !session;
+
+  const startNew = () => {
+    clearSave();
+    setSession(new Session(hashSeed ?? newSeed()));
+    setPhase('story');
+  };
+  const doContinue = () => {
+    if (saved.kind !== 'ok') return;
+    const s = resume(saved.save);
+    if (!s) { clearSave(); startNew(); return; }
+    setSession(s);
+    if (s.last?.lostNow) setPhase('lost');
+    else toPlay(s);
+  };
+  const toPlay = (s: Session) => {
+    if (s.engine.current().t === 'end') { clearSave(); setPhase('end'); } else setPhase('play');
+    rerender();
+  };
+  const advance = () => { session!.engine.advance(); toPlay(session!); };
+  const decide = (lab: Label) => {
+    const r = session!.choose(lab);
+    setRes(r);
+    setPhase(lab === 'c' ? 'outcome' : 'roll');
+  };
+  const afterOutcome = () => {
+    if (res?.lostNow) { setPhase('lost'); return; }
+    setRes(null);
+    advance();
+  };
+  const seeEnding = () => { session!.engine.advance(); session!.engine.autoFinish(); clearSave(); setPhase('end'); };
+  const again = () => { clearSave(); history.replaceState(null, '', location.pathname + location.search); setSaved({ kind: 'none' }); setSession(null); setRes(null); setPhase('title'); };
+
+  const eng = session?.engine;
+  const D = eng ? eng.st.D : model.dials.start;
+  const showHud = eng && (phase === 'play' || phase === 'roll' || phase === 'outcome' || phase === 'lost');
+
+  let screen = null;
+  if (phase === 'title') screen = <Title canContinue={canContinue} cleared={saved.kind === 'stale'} onContinue={doContinue} onNew={startNew} />;
+  else if (phase === 'story') screen = <Story onDone={() => toPlay(session!)} />;
+  else if (phase === 'roll' && res) screen = <Roll key={eng!.st.hist.length} res={res} data={res.kind === 'card' ? content.debates[res.id] : content.events[res.id]} onDone={() => setPhase('outcome')} />;
+  else if (phase === 'outcome' && res) screen = <Outcome key={eng!.st.hist.length} res={res} engine={eng!} onNext={afterOutcome} />;
+  else if (phase === 'lost') screen = <Lost onSee={seeEnding} />;
+  else if (phase === 'end' && eng) screen = <Ending engine={eng} seed={session!.seed} onAgain={again} />;
+  else if (phase === 'play' && eng) {
+    const cur = eng.current();
+    if (cur.t === 'brief') screen = <Brief key={`b${cur.era}`} step={cur} onGo={advance} />;
+    else if (cur.t === 'card') screen = <Debate key={`c${cur.id}`} step={cur} onDecide={decide} />;
+    else if (cur.t === 'event') screen = <EventCard key={`e${cur.id}`} step={cur} onDecide={decide} />;
+    else if (cur.t === 'recap') screen = <Recap key={`r${cur.era}`} step={cur} onNext={advance} />;
+  }
+
+  return (
+    <div id="layout" data-phase={phase}>
+      <div id="left">
+        {showHud && <Hud engine={eng!} />}
+        <Scene D={D} />
+        {showHud && <StatusStrip D={D} refD={eng!.st.eraStartD.length ? eng!.st.eraStartD : D} era={eng!.st.era} />}
+      </div>
+      <main id="stage" aria-live="polite" data-key={`${phase}:${eng?.st.era ?? 0}:${eng?.st.si ?? 0}:${eng?.st.hist.length ?? 0}`}>{screen}</main>
+    </div>
+  );
+}
