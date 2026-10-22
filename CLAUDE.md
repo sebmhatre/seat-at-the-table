@@ -10,16 +10,18 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 
 ## Commands
 - `npm run dev -- --host` (development, text edits show within a second) and `npm run preview -- --host` (after `npm run build`)
-- `npm test` (Vitest: engine, parity with the prototype, calibration, content rules)
-- `npm run test:e2e` (Playwright, smoke page; first run `npx playwright install chromium`)
-- `npm run check:content`, `npm run check:wording`, `npm run build`
+- `npm test` (Vitest: engine, parity with the prototype, calibration, replay, capital settings, content rules, components)
+- `npm run test:e2e` (Playwright on a 360-pixel phone screen; first run `npx playwright install chromium`)
+- `npm run test:e2e:sandbox`: the same tests where local ports are blocked (Claude's sandbox). It serves `dist/` by request interception (`E2E_NO_SERVER=1`) and runs each test in its own Playwright run, because Chromium only starts there in single-process mode. Set `PLAYWRIGHT_BROWSERS_PATH` to a writable folder first.
+- `npm run check:content`, `npm run check:wording`, `npm run check:strings`, `npm run build`
 - `npm run baseline:readability` was run once, before any approved edit. Do not re-run it without the owner's say.
 - Scripts run with Node 24's built-in TypeScript support (`node scripts/x.ts`), so imports use `.ts` extensions and only erasable syntax (no enums).
 
 ## Layout
 - `content/`: ui, story, trends, eras, clusters, dials, capital, futures, ending, images (`.yaml`), `debates/<id>.yaml` (21), `events/<id>.yaml` (16). Picture slots in `content/images.yaml` point to files in `assets/`.
 - `model/`: `dials.json`, `cards.json`, `events.json`, `params.json`.
-- `src/engine/`: pure TypeScript engine (no DOM), seeded with mulberry32. `src/content/`: loads the YAML. `src/smoke.ts` and `smoke.html`: plays one random game and prints the ending in the console.
+- `src/engine/`: pure TypeScript engine (no DOM), seeded with mulberry32. `src/content/`: loads the YAML. `src/smoke.ts` and `smoke.html`: plays one random game and prints the ending in the console (developer only).
+- `src/ui/`: Preact screens (`screens.tsx`), shared parts (`parts.tsx`), the flow (`App.tsx`) and the prototype's world scene (`scene.ts`, a placeholder until session 3). `src/game/`: saving and resuming (`session.ts`), storage (`storage.ts`), display helpers (`format.ts`). `src/styles/`: CSS variables from the prototype, light and dark.
 - `scripts/`: content and wording checks, readability baseline, and the one-time conversion from `reference/`.
 - `reference/`: the prototype and its sources. Read only. `content6.json` is the reference for wording.
 
@@ -27,15 +29,25 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 - Five eras (2027-29, 2030-32, 2033-35, 2036-38, 2039-41) and 17 decisions (3, 3, 3, 4, 4).
 - The first event is held until after the first decision. Later eras open with an event; a second event (25% chance) comes before the third debate.
 - Political capital, setting D: start 8; failure -2; partial -1; bold success +1; +1 per era; capped at 8. The game is lost at 0, and the rest plays on autopilot with modest choices, with no further capital charges. Loss is checked after every roll, events included.
+- `capitalSetting` in `model/params.json` picks the rules (D is the default and the only one the screens use). Setting C (easy: partial costs 0) works in the engine and is tested, and must not appear anywhere on screen.
 - `tests/unit/parity.test.ts` checks that the engine plays the same games as `reference/engine.js`. `tests/unit/calibration.test.ts` checks 2,000 seeded runs per player (random, typical, always bold, always modest) against `reference/calibration.md` within 3 points.
-- The four futures are never named or described before the ending. `content/ui.yaml` keeps `showFuturesGauge: false`.
+- The four futures are never named or described before the ending. `content/ui.yaml` keeps `showFuturesGauge: false`; the gauge is built, so turning it on works.
+
+## Saving, seeds and hints
+- A save is the seed plus the list of choices (`localStorage` key `seat2042:save`), written after every decision and rebuilt by replay. It carries a version stamp, a hash of every content and model file; a save from another version is cleared, with a message.
+- `#seed=123` in the address starts that game (unless a save of the same seed exists; then the title offers Continue). The ending shows the seed.
+- The three one-time hints (`hints` in `content/ui.yaml`) are remembered in `seat2042:hints`. All storage is wrapped in try/catch; the game works without it.
 
 ## Content check (`npm run check:content`)
 Stops with a plain-English message for: a missing or misspelled id; a debate or event without options a, b and c or without outcome text; an outcome line over 36 words; a trend with no debate; a picture slot with no file or no alt text; a futures name or tagline in any text shown before the ending (anything outside `futures.yaml` and `ending.yaml`).
 
 Reading grade uses the published package **text-readability 1.1.1** (Flesch-Kincaid grade; syllables from the `syllable` package). The baseline is in `docs/readability-baseline.md` and `.json`. Existing lines above grade 7 are warnings only. New or edited lines above grade 7 fail, and so does any line whose score is worse than its baseline. Flesch-Kincaid is unreliable on very short lines.
 
-The wording check compares content with `reference/content6.json` field by field. Interface labels that are not in `content6.json` must appear in `reference/template.html`. It does not notice an interface label being deleted.
+The wording check compares content with `reference/content6.json` field by field. Interface labels that are not in `content6.json` must appear in `reference/template.html`, or be listed under `added` in `docs/approved-wording.yaml`. It does not notice an interface label being deleted.
+
+The string check (`npm run check:strings`) fails if visible English is written into `src/`: JSX text, or words in `aria-label`, `title`, `placeholder` or `alt` attributes. Tests, console messages, comments and `src/smoke.ts` are exempt.
+
+The story (`content/story.yaml`) is an opening panel, the eight trends, then a handoff. Trend panels use `trend: T1` and take their words from `content/trends.yaml`. The check requires every trend to appear, and T8 to be the last trend panel, just before the handoff.
 
 ## Writing rules
 - Plain words, reading grade about 5 to 6.
@@ -44,8 +56,8 @@ The wording check compares content with `reference/content6.json` field by field
 - No "not X but Y" phrasing.
 
 ## The six-session plan (from reference/PLAN.md)
-1. Gate and foundation (this session: trend check, content in YAML, model in JSON, checks, engine, tests).
-2. Playable without art.
+1. Gate and foundation (done: trend check, content in YAML, model in JSON, checks, engine, tests).
+2. Playable without art (done: full game loop, saving, seeds, hints, phone layout, string check).
 3. Look and feel: style tiles, illustration system, text transitions, upgraded world scene.
 4. Illustration set.
 5. Polish and hardening.
@@ -54,4 +66,4 @@ The wording check compares content with `reference/content6.json` field by field
 Changes from the prototype: all text in YAML under `content/`; mechanics in `model/`; no "How a game works" screen (three one-time hints instead: first answer, first roll, first capital change); an illustrated story intro of about ten panels with line-by-line text transitions; no futures named or described until the ending, and no mid-game futures gauge. Hosting: local first (dev and preview with `--host`), then a free static host; the build is a static folder with a relative base path.
 
 ## Note for session 3
-The story intro (`content/story.yaml`, ten placeholder panels) should end on the T8 panel, "Shocks that compound", showing the other seven trends as linked and worsening together.
+The story intro (`content/story.yaml`, ten text-only panels) should end on the T8 panel, "Shocks that compound", showing the other seven trends as linked and worsening together. The opening and handoff panel text and the hints are approved for now; the owner may change them.
