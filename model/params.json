@@ -14,12 +14,22 @@
   "neg_event_bias": 1,
   "fail_trust": 0.4,
   "neg_scale": 0.6,
-  "capital": {
-    "start": 8,
-    "fail": 2,
-    "partial": 1,
-    "win": 1,
-    "era": 1
+  "capitalSetting": "D",
+  "capitalSettings": {
+    "D": {
+      "start": 8,
+      "fail": 2,
+      "partial": 1,
+      "win": 1,
+      "era": 1
+    },
+    "C": {
+      "start": 8,
+      "fail": 2,
+      "partial": 0,
+      "win": 1,
+      "era": 1
+    }
   },
   "eventsAfterFirstDecision": true,
   "totalDecisions": 17,

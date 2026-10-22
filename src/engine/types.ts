@@ -21,6 +21,9 @@ export interface CardModel {
   secondLook?: { after: string; mod: Record<string, [number, number, number]> };
 }
 
+export type CapitalSettingId = 'C' | 'D';
+export interface CapitalSetting { start: number; fail: number; partial: number; win: number; era: number }
+
 export type WeightTerm =
   | { dial: number; coef: number; from: number; dir: 'down' | 'up' }
   | { dial: number; below: number; add: number };
@@ -44,7 +47,9 @@ export interface Params {
   neg_event_bias: number;
   fail_trust: number;
   neg_scale: number;
-  capital: { start: number; fail: number; partial: number; win: number; era: number };
+  // Political capital rules. capitalSetting picks one; D is the game's setting, C is an easier one.
+  capitalSetting: CapitalSettingId;
+  capitalSettings: Record<CapitalSettingId, CapitalSetting>;
   eventsAfterFirstDecision: boolean;
   totalDecisions: number;
   schedule: Record<string, string[]>;

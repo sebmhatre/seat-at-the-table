@@ -2,7 +2,7 @@
 // Port of reference/sim6.py and sim7.py (political capital setting D), following reference/engine.js.
 import { mulberry32 } from './rng.ts';
 import type {
-  ChoiceResult, Effects, Ending, EventModel, FutureId, HistoryEntry, Label, Model, Mood, Option, Outcome, Step,
+  CapitalSettingId, ChoiceResult, Effects, Ending, EventModel, FutureId, HistoryEntry, Label, Model, Mood, Option, Outcome, Step,
 } from './types.ts';
 
 export const FUTURES: FutureId[] = ['Steered', 'Fortress', 'Hollow', 'Crisis'];
@@ -30,8 +30,11 @@ export interface EngineState {
   outcome: ChoiceResult | null;
 }
 
-export function makeEngine(M: Model, seed: number) {
-  const P = M.params, CAP = P.capital, W = M.dials.weights;
+export interface EngineOptions { capitalSetting?: CapitalSettingId }
+
+export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
+  const P = M.params, W = M.dials.weights;
+  const CAP = P.capitalSettings[opts.capitalSetting ?? P.capitalSetting];
   const rng = mulberry32(seed);
   const priorIds = new Set(Object.values(M.cards).flatMap((c) => (c.secondLook ? [c.secondLook.after] : [])));
 
@@ -145,12 +148,12 @@ export function makeEngine(M: Model, seed: number) {
     st.steps = steps; st.si = 0;
   }
 
-  // Political capital: failure -2, partial -1, bold success +1 (up to the cap). Lost at 0.
+  // Political capital (setting D): failure -2, partial -1, bold success +1 (up to the cap). Lost at 0.
   function capCharge(out: Outcome, bold: boolean): number {
     if (st.lost) return 0;
     let d = 0;
-    if (out === 'failure') d = -CAP.fail;
-    else if (out === 'partial') d = -CAP.partial;
+    if (out === 'failure') d = 0 - CAP.fail;
+    else if (out === 'partial') d = 0 - CAP.partial; // 0 - x avoids -0 when partial costs nothing
     else if (out === 'success' && bold) d = Math.min(CAP.start, st.cap + CAP.win) - st.cap;
     st.cap += d;
     if (st.cap <= 0) { st.cap = 0; st.lost = true; st.lostNow = true; }

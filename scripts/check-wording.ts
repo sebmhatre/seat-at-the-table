@@ -12,7 +12,10 @@ const template = readFileSync(join(ROOT, 'reference', 'template.html'), 'utf8');
 const approvals = parse(readFileSync(join(ROOT, 'docs', 'approved-wording.yaml'), 'utf8')) as {
   edits: { path: string; old: string; new: string }[];
   removed: { path: string; reason: string }[];
+  added?: { file: string; path: string; text: string }[];
 };
+const addedOk = (file: string, path: string, text: string) =>
+  (approvals.added ?? []).some((a) => a.file === file && a.path === path && a.text === text);
 
 const { files, errors } = loadContent();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
@@ -49,7 +52,7 @@ const rebuilt: any = {
   eras: take('eras.yaml', 'eras'),
   outcomeHeads: take('ui.yaml', 'outcomeHeads'),
   oddsWords: take('ui.yaml', 'oddsWords'),
-  capital: { ...take('capital.yaml', 'capital'), ...model.params.capital },
+  capital: { ...take('capital.yaml', 'capital'), ...model.params.capitalSettings[model.params.capitalSetting] },
   ending: take('ending.yaml', 'ending'),
   debates: Object.fromEntries(Object.keys(debates).map((id) => [id, take(`debates/${id}.yaml`, '')])),
   events: Object.fromEntries(Object.keys(events).map((id) => [id, take(`events/${id}.yaml`, '')])),
@@ -87,7 +90,8 @@ for (const line of textLines(files)) {
   const key = `${line.file}#${line.path}`;
   if (used.has(key)) continue;
   if (fromTemplate(line.text)) continue;
-  diffs.push({ path: `${line.file} ${line.path}`, old: '(not in reference)', new: line.text, status: 'NOT ALLOWED: new text' });
+  const ok = addedOk(line.file, line.path, line.text);
+  diffs.push({ path: `${line.file} ${line.path}`, old: '(not in reference)', new: line.text, status: ok ? 'allowed: approved new text' : 'NOT ALLOWED: new text' });
 }
 
 // ---- report
