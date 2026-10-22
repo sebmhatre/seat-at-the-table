@@ -9,6 +9,21 @@ edits:
     old: Pandemics, crashes and supply cuts keep arriving. Countries and companies keep stockpiles thin, and international bodies are short of money.
     new: Shocks rarely come alone. A war, a crash, a pandemic or a flood each leaves the world weaker for the next. Thin stocks and short-funded global bodies make every hit worse.
     note: Approved in session 1 (option C, a grade 3.8 version of the owner's T8 wording, which scored 11.5).
+# New lines of text the owner has approved (not in the prototype). file is under content/.
+# Example: - { file: story.yaml, path: panels.0.text, text: "..." }
+added:
+  # Approved for now in session 2 ("go with current wording for now"); the owner may change them later.
+  - { file: story.yaml, path: panels.0.text, text: "It is January 2027. You have a seat at the table where the world makes its biggest choices. Eight big trends are shaping what comes next." }
+  - { file: story.yaml, path: panels.9.text, text: "Fifteen years of choices start now." }
+  - { file: ui.yaml, path: hints.firstAnswer, text: "Bold deals can fail. The word beside each answer shows how likely it is to work." }
+  - { file: ui.yaml, path: hints.firstRoll, text: "The marker lands at random. Where it stops decides how your choice turns out." }
+  - { file: ui.yaml, path: hints.firstCapital, text: "Political capital is how much room you have to take risks. If it runs out, you lose your seat." }
+  - { file: ui.yaml, path: labels.skipStory, text: "Skip the story" }
+  - { file: ui.yaml, path: labels.newGame, text: "Start a new game" }
+  - { file: ui.yaml, path: labels.restartConfirm, text: "Start a new game? Your saved game will be lost." }
+  - { file: ui.yaml, path: labels.restartYes, text: "Start again" }
+  - { file: ui.yaml, path: labels.restartNo, text: "Keep my game" }
+  - { file: ui.yaml, path: labels.saveCleared, text: "Your saved game came from an older version, so it was cleared." }
 removed:
   - path: intro.how
     reason: '"How a game works" screen removed (PLAN.md)'

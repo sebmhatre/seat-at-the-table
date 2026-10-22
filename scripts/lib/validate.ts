@@ -94,12 +94,24 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     }
   }
   const panelIds = new Set<string>();
-  for (const p of files['story.yaml'].panels ?? []) {
+  const panels: any[] = files['story.yaml'].panels ?? [];
+  const trendIds = trends.map((t) => t.id);
+  for (const p of panels) {
     if (panelIds.has(p.id)) errors.push(`Story panel id "${p.id}" is used twice in content/story.yaml.`);
     panelIds.add(p.id);
     if (!p.image) warnings.push(`Story panel ${p.id} has no picture slot yet.`);
     else if (!slots[p.image]) errors.push(`Story panel ${p.id} uses picture slot "${p.image}", which is not in content/images.yaml.${hint(p.image, Object.keys(slots))}`);
-    if (!p.text?.trim()) warnings.push(`Story panel ${p.id} has no text yet.`);
+    if (p.trend && !trendIds.includes(p.trend)) errors.push(`Story panel ${p.id} shows trend "${p.trend}", which is not in content/trends.yaml.${hint(p.trend, trendIds)}`);
+    if (p.trend && p.text) errors.push(`Story panel ${p.id} has both a trend and its own text. A trend panel takes its words from content/trends.yaml.`);
+    if (!p.trend && !p.text?.trim()) errors.push(`Story panel ${p.id} has no text and no trend.`);
+  }
+  // The story ends on T8 (shocks that compound), then a one-line handoff.
+  const trendPanels = panels.filter((p) => p.trend);
+  if (trendPanels.length) {
+    const shown = new Set(trendPanels.map((p) => p.trend));
+    for (const id of trendIds) if (!shown.has(id)) errors.push(`The story in content/story.yaml never shows trend ${id}.`);
+    if (panels.indexOf(trendPanels[trendPanels.length - 1]) !== panels.length - 2 || trendPanels[trendPanels.length - 1].trend !== 'T8')
+      errors.push('In content/story.yaml, trend T8 must be the last trend panel, just before the final handoff panel.');
   }
 
   // ---- text lines

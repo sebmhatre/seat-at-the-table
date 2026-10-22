@@ -39,7 +39,7 @@ export const eventsOf = (files: Files) =>
   Object.fromEntries(Object.entries(files).filter(([k]) => k.startsWith('events/')).map(([k, v]) => [k.slice(7, -5), v]));
 
 // Keys whose string values are ids, settings or file names, not text shown to players.
-const NOT_TEXT = new Set(['id', 'kind', 'file', 'transition', 'image', 'debates']);
+const NOT_TEXT = new Set(['id', 'kind', 'file', 'transition', 'image', 'debates', 'trend']);
 
 export interface TextLine {
   file: string; // e.g. debates/N1.yaml
