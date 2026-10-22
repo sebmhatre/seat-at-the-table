@@ -1,0 +1,28 @@
+# Era years and briefings. Eras 2-5 have one briefing per mood: O cooperative, S tense.
+moods:
+  O:
+    name: Cooperative mood
+    text: Powers are calm enough and people trust each other enough for deals to be easier.
+  S:
+    name: Tense mood
+    text: Rivalry and distrust make big deals harder, and the world is pulled toward its own supply and security.
+eras:
+  - n: 1
+    years: 2027-29
+    intro: The world starts in an uneasy mood. Old treaties have lapsed, wars are still being fought, and wealth at the top is growing. The first choices will set the tone for everything after.
+  - n: 2
+    years: 2030-32
+    O: Calm has held and trust has grown a little. The next debates are about the rules for AI and who owns what.
+    S: Rivalry has hardened. The next debates are about who controls the metals every economy needs, and who owns what.
+  - n: 3
+    years: 2033-35
+    O: The world feels able to act together on climate. Fossil fuels and carbon pricing are on the table.
+    S: The world is tense, and power matters more than promises. The debates are about who gets electricity, and what carbon costs.
+  - n: 4
+    years: 2036-38
+    O: International bodies are working, but they are straining. Their future is on the table.
+    S: Distrust has spread online and offline. Truth, and who controls information, is on the table.
+  - n: 5
+    years: 2039-41
+    O: There is enough trust to ask who gains from AI. The last debates cover tax, sharing, climate and money in politics.
+    S: The world is under strain, with ageing societies short of workers. The last debates cover work, sharing, climate and money in politics.

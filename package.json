@@ -1,0 +1,32 @@
+{
+  "name": "seat-at-the-table",
+  "private": true,
+  "version": "0.1.0",
+  "description": "2042 - A Seat at the Table",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check:content": "node scripts/check-content.ts",
+    "check:wording": "node scripts/check-wording.ts",
+    "baseline:readability": "node scripts/readability-baseline.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "preact": "11.0.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@preact/preset-vite": "2.10.6",
+    "@types/node": "24.19.2",
+    "text-readability": "1.1.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}

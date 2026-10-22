@@ -1,0 +1,28 @@
+# Debate C2
+id: C2
+era: 2
+ask: Should poor countries get faster debt relief?
+why: Speed helps borrowers now and may raise their borrowing costs later. Lenders say they must be repaid to keep lending.
+hook:
+  text: A group of lenders and borrowers is trying to speed up the G20's debt-relief process. The US wants Senegal's case finished within a year, and wider eligibility will be discussed next year.
+  source: Polity, 15 October 2026
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: Fast, standard relief with payment pauses
+    price: Higher borrowing costs and less open capital flow.
+    success: Indebted countries get clear rules and a pause. Debt crises end sooner, and more money goes to schools and clinics.
+    partial: Relief is faster for some countries, but private lenders hold out.
+    failure: Lenders refuse the standard rules and the pauses are short-lived.
+  b:
+    label: Case by case, a bit quicker
+    price: Small gains.
+    success: Restructurings still happen one by one, a little faster.
+    partial: One or two cases speed up. The rest drag on.
+    failure: The new process stalls and the old delays continue.
+  c:
+    label: Lenders enforce, no relief
+    price: Distress deepens and trust falls.
+    result: Poor countries cut health, schools and investment to pay. Distress deepens and trust in the system falls.
+context: null

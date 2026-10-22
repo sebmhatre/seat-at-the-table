@@ -1,0 +1,21 @@
+# Event rejoin
+id: rejoin
+kind: unilateral
+kindLabel: One government acts alone
+title: A major power rejoins an international body
+setup: A major power that left an international body announces it will rejoin.
+shock: Institutions regain strength and trust ticks up.
+options:
+  a:
+    label: Welcome it back and reform the body together
+    success: The body is reformed with the returning power on board. It works better and trust grows.
+    partial: The power returns, but the reforms stall.
+    failure: Talks fail and the power wavers.
+  b:
+    label: Welcome it back quietly
+    success: The power takes its seat again.
+    partial: The power returns half-heartedly.
+    failure: The power stays away.
+  c:
+    label: Treat it with suspicion
+    result: The cold welcome sours relations and the return loses its value.

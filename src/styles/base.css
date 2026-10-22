@@ -1,0 +1,33 @@
+/* Design tokens. Colours and fonts from the prototype (reference/template.html). Screens come in session 2. */
+:root {
+  --bg: #E4EAF0; --surface: #F7F9FB; --surface2: #EBF0F5; --ink: #13202D; --ink2: #475A6D; --line: #C3CEDA;
+  --accent: #2347E0; --accent-ink: #FFFFFF; --good: #1C7F55; --warn: #A8650F; --bad: #BE3535; --gold: #D4961A;
+  --good-bg: #DDF1E7; --warn-bg: #F8EBD2; --bad-bg: #F8DEDE;
+  --shadow: 0 1px 2px rgba(19,32,45,.08), 0 8px 24px rgba(19,32,45,.08);
+  --f-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --gutter: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1520; --surface: #162331; --surface2: #1D2D3E; --ink: #E8EEF4; --ink2: #9DADBE; --line: #2B3C4F;
+    --accent: #8AA0FF; --accent-ink: #0D1520; --good: #4CC795; --warn: #E8AA4E; --bad: #F28080; --gold: #F0BB4C;
+    --good-bg: #153326; --warn-bg: #38290F; --bad-bg: #3B1B1E;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1520; --surface: #162331; --surface2: #1D2D3E; --ink: #E8EEF4; --ink2: #9DADBE; --line: #2B3C4F;
+  --accent: #8AA0FF; --accent-ink: #0D1520; --good: #4CC795; --warn: #E8AA4E; --bad: #F28080; --gold: #F0BB4C;
+  --good-bg: #153326; --warn-bg: #38290F; --bad-bg: #3B1B1E;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 18px; line-height: 1.5;
+  padding: 24px max(var(--gutter), env(safe-area-inset-right, 0px)) 28px max(var(--gutter), env(safe-area-inset-left, 0px));
+}
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; }
+#app { max-width: 560px; margin: 0 auto; display: grid; gap: 14px; }

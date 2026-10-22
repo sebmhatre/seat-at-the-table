@@ -1,0 +1,28 @@
+# Debate C3
+id: C3
+era: 3
+ask: Should countries tax imports by their carbon footprint?
+why: Such a tax pushes cleaner production and shields green firms from cheap imports. Exporters call it a trade barrier in disguise.
+hook:
+  text: The EU's carbon border tax became definitive on 1 January 2026, covering six sectors, with certificates on sale from February 2027. China says it damages trust.
+  source: S&P Global, January 2026
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: A linked club with a common carbon price
+    price: Poorer exporters carry the cost.
+    success: Club members share a carbon price and recognise each other's rules. Trade inside the club flows freely and emissions fall.
+    partial: A smaller club forms. Trade rules are patchy at the edges.
+    failure: The club collapses over whose carbon price counts.
+  b:
+    label: Border taxes with exemptions and aid for poorer exporters
+    price: A moderate gain, with friction among trading partners.
+    success: Carbon border taxes spread with exemptions, and poorer exporters get help.
+    partial: Taxes spread, but the aid is thin.
+    failure: Exemptions become a loophole and the taxes lose their bite.
+  c:
+    label: Each bloc taxes alone
+    price: Open trade collapses and tension rises.
+    result: Rival border taxes and retaliation shrink trade between blocs.
+context: null

@@ -1,0 +1,7 @@
+# Every picture slot: file in assets/, alt text and caption. generated: true means drawn in code.
+slots:
+  world-scene:
+    generated: true
+    file: ""
+    alt: An illustrated world that changes with your choices
+    caption: ""

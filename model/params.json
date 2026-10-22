@@ -1,0 +1,65 @@
+{
+  "drift": {
+    "6": 0.15,
+    "7": 0.15,
+    "8": -0.3,
+    "16": -0.15
+  },
+  "fb_up": 0.4,
+  "fb_dn": 0.2,
+  "odds_shift": 0.05,
+  "effect_scale": 1,
+  "shock_scale": 0.7,
+  "event_extra": 0.25,
+  "neg_event_bias": 1,
+  "fail_trust": 0.4,
+  "neg_scale": 0.6,
+  "capital": {
+    "start": 8,
+    "fail": 2,
+    "partial": 1,
+    "win": 1,
+    "era": 1
+  },
+  "eventsAfterFirstDecision": true,
+  "totalDecisions": 17,
+  "schedule": {
+    "1": [
+      "N1",
+      "C1",
+      "I1"
+    ],
+    "2": [
+      "N2*",
+      "C2",
+      "I2"
+    ],
+    "3": [
+      "N3*",
+      "C3",
+      "R3"
+    ],
+    "4": [
+      "N4*",
+      "C4",
+      "R4",
+      "I3"
+    ],
+    "5": [
+      "N5*",
+      "C5",
+      "R5",
+      "I4"
+    ]
+  },
+  "moodThreshold": 2.5,
+  "partialShare": 0.4,
+  "endingRadius": {
+    "Steered": 0.175,
+    "Fortress": 0.175,
+    "Hollow": 0.18,
+    "Crisis": 0.18
+  },
+  "betweenGap": 0.03,
+  "luckMargin": 1.2
+}

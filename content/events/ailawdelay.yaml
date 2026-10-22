@@ -1,0 +1,21 @@
+# Event ailawdelay
+id: ailawdelay
+kind: unilateral
+kindLabel: One government acts alone
+title: A leading bloc delays and waters down its AI law
+setup: A leading bloc announces it will delay and water down its AI law, citing competition.
+shock: Rules for AI weaken in the biggest market.
+options:
+  a:
+    label: Press for common rules across blocs
+    success: Other blocs press back and a common baseline is agreed. The weakening is limited.
+    partial: A common baseline is agreed on paper only.
+    failure: The bloc ignores the pressure.
+  b:
+    label: Keep your own rules as they are
+    success: Your own rules hold. Companies keep to the stricter standard.
+    partial: Some firms follow and others relocate.
+    failure: Firms shift to the weaker bloc.
+  c:
+    label: Follow suit
+    result: Others copy the delay. AI rules weaken and a few firms gain.

@@ -1,0 +1,28 @@
+# Debate N1
+id: N1
+era: 1
+ask: Should the nuclear powers agree new limits on their weapons?
+why: Limits need inspections that rivals will not accept. Without limits, nothing stops a new arms race.
+hook:
+  text: The last US-Russia treaty, New START, expired on 5 February 2026. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen on 18-19 November 2026.
+  source: Arms Control Association
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: A full three-way treaty with limits and inspections
+    price: Needs China at the table; a failed round sours trust.
+    success: The treaty is signed. Inspectors return, missile numbers are capped, and the risk of a nuclear miscalculation falls.
+    partial: A thinner deal is signed. Some limits and some inspections return, but the big powers keep arguing over the rest.
+    failure: Talks collapse over inspections. Each side blames the other, and trust drops.
+  b:
+    label: Only hotlines and risk-reduction steps
+    price: Weapons stay uncapped.
+    success: Hotlines and test notices are agreed. Accidents become less likely, but arsenals keep growing.
+    partial: A few hotlines are set up. They help at the margins, and little else changes.
+    failure: Even the small steps stall. Talks lapse without a deal.
+  c:
+    label: No talks, build up
+    price: An arms race and less trust.
+    result: No limits remain. Every power plans for an arms race, and the world grows tenser.
+context: null

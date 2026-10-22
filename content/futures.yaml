@@ -1,0 +1,34 @@
+# The four futures. Shown only at the ending.
+futures:
+  Steered:
+    name: Steered Transition
+    tagline: The world manages change together.
+    text: Rules are strong, trust is high and the gains from technology are shared. Big powers still compete, but they keep the peace.
+    feel:
+      - Rival powers talk and keep their promises.
+      - AI is governed and its gains reach many people.
+      - Climate harm is real, but the world is coping and cutting emissions.
+  Fortress:
+    name: Fortress Blocs
+    tagline: Rival camps, each protecting itself.
+    text: The world splits into blocs. Trade and trust fall between camps, and each bloc builds its own rules, supply chains and weapons.
+    feel:
+      - Trade flows inside blocs, not between them.
+      - AI develops in separate camps with separate rules.
+      - Peace holds, but nobody feels safe.
+  Hollow:
+    name: Hollow Abundance
+    tagline: Fast wealth, weak foundations.
+    text: AI and cheap energy make the world richer, but with few rules, little trust and wealth held by a few.
+    feel:
+      - Goods and money flow freely across borders.
+      - A few firms and people hold most of the wealth and power.
+      - Prosperity looks fine on paper but feels unfair and fragile.
+  Crisis:
+    name: Compounding Crisis
+    tagline: Shocks pile up and nobody can respond.
+    text: Wars, climate harm, pandemics and failed rules feed on each other. Trust has gone and institutions cannot act.
+    feel:
+      - Wars last longer and spread wider.
+      - Poor countries and poor people bear most of the damage.
+      - Each new shock finds the world less able to cope.

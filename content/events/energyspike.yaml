@@ -1,0 +1,21 @@
+# Event energyspike
+id: energyspike
+kind: surprise
+kindLabel: Surprise
+title: An energy price spike
+setup: Oil and gas prices double after a supply cut. Bills soar and factories close.
+shock: Power gets less affordable, living costs rise and tempers fray.
+options:
+  a:
+    label: Release stockpiles together and speed up clean power
+    success: Joint stockpile releases calm prices, and a push for clean power starts to pay off.
+    partial: The stockpiles help for a few months.
+    failure: Countries release stockpiles at different times and prices stay high.
+  b:
+    label: Subsidise bills for households
+    success: Subsidies ease the pain for households.
+    partial: Subsidies reach only some.
+    failure: Subsidies add to debt without easing prices.
+  c:
+    label: Ban exports and hoard fuel
+    result: Countries hoard fuel and ban exports. Trade falls and rivals blame each other.

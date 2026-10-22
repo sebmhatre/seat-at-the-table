@@ -1,0 +1,28 @@
+# Debate N2O
+id: N2O
+era: 2
+ask: Should advanced AI be governed by international law?
+why: Binding rules may lock in the wrong ones and slow useful progress. No rules leave the race to whoever moves fastest.
+hook:
+  text: The UN held the first session of its Global Dialogue on AI Governance in Geneva on 6-7 July 2026, with the next in May 2027. It cannot make binding rules, so a treaty goes beyond what is on the table.
+  source: UN Independent International Scientific Panel on AI
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: A binding treaty with red lines and audits
+    price: AI spreads more slowly and openness dips slightly. Weak institutions weaken it.
+    success: A treaty sets red lines and independent audits for the biggest AI labs. AI spreads more slowly, but more safely.
+    partial: A treaty is signed by fewer countries than hoped. Audits cover only some of the biggest labs.
+    failure: The treaty is vetoed in the last round. Labs read it as a green light to keep racing.
+  b:
+    label: Shared standards that firms follow voluntarily
+    price: Weaker rules, but little slowdown.
+    success: Companies adopt common safety standards, but no one can make them.
+    partial: Some firms adopt the standards; others ignore them.
+    failure: The standards group splits, and each bloc writes its own.
+  c:
+    label: No agreement, every country for itself
+    price: Rules collapse and the gains concentrate.
+    result: Each country sets its own rules. AI spreads fast and largely unchecked, and a few firms gain most.
+context: null

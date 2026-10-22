@@ -1,0 +1,21 @@
+# Event reformwave
+id: reformwave
+kind: luck
+kindLabel: A stroke of luck
+title: A wave of public demand for reform sweeps several democracies
+setup: A wave of public demand for cleaner, fairer politics sweeps several democracies.
+shock: Trust and the appetite for reform both rise.
+options:
+  a:
+    label: Channel it into lasting reforms
+    success: Reform bills pass on money in politics, ownership and fair taxes. Power spreads out and trust recovers.
+    partial: Some bills pass before the wave fades.
+    failure: The wave fades before any laws pass.
+  b:
+    label: Back a few visible reforms
+    success: A few reforms pass.
+    partial: One reform passes.
+    failure: Nothing passes.
+  c:
+    label: Wait for it to pass
+    result: The wave fades. Voters grow more cynical.

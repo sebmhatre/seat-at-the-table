@@ -1,0 +1,105 @@
+// npm run check:wording
+// Compares every line of text in content/ with the prototype wording in reference/content6.json
+// (and, for interface labels, reference/template.html). Prints each difference with the old and
+// new wording together. Only the edits listed in docs/approved-wording.yaml are allowed.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import { ROOT, loadContent, loadModel, debatesOf, eventsOf, textLines } from './lib/content.ts';
+
+const content6 = JSON.parse(readFileSync(join(ROOT, 'reference', 'content6.json'), 'utf8'));
+const template = readFileSync(join(ROOT, 'reference', 'template.html'), 'utf8');
+const approvals = parse(readFileSync(join(ROOT, 'docs', 'approved-wording.yaml'), 'utf8')) as {
+  edits: { path: string; old: string; new: string }[];
+  removed: { path: string; reason: string }[];
+};
+
+const { files, errors } = loadContent();
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+const model = loadModel();
+
+// ---- rebuild the prototype's shape from content/, recording which content lines were used
+const used = new Set<string>();
+const take = (file: string, path: string) => {
+  let v: any = files[file];
+  for (const k of path ? path.split('.') : []) v = v?.[k];
+  const mark = (x: any, p: string) => {
+    if (typeof x === 'string') used.add(`${file}#${p}`);
+    else if (Array.isArray(x)) x.forEach((y, i) => mark(y, p ? `${p}.${i}` : String(i)));
+    else if (x && typeof x === 'object') for (const [k, y] of Object.entries(x)) mark(y, p ? `${p}.${k}` : k);
+  };
+  mark(v, path);
+  return v;
+};
+
+const debates = debatesOf(files), events = eventsOf(files);
+const rebuilt: any = {
+  title: take('ui.yaml', 'title'),
+  subtitle: take('ui.yaml', 'subtitle'),
+  intro: [
+    { id: 'welcome', heading: take('ui.yaml', 'welcome.heading'), body: take('ui.yaml', 'welcome.body') },
+    { id: 'trends', heading: take('trends.yaml', 'heading'), body: take('trends.yaml', 'intro') },
+  ],
+  trends: take('trends.yaml', 'trends'),
+  clusters: take('clusters.yaml', 'clusters'),
+  clusterStates: take('clusters.yaml', 'states'),
+  dials: take('dials.yaml', 'dials'),
+  futures: take('futures.yaml', 'futures'),
+  moods: take('eras.yaml', 'moods'),
+  eras: take('eras.yaml', 'eras'),
+  outcomeHeads: take('ui.yaml', 'outcomeHeads'),
+  oddsWords: take('ui.yaml', 'oddsWords'),
+  capital: { ...take('capital.yaml', 'capital'), ...model.params.capital },
+  ending: take('ending.yaml', 'ending'),
+  debates: Object.fromEntries(Object.keys(debates).map((id) => [id, take(`debates/${id}.yaml`, '')])),
+  events: Object.fromEntries(Object.keys(events).map((id) => [id, take(`events/${id}.yaml`, '')])),
+};
+// The prototype keyed intro screens by position; match them by id instead.
+const byId = (list: any[]) => Object.fromEntries((list ?? []).map((x: any) => [x.id, x]));
+const ref = { ...content6, intro: byId(content6.intro) };
+rebuilt.intro = byId(rebuilt.intro);
+
+// ---- compare every leaf
+type Diff = { path: string; old: unknown; new: unknown; status: string };
+const diffs: Diff[] = [];
+const leaves = (o: any, p = '', acc = new Map<string, unknown>()) => {
+  if (o !== null && typeof o === 'object') for (const [k, v] of Object.entries(o)) leaves(v, p ? `${p}.${k}` : k, acc);
+  else acc.set(p, o);
+  return acc;
+};
+const A = leaves(ref), B = leaves(rebuilt);
+const approved = (path: string, o: unknown, n: unknown) =>
+  approvals.edits.some((e) => e.path === path && e.old === o && e.new === n);
+const removed = (path: string) => approvals.removed.find((r) => path === r.path || path.startsWith(r.path + '.'));
+for (const [p, o] of A) {
+  const n = B.has(p) ? B.get(p) : undefined;
+  if (o === n) continue;
+  if (n === undefined) {
+    const r = removed(p);
+    diffs.push({ path: p, old: o, new: '(not in content/)', status: r ? `allowed: ${r.reason}` : 'NOT ALLOWED: text is missing' });
+  } else diffs.push({ path: p, old: o, new: n, status: approved(p, o, n) ? 'allowed: approved edit' : 'NOT ALLOWED: wording changed' });
+}
+for (const [p, n] of B) if (!A.has(p) && n !== undefined) diffs.push({ path: p, old: '(not in reference)', new: n, status: 'NOT ALLOWED: new text' });
+
+// ---- interface labels and other text not in content6.json must be found in template.html
+const fromTemplate = (s: string) => s.split(/\{[a-z]+\}/i).every((seg) => !seg.trim() || template.includes(seg));
+for (const line of textLines(files)) {
+  const key = `${line.file}#${line.path}`;
+  if (used.has(key)) continue;
+  if (fromTemplate(line.text)) continue;
+  diffs.push({ path: `${line.file} ${line.path}`, old: '(not in reference)', new: line.text, status: 'NOT ALLOWED: new text' });
+}
+
+// ---- report
+const bad = diffs.filter((d) => d.status.startsWith('NOT'));
+const show = (v: unknown) => (typeof v === 'string' ? v : JSON.stringify(v));
+console.log(`Wording check: content/ compared with reference/content6.json and reference/template.html\n`);
+if (!diffs.length) console.log('No differences.');
+for (const d of diffs) {
+  console.log(`${d.status.startsWith('NOT') ? '✗' : '•'} ${d.path}  [${d.status}]`);
+  console.log(`    old: ${show(d.old)}`);
+  console.log(`    new: ${show(d.new)}\n`);
+}
+const allowed = diffs.length - bad.length;
+console.log(`${diffs.length} difference(s): ${allowed} allowed, ${bad.length} not allowed.`);
+process.exit(bad.length ? 1 : 0);

@@ -1,0 +1,21 @@
+# Event aiincident
+id: aiincident
+kind: surprise
+kindLabel: Surprise
+title: A serious AI incident
+setup: A powerful AI system is used in a huge fraud and cyberattack. Banks and hospitals are hit.
+shock: Trust in technology and in officials drops, and the world feels less safe.
+options:
+  a:
+    label: Set up emergency international audits
+    success: An emergency audit regime is agreed. Rules tighten, and trust in oversight recovers a little.
+    partial: Audits start in some countries only.
+    failure: Governments argue over who audits whom. The moment passes.
+  b:
+    label: Ask labs to follow voluntary safeguards
+    success: Labs agree new safeguards and publish incident reports.
+    partial: Some labs sign up.
+    failure: Few labs follow through.
+  c:
+    label: Play it down
+    result: Officials call it a one-off. Rules weaken, trust falls and a few firms get stronger.

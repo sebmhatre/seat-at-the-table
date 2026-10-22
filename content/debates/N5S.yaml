@@ -1,0 +1,28 @@
+# Debate N5S
+id: N5S
+era: 5
+ask: Should countries open up to foreign workers as populations age?
+why: Work-visa agreements ease shortages and keep services running, but they need public consent that is often missing.
+hook:
+  text: The evidence here is thin. The UN's migration review forum took place in 2026, but I did not read its outcome and found no live global negotiation.
+  source: Not confirmed
+  asOf: late 2026
+  thin: true
+options:
+  a:
+    label: Large-scale work-visa agreements
+    price: Political backlash, which this game does not capture.
+    success: Workers move to where they are needed, and ageing countries keep hospitals and care homes running.
+    partial: Agreements are signed, but quotas are small.
+    failure: A backlash at home kills the agreements.
+  b:
+    label: Regional deals only
+    price: A smaller gain.
+    success: Regional deals fill some gaps while others stay short-staffed.
+    partial: A single regional deal is signed.
+    failure: Even regional deals stall.
+  c:
+    label: Closed borders
+    price: Shortages and tension.
+    result: Shortages grow, services shrink and tension rises.
+context: null

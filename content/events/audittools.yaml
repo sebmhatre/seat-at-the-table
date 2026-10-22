@@ -1,0 +1,21 @@
+# Event audittools
+id: audittools
+kind: luck
+kindLabel: A stroke of luck
+title: Cheap, trusted tools to audit AI systems appear
+setup: Cheap, trusted tools appear that let anyone audit the safety of AI systems.
+shock: Checking AI gets easier, and trust in oversight grows.
+options:
+  a:
+    label: Write audits into law everywhere
+    success: Audits become routine worldwide. Rules are enforced and trust grows.
+    partial: Audits are written into law in some places.
+    failure: Firms lobby the mandate away.
+  b:
+    label: Encourage voluntary audits
+    success: Many labs adopt the audit tools.
+    partial: A few labs adopt them.
+    failure: Almost no one uses them.
+  c:
+    label: Ignore the tools
+    result: Nobody uses the tools. A chance to strengthen oversight passes.

@@ -1,0 +1,21 @@
+# Event flareup
+id: flareup
+kind: surprise
+kindLabel: Surprise
+title: A clash between great powers
+setup: Warships and aircraft from two great powers come close in a disputed sea. One accident could start a war.
+shock: Calm between the powers cracks and neighbouring countries brace.
+options:
+  a:
+    label: Hold a summit and open a crisis hotline
+    success: A summit defuses the clash. Rivals agree new rules for close encounters.
+    partial: The standoff ends, but nothing is agreed.
+    failure: The summit fails and each side digs in.
+  b:
+    label: Quiet diplomacy, and reassure allies
+    success: Quiet talks calm the moment.
+    partial: Calm returns slowly.
+    failure: Allies read it as weakness.
+  c:
+    label: Escalate to show strength
+    result: Both sides send more ships. Tension rises and the risk of war grows.

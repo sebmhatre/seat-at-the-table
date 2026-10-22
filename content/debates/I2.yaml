@@ -1,0 +1,28 @@
+# Debate I2
+id: I2
+era: 2
+ask: Who really owns what? Should the veil on offshore wealth be lifted?
+why: Open registers make it harder to hide stolen or untaxed money. Privacy advocates warn that publishing owners' names can expose people to harm.
+hook:
+  text: In 2022 the EU's top court ruled that unrestricted public access to company-owner registers breaches privacy rights, and in September 2026 it applied the same reasoning to Latvian shareholder data. New EU anti-money-laundering rules start applying on 10 July 2027.
+  source: McCann FitzGerald, 2026
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: A public register of real owners, with sanctions on secrecy havens
+    price: Enforcement costs, and some havens walk away.
+    success: A global standard is agreed. Real owners must be named, and secrecy havens face penalties. Dirty money gets harder to hide.
+    partial: A register is agreed, but access is limited to officials and journalists. Some havens sign up and others stay out.
+    failure: Privacy challenges and haven resistance sink the plan. The secrecy rules stay as they were.
+  b:
+    label: Each country keeps a register, shared with tax authorities only
+    price: Limited public scrutiny.
+    success: Tax authorities share owner data. Evasion gets harder, but the public sees little.
+    partial: Sharing starts among a few countries.
+    failure: Countries cannot agree on what to share and the effort fades.
+  c:
+    label: Leave the secrecy rules as they are
+    price: Hidden wealth and lower trust.
+    result: Secrecy continues. Hidden wealth grows, and trust in fairness drops.
+context: null

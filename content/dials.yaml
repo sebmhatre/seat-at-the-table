@@ -1,0 +1,98 @@
+# 16 dials: name, meaning, low, mid and high wording.
+dials:
+  "1":
+    name: Calm between big powers
+    text: How well rivalries are kept from boiling over.
+    low: On the brink
+    mid: An uneasy peace
+    high: Real calm
+  "2":
+    name: Open trade and travel
+    text: How freely goods, money, people and ideas cross borders.
+    low: Walls up
+    mid: Partly open
+    high: Wide open
+  "3":
+    name: Wars contained
+    text: How well conflicts are stopped from spreading or lasting.
+    low: Wars spreading
+    mid: Wars simmering
+    high: Wars contained
+  "4":
+    name: Rules for AI
+    text: How well advanced AI is governed.
+    low: No real rules
+    mid: Patchy rules
+    high: Strong rules
+  "5":
+    name: Speed AI spreads
+    text: How fast AI moves into the economy.
+    low: Slow
+    mid: Steady
+    high: Very fast
+  "6":
+    name: Access to energy
+    text: How many people have reliable, affordable power.
+    low: Many in the dark
+    mid: Gaps remain
+    high: Power for most
+  "7":
+    name: Cutting emissions
+    text: How fast the world moves off fossil fuels.
+    low: Barely moving
+    mid: Moving slowly
+    high: Moving fast
+  "8":
+    name: Climate stability
+    text: How stable the climate is.
+    low: Unstable
+    mid: Strained
+    high: Stable
+  "9":
+    name: Coping with climate harm
+    text: How well societies adapt to floods, heat and drought.
+    low: Exposed
+    mid: Coping unevenly
+    high: Well prepared
+  "10":
+    name: Who shares the gains
+    text: How widely the benefits of growth are spread.
+    low: A few take most
+    mid: Uneven
+    high: Widely shared
+  "11":
+    name: Ageing and migration
+    text: How well societies handle ageing populations and movement of workers.
+    low: Shortages and strain
+    mid: Muddling through
+    high: Balanced
+  "12":
+    name: Trust
+    text: How far people trust each other, institutions and other countries.
+    low: Deep distrust
+    mid: Wary
+    high: High trust
+  "13":
+    name: Reliable information
+    text: How far people can tell true from false online.
+    low: Lies spread freely
+    mid: Mixed
+    high: Trusted sources
+  "14":
+    name: Institutions able to act
+    text: How capable governments and international bodies are.
+    low: Gridlock
+    mid: Slow but working
+    high: Capable
+  "15":
+    name: Shock resistance
+    text: How well the world absorbs wars, pandemics and supply cuts.
+    low: Brittle
+    mid: Holding up
+    high: Resilient
+  "16":
+    name: Power not concentrated
+    text: How far wealth and influence are spread rather than held by a few.
+    low: A few hold it all
+    mid: Concentrated
+    high: Spread out

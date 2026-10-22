@@ -1,0 +1,78 @@
+# Buttons, labels, hints and settings. Text only: no odds or effects here.
+title: 2042 - A Seat at the Table
+subtitle: Steer the world from 2027 to 2042. Every choice has a price, and no choice is guaranteed.
+settings:
+  showFuturesGauge: false
+welcome:
+  heading: You have a seat at the table
+  body:
+    - It is January 2027. The big powers, the biggest companies and the international bodies are all trying to decide what to do about weapons, wars, AI, climate and money.
+    - You hold a seat where those collective decisions are made. Over 15 years you will face about 17 big debates and about 6 surprises. Some of your choices will work. Some will not.
+    - This is a game, not a forecast. The effects are estimates, and the real world is messier.
+outcomeHeads:
+  success: It worked
+  partial: Half a win
+  failure: It failed
+oddsWords:
+  - max: 0.3
+    label: Long shot
+  - max: 0.45
+    label: Unlikely
+  - max: 0.6
+    label: Even
+  - max: 0.8
+    label: Likely
+  - max: 1.01
+    label: Very likely
+labels:
+  aboutTime: About 15 minutes. Nothing you do here leaves your device.
+  begin: Begin
+  back: Back
+  next: Next
+  takeSeat: Take your seat
+  firstEraHeading: January 2027
+  newEraHeading: A new era begins
+  debatesThisEra: "{n} debates this era."
+  openFirstDebate: Open the first debate
+  chooseAnswer: Choose an answer
+  decide: Decide
+  noRoll: No roll
+  inTheNews: In the news
+  thinEvidence: The evidence here is thin.
+  debateTag: Debate
+  yourChoices: Your choices
+  howRespond: How do you respond?
+  rollTag: The roll
+  rollHelp: The bar shows the odds. The marker lands where the dice fall.
+  rollSuccess: It works
+  rollPartial: Half a win
+  rollFailure: It fails
+  heldBack: You held back
+  whatChanged: What changed
+  continue: Continue
+  seatLostTag: Seat lost
+  seeWhereWorldEnded: See where the world ended up
+  eraOver: "{years} is over"
+  lastDecisions: The last decisions are made
+  whereWorldStands: Where the world stands
+  eraRecapNote: Over three years the climate keeps warming, and demand for energy keeps growing.
+  seeWorld2042: See the world in 2042
+  startNextEra: Start the next era
+  decisionCount: Decision {n} of {total}
+  capital: Capital
+  capitalAria: Political capital {cap} of 8
+  stateOfWorld: State of the world
+  showDetail: Show detail
+  hideDetail: Hide detail
+  rose: rose
+  fell: fell
+  steady: steady
+  endTag: January 2042
+  seatLostAutopilot: Seat lost, then autopilot
+  onAutopilot: ", on autopilot"
+  yourDecisions: Your decisions
+  dialByDial: The world in 2042, dial by dial
+  howCloseEach: How close each future is
+  gameNumber: Game number {seed}.
+  copyResult: Copy result
+  copied: Copied

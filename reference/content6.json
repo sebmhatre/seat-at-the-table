@@ -1,0 +1,1589 @@
+{
+ "title": "2042 - A Seat at the Table",
+ "subtitle": "Steer the world from 2027 to 2042. Every choice has a price, and no choice is guaranteed.",
+ "intro": [
+  {
+   "id": "welcome",
+   "heading": "You have a seat at the table",
+   "body": [
+    "It is January 2027. The big powers, the biggest companies and the international bodies are all trying to decide what to do about weapons, wars, AI, climate and money.",
+    "You hold a seat where those collective decisions are made. Over 15 years you will face about 17 big debates and about 6 surprises. Some of your choices will work. Some will not.",
+    "This is a game, not a forecast. The effects are estimates, and the real world is messier."
+   ]
+  },
+  {
+   "id": "trends",
+   "heading": "Eight forces are reshaping the world",
+   "body": [
+    "Every debate in this game grows out of one of these eight trends."
+   ]
+  },
+  {
+   "id": "how",
+   "heading": "How a game works",
+   "body": [
+    "The game has five eras of three years each: 2027-29, 2030-32, 2033-35, 2036-38 and 2039-41. In each era you will face two to four debates and one or two surprises.",
+    "Every debate has three answers: a bold deal, a modest step, or nothing. Bold deals can fail. Before you choose, you will see how likely each one is, from long shot to likely.",
+    "When a bold choice fails, you lose political capital. You begin with 8 points. A failure costs 2, a half-win costs 1, and a bold success earns 1 back. Each era brings you 1 back, up to 8. If you run out, you lose your seat.",
+    "The mood of the world also matters. When the big powers are calm and people trust each other, the world is in a cooperative mood and deals are easier. When they are not, it is in a tense mood and the debates change."
+   ]
+  },
+  {
+   "id": "futures",
+   "heading": "Four futures to steer toward or away from",
+   "body": [
+    "In January 2042 the game compares your world with four futures. You will see which one it is closest to, and how close."
+   ]
+  },
+  {
+   "id": "today",
+   "heading": "The world today",
+   "body": [
+    "Today's world is closest to Fortress Blocs, with Compounding Crisis and Hollow Abundance not far behind. It is furthest from Steered Transition.",
+    "Calm between the big powers is thin, trust is low, rules for AI are weak, and clean energy is far from where it needs to be. Open flows of goods and ideas still hold, and AI is spreading fast."
+   ]
+  }
+ ],
+ "trends": [
+  {
+   "id": "T1",
+   "title": "Frontier AI",
+   "text": "A handful of firms are building AI systems that grow more capable every year. No binding international rules cover them yet.",
+   "debates": [
+    "N2O",
+    "R4",
+    "I3"
+   ]
+  },
+  {
+   "id": "T2",
+   "title": "Rivalry and nuclear arms",
+   "text": "The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules.",
+   "debates": [
+    "N1",
+    "R3",
+    "C1"
+   ]
+  },
+  {
+   "id": "T3",
+   "title": "Critical metals",
+   "text": "Phones, electric cars and AI chips depend on a few metals that a few countries control. Export bans have become a tool of power.",
+   "debates": [
+    "N2S"
+   ]
+  },
+  {
+   "id": "T4",
+   "title": "Climate and adaptation",
+   "text": "Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause.",
+   "debates": [
+    "N3O",
+    "C3",
+    "R5"
+   ]
+  },
+  {
+   "id": "T5",
+   "title": "Hunger for power",
+   "text": "AI data centres use huge amounts of electricity, while hundreds of millions of people still have no reliable power at all.",
+   "debates": [
+    "N3S"
+   ]
+  },
+  {
+   "id": "T6",
+   "title": "AI, work and wealth",
+   "text": "AI may create vast wealth, but the gains are flowing to a few firms and a few people. Wealth at the very top has been growing fast.",
+   "debates": [
+    "I1",
+    "I2",
+    "N5O",
+    "C5"
+   ]
+  },
+  {
+   "id": "T7",
+   "title": "Truth online",
+   "text": "Fake content is cheap to make and fast to spread. Trust in news is low, and elections are targets for money and influence from abroad.",
+   "debates": [
+    "N4S",
+    "I4"
+   ]
+  },
+  {
+   "id": "T8",
+   "title": "Shocks and resilience",
+   "text": "Pandemics, crashes and supply cuts keep arriving. Countries and companies keep stockpiles thin, and international bodies are short of money.",
+   "debates": [
+    "N4O",
+    "C4",
+    "C2",
+    "N5S"
+   ]
+  }
+ ],
+ "clusters": [
+  {
+   "id": "peace",
+   "name": "Peace and security",
+   "dials": [
+    1,
+    3,
+    15
+   ]
+  },
+  {
+   "id": "planet",
+   "name": "Planet and energy",
+   "dials": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "tech",
+   "name": "Technology and truth",
+   "dials": [
+    4,
+    5,
+    13
+   ]
+  },
+  {
+   "id": "fair",
+   "name": "Fairness and power",
+   "dials": [
+    10,
+    11,
+    16
+   ]
+  },
+  {
+   "id": "trust",
+   "name": "Trust and institutions",
+   "dials": [
+    12,
+    14,
+    2
+   ]
+  }
+ ],
+ "clusterStates": [
+  {
+   "max": 2.2,
+   "label": "Fragile"
+  },
+  {
+   "max": 3.4,
+   "label": "Mixed"
+  },
+  {
+   "max": 5.1,
+   "label": "Solid"
+  }
+ ],
+ "dials": {
+  "1": {
+   "name": "Calm between big powers",
+   "text": "How well rivalries are kept from boiling over.",
+   "low": "On the brink",
+   "mid": "An uneasy peace",
+   "high": "Real calm"
+  },
+  "2": {
+   "name": "Open trade and travel",
+   "text": "How freely goods, money, people and ideas cross borders.",
+   "low": "Walls up",
+   "mid": "Partly open",
+   "high": "Wide open"
+  },
+  "3": {
+   "name": "Wars contained",
+   "text": "How well conflicts are stopped from spreading or lasting.",
+   "low": "Wars spreading",
+   "mid": "Wars simmering",
+   "high": "Wars contained"
+  },
+  "4": {
+   "name": "Rules for AI",
+   "text": "How well advanced AI is governed.",
+   "low": "No real rules",
+   "mid": "Patchy rules",
+   "high": "Strong rules"
+  },
+  "5": {
+   "name": "Speed AI spreads",
+   "text": "How fast AI moves into the economy.",
+   "low": "Slow",
+   "mid": "Steady",
+   "high": "Very fast"
+  },
+  "6": {
+   "name": "Access to energy",
+   "text": "How many people have reliable, affordable power.",
+   "low": "Many in the dark",
+   "mid": "Gaps remain",
+   "high": "Power for most"
+  },
+  "7": {
+   "name": "Cutting emissions",
+   "text": "How fast the world moves off fossil fuels.",
+   "low": "Barely moving",
+   "mid": "Moving slowly",
+   "high": "Moving fast"
+  },
+  "8": {
+   "name": "Climate stability",
+   "text": "How stable the climate is.",
+   "low": "Unstable",
+   "mid": "Strained",
+   "high": "Stable"
+  },
+  "9": {
+   "name": "Coping with climate harm",
+   "text": "How well societies adapt to floods, heat and drought.",
+   "low": "Exposed",
+   "mid": "Coping unevenly",
+   "high": "Well prepared"
+  },
+  "10": {
+   "name": "Who shares the gains",
+   "text": "How widely the benefits of growth are spread.",
+   "low": "A few take most",
+   "mid": "Uneven",
+   "high": "Widely shared"
+  },
+  "11": {
+   "name": "Ageing and migration",
+   "text": "How well societies handle ageing populations and movement of workers.",
+   "low": "Shortages and strain",
+   "mid": "Muddling through",
+   "high": "Balanced"
+  },
+  "12": {
+   "name": "Trust",
+   "text": "How far people trust each other, institutions and other countries.",
+   "low": "Deep distrust",
+   "mid": "Wary",
+   "high": "High trust"
+  },
+  "13": {
+   "name": "Reliable information",
+   "text": "How far people can tell true from false online.",
+   "low": "Lies spread freely",
+   "mid": "Mixed",
+   "high": "Trusted sources"
+  },
+  "14": {
+   "name": "Institutions able to act",
+   "text": "How capable governments and international bodies are.",
+   "low": "Gridlock",
+   "mid": "Slow but working",
+   "high": "Capable"
+  },
+  "15": {
+   "name": "Shock resistance",
+   "text": "How well the world absorbs wars, pandemics and supply cuts.",
+   "low": "Brittle",
+   "mid": "Holding up",
+   "high": "Resilient"
+  },
+  "16": {
+   "name": "Power not concentrated",
+   "text": "How far wealth and influence are spread rather than held by a few.",
+   "low": "A few hold it all",
+   "mid": "Concentrated",
+   "high": "Spread out"
+  }
+ },
+ "futures": {
+  "Steered": {
+   "name": "Steered Transition",
+   "tagline": "The world manages change together.",
+   "text": "Rules are strong, trust is high and the gains from technology are shared. Big powers still compete, but they keep the peace.",
+   "feel": [
+    "Rival powers talk and keep their promises.",
+    "AI is governed and its gains reach many people.",
+    "Climate harm is real, but the world is coping and cutting emissions."
+   ]
+  },
+  "Fortress": {
+   "name": "Fortress Blocs",
+   "tagline": "Rival camps, each protecting itself.",
+   "text": "The world splits into blocs. Trade and trust fall between camps, and each bloc builds its own rules, supply chains and weapons.",
+   "feel": [
+    "Trade flows inside blocs, not between them.",
+    "AI develops in separate camps with separate rules.",
+    "Peace holds, but nobody feels safe."
+   ]
+  },
+  "Hollow": {
+   "name": "Hollow Abundance",
+   "tagline": "Fast wealth, weak foundations.",
+   "text": "AI and cheap energy make the world richer, but with few rules, little trust and wealth held by a few.",
+   "feel": [
+    "Goods and money flow freely across borders.",
+    "A few firms and people hold most of the wealth and power.",
+    "Prosperity looks fine on paper but feels unfair and fragile."
+   ]
+  },
+  "Crisis": {
+   "name": "Compounding Crisis",
+   "tagline": "Shocks pile up and nobody can respond.",
+   "text": "Wars, climate harm, pandemics and failed rules feed on each other. Trust has gone and institutions cannot act.",
+   "feel": [
+    "Wars last longer and spread wider.",
+    "Poor countries and poor people bear most of the damage.",
+    "Each new shock finds the world less able to cope."
+   ]
+  }
+ },
+ "moods": {
+  "O": {
+   "name": "Cooperative mood",
+   "text": "Powers are calm enough and people trust each other enough for deals to be easier."
+  },
+  "S": {
+   "name": "Tense mood",
+   "text": "Rivalry and distrust make big deals harder, and the world is pulled toward its own supply and security."
+  }
+ },
+ "eras": [
+  {
+   "n": 1,
+   "years": "2027-29",
+   "intro": "The world starts in an uneasy mood. Old treaties have lapsed, wars are still being fought, and wealth at the top is growing. The first choices will set the tone for everything after."
+  },
+  {
+   "n": 2,
+   "years": "2030-32",
+   "O": "Calm has held and trust has grown a little. The next debates are about the rules for AI and who owns what.",
+   "S": "Rivalry has hardened. The next debates are about who controls the metals every economy needs, and who owns what."
+  },
+  {
+   "n": 3,
+   "years": "2033-35",
+   "O": "The world feels able to act together on climate. Fossil fuels and carbon pricing are on the table.",
+   "S": "The world is tense, and power matters more than promises. The debates are about who gets electricity, and what carbon costs."
+  },
+  {
+   "n": 4,
+   "years": "2036-38",
+   "O": "International bodies are working, but they are straining. Their future is on the table.",
+   "S": "Distrust has spread online and offline. Truth, and who controls information, is on the table."
+  },
+  {
+   "n": 5,
+   "years": "2039-41",
+   "O": "There is enough trust to ask who gains from AI. The last debates cover tax, sharing, climate and money in politics.",
+   "S": "The world is under strain, with ageing societies short of workers. The last debates cover work, sharing, climate and money in politics."
+  }
+ ],
+ "outcomeHeads": {
+  "success": "It worked",
+  "partial": "Half a win",
+  "failure": "It failed"
+ },
+ "oddsWords": [
+  {
+   "max": 0.3,
+   "label": "Long shot"
+  },
+  {
+   "max": 0.45,
+   "label": "Unlikely"
+  },
+  {
+   "max": 0.6,
+   "label": "Even"
+  },
+  {
+   "max": 0.8,
+   "label": "Likely"
+  },
+  {
+   "max": 1.01,
+   "label": "Very likely"
+  }
+ ],
+ "capital": {
+  "name": "Political capital",
+  "start": 8,
+  "fail": 2,
+  "partial": 1,
+  "win": 1,
+  "era": 1,
+  "lose_fail": "You lost 2 political capital.",
+  "lose_partial": "You lost 1 political capital.",
+  "gain_win": "You earned 1 political capital back.",
+  "gain_era": "A new era brings 1 political capital back.",
+  "low": "Your political capital is running low. A failed bold choice could cost you your seat.",
+  "lost_title": "You have lost your seat",
+  "lost_text": "Your political capital has run out. Others take over and play it safe for the rest of the game. Here is where the world ended up."
+ },
+ "ending": {
+  "nearest": "Closest to {name}",
+  "clearly": "Your world landed clearly in {name}.",
+  "between": "Your world sits between {a} and {b}.",
+  "leaning": "Your world is closest to {name}, but not clearly there.",
+  "luck": "You won {w} of your {n} rolls. {tail}",
+  "luck_tails": {
+   "low": "You had bad luck, and bad luck matters.",
+   "mid": "You had about the luck anyone would.",
+   "high": "You had good luck."
+  },
+  "note": "This is a game, not a forecast. The effects are estimates, and real events are messier.",
+  "replay": "Play again",
+  "share": "I steered the world to {name} in 2042 - A Seat at the Table. Where would you take it?"
+ },
+ "debates": {
+  "N1": {
+   "id": "N1",
+   "era": 1,
+   "ask": "Should the nuclear powers agree new limits on their weapons?",
+   "why": "Limits need inspections that rivals will not accept. Without limits, nothing stops a new arms race.",
+   "hook": {
+    "text": "The last US-Russia treaty, New START, expired on 5 February 2026. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen on 18-19 November 2026.",
+    "source": "Arms Control Association",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A full three-way treaty with limits and inspections",
+     "price": "Needs China at the table; a failed round sours trust.",
+     "success": "The treaty is signed. Inspectors return, missile numbers are capped, and the risk of a nuclear miscalculation falls.",
+     "partial": "A thinner deal is signed. Some limits and some inspections return, but the big powers keep arguing over the rest.",
+     "failure": "Talks collapse over inspections. Each side blames the other, and trust drops."
+    },
+    "b": {
+     "label": "Only hotlines and risk-reduction steps",
+     "price": "Weapons stay uncapped.",
+     "success": "Hotlines and test notices are agreed. Accidents become less likely, but arsenals keep growing.",
+     "partial": "A few hotlines are set up. They help at the margins, and little else changes.",
+     "failure": "Even the small steps stall. Talks lapse without a deal."
+    },
+    "c": {
+     "label": "No talks, build up",
+     "price": "An arms race and less trust.",
+     "result": "No limits remain. Every power plans for an arms race, and the world grows tenser."
+    }
+   },
+   "context": null
+  },
+  "C1": {
+   "id": "C1",
+   "era": 1,
+   "ask": "Should the wars end in a settlement, or be frozen where they are?",
+   "why": "A settlement needs countries willing to enforce it for years. A freeze stops the killing but leaves the hardest questions open.",
+   "hook": {
+    "text": "In February 2026 there was no ceasefire in Ukraine. A US 20-point plan is on the table, and 35 countries signed the Paris Declaration on 6 January 2026 on monitoring a ceasefire and sending multinational forces.",
+    "source": "ORF, February 2026",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A deal with binding guarantees and a rebuilding fund",
+     "price": "A long commitment for the guarantors, and a precedent for land taken by force.",
+     "success": "The fighting stops under a deal. Peacekeepers and rebuilding money move in, and neighbours feel safer.",
+     "partial": "A ceasefire holds along most of the front. Peacekeepers deploy slowly and the rebuilding fund is smaller than promised.",
+     "failure": "The deal falls through at the last signature. Fighting resumes, and the guarantors lose face."
+    },
+    "b": {
+     "label": "A ceasefire freeze, guarantees later",
+     "price": "A frozen conflict that drains resources.",
+     "success": "The guns fall silent, but the borders stay disputed and troops stay on alert.",
+     "partial": "The ceasefire holds in places and breaks in others.",
+     "failure": "The freeze collapses within months and the fighting returns."
+    },
+    "c": {
+     "label": "No settlement",
+     "price": "The war grinds on.",
+     "result": "The war continues, with more refugees, damaged economies and tense neighbours."
+    }
+   },
+   "context": null
+  },
+  "I1": {
+   "id": "I1",
+   "era": 1,
+   "ask": "Should the super-rich pay a global minimum tax?",
+   "why": "Supporters say billionaires pay a smaller share of their wealth than ordinary workers, and a floor would fix that. Critics say the rich can move money and homes abroad, and that taxing wealth could hurt jobs and investment.",
+   "hook": {
+    "text": "In October 2025 France's National Assembly voted 228 to 172 against a minimum 2% tax on wealth above 100 million euros, and a softer 3% version on assets above 10 million also failed. Supporters estimate a global version could raise about 250 billion dollars a year from roughly 3,000 billionaires.",
+    "source": "The Local France; CleanTechnica (an advocacy estimate)",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A global 2% minimum tax on the richest, with an exit tax",
+     "price": "The rich may move, and it needs big powers to cooperate.",
+     "success": "The G20 backs a minimum tax. Billionaires pay at least 2% of their wealth, and the money funds public services.",
+     "partial": "A smaller club of countries adopts the tax, with loopholes. Some wealth moves, but revenue still flows.",
+     "failure": "The plan is watered down in talks and then dropped. Anger grows, and wealthy donors fight harder."
+    },
+    "b": {
+     "label": "Tighten the existing minimum tax and share tax data",
+     "price": "It leaves personal wealth mostly untouched.",
+     "success": "Countries share data and close a few loopholes. The very rich pay a bit more.",
+     "partial": "Data sharing starts, but it has gaps.",
+     "failure": "Countries cannot agree even on sharing data."
+    },
+    "c": {
+     "label": "No deal, countries compete on tax",
+     "price": "Wealth piles up and trust falls.",
+     "result": "Countries compete to attract the rich with low taxes, and wealth piles up at the top."
+    }
+   },
+   "context": null
+  },
+  "N2O": {
+   "id": "N2O",
+   "era": 2,
+   "ask": "Should advanced AI be governed by international law?",
+   "why": "Binding rules may lock in the wrong ones and slow useful progress. No rules leave the race to whoever moves fastest.",
+   "hook": {
+    "text": "The UN held the first session of its Global Dialogue on AI Governance in Geneva on 6-7 July 2026, with the next in May 2027. It cannot make binding rules, so a treaty goes beyond what is on the table.",
+    "source": "UN Independent International Scientific Panel on AI",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A binding treaty with red lines and audits",
+     "price": "AI spreads more slowly and openness dips slightly. Weak institutions weaken it.",
+     "success": "A treaty sets red lines and independent audits for the biggest AI labs. AI spreads more slowly, but more safely.",
+     "partial": "A treaty is signed by fewer countries than hoped. Audits cover only some of the biggest labs.",
+     "failure": "The treaty is vetoed in the last round. Labs read it as a green light to keep racing."
+    },
+    "b": {
+     "label": "Shared standards that firms follow voluntarily",
+     "price": "Weaker rules, but little slowdown.",
+     "success": "Companies adopt common safety standards, but no one can make them.",
+     "partial": "Some firms adopt the standards; others ignore them.",
+     "failure": "The standards group splits, and each bloc writes its own."
+    },
+    "c": {
+     "label": "No agreement, every country for itself",
+     "price": "Rules collapse and the gains concentrate.",
+     "result": "Each country sets its own rules. AI spreads fast and largely unchecked, and a few firms gain most."
+    }
+   },
+   "context": null
+  },
+  "N2S": {
+   "id": "N2S",
+   "era": 2,
+   "ask": "Should countries team up to secure the metals in phones and electric cars, or compete?",
+   "why": "A club protects its members and raises costs for everyone else. A wide deal helps everyone, but needs rivals to trust each other.",
+   "hook": {
+    "text": "A US-led price-floor club and a wider G7 plan are competing. China paused its rare-earth export controls until 10 November 2026.",
+    "source": "MiningMX; Yahoo Finance",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A US-led club that guarantees minimum prices",
+     "price": "Less open trade and more tension.",
+     "success": "Friendly countries get guaranteed supply. Outsiders pay more, and some retaliate.",
+     "partial": "The club forms with few members. Supply improves a little.",
+     "failure": "Members cannot agree on prices and the club falls apart, leaving suppliers wary."
+    },
+    "b": {
+     "label": "A wide G7-plus deal with a price index and shared stockpile",
+     "price": "Higher costs for buyers. Tense relations weaken it.",
+     "success": "Supplies and a stockpile are shared. Shortages become less likely, and trade flows more freely.",
+     "partial": "The stockpile is built but small. Prices are steadier than before.",
+     "failure": "Rival camps cannot agree on the index and the talks end."
+    },
+    "c": {
+     "label": "Export bans and a trade war",
+     "price": "Open trade collapses.",
+     "result": "Metals become a weapon. Prices swing, and trade between camps shrinks."
+    }
+   },
+   "context": null
+  },
+  "C2": {
+   "id": "C2",
+   "era": 2,
+   "ask": "Should poor countries get faster debt relief?",
+   "why": "Speed helps borrowers now and may raise their borrowing costs later. Lenders say they must be repaid to keep lending.",
+   "hook": {
+    "text": "A group of lenders and borrowers is trying to speed up the G20's debt-relief process. The US wants Senegal's case finished within a year, and wider eligibility will be discussed next year.",
+    "source": "Polity, 15 October 2026",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "Fast, standard relief with payment pauses",
+     "price": "Higher borrowing costs and less open capital flow.",
+     "success": "Indebted countries get clear rules and a pause. Debt crises end sooner, and more money goes to schools and clinics.",
+     "partial": "Relief is faster for some countries, but private lenders hold out.",
+     "failure": "Lenders refuse the standard rules and the pauses are short-lived."
+    },
+    "b": {
+     "label": "Case by case, a bit quicker",
+     "price": "Small gains.",
+     "success": "Restructurings still happen one by one, a little faster.",
+     "partial": "One or two cases speed up. The rest drag on.",
+     "failure": "The new process stalls and the old delays continue."
+    },
+    "c": {
+     "label": "Lenders enforce, no relief",
+     "price": "Distress deepens and trust falls.",
+     "result": "Poor countries cut health, schools and investment to pay. Distress deepens and trust in the system falls."
+    }
+   },
+   "context": null
+  },
+  "I2": {
+   "id": "I2",
+   "era": 2,
+   "ask": "Who really owns what? Should the veil on offshore wealth be lifted?",
+   "why": "Open registers make it harder to hide stolen or untaxed money. Privacy advocates warn that publishing owners' names can expose people to harm.",
+   "hook": {
+    "text": "In 2022 the EU's top court ruled that unrestricted public access to company-owner registers breaches privacy rights, and in September 2026 it applied the same reasoning to Latvian shareholder data. New EU anti-money-laundering rules start applying on 10 July 2027.",
+    "source": "McCann FitzGerald, 2026",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A public register of real owners, with sanctions on secrecy havens",
+     "price": "Enforcement costs, and some havens walk away.",
+     "success": "A global standard is agreed. Real owners must be named, and secrecy havens face penalties. Dirty money gets harder to hide.",
+     "partial": "A register is agreed, but access is limited to officials and journalists. Some havens sign up and others stay out.",
+     "failure": "Privacy challenges and haven resistance sink the plan. The secrecy rules stay as they were."
+    },
+    "b": {
+     "label": "Each country keeps a register, shared with tax authorities only",
+     "price": "Limited public scrutiny.",
+     "success": "Tax authorities share owner data. Evasion gets harder, but the public sees little.",
+     "partial": "Sharing starts among a few countries.",
+     "failure": "Countries cannot agree on what to share and the effort fades."
+    },
+    "c": {
+     "label": "Leave the secrecy rules as they are",
+     "price": "Hidden wealth and lower trust.",
+     "result": "Secrecy continues. Hidden wealth grows, and trust in fairness drops."
+    }
+   },
+   "context": null
+  },
+  "N3O": {
+   "id": "N3O",
+   "era": 3,
+   "ask": "Should the world set a date to end fossil fuels, and who pays?",
+   "why": "A phase-out works only if poor countries and oil-producing countries are paid to join it. Governments worry about jobs, prices and who carries the cost.",
+   "hook": {
+    "text": "The UN climate summit, COP31, meets in Antalya on 9-20 November 2026.",
+    "source": "UNU",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A phase-out roadmap with tripled adaptation aid and energy finance",
+     "price": "Oil-producing states lose income, which raises the risk of instability.",
+     "success": "A fossil-fuel end date is set. Money flows into clean power and into flood and drought defences.",
+     "partial": "A date is set, but the money falls short. Clean power grows and adaptation lags.",
+     "failure": "Talks end without a date. Oil producers walk away, and trust falls."
+    },
+    "b": {
+     "label": "Only willing countries sign, aid stays flat",
+     "price": "Modest gains.",
+     "success": "A coalition starts the phase-out while others keep burning.",
+     "partial": "The coalition forms but is small.",
+     "failure": "Even the coalition cannot agree on a date."
+    },
+    "c": {
+     "label": "No new commitments",
+     "price": "Emissions cuts slip and trust falls.",
+     "result": "Existing pledges stay and slip. Emissions cuts fall behind and trust in the talks weakens."
+    }
+   },
+   "context": null
+  },
+  "N3S": {
+   "id": "N3S",
+   "era": 3,
+   "ask": "Who should pay to get power to people who have none?",
+   "why": "Public money reaches places investors avoid, but adds to poor countries' debts. Private money moves faster but goes where profits are.",
+   "hook": {
+    "text": "Mission 300, from the World Bank and African Development Bank, has connected 64 million people toward a goal of 300 million by 2030. Nearly 600 million Africans still lack electricity.",
+    "source": "GNA, 2026",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A big development-bank scale-up",
+     "price": "More debt for poor borrowers, which leaves them less resilient.",
+     "success": "Development banks lend at scale, and tens of millions more households get power.",
+     "partial": "Banks lend more, but projects are slow and some stall.",
+     "failure": "Banks cannot raise the capital. Grid plans are shelved."
+    },
+    "b": {
+     "label": "A club of willing donors for clean power",
+     "price": "A smaller gain.",
+     "success": "Donors fund grids and solar. Progress is real but patchy.",
+     "partial": "Pledges are made, but only some are paid.",
+     "failure": "The donor club never reaches its target."
+    },
+    "c": {
+     "label": "A patchwork of efforts, with more gas",
+     "price": "Emissions rise and climate harm bites harder.",
+     "result": "Scattered projects and new gas plants lock in emissions and leave many still in the dark."
+    }
+   },
+   "context": null
+  },
+  "C3": {
+   "id": "C3",
+   "era": 3,
+   "ask": "Should countries tax imports by their carbon footprint?",
+   "why": "Such a tax pushes cleaner production and shields green firms from cheap imports. Exporters call it a trade barrier in disguise.",
+   "hook": {
+    "text": "The EU's carbon border tax became definitive on 1 January 2026, covering six sectors, with certificates on sale from February 2027. China says it damages trust.",
+    "source": "S&P Global, January 2026",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A linked club with a common carbon price",
+     "price": "Poorer exporters carry the cost.",
+     "success": "Club members share a carbon price and recognise each other's rules. Trade inside the club flows freely and emissions fall.",
+     "partial": "A smaller club forms. Trade rules are patchy at the edges.",
+     "failure": "The club collapses over whose carbon price counts."
+    },
+    "b": {
+     "label": "Border taxes with exemptions and aid for poorer exporters",
+     "price": "A moderate gain, with friction among trading partners.",
+     "success": "Carbon border taxes spread with exemptions, and poorer exporters get help.",
+     "partial": "Taxes spread, but the aid is thin.",
+     "failure": "Exemptions become a loophole and the taxes lose their bite."
+    },
+    "c": {
+     "label": "Each bloc taxes alone",
+     "price": "Open trade collapses and tension rises.",
+     "result": "Rival border taxes and retaliation shrink trade between blocs."
+    }
+   },
+   "context": null
+  },
+  "R3": {
+   "id": "R3",
+   "era": 3,
+   "ask": "Arms control, round two: widen it, renew it or let it lapse?",
+   "why": "Three years on, the rules for nuclear weapons, or the lack of them, shape what is possible. New technology, such as AI-enabled weapons, space and cyber, is outrunning old treaties.",
+   "hook": {
+    "text": "New START expired on 5 February 2026 with no replacement. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen in November 2026.",
+    "source": "Arms Control Association",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "Widen it to cover AI-enabled weapons, space and cyber",
+     "price": "Needs rivals to accept new inspections.",
+     "success": "Arms control expands to the new weapons that worry military planners, and the chance of a surprise attack falls.",
+     "partial": "The new rules cover space and cyber but not AI weapons.",
+     "failure": "Rivals refuse new inspections. The talks stall and tensions rise."
+    },
+    "b": {
+     "label": "Renew the existing deal as it stands",
+     "price": "The agreement falls behind new technology.",
+     "success": "The limits continue. Nothing new is added.",
+     "partial": "The deal is renewed for a shorter period.",
+     "failure": "Renewal talks drag on and the deal expires."
+    },
+    "c": {
+     "label": "Let it lapse",
+     "price": "Calm and trust fall.",
+     "result": "Limits disappear and each power plans for the worst."
+    }
+   },
+   "context": {
+    "a": "Three years ago the big powers signed a treaty. Inspectors and trust are already in place, so widening it is easier.",
+    "b": "Three years ago you settled for hotlines. There is something to build on, but not much.",
+    "c": "Three years ago there were no talks. With no treaty to extend, rivals are wary of starting from nothing."
+   }
+  },
+  "N4O": {
+   "id": "N4O",
+   "era": 4,
+   "ask": "Should the UN and other global bodies be reformed, or left to shrink?",
+   "why": "Reform needs the biggest funders to pay while trust is low. Budget cuts need no decision at all.",
+   "hook": {
+    "text": "The UN80 plan proposes cutting the UN Secretariat's 3.7 billion dollar budget by 20% and has more than fifty merger ideas. The Secretary-General's term ends in December 2026.",
+    "source": "CFR, The UN80 Initiative",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "Deep reform of the UN, IMF and trade bodies, properly funded",
+     "price": "Needs a high-trust world to pass.",
+     "success": "Agencies are merged and properly funded. International bodies can act faster.",
+     "partial": "Some agencies merge and funding rises, but the biggest reforms are delayed.",
+     "failure": "Reform collapses over who gets what, and agencies are left weaker than before."
+    },
+    "b": {
+     "label": "Trim and merge agencies",
+     "price": "A small gain.",
+     "success": "Some agencies merge and costs fall, but the system stays as it is.",
+     "partial": "A couple of mergers go through.",
+     "failure": "The merger plans stall."
+    },
+    "c": {
+     "label": "Cut funding and walk away",
+     "price": "Weaker institutions, less trust, less resilience.",
+     "result": "Countries withdraw and global bodies lose reach."
+    }
+   },
+   "context": null
+  },
+  "N4S": {
+   "id": "N4S",
+   "era": 4,
+   "ask": "Should online lies and fake content be regulated across borders?",
+   "why": "Rules build trust in what people read and slow the free flow of content. Critics fear rules will be used to silence honest critics.",
+   "hook": {
+    "text": "The evidence here is thin. The UN's Global Digital Compact has a review in 2027 and trust in news is 37% (Reuters Institute, 2026), but I found no live negotiation on binding rules.",
+    "source": "Reuters Institute Digital News Report 2026",
+    "asOf": "late 2026",
+    "thin": true
+   },
+   "options": {
+    "a": {
+     "label": "Binding rules for big platforms",
+     "price": "Less open content flow. Weak institutions weaken it.",
+     "success": "Big platforms label AI-made content and remove proven falsehoods across borders. People trust what they read a little more.",
+     "partial": "Rules apply in some regions. Platforms comply unevenly.",
+     "failure": "Platforms resist and the rules are struck down in court. Trust in news falls further."
+    },
+    "b": {
+     "label": "A voluntary code with a hard deadline",
+     "price": "A modest gain.",
+     "success": "Most big platforms comply with the code.",
+     "partial": "A few platforms sign up.",
+     "failure": "The code is ignored."
+    },
+    "c": {
+     "label": "Do nothing for now",
+     "price": "Trust in information slips.",
+     "result": "Fake content spreads and trust in news erodes."
+    }
+   },
+   "context": null
+  },
+  "C4": {
+   "id": "C4",
+   "era": 4,
+   "ask": "Should countries share virus samples and vaccine profits?",
+   "why": "Open sharing speeds vaccines for all. Profit-sharing asks drug firms to give up revenue, and they say that slows research.",
+   "hook": {
+    "text": "On 1 May 2026 WHO members extended talks on the pathogen-sharing rules. The deadline is the World Health Assembly in May 2027, or a special session in 2026.",
+    "source": "WHO, 1 May 2026",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "Binding: share samples and profits",
+     "price": "Industry resistance slows open trade.",
+     "success": "Countries share virus samples quickly and drug makers share some output, so the next pandemic is met sooner.",
+     "partial": "Sharing is agreed, but drug makers keep most of the output.",
+     "failure": "Drug firms and their governments block the deal."
+    },
+    "b": {
+     "label": "Voluntary, bilateral deals",
+     "price": "A small gain.",
+     "success": "Some deals are signed between countries, but sharing stays slow and uneven.",
+     "partial": "A few deals are signed.",
+     "failure": "Countries sign nothing and rely on goodwill."
+    },
+    "c": {
+     "label": "Talks fail, no treaty",
+     "price": "Less resilience, trust and capacity.",
+     "result": "Countries hoard samples and vaccines, and the next outbreak finds the world less ready."
+    }
+   },
+   "context": null
+  },
+  "R4": {
+   "id": "R4",
+   "era": 4,
+   "ask": "AI rules: tighten, hold or relax?",
+   "why": "Rules written years ago may be too weak after a serious accident, or too heavy for a field that keeps moving. Each country fears falling behind.",
+   "hook": {
+    "text": "The UN's Global Dialogue on AI meets again in May 2027, and the EU has pushed its high-risk AI obligations back to December 2027 under a provisional agreement from 7 May 2026.",
+    "source": "UN Independent International Scientific Panel on AI; JD Supra",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "Tighten after a serious incident",
+     "price": "AI spreads more slowly and openness dips slightly.",
+     "success": "Rules gain audits, compute limits and incident reporting. Safety improves and trust recovers a little.",
+     "partial": "Some tougher rules pass, but only in some regions.",
+     "failure": "Rival labs lobby the changes down. The rules stay weak and the incident is forgotten."
+    },
+    "b": {
+     "label": "Hold the line",
+     "price": "Little gain.",
+     "success": "Rules stay as they are.",
+     "partial": "Rules stay, but enforcement thins.",
+     "failure": "Rules drift as countries stop enforcing them."
+    },
+    "c": {
+     "label": "Relax to keep up in the race",
+     "price": "Gains concentrate and rules weaken.",
+     "result": "Rules are loosened and AI spreads faster. A few firms gain most."
+    }
+   },
+   "context": {
+    "a": "Four years ago a binding treaty set red lines. Audits and regulators already exist, so tightening is easier.",
+    "b": "Four years ago shared standards were agreed. There is a base to build on, but it depends on goodwill.",
+    "c": "Four years ago every country went its own way. Tightening now means starting from nothing.",
+    "none": "AI rules never came up before. Tightening now means starting from nothing."
+   }
+  },
+  "I3": {
+   "id": "I3",
+   "era": 4,
+   "ask": "Big tech and AI giants: break them up, regulate them, or let them grow?",
+   "why": "Giant firms bring cheap services and fast progress, but critics say they crush rivals and hold too much power over news, markets and politics. Defenders say breaking them up would slow innovation and hand the lead to rival countries.",
+   "hook": {
+    "text": "On 16 September 2026 a US judge refused to force Google to sell its ad exchange and ordered six years of oversight instead of the 15 the government sought. The EU has fined Apple and Meta a total of 700 million euros under its Digital Markets Act.",
+    "source": "PYMNTS, 16 September 2026; Concurrences, 21 May 2026",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "Coordinated break-up powers and strict interoperability",
+     "price": "AI spreads more slowly and trade friction rises.",
+     "success": "Allied regulators can split dominant firms and force their services to work with rivals. New competitors appear and power spreads out.",
+     "partial": "The powers are agreed but used rarely. Rivals gain a little room.",
+     "failure": "Courts and lobbying block the plan, and the giants grow stronger."
+    },
+    "b": {
+     "label": "Strict conduct rules, no break-up",
+     "price": "A smaller gain.",
+     "success": "Rules ban self-preferencing and unfair deals. Firms comply, and small rivals breathe easier.",
+     "partial": "The rules pass, but enforcement is slow.",
+     "failure": "Firms find ways around the rules."
+    },
+    "c": {
+     "label": "Let scale win and back national champions",
+     "price": "More concentrated power and less trust in information.",
+     "result": "A few giants dominate markets and media. Governments protect their own champions, and power concentrates."
+    }
+   },
+   "context": null
+  },
+  "N5O": {
+   "id": "N5O",
+   "era": 5,
+   "ask": "Should the companies making money from AI pay a global tax?",
+   "why": "A global levy shares the gains and risks double taxation. Local taxes let firms shop for the lowest bill.",
+   "hook": {
+    "text": "The UN tax convention talks finished their fifth session on 13 August 2026 with full draft texts. One draft covers taxing digital services, and developing countries want AI services named. The US withdrew in February 2025 and says it will oppose the outcome. The sixth session opens in Nairobi on 30 November 2026.",
+    "source": "PwC, August 2026",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A global levy on AI profits, with public stakes, paid out as a dividend",
+     "price": "Double-taxation risk and a small loss of open trade.",
+     "success": "A levy on AI and digital profits pays a dividend, and the public holds stakes in the biggest AI firms. The gains reach more people.",
+     "partial": "A levy is agreed, but at a low rate and with many exemptions.",
+     "failure": "Opposition led by the US sinks the levy, and firms shift profits further."
+    },
+    "b": {
+     "label": "Extend the existing minimum tax only",
+     "price": "A modest gain.",
+     "success": "Minimum-tax rules are extended, and firms still shift some profits.",
+     "partial": "The minimum tax is extended in a few countries.",
+     "failure": "Countries cannot agree on the extension."
+    },
+    "c": {
+     "label": "No deal, firms shop for the lowest tax",
+     "price": "Gains concentrate and trust weakens.",
+     "result": "Firms move profits to the lowest-tax places, and the gains from AI pool at the top."
+    }
+   },
+   "context": null
+  },
+  "N5S": {
+   "id": "N5S",
+   "era": 5,
+   "ask": "Should countries open up to foreign workers as populations age?",
+   "why": "Work-visa agreements ease shortages and keep services running, but they need public consent that is often missing.",
+   "hook": {
+    "text": "The evidence here is thin. The UN's migration review forum took place in 2026, but I did not read its outcome and found no live global negotiation.",
+    "source": "Not confirmed",
+    "asOf": "late 2026",
+    "thin": true
+   },
+   "options": {
+    "a": {
+     "label": "Large-scale work-visa agreements",
+     "price": "Political backlash, which this game does not capture.",
+     "success": "Workers move to where they are needed, and ageing countries keep hospitals and care homes running.",
+     "partial": "Agreements are signed, but quotas are small.",
+     "failure": "A backlash at home kills the agreements."
+    },
+    "b": {
+     "label": "Regional deals only",
+     "price": "A smaller gain.",
+     "success": "Regional deals fill some gaps while others stay short-staffed.",
+     "partial": "A single regional deal is signed.",
+     "failure": "Even regional deals stall."
+    },
+    "c": {
+     "label": "Closed borders",
+     "price": "Shortages and tension.",
+     "result": "Shortages grow, services shrink and tension rises."
+    }
+   },
+   "context": null
+  },
+  "C5": {
+   "id": "C5",
+   "era": 5,
+   "ask": "Should rich countries share AI computing power and skills with poorer ones?",
+   "why": "Sharing spreads the gains and the risks. Keeping it close protects an edge and avoids helping rivals.",
+   "hook": {
+    "text": "The UN Secretary-General has proposed a Global Fund for AI of about 3 billion dollars over two to four years. It is not yet set up, and the General Assembly's 81st session is to design it.",
+    "source": "Policy Edge",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "A UN fund for computing, data and skills",
+     "price": "AI spreads faster than the rules do.",
+     "success": "Poorer countries get computing, data and training, so AI reaches them sooner and the gains are shared more widely.",
+     "partial": "The fund opens with less money than planned. A few countries benefit.",
+     "failure": "Donors do not pay in and the fund is never set up."
+    },
+    "b": {
+     "label": "Open AI models and voluntary gifts",
+     "price": "A smaller gain, and rules weaken.",
+     "success": "AI spreads through open models, without safeguards.",
+     "partial": "Some firms release open models and others do not.",
+     "failure": "The gifts dry up and nothing is shared."
+    },
+    "c": {
+     "label": "Each country keeps its own",
+     "price": "The gains concentrate and trust falls.",
+     "result": "Poorer countries fall behind, and the gains from AI stay concentrated."
+    }
+   },
+   "context": null
+  },
+  "R5": {
+   "id": "R5",
+   "era": 5,
+   "ask": "Climate: raise the bar, hold the line or water it down?",
+   "why": "Targets set years ago may be too weak or too costly. Raising them needs trust, and a club that already shares a carbon price can raise them together.",
+   "hook": {
+    "text": "The EU's carbon border tax certificates go on sale from February 2027, and the UN climate summit COP31 meets in Antalya on 9-20 November 2026.",
+    "source": "S&P Global; UNU",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "Raise targets and widen the carbon-pricing club",
+     "price": "A small loss of open trade.",
+     "success": "Targets rise and more countries join the pricing club. Emissions fall faster and trust grows.",
+     "partial": "Targets rise in some countries. The club grows a little.",
+     "failure": "Countries refuse to raise targets and blame each other."
+    },
+    "b": {
+     "label": "Hold targets where they are",
+     "price": "Little gain.",
+     "success": "Targets stay put. Progress continues at the same pace.",
+     "partial": "Targets stay, but compliance weakens.",
+     "failure": "Targets slip as countries miss them."
+    },
+    "c": {
+     "label": "Delay deadlines and water down targets",
+     "price": "Trust and coping with climate harm both fall.",
+     "result": "Deadlines slip and targets weaken. Emissions cuts stall and the damage grows."
+    }
+   },
+   "context": {
+    "a": "Six years ago a linked club shared a carbon price. Raising targets together is easier.",
+    "b": "Six years ago border taxes spread with exemptions. Raising targets is possible, but contested.",
+    "c": "Six years ago blocs fought over carbon taxes. Raising targets now risks more retaliation."
+   }
+  },
+  "I4": {
+   "id": "I4",
+   "era": 5,
+   "ask": "Money in politics: cap it, expose it or leave it?",
+   "why": "Limits on donations and lobbying stop rich donors and foreign states buying influence. Critics say limits restrict free speech and favour those already in power.",
+   "hook": {
+    "text": "In July 2026 the UK government accepted a 100,000 pound annual cap on donations from overseas electors, banned donations in cryptoassets from 25 March 2026 and promised know-your-donor checks on gifts over 11,180 pounds. Researchers at RUSI count state-backed interference in at least 21 of the elections held in 2024.",
+    "source": "UK Government, Rycroft Review response, July 2026; RUSI",
+    "asOf": "late 2026",
+    "thin": false
+   },
+   "options": {
+    "a": {
+     "label": "Global norms: spending caps, lobbying disclosure and protection from foreign money",
+     "price": "Takes political courage and may be hard to enforce.",
+     "success": "Countries adopt common limits on political money and publish lobbying records. Elections get cleaner and trust recovers.",
+     "partial": "A group of democracies adopt the rules. Enforcement is uneven.",
+     "failure": "Parties that benefit from the current system block the rules."
+    },
+    "b": {
+     "label": "Transparency only: publish donors and ads",
+     "price": "A smaller gain.",
+     "success": "Donations and political ads must be published. Sunlight helps, but money still flows.",
+     "partial": "Publishing rules apply in some places.",
+     "failure": "The rules are written with loopholes."
+    },
+    "c": {
+     "label": "No limits",
+     "price": "Power concentrates and trust falls.",
+     "result": "Money buys more influence. Trust in politics falls and power concentrates."
+    }
+   },
+   "context": null
+  }
+ },
+ "events": {
+  "pandemic": {
+   "id": "pandemic",
+   "kind": "surprise",
+   "kindLabel": "Surprise",
+   "title": "A new pandemic spreads",
+   "setup": "A new virus spreads across several continents. Hospitals fill and borders close.",
+   "shock": "Health systems strain, trade slows and people lose trust in officials.",
+   "options": {
+    "a": {
+     "label": "Coordinate: share data, vaccines and funding",
+     "success": "Countries share data and doses. The outbreak is contained faster than expected, and cooperation grows stronger.",
+     "partial": "Sharing starts late. The outbreak is contained, at a cost.",
+     "failure": "Countries hoard supplies. The outbreak runs on and trust takes another hit."
+    },
+    "b": {
+     "label": "Help the hardest-hit places",
+     "success": "Targeted help slows the spread where it is worst.",
+     "partial": "Aid arrives late but helps.",
+     "failure": "Aid is too thin to matter."
+    },
+    "c": {
+     "label": "Look after your own",
+     "result": "Borders close and each country fends for itself. Trust and cooperation both drop."
+    }
+   }
+  },
+  "crash": {
+   "id": "crash",
+   "kind": "surprise",
+   "kindLabel": "Surprise",
+   "title": "A financial crash",
+   "setup": "A big bank fails and markets tumble. Credit dries up around the world.",
+   "shock": "Jobs vanish, trade falls and trust in the system wobbles.",
+   "options": {
+    "a": {
+     "label": "Coordinate: a joint backstop and stimulus",
+     "success": "Central banks and governments act together. The crash is contained and the recovery shares the pain more fairly.",
+     "partial": "The backstop works but arrives late. Many lose jobs first.",
+     "failure": "Governments cannot agree. Markets keep falling."
+    },
+    "b": {
+     "label": "Support the banks and workers who need it most",
+     "success": "Targeted support steadies the system.",
+     "partial": "Support helps a few.",
+     "failure": "Support misses most people."
+    },
+    "c": {
+     "label": "Austerity: cut spending to restore confidence",
+     "result": "Governments cut spending. The recovery is slow, inequality widens and trust falls."
+    }
+   }
+  },
+  "aiincident": {
+   "id": "aiincident",
+   "kind": "surprise",
+   "kindLabel": "Surprise",
+   "title": "A serious AI incident",
+   "setup": "A powerful AI system is used in a huge fraud and cyberattack. Banks and hospitals are hit.",
+   "shock": "Trust in technology and in officials drops, and the world feels less safe.",
+   "options": {
+    "a": {
+     "label": "Set up emergency international audits",
+     "success": "An emergency audit regime is agreed. Rules tighten, and trust in oversight recovers a little.",
+     "partial": "Audits start in some countries only.",
+     "failure": "Governments argue over who audits whom. The moment passes."
+    },
+    "b": {
+     "label": "Ask labs to follow voluntary safeguards",
+     "success": "Labs agree new safeguards and publish incident reports.",
+     "partial": "Some labs sign up.",
+     "failure": "Few labs follow through."
+    },
+    "c": {
+     "label": "Play it down",
+     "result": "Officials call it a one-off. Rules weaken, trust falls and a few firms get stronger."
+    }
+   }
+  },
+  "climatedisaster": {
+   "id": "climatedisaster",
+   "kind": "surprise",
+   "kindLabel": "Surprise",
+   "title": "A climate disaster hits several countries",
+   "setup": "Floods, heat and drought hit several countries at once. Millions lose homes and crops.",
+   "shock": "Harm from the climate grows, and poorer countries are hit hardest.",
+   "options": {
+    "a": {
+     "label": "Agree an emergency loss-and-damage fund",
+     "success": "An emergency fund pays for rescue and rebuilding. Countries see the value of working together and push on with climate action.",
+     "partial": "The fund opens but is small.",
+     "failure": "Donors argue and the money does not arrive."
+    },
+    "b": {
+     "label": "Each country handles its own relief",
+     "success": "National relief eases the worst of it.",
+     "partial": "Relief is patchy.",
+     "failure": "Relief does not arrive in time."
+    },
+    "c": {
+     "label": "Move on without a response",
+     "result": "No joint response follows. Poorer countries are left to cope, and trust falls."
+    }
+   }
+  },
+  "energyspike": {
+   "id": "energyspike",
+   "kind": "surprise",
+   "kindLabel": "Surprise",
+   "title": "An energy price spike",
+   "setup": "Oil and gas prices double after a supply cut. Bills soar and factories close.",
+   "shock": "Power gets less affordable, living costs rise and tempers fray.",
+   "options": {
+    "a": {
+     "label": "Release stockpiles together and speed up clean power",
+     "success": "Joint stockpile releases calm prices, and a push for clean power starts to pay off.",
+     "partial": "The stockpiles help for a few months.",
+     "failure": "Countries release stockpiles at different times and prices stay high."
+    },
+    "b": {
+     "label": "Subsidise bills for households",
+     "success": "Subsidies ease the pain for households.",
+     "partial": "Subsidies reach only some.",
+     "failure": "Subsidies add to debt without easing prices."
+    },
+    "c": {
+     "label": "Ban exports and hoard fuel",
+     "result": "Countries hoard fuel and ban exports. Trade falls and rivals blame each other."
+    }
+   }
+  },
+  "flareup": {
+   "id": "flareup",
+   "kind": "surprise",
+   "kindLabel": "Surprise",
+   "title": "A clash between great powers",
+   "setup": "Warships and aircraft from two great powers come close in a disputed sea. One accident could start a war.",
+   "shock": "Calm between the powers cracks and neighbouring countries brace.",
+   "options": {
+    "a": {
+     "label": "Hold a summit and open a crisis hotline",
+     "success": "A summit defuses the clash. Rivals agree new rules for close encounters.",
+     "partial": "The standoff ends, but nothing is agreed.",
+     "failure": "The summit fails and each side digs in."
+    },
+    "b": {
+     "label": "Quiet diplomacy, and reassure allies",
+     "success": "Quiet talks calm the moment.",
+     "partial": "Calm returns slowly.",
+     "failure": "Allies read it as weakness."
+    },
+    "c": {
+     "label": "Escalate to show strength",
+     "result": "Both sides send more ships. Tension rises and the risk of war grows."
+    }
+   }
+  },
+  "leak": {
+   "id": "leak",
+   "kind": "surprise",
+   "kindLabel": "Surprise",
+   "title": "A leak exposes the offshore wealth of the powerful",
+   "setup": "A leak reveals how the powerful hide their wealth abroad. Voters are furious.",
+   "shock": "Trust in leaders drops and anger spreads.",
+   "options": {
+    "a": {
+     "label": "Use the moment to push for open registers",
+     "success": "Anger turns into reform. Governments agree tougher rules on hidden wealth, and trust in institutions recovers.",
+     "partial": "Some reform passes, and some is watered down.",
+     "failure": "Defenders of secrecy win the argument and the anger fades."
+    },
+    "b": {
+     "label": "Order investigations and promise reform",
+     "success": "Investigations expose some wrongdoing.",
+     "partial": "A few cases go to court.",
+     "failure": "The inquiry fizzles out."
+    },
+    "c": {
+     "label": "Let the story fade",
+     "result": "Nothing changes. Hidden wealth stays hidden and trust falls."
+    }
+   }
+  },
+  "tariffs": {
+   "id": "tariffs",
+   "kind": "unilateral",
+   "kindLabel": "One government acts alone",
+   "title": "A big economy slaps on sweeping tariffs",
+   "setup": "One big economy imposes sweeping tariffs on its trading partners, without asking anyone.",
+   "shock": "Trade slows, prices rise and rivals bristle.",
+   "options": {
+    "a": {
+     "label": "Build a coalition to push back together",
+     "success": "Trading partners agree a joint response, and the tariffs are softened. Trade recovers.",
+     "partial": "A smaller coalition forms, and the tariffs stay.",
+     "failure": "Partners cannot agree, and each cuts its own deal."
+    },
+    "b": {
+     "label": "Negotiate quietly and seek exemptions",
+     "success": "Exemptions are won for some goods.",
+     "partial": "A few exemptions are won.",
+     "failure": "The talks go nowhere."
+    },
+    "c": {
+     "label": "Retaliate with tariffs of your own",
+     "result": "Tit-for-tat tariffs spread. Trade between blocs shrinks and tension rises."
+    }
+   }
+  },
+  "exportban": {
+   "id": "exportban",
+   "kind": "unilateral",
+   "kindLabel": "One government acts alone",
+   "title": "A producer bans exports of metals or chips",
+   "setup": "A leading producer suddenly bans exports of metals and chips. Factories around the world slow down.",
+   "shock": "Supply chains seize up and prices spike.",
+   "options": {
+    "a": {
+     "label": "Release the shared stockpile and line up other suppliers",
+     "success": "A shared stockpile and new suppliers keep factories running. Dependence on one producer falls.",
+     "partial": "The stockpile covers some needs.",
+     "failure": "Stocks run out before new suppliers are ready."
+    },
+    "b": {
+     "label": "Fund recycling and new mines",
+     "success": "New sources come on stream over time.",
+     "partial": "Projects start slowly.",
+     "failure": "Funding falls short."
+    },
+    "c": {
+     "label": "Do nothing and hope",
+     "result": "Buyers scramble for what is left and blame each other. Tension rises and trade falls."
+    }
+   }
+  },
+  "ailawdelay": {
+   "id": "ailawdelay",
+   "kind": "unilateral",
+   "kindLabel": "One government acts alone",
+   "title": "A leading bloc delays and waters down its AI law",
+   "setup": "A leading bloc announces it will delay and water down its AI law, citing competition.",
+   "shock": "Rules for AI weaken in the biggest market.",
+   "options": {
+    "a": {
+     "label": "Press for common rules across blocs",
+     "success": "Other blocs press back and a common baseline is agreed. The weakening is limited.",
+     "partial": "A common baseline is agreed on paper only.",
+     "failure": "The bloc ignores the pressure."
+    },
+    "b": {
+     "label": "Keep your own rules as they are",
+     "success": "Your own rules hold. Companies keep to the stricter standard.",
+     "partial": "Some firms follow and others relocate.",
+     "failure": "Firms shift to the weaker bloc."
+    },
+    "c": {
+     "label": "Follow suit",
+     "result": "Others copy the delay. AI rules weaken and a few firms gain."
+    }
+   }
+  },
+  "mediapurchase": {
+   "id": "mediapurchase",
+   "kind": "unilateral",
+   "kindLabel": "One government acts alone",
+   "title": "A tech billionaire buys a global media network",
+   "setup": "A tech billionaire buys a global news network and starts reshaping its coverage.",
+   "shock": "Power over information concentrates and trust in the news falls.",
+   "options": {
+    "a": {
+     "label": "Agree cross-border rules on media ownership",
+     "success": "Allied governments set ownership and transparency rules. The network's influence is checked.",
+     "partial": "Rules pass in some countries only.",
+     "failure": "Courts and lobbyists block the rules."
+    },
+    "b": {
+     "label": "Require editorial transparency",
+     "success": "The network must publish who decides what runs.",
+     "partial": "The rules apply to some outlets.",
+     "failure": "The network ignores the rules."
+    },
+    "c": {
+     "label": "Say nothing",
+     "result": "The purchase goes ahead. Power over information concentrates and trust falls."
+    }
+   }
+  },
+  "rejoin": {
+   "id": "rejoin",
+   "kind": "unilateral",
+   "kindLabel": "One government acts alone",
+   "title": "A major power rejoins an international body",
+   "setup": "A major power that left an international body announces it will rejoin.",
+   "shock": "Institutions regain strength and trust ticks up.",
+   "options": {
+    "a": {
+     "label": "Welcome it back and reform the body together",
+     "success": "The body is reformed with the returning power on board. It works better and trust grows.",
+     "partial": "The power returns, but the reforms stall.",
+     "failure": "Talks fail and the power wavers."
+    },
+    "b": {
+     "label": "Welcome it back quietly",
+     "success": "The power takes its seat again.",
+     "partial": "The power returns half-heartedly.",
+     "failure": "The power stays away."
+    },
+    "c": {
+     "label": "Treat it with suspicion",
+     "result": "The cold welcome sours relations and the return loses its value."
+    }
+   }
+  },
+  "cleanbreakthrough": {
+   "id": "cleanbreakthrough",
+   "kind": "luck",
+   "kindLabel": "A stroke of luck",
+   "title": "A breakthrough makes clean power far cheaper",
+   "setup": "A new battery and solar breakthrough slashes the cost of clean power.",
+   "shock": "Clean power gets far cheaper and reaches more people.",
+   "options": {
+    "a": {
+     "label": "Share the licences openly",
+     "success": "Open licences spread the technology fast. More households get power and the gains are widely shared.",
+     "partial": "Licences are shared with some countries.",
+     "failure": "Patent fights slow the spread."
+    },
+    "b": {
+     "label": "Let the market roll it out",
+     "success": "Markets roll it out, in rich countries first.",
+     "partial": "Rollout is slow and uneven.",
+     "failure": "Rollout stalls."
+    },
+    "c": {
+     "label": "Let a few firms control it",
+     "result": "A few firms hold the patents. Prices fall slowly and the gains are concentrated."
+    }
+   }
+  },
+  "audittools": {
+   "id": "audittools",
+   "kind": "luck",
+   "kindLabel": "A stroke of luck",
+   "title": "Cheap, trusted tools to audit AI systems appear",
+   "setup": "Cheap, trusted tools appear that let anyone audit the safety of AI systems.",
+   "shock": "Checking AI gets easier, and trust in oversight grows.",
+   "options": {
+    "a": {
+     "label": "Write audits into law everywhere",
+     "success": "Audits become routine worldwide. Rules are enforced and trust grows.",
+     "partial": "Audits are written into law in some places.",
+     "failure": "Firms lobby the mandate away."
+    },
+    "b": {
+     "label": "Encourage voluntary audits",
+     "success": "Many labs adopt the audit tools.",
+     "partial": "A few labs adopt them.",
+     "failure": "Almost no one uses them."
+    },
+    "c": {
+     "label": "Ignore the tools",
+     "result": "Nobody uses the tools. A chance to strengthen oversight passes."
+    }
+   }
+  },
+  "reformwave": {
+   "id": "reformwave",
+   "kind": "luck",
+   "kindLabel": "A stroke of luck",
+   "title": "A wave of public demand for reform sweeps several democracies",
+   "setup": "A wave of public demand for cleaner, fairer politics sweeps several democracies.",
+   "shock": "Trust and the appetite for reform both rise.",
+   "options": {
+    "a": {
+     "label": "Channel it into lasting reforms",
+     "success": "Reform bills pass on money in politics, ownership and fair taxes. Power spreads out and trust recovers.",
+     "partial": "Some bills pass before the wave fades.",
+     "failure": "The wave fades before any laws pass."
+    },
+    "b": {
+     "label": "Back a few visible reforms",
+     "success": "A few reforms pass.",
+     "partial": "One reform passes.",
+     "failure": "Nothing passes."
+    },
+    "c": {
+     "label": "Wait for it to pass",
+     "result": "The wave fades. Voters grow more cynical."
+    }
+   }
+  },
+  "thaw": {
+   "id": "thaw",
+   "kind": "luck",
+   "kindLabel": "A stroke of luck",
+   "title": "An unexpected thaw between rivals",
+   "setup": "Two rival powers unexpectedly agree to talk. Leaders hint at a new start.",
+   "shock": "Tension eases and talks open.",
+   "options": {
+    "a": {
+     "label": "Seize it with a deal that can be checked",
+     "success": "A verifiable deal is struck. Calm and trust rise, and wars are easier to contain.",
+     "partial": "A weaker deal is struck.",
+     "failure": "The talks collapse over details."
+    },
+    "b": {
+     "label": "Welcome it and build slowly",
+     "success": "Talks build step by step.",
+     "partial": "Talks continue without results.",
+     "failure": "The thaw ends."
+    },
+    "c": {
+     "label": "Stay on guard",
+     "result": "The thaw cools. The chance to build trust passes."
+    }
+   }
+  }
+ }
+}

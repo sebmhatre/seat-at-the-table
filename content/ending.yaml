@@ -1,0 +1,14 @@
+# Ending templates, luck lines and share text.
+ending:
+  nearest: Closest to {name}
+  clearly: Your world landed clearly in {name}.
+  between: Your world sits between {a} and {b}.
+  leaning: Your world is closest to {name}, but not clearly there.
+  luck: You won {w} of your {n} rolls. {tail}
+  luck_tails:
+    low: You had bad luck, and bad luck matters.
+    mid: You had about the luck anyone would.
+    high: You had good luck.
+  note: This is a game, not a forecast. The effects are estimates, and real events are messier.
+  replay: Play again
+  share: I steered the world to {name} in 2042 - A Seat at the Table. Where would you take it?

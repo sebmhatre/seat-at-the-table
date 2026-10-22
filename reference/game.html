@@ -1,0 +1,743 @@
+<title>2042 - A Seat at the Table</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
+<style>
+/* Layout: a living world scene is the hero; a sticky status bar and one card at a time sit below it (two columns on desktop). */
+:root {
+  --bg: #E4EAF0; --surface: #F7F9FB; --surface2: #EBF0F5; --ink: #13202D; --ink2: #475A6D; --line: #C3CEDA;
+  --accent: #2347E0; --accent-ink: #FFFFFF; --good: #1C7F55; --warn: #A8650F; --bad: #BE3535; --gold: #D4961A;
+  --good-bg: #DDF1E7; --warn-bg: #F8EBD2; --bad-bg: #F8DEDE; --shadow: 0 1px 2px rgba(19,32,45,.08), 0 8px 24px rgba(19,32,45,.08);
+  --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1520; --surface: #162331; --surface2: #1D2D3E; --ink: #E8EEF4; --ink2: #9DADBE; --line: #2B3C4F;
+  --accent: #8AA0FF; --accent-ink: #0D1520; --good: #4CC795; --warn: #E8AA4E; --bad: #F28080; --gold: #F0BB4C;
+  --good-bg: #153326; --warn-bg: #38290F; --bad-bg: #3B1B1E; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0D1520; --surface: #162331; --surface2: #1D2D3E; --ink: #E8EEF4; --ink2: #9DADBE; --line: #2B3C4F;
+  --accent: #8AA0FF; --accent-ink: #0D1520; --good: #4CC795; --warn: #E8AA4E; --bad: #F28080; --gold: #F0BB4C;
+  --good-bg: #153326; --warn-bg: #38290F; --bad-bg: #3B1B1E; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 18px; line-height: 1.5; -webkit-text-size-adjust: 100%;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 28px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, .ui { font-family: var(--f-display); text-wrap: balance; }
+.ui { font-size: 15px; line-height: 1.3; }
+
+#app { max-width: 560px; margin: 0 auto; display: grid; gap: 14px; }
+@media (min-width: 940px) {
+  #app { max-width: 1080px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: 28px; padding-top: 24px; }
+  #left { position: sticky; top: 24px; }
+  #stage { padding-top: 0; }
+}
+
+/* HUD */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+#left { display: grid; gap: 12px; min-width: 0; }
+#hud { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); padding: 10px 0 6px; display: grid; gap: 8px; }
+@media (min-width: 940px) { #hud { position: static; padding: 0; } }
+.hud-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.era-name { font-family: var(--f-display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; white-space: nowrap; }
+.sub { color: var(--ink2); font-size: 13px; font-family: var(--f-display); }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-display); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--surface2); border: 1px solid var(--line); white-space: nowrap; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink2); display: inline-block; }
+.chip.O i { background: var(--good); } .chip.S i { background: var(--warn); }
+.pips { display: flex; gap: 4px; align-items: center; }
+.pips b { width: 11px; height: 11px; border-radius: 3px; border: 1.5px solid var(--gold); display: block; transition: background .4s, transform .4s; }
+.pips b.on { background: var(--gold); }
+.pips b.pop { transform: scale(1.35); }
+.cap-lab { font-family: var(--f-display); font-size: 13px; font-weight: 600; margin-right: 4px; }
+.eras { display: flex; gap: 4px; }
+.eras i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.eras i.done { background: var(--accent); } .eras i.now { background: var(--ink2); }
+
+/* world scene */
+.scene-wrap { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); line-height: 0; background: #888; }
+#scene { width: 100%; height: auto; aspect-ratio: 400 / 215; display: block; }
+#scene * { transition: opacity 1.6s ease, fill 1.6s ease, transform 1.6s ease; }
+.rotor { animation: spin 7s linear infinite; }
+.smoke { animation: rise 5s ease-out infinite; }
+.cloud { animation: drift 24s ease-in-out infinite alternate; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+@keyframes drift { from { transform: translateX(-8px); } to { transform: translateX(10px); } }
+
+/* status strip */
+.strip-btn { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: grid; gap: 8px; text-align: left; }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.cl { display: grid; gap: 4px; min-width: 0; }
+.cl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 2px; font-family: var(--f-display); font-size: 12px; font-weight: 600; min-width: 0; }
+.cl-top span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { height: 7px; border-radius: 4px; background: var(--surface2); border: 1px solid var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 3px; transition: width 1.2s ease, background .6s; }
+.st-Fragile i { background: var(--bad); } .st-Mixed i { background: var(--warn); } .st-Solid i { background: var(--good); }
+.arrow { font-size: 11px; } .arrow.up { color: var(--good); } .arrow.down { color: var(--bad); } .arrow.flat { color: var(--ink2); }
+.strip-hint { font-family: var(--f-display); font-size: 12px; color: var(--ink2); display: flex; justify-content: space-between; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 14px; }
+.panel .row { display: grid; gap: 4px; }
+.panel .row-head { display: flex; justify-content: space-between; gap: 8px; font-family: var(--f-display); font-weight: 600; font-size: 15px; }
+.st-word { font-size: 13px; font-weight: 700; }
+.st-word.Fragile { color: var(--bad); } .st-word.Mixed { color: var(--warn); } .st-word.Solid { color: var(--good); }
+.panel .dials { font-size: 14px; color: var(--ink2); line-height: 1.35; }
+.futures-gauge { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+.fg-row { display: grid; grid-template-columns: 8.5em 1fr 3em; gap: 8px; align-items: center; font-family: var(--f-display); font-size: 13px; }
+.fg-row .bar i { background: var(--accent); }
+.fg-row .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink2); }
+
+/* stage */
+#stage { min-width: 0; display: grid; gap: 14px; align-content: start; }
+.enter { animation: enter .35s ease both; }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px; display: grid; gap: 14px; box-shadow: var(--shadow); min-width: 0; }
+.card h1 { font-size: 40px; line-height: 1.02; letter-spacing: -.03em; font-weight: 800; }
+.card h2 { font-size: 26px; line-height: 1.12; letter-spacing: -.02em; font-weight: 700; }
+.card h3 { font-size: 18px; font-weight: 700; }
+.lede { font-size: 20px; line-height: 1.4; }
+.meta { font-family: var(--f-display); font-size: 13px; color: var(--ink2); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tag { font-family: var(--f-display); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--surface2); border: 1px solid var(--line); }
+.tag.surprise { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+.tag.unilateral { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+.tag.luck { background: var(--good-bg); color: var(--good); border-color: transparent; }
+.why { color: var(--ink2); }
+.news { border-radius: 12px; background: var(--surface2); padding: 12px 14px; display: grid; gap: 6px; font-size: 16px; line-height: 1.45; }
+.news .src { font-family: var(--f-display); font-size: 12px; color: var(--ink2); }
+.news .thin { font-family: var(--f-display); font-size: 12px; font-weight: 700; color: var(--warn); }
+.ctx { font-size: 16px; font-style: italic; border-left: 3px solid var(--accent); padding-left: 12px; }
+.shock { border-radius: 12px; background: var(--bad-bg); color: var(--ink); padding: 10px 14px; font-size: 16px; }
+.shock.luck { background: var(--good-bg); }
+
+.opts { display: grid; gap: 10px; }
+.opt { text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; transition: border-color .15s, background .15s; min-height: 56px; }
+.opt:hover { border-color: var(--ink2); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--surface2); }
+.opt-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.opt-label { font-family: var(--f-display); font-weight: 600; font-size: 17px; line-height: 1.25; }
+.opt-price { font-size: 15px; color: var(--ink2); line-height: 1.35; }
+.odds { font-family: var(--f-display); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; flex: none; }
+.odds.hi { background: var(--good-bg); color: var(--good); } .odds.mid { background: var(--warn-bg); color: var(--warn); } .odds.lo { background: var(--bad-bg); color: var(--bad); } .odds.sure { background: var(--surface2); color: var(--ink2); border: 1px solid var(--line); }
+
+.dock { position: sticky; bottom: 0; padding-top: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--bg) 70%, transparent); display: grid; z-index: 5; }
+.btn { font-family: var(--f-display); font-weight: 700; font-size: 17px; border: 0; border-radius: 12px; min-height: 52px; padding: 0 22px; background: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.btn-row { display: flex; gap: 10px; } .btn-row .btn { flex: 1; } .btn-row .btn.ghost { flex: 0 0 auto; }
+
+/* roll */
+.track { position: relative; height: 22px; border-radius: 11px; overflow: hidden; display: flex; border: 1px solid var(--line); }
+.track span { display: block; height: 100%; }
+.track .s { background: var(--good); } .track .p { background: var(--warn); } .track .f { background: var(--bad); }
+.marker { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; background: var(--ink); border-radius: 2px; left: 0; transition: left 1.3s cubic-bezier(.2,.8,.2,1); box-shadow: 0 0 0 2px var(--surface); }
+.legend { display: flex; justify-content: space-between; font-family: var(--f-display); font-size: 12px; color: var(--ink2); }
+
+/* outcome */
+.out-head { font-family: var(--f-display); font-weight: 800; font-size: 34px; letter-spacing: -.02em; line-height: 1; }
+.out-success { color: var(--good); } .out-partial { color: var(--warn); } .out-failure { color: var(--bad); } .out-none { color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dchip { font-family: var(--f-display); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--surface2); }
+.dchip.up { color: var(--good); } .dchip.down { color: var(--bad); }
+.capline { font-family: var(--f-display); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.warnbox { border-radius: 12px; background: var(--warn-bg); padding: 10px 14px; font-size: 16px; }
+
+/* intro */
+.dots { display: flex; gap: 6px; justify-content: center; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); } .dots i.on { background: var(--accent); }
+.trend-list { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.trend-list li { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--line); }
+.trend-list li:first-child { border-top: 0; padding-top: 0; }
+.fut-list { display: grid; gap: 10px; }
+.fut { border-radius: 12px; padding: 12px 14px; background: var(--surface2); display: grid; gap: 2px; }
+.fut b { font-family: var(--f-display); font-size: 17px; }
+.fut span { font-size: 16px; color: var(--ink2); }
+
+/* ending */
+.end-name { font-size: 38px !important; }
+.matches { display: grid; gap: 8px; }
+.m-row { display: grid; grid-template-columns: 8.5em 1fr 3em; gap: 8px; align-items: center; font-family: var(--f-display); font-size: 14px; }
+.m-row.top { font-weight: 700; }
+.m-row .bar { height: 10px; } .m-row .bar i { background: var(--accent); }
+.m-row .pct { text-align: right; font-variant-numeric: tabular-nums; }
+.feel { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { font-family: var(--f-display); font-weight: 600; cursor: pointer; padding: 4px 0; }
+.log { display: grid; gap: 6px; margin-top: 8px; font-size: 15px; }
+.log div { display: grid; grid-template-columns: 14px 1fr; gap: 8px; align-items: start; line-height: 1.3; }
+.log i { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; display: block; background: var(--ink2); }
+.log i.success { background: var(--good); } .log i.partial { background: var(--warn); } .log i.failure { background: var(--bad); }
+.log small { color: var(--ink2); font-family: var(--f-display); }
+.dial-rows { display: grid; gap: 6px; margin-top: 8px; }
+.dial-row { display: grid; grid-template-columns: 1fr 5.5em; gap: 8px; font-size: 14px; font-family: var(--f-display); align-items: center; }
+.dial-row .bar { grid-column: 1 / -1; height: 6px; }
+.dial-row span:last-child { text-align: right; color: var(--ink2); }
+.note { font-size: 14px; color: var(--ink2); }
+textarea.copybox { width: 100%; font: 14px/1.4 var(--f-body); background: var(--surface2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: none; }
+
+@media (max-width: 420px) {
+  .card h1 { font-size: 34px; } .card h2 { font-size: 24px; } .end-name { font-size: 32px !important; }
+  .cl-top { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotor, .smoke, .cloud, .enter { animation: none !important; }
+  #scene *, .marker, .bar i { transition: none !important; }
+}
+</style>
+
+<div id="app">
+  <div id="left">
+    <div id="hud" hidden></div>
+    <div class="scene-wrap" id="sceneWrap"></div>
+    <div id="status" hidden></div>
+  </div>
+  <main id="stage" aria-live="polite"></main>
+</div>
+
+<script>
+const CONTENT = {"title":"2042 - A Seat at the Table","subtitle":"Steer the world from 2027 to 2042. Every choice has a price, and no choice is guaranteed.","intro":[{"id":"welcome","heading":"You have a seat at the table","body":["It is January 2027. The big powers, the biggest companies and the international bodies are all trying to decide what to do about weapons, wars, AI, climate and money.","You hold a seat where those collective decisions are made. Over 15 years you will face about 17 big debates and about 6 surprises. Some of your choices will work. Some will not.","This is a game, not a forecast. The effects are estimates, and the real world is messier."]},{"id":"trends","heading":"Eight forces are reshaping the world","body":["Every debate in this game grows out of one of these eight trends."]},{"id":"how","heading":"How a game works","body":["The game has five eras of three years each: 2027-29, 2030-32, 2033-35, 2036-38 and 2039-41. In each era you will face two to four debates and one or two surprises.","Every debate has three answers: a bold deal, a modest step, or nothing. Bold deals can fail. Before you choose, you will see how likely each one is, from long shot to likely.","When a bold choice fails, you lose political capital. You begin with 8 points. A failure costs 2, a half-win costs 1, and a bold success earns 1 back. Each era brings you 1 back, up to 8. If you run out, you lose your seat.","The mood of the world also matters. When the big powers are calm and people trust each other, the world is in a cooperative mood and deals are easier. When they are not, it is in a tense mood and the debates change."]},{"id":"futures","heading":"Four futures to steer toward or away from","body":["In January 2042 the game compares your world with four futures. You will see which one it is closest to, and how close."]},{"id":"today","heading":"The world today","body":["Today's world is closest to Fortress Blocs, with Compounding Crisis and Hollow Abundance not far behind. It is furthest from Steered Transition.","Calm between the big powers is thin, trust is low, rules for AI are weak, and clean energy is far from where it needs to be. Open flows of goods and ideas still hold, and AI is spreading fast."]}],"trends":[{"id":"T1","title":"Frontier AI","text":"A handful of firms are building AI systems that grow more capable every year. No binding international rules cover them yet.","debates":["N2O","R4","I3"]},{"id":"T2","title":"Rivalry and nuclear arms","text":"The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules.","debates":["N1","R3","C1"]},{"id":"T3","title":"Critical metals","text":"Phones, electric cars and AI chips depend on a few metals that a few countries control. Export bans have become a tool of power.","debates":["N2S"]},{"id":"T4","title":"Climate and adaptation","text":"Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause.","debates":["N3O","C3","R5"]},{"id":"T5","title":"Hunger for power","text":"AI data centres use huge amounts of electricity, while hundreds of millions of people still have no reliable power at all.","debates":["N3S"]},{"id":"T6","title":"AI, work and wealth","text":"AI may create vast wealth, but the gains are flowing to a few firms and a few people. Wealth at the very top has been growing fast.","debates":["I1","I2","N5O","C5"]},{"id":"T7","title":"Truth online","text":"Fake content is cheap to make and fast to spread. Trust in news is low, and elections are targets for money and influence from abroad.","debates":["N4S","I4"]},{"id":"T8","title":"Shocks and resilience","text":"Pandemics, crashes and supply cuts keep arriving. Countries and companies keep stockpiles thin, and international bodies are short of money.","debates":["N4O","C4","C2","N5S"]}],"clusters":[{"id":"peace","name":"Peace and security","dials":[1,3,15]},{"id":"planet","name":"Planet and energy","dials":[6,7,8,9]},{"id":"tech","name":"Technology and truth","dials":[4,5,13]},{"id":"fair","name":"Fairness and power","dials":[10,11,16]},{"id":"trust","name":"Trust and institutions","dials":[12,14,2]}],"clusterStates":[{"max":2.2,"label":"Fragile"},{"max":3.4,"label":"Mixed"},{"max":5.1,"label":"Solid"}],"dials":{"1":{"name":"Calm between big powers","text":"How well rivalries are kept from boiling over.","low":"On the brink","mid":"An uneasy peace","high":"Real calm"},"2":{"name":"Open trade and travel","text":"How freely goods, money, people and ideas cross borders.","low":"Walls up","mid":"Partly open","high":"Wide open"},"3":{"name":"Wars contained","text":"How well conflicts are stopped from spreading or lasting.","low":"Wars spreading","mid":"Wars simmering","high":"Wars contained"},"4":{"name":"Rules for AI","text":"How well advanced AI is governed.","low":"No real rules","mid":"Patchy rules","high":"Strong rules"},"5":{"name":"Speed AI spreads","text":"How fast AI moves into the economy.","low":"Slow","mid":"Steady","high":"Very fast"},"6":{"name":"Access to energy","text":"How many people have reliable, affordable power.","low":"Many in the dark","mid":"Gaps remain","high":"Power for most"},"7":{"name":"Cutting emissions","text":"How fast the world moves off fossil fuels.","low":"Barely moving","mid":"Moving slowly","high":"Moving fast"},"8":{"name":"Climate stability","text":"How stable the climate is.","low":"Unstable","mid":"Strained","high":"Stable"},"9":{"name":"Coping with climate harm","text":"How well societies adapt to floods, heat and drought.","low":"Exposed","mid":"Coping unevenly","high":"Well prepared"},"10":{"name":"Who shares the gains","text":"How widely the benefits of growth are spread.","low":"A few take most","mid":"Uneven","high":"Widely shared"},"11":{"name":"Ageing and migration","text":"How well societies handle ageing populations and movement of workers.","low":"Shortages and strain","mid":"Muddling through","high":"Balanced"},"12":{"name":"Trust","text":"How far people trust each other, institutions and other countries.","low":"Deep distrust","mid":"Wary","high":"High trust"},"13":{"name":"Reliable information","text":"How far people can tell true from false online.","low":"Lies spread freely","mid":"Mixed","high":"Trusted sources"},"14":{"name":"Institutions able to act","text":"How capable governments and international bodies are.","low":"Gridlock","mid":"Slow but working","high":"Capable"},"15":{"name":"Shock resistance","text":"How well the world absorbs wars, pandemics and supply cuts.","low":"Brittle","mid":"Holding up","high":"Resilient"},"16":{"name":"Power not concentrated","text":"How far wealth and influence are spread rather than held by a few.","low":"A few hold it all","mid":"Concentrated","high":"Spread out"}},"futures":{"Steered":{"name":"Steered Transition","tagline":"The world manages change together.","text":"Rules are strong, trust is high and the gains from technology are shared. Big powers still compete, but they keep the peace.","feel":["Rival powers talk and keep their promises.","AI is governed and its gains reach many people.","Climate harm is real, but the world is coping and cutting emissions."]},"Fortress":{"name":"Fortress Blocs","tagline":"Rival camps, each protecting itself.","text":"The world splits into blocs. Trade and trust fall between camps, and each bloc builds its own rules, supply chains and weapons.","feel":["Trade flows inside blocs, not between them.","AI develops in separate camps with separate rules.","Peace holds, but nobody feels safe."]},"Hollow":{"name":"Hollow Abundance","tagline":"Fast wealth, weak foundations.","text":"AI and cheap energy make the world richer, but with few rules, little trust and wealth held by a few.","feel":["Goods and money flow freely across borders.","A few firms and people hold most of the wealth and power.","Prosperity looks fine on paper but feels unfair and fragile."]},"Crisis":{"name":"Compounding Crisis","tagline":"Shocks pile up and nobody can respond.","text":"Wars, climate harm, pandemics and failed rules feed on each other. Trust has gone and institutions cannot act.","feel":["Wars last longer and spread wider.","Poor countries and poor people bear most of the damage.","Each new shock finds the world less able to cope."]}},"moods":{"O":{"name":"Cooperative mood","text":"Powers are calm enough and people trust each other enough for deals to be easier."},"S":{"name":"Tense mood","text":"Rivalry and distrust make big deals harder, and the world is pulled toward its own supply and security."}},"eras":[{"n":1,"years":"2027-29","intro":"The world starts in an uneasy mood. Old treaties have lapsed, wars are still being fought, and wealth at the top is growing. The first choices will set the tone for everything after."},{"n":2,"years":"2030-32","O":"Calm has held and trust has grown a little. The next debates are about the rules for AI and who owns what.","S":"Rivalry has hardened. The next debates are about who controls the metals every economy needs, and who owns what."},{"n":3,"years":"2033-35","O":"The world feels able to act together on climate. Fossil fuels and carbon pricing are on the table.","S":"The world is tense, and power matters more than promises. The debates are about who gets electricity, and what carbon costs."},{"n":4,"years":"2036-38","O":"International bodies are working, but they are straining. Their future is on the table.","S":"Distrust has spread online and offline. Truth, and who controls information, is on the table."},{"n":5,"years":"2039-41","O":"There is enough trust to ask who gains from AI. The last debates cover tax, sharing, climate and money in politics.","S":"The world is under strain, with ageing societies short of workers. The last debates cover work, sharing, climate and money in politics."}],"outcomeHeads":{"success":"It worked","partial":"Half a win","failure":"It failed"},"oddsWords":[{"max":0.3,"label":"Long shot"},{"max":0.45,"label":"Unlikely"},{"max":0.6,"label":"Even"},{"max":0.8,"label":"Likely"},{"max":1.01,"label":"Very likely"}],"capital":{"name":"Political capital","start":8,"fail":2,"partial":1,"win":1,"era":1,"lose_fail":"You lost 2 political capital.","lose_partial":"You lost 1 political capital.","gain_win":"You earned 1 political capital back.","gain_era":"A new era brings 1 political capital back.","low":"Your political capital is running low. A failed bold choice could cost you your seat.","lost_title":"You have lost your seat","lost_text":"Your political capital has run out. Others take over and play it safe for the rest of the game. Here is where the world ended up."},"ending":{"nearest":"Closest to {name}","clearly":"Your world landed clearly in {name}.","between":"Your world sits between {a} and {b}.","leaning":"Your world is closest to {name}, but not clearly there.","luck":"You won {w} of your {n} rolls. {tail}","luck_tails":{"low":"You had bad luck, and bad luck matters.","mid":"You had about the luck anyone would.","high":"You had good luck."},"note":"This is a game, not a forecast. The effects are estimates, and real events are messier.","replay":"Play again","share":"I steered the world to {name} in 2042 - A Seat at the Table. Where would you take it?"},"debates":{"N1":{"id":"N1","era":1,"ask":"Should the nuclear powers agree new limits on their weapons?","why":"Limits need inspections that rivals will not accept. Without limits, nothing stops a new arms race.","hook":{"text":"The last US-Russia treaty, New START, expired on 5 February 2026. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen on 18-19 November 2026.","source":"Arms Control Association","asOf":"late 2026","thin":false},"options":{"a":{"label":"A full three-way treaty with limits and inspections","price":"Needs China at the table; a failed round sours trust.","success":"The treaty is signed. Inspectors return, missile numbers are capped, and the risk of a nuclear miscalculation falls.","partial":"A thinner deal is signed. Some limits and some inspections return, but the big powers keep arguing over the rest.","failure":"Talks collapse over inspections. Each side blames the other, and trust drops."},"b":{"label":"Only hotlines and risk-reduction steps","price":"Weapons stay uncapped.","success":"Hotlines and test notices are agreed. Accidents become less likely, but arsenals keep growing.","partial":"A few hotlines are set up. They help at the margins, and little else changes.","failure":"Even the small steps stall. Talks lapse without a deal."},"c":{"label":"No talks, build up","price":"An arms race and less trust.","result":"No limits remain. Every power plans for an arms race, and the world grows tenser."}},"context":null},"C1":{"id":"C1","era":1,"ask":"Should the wars end in a settlement, or be frozen where they are?","why":"A settlement needs countries willing to enforce it for years. A freeze stops the killing but leaves the hardest questions open.","hook":{"text":"In February 2026 there was no ceasefire in Ukraine. A US 20-point plan is on the table, and 35 countries signed the Paris Declaration on 6 January 2026 on monitoring a ceasefire and sending multinational forces.","source":"ORF, February 2026","asOf":"late 2026","thin":false},"options":{"a":{"label":"A deal with binding guarantees and a rebuilding fund","price":"A long commitment for the guarantors, and a precedent for land taken by force.","success":"The fighting stops under a deal. Peacekeepers and rebuilding money move in, and neighbours feel safer.","partial":"A ceasefire holds along most of the front. Peacekeepers deploy slowly and the rebuilding fund is smaller than promised.","failure":"The deal falls through at the last signature. Fighting resumes, and the guarantors lose face."},"b":{"label":"A ceasefire freeze, guarantees later","price":"A frozen conflict that drains resources.","success":"The guns fall silent, but the borders stay disputed and troops stay on alert.","partial":"The ceasefire holds in places and breaks in others.","failure":"The freeze collapses within months and the fighting returns."},"c":{"label":"No settlement","price":"The war grinds on.","result":"The war continues, with more refugees, damaged economies and tense neighbours."}},"context":null},"I1":{"id":"I1","era":1,"ask":"Should the super-rich pay a global minimum tax?","why":"Supporters say billionaires pay a smaller share of their wealth than ordinary workers, and a floor would fix that. Critics say the rich can move money and homes abroad, and that taxing wealth could hurt jobs and investment.","hook":{"text":"In October 2025 France's National Assembly voted 228 to 172 against a minimum 2% tax on wealth above 100 million euros, and a softer 3% version on assets above 10 million also failed. Supporters estimate a global version could raise about 250 billion dollars a year from roughly 3,000 billionaires.","source":"The Local France; CleanTechnica (an advocacy estimate)","asOf":"late 2026","thin":false},"options":{"a":{"label":"A global 2% minimum tax on the richest, with an exit tax","price":"The rich may move, and it needs big powers to cooperate.","success":"The G20 backs a minimum tax. Billionaires pay at least 2% of their wealth, and the money funds public services.","partial":"A smaller club of countries adopts the tax, with loopholes. Some wealth moves, but revenue still flows.","failure":"The plan is watered down in talks and then dropped. Anger grows, and wealthy donors fight harder."},"b":{"label":"Tighten the existing minimum tax and share tax data","price":"It leaves personal wealth mostly untouched.","success":"Countries share data and close a few loopholes. The very rich pay a bit more.","partial":"Data sharing starts, but it has gaps.","failure":"Countries cannot agree even on sharing data."},"c":{"label":"No deal, countries compete on tax","price":"Wealth piles up and trust falls.","result":"Countries compete to attract the rich with low taxes, and wealth piles up at the top."}},"context":null},"N2O":{"id":"N2O","era":2,"ask":"Should advanced AI be governed by international law?","why":"Binding rules may lock in the wrong ones and slow useful progress. No rules leave the race to whoever moves fastest.","hook":{"text":"The UN held the first session of its Global Dialogue on AI Governance in Geneva on 6-7 July 2026, with the next in May 2027. It cannot make binding rules, so a treaty goes beyond what is on the table.","source":"UN Independent International Scientific Panel on AI","asOf":"late 2026","thin":false},"options":{"a":{"label":"A binding treaty with red lines and audits","price":"AI spreads more slowly and openness dips slightly. Weak institutions weaken it.","success":"A treaty sets red lines and independent audits for the biggest AI labs. AI spreads more slowly, but more safely.","partial":"A treaty is signed by fewer countries than hoped. Audits cover only some of the biggest labs.","failure":"The treaty is vetoed in the last round. Labs read it as a green light to keep racing."},"b":{"label":"Shared standards that firms follow voluntarily","price":"Weaker rules, but little slowdown.","success":"Companies adopt common safety standards, but no one can make them.","partial":"Some firms adopt the standards; others ignore them.","failure":"The standards group splits, and each bloc writes its own."},"c":{"label":"No agreement, every country for itself","price":"Rules collapse and the gains concentrate.","result":"Each country sets its own rules. AI spreads fast and largely unchecked, and a few firms gain most."}},"context":null},"N2S":{"id":"N2S","era":2,"ask":"Should countries team up to secure the metals in phones and electric cars, or compete?","why":"A club protects its members and raises costs for everyone else. A wide deal helps everyone, but needs rivals to trust each other.","hook":{"text":"A US-led price-floor club and a wider G7 plan are competing. China paused its rare-earth export controls until 10 November 2026.","source":"MiningMX; Yahoo Finance","asOf":"late 2026","thin":false},"options":{"a":{"label":"A US-led club that guarantees minimum prices","price":"Less open trade and more tension.","success":"Friendly countries get guaranteed supply. Outsiders pay more, and some retaliate.","partial":"The club forms with few members. Supply improves a little.","failure":"Members cannot agree on prices and the club falls apart, leaving suppliers wary."},"b":{"label":"A wide G7-plus deal with a price index and shared stockpile","price":"Higher costs for buyers. Tense relations weaken it.","success":"Supplies and a stockpile are shared. Shortages become less likely, and trade flows more freely.","partial":"The stockpile is built but small. Prices are steadier than before.","failure":"Rival camps cannot agree on the index and the talks end."},"c":{"label":"Export bans and a trade war","price":"Open trade collapses.","result":"Metals become a weapon. Prices swing, and trade between camps shrinks."}},"context":null},"C2":{"id":"C2","era":2,"ask":"Should poor countries get faster debt relief?","why":"Speed helps borrowers now and may raise their borrowing costs later. Lenders say they must be repaid to keep lending.","hook":{"text":"A group of lenders and borrowers is trying to speed up the G20's debt-relief process. The US wants Senegal's case finished within a year, and wider eligibility will be discussed next year.","source":"Polity, 15 October 2026","asOf":"late 2026","thin":false},"options":{"a":{"label":"Fast, standard relief with payment pauses","price":"Higher borrowing costs and less open capital flow.","success":"Indebted countries get clear rules and a pause. Debt crises end sooner, and more money goes to schools and clinics.","partial":"Relief is faster for some countries, but private lenders hold out.","failure":"Lenders refuse the standard rules and the pauses are short-lived."},"b":{"label":"Case by case, a bit quicker","price":"Small gains.","success":"Restructurings still happen one by one, a little faster.","partial":"One or two cases speed up. The rest drag on.","failure":"The new process stalls and the old delays continue."},"c":{"label":"Lenders enforce, no relief","price":"Distress deepens and trust falls.","result":"Poor countries cut health, schools and investment to pay. Distress deepens and trust in the system falls."}},"context":null},"I2":{"id":"I2","era":2,"ask":"Who really owns what? Should the veil on offshore wealth be lifted?","why":"Open registers make it harder to hide stolen or untaxed money. Privacy advocates warn that publishing owners' names can expose people to harm.","hook":{"text":"In 2022 the EU's top court ruled that unrestricted public access to company-owner registers breaches privacy rights, and in September 2026 it applied the same reasoning to Latvian shareholder data. New EU anti-money-laundering rules start applying on 10 July 2027.","source":"McCann FitzGerald, 2026","asOf":"late 2026","thin":false},"options":{"a":{"label":"A public register of real owners, with sanctions on secrecy havens","price":"Enforcement costs, and some havens walk away.","success":"A global standard is agreed. Real owners must be named, and secrecy havens face penalties. Dirty money gets harder to hide.","partial":"A register is agreed, but access is limited to officials and journalists. Some havens sign up and others stay out.","failure":"Privacy challenges and haven resistance sink the plan. The secrecy rules stay as they were."},"b":{"label":"Each country keeps a register, shared with tax authorities only","price":"Limited public scrutiny.","success":"Tax authorities share owner data. Evasion gets harder, but the public sees little.","partial":"Sharing starts among a few countries.","failure":"Countries cannot agree on what to share and the effort fades."},"c":{"label":"Leave the secrecy rules as they are","price":"Hidden wealth and lower trust.","result":"Secrecy continues. Hidden wealth grows, and trust in fairness drops."}},"context":null},"N3O":{"id":"N3O","era":3,"ask":"Should the world set a date to end fossil fuels, and who pays?","why":"A phase-out works only if poor countries and oil-producing countries are paid to join it. Governments worry about jobs, prices and who carries the cost.","hook":{"text":"The UN climate summit, COP31, meets in Antalya on 9-20 November 2026.","source":"UNU","asOf":"late 2026","thin":false},"options":{"a":{"label":"A phase-out roadmap with tripled adaptation aid and energy finance","price":"Oil-producing states lose income, which raises the risk of instability.","success":"A fossil-fuel end date is set. Money flows into clean power and into flood and drought defences.","partial":"A date is set, but the money falls short. Clean power grows and adaptation lags.","failure":"Talks end without a date. Oil producers walk away, and trust falls."},"b":{"label":"Only willing countries sign, aid stays flat","price":"Modest gains.","success":"A coalition starts the phase-out while others keep burning.","partial":"The coalition forms but is small.","failure":"Even the coalition cannot agree on a date."},"c":{"label":"No new commitments","price":"Emissions cuts slip and trust falls.","result":"Existing pledges stay and slip. Emissions cuts fall behind and trust in the talks weakens."}},"context":null},"N3S":{"id":"N3S","era":3,"ask":"Who should pay to get power to people who have none?","why":"Public money reaches places investors avoid, but adds to poor countries' debts. Private money moves faster but goes where profits are.","hook":{"text":"Mission 300, from the World Bank and African Development Bank, has connected 64 million people toward a goal of 300 million by 2030. Nearly 600 million Africans still lack electricity.","source":"GNA, 2026","asOf":"late 2026","thin":false},"options":{"a":{"label":"A big development-bank scale-up","price":"More debt for poor borrowers, which leaves them less resilient.","success":"Development banks lend at scale, and tens of millions more households get power.","partial":"Banks lend more, but projects are slow and some stall.","failure":"Banks cannot raise the capital. Grid plans are shelved."},"b":{"label":"A club of willing donors for clean power","price":"A smaller gain.","success":"Donors fund grids and solar. Progress is real but patchy.","partial":"Pledges are made, but only some are paid.","failure":"The donor club never reaches its target."},"c":{"label":"A patchwork of efforts, with more gas","price":"Emissions rise and climate harm bites harder.","result":"Scattered projects and new gas plants lock in emissions and leave many still in the dark."}},"context":null},"C3":{"id":"C3","era":3,"ask":"Should countries tax imports by their carbon footprint?","why":"Such a tax pushes cleaner production and shields green firms from cheap imports. Exporters call it a trade barrier in disguise.","hook":{"text":"The EU's carbon border tax became definitive on 1 January 2026, covering six sectors, with certificates on sale from February 2027. China says it damages trust.","source":"S&P Global, January 2026","asOf":"late 2026","thin":false},"options":{"a":{"label":"A linked club with a common carbon price","price":"Poorer exporters carry the cost.","success":"Club members share a carbon price and recognise each other's rules. Trade inside the club flows freely and emissions fall.","partial":"A smaller club forms. Trade rules are patchy at the edges.","failure":"The club collapses over whose carbon price counts."},"b":{"label":"Border taxes with exemptions and aid for poorer exporters","price":"A moderate gain, with friction among trading partners.","success":"Carbon border taxes spread with exemptions, and poorer exporters get help.","partial":"Taxes spread, but the aid is thin.","failure":"Exemptions become a loophole and the taxes lose their bite."},"c":{"label":"Each bloc taxes alone","price":"Open trade collapses and tension rises.","result":"Rival border taxes and retaliation shrink trade between blocs."}},"context":null},"R3":{"id":"R3","era":3,"ask":"Arms control, round two: widen it, renew it or let it lapse?","why":"Three years on, the rules for nuclear weapons, or the lack of them, shape what is possible. New technology, such as AI-enabled weapons, space and cyber, is outrunning old treaties.","hook":{"text":"New START expired on 5 February 2026 with no replacement. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen in November 2026.","source":"Arms Control Association","asOf":"late 2026","thin":false},"options":{"a":{"label":"Widen it to cover AI-enabled weapons, space and cyber","price":"Needs rivals to accept new inspections.","success":"Arms control expands to the new weapons that worry military planners, and the chance of a surprise attack falls.","partial":"The new rules cover space and cyber but not AI weapons.","failure":"Rivals refuse new inspections. The talks stall and tensions rise."},"b":{"label":"Renew the existing deal as it stands","price":"The agreement falls behind new technology.","success":"The limits continue. Nothing new is added.","partial":"The deal is renewed for a shorter period.","failure":"Renewal talks drag on and the deal expires."},"c":{"label":"Let it lapse","price":"Calm and trust fall.","result":"Limits disappear and each power plans for the worst."}},"context":{"a":"Three years ago the big powers signed a treaty. Inspectors and trust are already in place, so widening it is easier.","b":"Three years ago you settled for hotlines. There is something to build on, but not much.","c":"Three years ago there were no talks. With no treaty to extend, rivals are wary of starting from nothing."}},"N4O":{"id":"N4O","era":4,"ask":"Should the UN and other global bodies be reformed, or left to shrink?","why":"Reform needs the biggest funders to pay while trust is low. Budget cuts need no decision at all.","hook":{"text":"The UN80 plan proposes cutting the UN Secretariat's 3.7 billion dollar budget by 20% and has more than fifty merger ideas. The Secretary-General's term ends in December 2026.","source":"CFR, The UN80 Initiative","asOf":"late 2026","thin":false},"options":{"a":{"label":"Deep reform of the UN, IMF and trade bodies, properly funded","price":"Needs a high-trust world to pass.","success":"Agencies are merged and properly funded. International bodies can act faster.","partial":"Some agencies merge and funding rises, but the biggest reforms are delayed.","failure":"Reform collapses over who gets what, and agencies are left weaker than before."},"b":{"label":"Trim and merge agencies","price":"A small gain.","success":"Some agencies merge and costs fall, but the system stays as it is.","partial":"A couple of mergers go through.","failure":"The merger plans stall."},"c":{"label":"Cut funding and walk away","price":"Weaker institutions, less trust, less resilience.","result":"Countries withdraw and global bodies lose reach."}},"context":null},"N4S":{"id":"N4S","era":4,"ask":"Should online lies and fake content be regulated across borders?","why":"Rules build trust in what people read and slow the free flow of content. Critics fear rules will be used to silence honest critics.","hook":{"text":"The evidence here is thin. The UN's Global Digital Compact has a review in 2027 and trust in news is 37% (Reuters Institute, 2026), but I found no live negotiation on binding rules.","source":"Reuters Institute Digital News Report 2026","asOf":"late 2026","thin":true},"options":{"a":{"label":"Binding rules for big platforms","price":"Less open content flow. Weak institutions weaken it.","success":"Big platforms label AI-made content and remove proven falsehoods across borders. People trust what they read a little more.","partial":"Rules apply in some regions. Platforms comply unevenly.","failure":"Platforms resist and the rules are struck down in court. Trust in news falls further."},"b":{"label":"A voluntary code with a hard deadline","price":"A modest gain.","success":"Most big platforms comply with the code.","partial":"A few platforms sign up.","failure":"The code is ignored."},"c":{"label":"Do nothing for now","price":"Trust in information slips.","result":"Fake content spreads and trust in news erodes."}},"context":null},"C4":{"id":"C4","era":4,"ask":"Should countries share virus samples and vaccine profits?","why":"Open sharing speeds vaccines for all. Profit-sharing asks drug firms to give up revenue, and they say that slows research.","hook":{"text":"On 1 May 2026 WHO members extended talks on the pathogen-sharing rules. The deadline is the World Health Assembly in May 2027, or a special session in 2026.","source":"WHO, 1 May 2026","asOf":"late 2026","thin":false},"options":{"a":{"label":"Binding: share samples and profits","price":"Industry resistance slows open trade.","success":"Countries share virus samples quickly and drug makers share some output, so the next pandemic is met sooner.","partial":"Sharing is agreed, but drug makers keep most of the output.","failure":"Drug firms and their governments block the deal."},"b":{"label":"Voluntary, bilateral deals","price":"A small gain.","success":"Some deals are signed between countries, but sharing stays slow and uneven.","partial":"A few deals are signed.","failure":"Countries sign nothing and rely on goodwill."},"c":{"label":"Talks fail, no treaty","price":"Less resilience, trust and capacity.","result":"Countries hoard samples and vaccines, and the next outbreak finds the world less ready."}},"context":null},"R4":{"id":"R4","era":4,"ask":"AI rules: tighten, hold or relax?","why":"Rules written years ago may be too weak after a serious accident, or too heavy for a field that keeps moving. Each country fears falling behind.","hook":{"text":"The UN's Global Dialogue on AI meets again in May 2027, and the EU has pushed its high-risk AI obligations back to December 2027 under a provisional agreement from 7 May 2026.","source":"UN Independent International Scientific Panel on AI; JD Supra","asOf":"late 2026","thin":false},"options":{"a":{"label":"Tighten after a serious incident","price":"AI spreads more slowly and openness dips slightly.","success":"Rules gain audits, compute limits and incident reporting. Safety improves and trust recovers a little.","partial":"Some tougher rules pass, but only in some regions.","failure":"Rival labs lobby the changes down. The rules stay weak and the incident is forgotten."},"b":{"label":"Hold the line","price":"Little gain.","success":"Rules stay as they are.","partial":"Rules stay, but enforcement thins.","failure":"Rules drift as countries stop enforcing them."},"c":{"label":"Relax to keep up in the race","price":"Gains concentrate and rules weaken.","result":"Rules are loosened and AI spreads faster. A few firms gain most."}},"context":{"a":"Four years ago a binding treaty set red lines. Audits and regulators already exist, so tightening is easier.","b":"Four years ago shared standards were agreed. There is a base to build on, but it depends on goodwill.","c":"Four years ago every country went its own way. Tightening now means starting from nothing.","none":"AI rules never came up before. Tightening now means starting from nothing."}},"I3":{"id":"I3","era":4,"ask":"Big tech and AI giants: break them up, regulate them, or let them grow?","why":"Giant firms bring cheap services and fast progress, but critics say they crush rivals and hold too much power over news, markets and politics. Defenders say breaking them up would slow innovation and hand the lead to rival countries.","hook":{"text":"On 16 September 2026 a US judge refused to force Google to sell its ad exchange and ordered six years of oversight instead of the 15 the government sought. The EU has fined Apple and Meta a total of 700 million euros under its Digital Markets Act.","source":"PYMNTS, 16 September 2026; Concurrences, 21 May 2026","asOf":"late 2026","thin":false},"options":{"a":{"label":"Coordinated break-up powers and strict interoperability","price":"AI spreads more slowly and trade friction rises.","success":"Allied regulators can split dominant firms and force their services to work with rivals. New competitors appear and power spreads out.","partial":"The powers are agreed but used rarely. Rivals gain a little room.","failure":"Courts and lobbying block the plan, and the giants grow stronger."},"b":{"label":"Strict conduct rules, no break-up","price":"A smaller gain.","success":"Rules ban self-preferencing and unfair deals. Firms comply, and small rivals breathe easier.","partial":"The rules pass, but enforcement is slow.","failure":"Firms find ways around the rules."},"c":{"label":"Let scale win and back national champions","price":"More concentrated power and less trust in information.","result":"A few giants dominate markets and media. Governments protect their own champions, and power concentrates."}},"context":null},"N5O":{"id":"N5O","era":5,"ask":"Should the companies making money from AI pay a global tax?","why":"A global levy shares the gains and risks double taxation. Local taxes let firms shop for the lowest bill.","hook":{"text":"The UN tax convention talks finished their fifth session on 13 August 2026 with full draft texts. One draft covers taxing digital services, and developing countries want AI services named. The US withdrew in February 2025 and says it will oppose the outcome. The sixth session opens in Nairobi on 30 November 2026.","source":"PwC, August 2026","asOf":"late 2026","thin":false},"options":{"a":{"label":"A global levy on AI profits, with public stakes, paid out as a dividend","price":"Double-taxation risk and a small loss of open trade.","success":"A levy on AI and digital profits pays a dividend, and the public holds stakes in the biggest AI firms. The gains reach more people.","partial":"A levy is agreed, but at a low rate and with many exemptions.","failure":"Opposition led by the US sinks the levy, and firms shift profits further."},"b":{"label":"Extend the existing minimum tax only","price":"A modest gain.","success":"Minimum-tax rules are extended, and firms still shift some profits.","partial":"The minimum tax is extended in a few countries.","failure":"Countries cannot agree on the extension."},"c":{"label":"No deal, firms shop for the lowest tax","price":"Gains concentrate and trust weakens.","result":"Firms move profits to the lowest-tax places, and the gains from AI pool at the top."}},"context":null},"N5S":{"id":"N5S","era":5,"ask":"Should countries open up to foreign workers as populations age?","why":"Work-visa agreements ease shortages and keep services running, but they need public consent that is often missing.","hook":{"text":"The evidence here is thin. The UN's migration review forum took place in 2026, but I did not read its outcome and found no live global negotiation.","source":"Not confirmed","asOf":"late 2026","thin":true},"options":{"a":{"label":"Large-scale work-visa agreements","price":"Political backlash, which this game does not capture.","success":"Workers move to where they are needed, and ageing countries keep hospitals and care homes running.","partial":"Agreements are signed, but quotas are small.","failure":"A backlash at home kills the agreements."},"b":{"label":"Regional deals only","price":"A smaller gain.","success":"Regional deals fill some gaps while others stay short-staffed.","partial":"A single regional deal is signed.","failure":"Even regional deals stall."},"c":{"label":"Closed borders","price":"Shortages and tension.","result":"Shortages grow, services shrink and tension rises."}},"context":null},"C5":{"id":"C5","era":5,"ask":"Should rich countries share AI computing power and skills with poorer ones?","why":"Sharing spreads the gains and the risks. Keeping it close protects an edge and avoids helping rivals.","hook":{"text":"The UN Secretary-General has proposed a Global Fund for AI of about 3 billion dollars over two to four years. It is not yet set up, and the General Assembly's 81st session is to design it.","source":"Policy Edge","asOf":"late 2026","thin":false},"options":{"a":{"label":"A UN fund for computing, data and skills","price":"AI spreads faster than the rules do.","success":"Poorer countries get computing, data and training, so AI reaches them sooner and the gains are shared more widely.","partial":"The fund opens with less money than planned. A few countries benefit.","failure":"Donors do not pay in and the fund is never set up."},"b":{"label":"Open AI models and voluntary gifts","price":"A smaller gain, and rules weaken.","success":"AI spreads through open models, without safeguards.","partial":"Some firms release open models and others do not.","failure":"The gifts dry up and nothing is shared."},"c":{"label":"Each country keeps its own","price":"The gains concentrate and trust falls.","result":"Poorer countries fall behind, and the gains from AI stay concentrated."}},"context":null},"R5":{"id":"R5","era":5,"ask":"Climate: raise the bar, hold the line or water it down?","why":"Targets set years ago may be too weak or too costly. Raising them needs trust, and a club that already shares a carbon price can raise them together.","hook":{"text":"The EU's carbon border tax certificates go on sale from February 2027, and the UN climate summit COP31 meets in Antalya on 9-20 November 2026.","source":"S&P Global; UNU","asOf":"late 2026","thin":false},"options":{"a":{"label":"Raise targets and widen the carbon-pricing club","price":"A small loss of open trade.","success":"Targets rise and more countries join the pricing club. Emissions fall faster and trust grows.","partial":"Targets rise in some countries. The club grows a little.","failure":"Countries refuse to raise targets and blame each other."},"b":{"label":"Hold targets where they are","price":"Little gain.","success":"Targets stay put. Progress continues at the same pace.","partial":"Targets stay, but compliance weakens.","failure":"Targets slip as countries miss them."},"c":{"label":"Delay deadlines and water down targets","price":"Trust and coping with climate harm both fall.","result":"Deadlines slip and targets weaken. Emissions cuts stall and the damage grows."}},"context":{"a":"Six years ago a linked club shared a carbon price. Raising targets together is easier.","b":"Six years ago border taxes spread with exemptions. Raising targets is possible, but contested.","c":"Six years ago blocs fought over carbon taxes. Raising targets now risks more retaliation."}},"I4":{"id":"I4","era":5,"ask":"Money in politics: cap it, expose it or leave it?","why":"Limits on donations and lobbying stop rich donors and foreign states buying influence. Critics say limits restrict free speech and favour those already in power.","hook":{"text":"In July 2026 the UK government accepted a 100,000 pound annual cap on donations from overseas electors, banned donations in cryptoassets from 25 March 2026 and promised know-your-donor checks on gifts over 11,180 pounds. Researchers at RUSI count state-backed interference in at least 21 of the elections held in 2024.","source":"UK Government, Rycroft Review response, July 2026; RUSI","asOf":"late 2026","thin":false},"options":{"a":{"label":"Global norms: spending caps, lobbying disclosure and protection from foreign money","price":"Takes political courage and may be hard to enforce.","success":"Countries adopt common limits on political money and publish lobbying records. Elections get cleaner and trust recovers.","partial":"A group of democracies adopt the rules. Enforcement is uneven.","failure":"Parties that benefit from the current system block the rules."},"b":{"label":"Transparency only: publish donors and ads","price":"A smaller gain.","success":"Donations and political ads must be published. Sunlight helps, but money still flows.","partial":"Publishing rules apply in some places.","failure":"The rules are written with loopholes."},"c":{"label":"No limits","price":"Power concentrates and trust falls.","result":"Money buys more influence. Trust in politics falls and power concentrates."}},"context":null}},"events":{"pandemic":{"id":"pandemic","kind":"surprise","kindLabel":"Surprise","title":"A new pandemic spreads","setup":"A new virus spreads across several continents. Hospitals fill and borders close.","shock":"Health systems strain, trade slows and people lose trust in officials.","options":{"a":{"label":"Coordinate: share data, vaccines and funding","success":"Countries share data and doses. The outbreak is contained faster than expected, and cooperation grows stronger.","partial":"Sharing starts late. The outbreak is contained, at a cost.","failure":"Countries hoard supplies. The outbreak runs on and trust takes another hit."},"b":{"label":"Help the hardest-hit places","success":"Targeted help slows the spread where it is worst.","partial":"Aid arrives late but helps.","failure":"Aid is too thin to matter."},"c":{"label":"Look after your own","result":"Borders close and each country fends for itself. Trust and cooperation both drop."}}},"crash":{"id":"crash","kind":"surprise","kindLabel":"Surprise","title":"A financial crash","setup":"A big bank fails and markets tumble. Credit dries up around the world.","shock":"Jobs vanish, trade falls and trust in the system wobbles.","options":{"a":{"label":"Coordinate: a joint backstop and stimulus","success":"Central banks and governments act together. The crash is contained and the recovery shares the pain more fairly.","partial":"The backstop works but arrives late. Many lose jobs first.","failure":"Governments cannot agree. Markets keep falling."},"b":{"label":"Support the banks and workers who need it most","success":"Targeted support steadies the system.","partial":"Support helps a few.","failure":"Support misses most people."},"c":{"label":"Austerity: cut spending to restore confidence","result":"Governments cut spending. The recovery is slow, inequality widens and trust falls."}}},"aiincident":{"id":"aiincident","kind":"surprise","kindLabel":"Surprise","title":"A serious AI incident","setup":"A powerful AI system is used in a huge fraud and cyberattack. Banks and hospitals are hit.","shock":"Trust in technology and in officials drops, and the world feels less safe.","options":{"a":{"label":"Set up emergency international audits","success":"An emergency audit regime is agreed. Rules tighten, and trust in oversight recovers a little.","partial":"Audits start in some countries only.","failure":"Governments argue over who audits whom. The moment passes."},"b":{"label":"Ask labs to follow voluntary safeguards","success":"Labs agree new safeguards and publish incident reports.","partial":"Some labs sign up.","failure":"Few labs follow through."},"c":{"label":"Play it down","result":"Officials call it a one-off. Rules weaken, trust falls and a few firms get stronger."}}},"climatedisaster":{"id":"climatedisaster","kind":"surprise","kindLabel":"Surprise","title":"A climate disaster hits several countries","setup":"Floods, heat and drought hit several countries at once. Millions lose homes and crops.","shock":"Harm from the climate grows, and poorer countries are hit hardest.","options":{"a":{"label":"Agree an emergency loss-and-damage fund","success":"An emergency fund pays for rescue and rebuilding. Countries see the value of working together and push on with climate action.","partial":"The fund opens but is small.","failure":"Donors argue and the money does not arrive."},"b":{"label":"Each country handles its own relief","success":"National relief eases the worst of it.","partial":"Relief is patchy.","failure":"Relief does not arrive in time."},"c":{"label":"Move on without a response","result":"No joint response follows. Poorer countries are left to cope, and trust falls."}}},"energyspike":{"id":"energyspike","kind":"surprise","kindLabel":"Surprise","title":"An energy price spike","setup":"Oil and gas prices double after a supply cut. Bills soar and factories close.","shock":"Power gets less affordable, living costs rise and tempers fray.","options":{"a":{"label":"Release stockpiles together and speed up clean power","success":"Joint stockpile releases calm prices, and a push for clean power starts to pay off.","partial":"The stockpiles help for a few months.","failure":"Countries release stockpiles at different times and prices stay high."},"b":{"label":"Subsidise bills for households","success":"Subsidies ease the pain for households.","partial":"Subsidies reach only some.","failure":"Subsidies add to debt without easing prices."},"c":{"label":"Ban exports and hoard fuel","result":"Countries hoard fuel and ban exports. Trade falls and rivals blame each other."}}},"flareup":{"id":"flareup","kind":"surprise","kindLabel":"Surprise","title":"A clash between great powers","setup":"Warships and aircraft from two great powers come close in a disputed sea. One accident could start a war.","shock":"Calm between the powers cracks and neighbouring countries brace.","options":{"a":{"label":"Hold a summit and open a crisis hotline","success":"A summit defuses the clash. Rivals agree new rules for close encounters.","partial":"The standoff ends, but nothing is agreed.","failure":"The summit fails and each side digs in."},"b":{"label":"Quiet diplomacy, and reassure allies","success":"Quiet talks calm the moment.","partial":"Calm returns slowly.","failure":"Allies read it as weakness."},"c":{"label":"Escalate to show strength","result":"Both sides send more ships. Tension rises and the risk of war grows."}}},"leak":{"id":"leak","kind":"surprise","kindLabel":"Surprise","title":"A leak exposes the offshore wealth of the powerful","setup":"A leak reveals how the powerful hide their wealth abroad. Voters are furious.","shock":"Trust in leaders drops and anger spreads.","options":{"a":{"label":"Use the moment to push for open registers","success":"Anger turns into reform. Governments agree tougher rules on hidden wealth, and trust in institutions recovers.","partial":"Some reform passes, and some is watered down.","failure":"Defenders of secrecy win the argument and the anger fades."},"b":{"label":"Order investigations and promise reform","success":"Investigations expose some wrongdoing.","partial":"A few cases go to court.","failure":"The inquiry fizzles out."},"c":{"label":"Let the story fade","result":"Nothing changes. Hidden wealth stays hidden and trust falls."}}},"tariffs":{"id":"tariffs","kind":"unilateral","kindLabel":"One government acts alone","title":"A big economy slaps on sweeping tariffs","setup":"One big economy imposes sweeping tariffs on its trading partners, without asking anyone.","shock":"Trade slows, prices rise and rivals bristle.","options":{"a":{"label":"Build a coalition to push back together","success":"Trading partners agree a joint response, and the tariffs are softened. Trade recovers.","partial":"A smaller coalition forms, and the tariffs stay.","failure":"Partners cannot agree, and each cuts its own deal."},"b":{"label":"Negotiate quietly and seek exemptions","success":"Exemptions are won for some goods.","partial":"A few exemptions are won.","failure":"The talks go nowhere."},"c":{"label":"Retaliate with tariffs of your own","result":"Tit-for-tat tariffs spread. Trade between blocs shrinks and tension rises."}}},"exportban":{"id":"exportban","kind":"unilateral","kindLabel":"One government acts alone","title":"A producer bans exports of metals or chips","setup":"A leading producer suddenly bans exports of metals and chips. Factories around the world slow down.","shock":"Supply chains seize up and prices spike.","options":{"a":{"label":"Release the shared stockpile and line up other suppliers","success":"A shared stockpile and new suppliers keep factories running. Dependence on one producer falls.","partial":"The stockpile covers some needs.","failure":"Stocks run out before new suppliers are ready."},"b":{"label":"Fund recycling and new mines","success":"New sources come on stream over time.","partial":"Projects start slowly.","failure":"Funding falls short."},"c":{"label":"Do nothing and hope","result":"Buyers scramble for what is left and blame each other. Tension rises and trade falls."}}},"ailawdelay":{"id":"ailawdelay","kind":"unilateral","kindLabel":"One government acts alone","title":"A leading bloc delays and waters down its AI law","setup":"A leading bloc announces it will delay and water down its AI law, citing competition.","shock":"Rules for AI weaken in the biggest market.","options":{"a":{"label":"Press for common rules across blocs","success":"Other blocs press back and a common baseline is agreed. The weakening is limited.","partial":"A common baseline is agreed on paper only.","failure":"The bloc ignores the pressure."},"b":{"label":"Keep your own rules as they are","success":"Your own rules hold. Companies keep to the stricter standard.","partial":"Some firms follow and others relocate.","failure":"Firms shift to the weaker bloc."},"c":{"label":"Follow suit","result":"Others copy the delay. AI rules weaken and a few firms gain."}}},"mediapurchase":{"id":"mediapurchase","kind":"unilateral","kindLabel":"One government acts alone","title":"A tech billionaire buys a global media network","setup":"A tech billionaire buys a global news network and starts reshaping its coverage.","shock":"Power over information concentrates and trust in the news falls.","options":{"a":{"label":"Agree cross-border rules on media ownership","success":"Allied governments set ownership and transparency rules. The network's influence is checked.","partial":"Rules pass in some countries only.","failure":"Courts and lobbyists block the rules."},"b":{"label":"Require editorial transparency","success":"The network must publish who decides what runs.","partial":"The rules apply to some outlets.","failure":"The network ignores the rules."},"c":{"label":"Say nothing","result":"The purchase goes ahead. Power over information concentrates and trust falls."}}},"rejoin":{"id":"rejoin","kind":"unilateral","kindLabel":"One government acts alone","title":"A major power rejoins an international body","setup":"A major power that left an international body announces it will rejoin.","shock":"Institutions regain strength and trust ticks up.","options":{"a":{"label":"Welcome it back and reform the body together","success":"The body is reformed with the returning power on board. It works better and trust grows.","partial":"The power returns, but the reforms stall.","failure":"Talks fail and the power wavers."},"b":{"label":"Welcome it back quietly","success":"The power takes its seat again.","partial":"The power returns half-heartedly.","failure":"The power stays away."},"c":{"label":"Treat it with suspicion","result":"The cold welcome sours relations and the return loses its value."}}},"cleanbreakthrough":{"id":"cleanbreakthrough","kind":"luck","kindLabel":"A stroke of luck","title":"A breakthrough makes clean power far cheaper","setup":"A new battery and solar breakthrough slashes the cost of clean power.","shock":"Clean power gets far cheaper and reaches more people.","options":{"a":{"label":"Share the licences openly","success":"Open licences spread the technology fast. More households get power and the gains are widely shared.","partial":"Licences are shared with some countries.","failure":"Patent fights slow the spread."},"b":{"label":"Let the market roll it out","success":"Markets roll it out, in rich countries first.","partial":"Rollout is slow and uneven.","failure":"Rollout stalls."},"c":{"label":"Let a few firms control it","result":"A few firms hold the patents. Prices fall slowly and the gains are concentrated."}}},"audittools":{"id":"audittools","kind":"luck","kindLabel":"A stroke of luck","title":"Cheap, trusted tools to audit AI systems appear","setup":"Cheap, trusted tools appear that let anyone audit the safety of AI systems.","shock":"Checking AI gets easier, and trust in oversight grows.","options":{"a":{"label":"Write audits into law everywhere","success":"Audits become routine worldwide. Rules are enforced and trust grows.","partial":"Audits are written into law in some places.","failure":"Firms lobby the mandate away."},"b":{"label":"Encourage voluntary audits","success":"Many labs adopt the audit tools.","partial":"A few labs adopt them.","failure":"Almost no one uses them."},"c":{"label":"Ignore the tools","result":"Nobody uses the tools. A chance to strengthen oversight passes."}}},"reformwave":{"id":"reformwave","kind":"luck","kindLabel":"A stroke of luck","title":"A wave of public demand for reform sweeps several democracies","setup":"A wave of public demand for cleaner, fairer politics sweeps several democracies.","shock":"Trust and the appetite for reform both rise.","options":{"a":{"label":"Channel it into lasting reforms","success":"Reform bills pass on money in politics, ownership and fair taxes. Power spreads out and trust recovers.","partial":"Some bills pass before the wave fades.","failure":"The wave fades before any laws pass."},"b":{"label":"Back a few visible reforms","success":"A few reforms pass.","partial":"One reform passes.","failure":"Nothing passes."},"c":{"label":"Wait for it to pass","result":"The wave fades. Voters grow more cynical."}}},"thaw":{"id":"thaw","kind":"luck","kindLabel":"A stroke of luck","title":"An unexpected thaw between rivals","setup":"Two rival powers unexpectedly agree to talk. Leaders hint at a new start.","shock":"Tension eases and talks open.","options":{"a":{"label":"Seize it with a deal that can be checked","success":"A verifiable deal is struck. Calm and trust rise, and wars are easier to contain.","partial":"A weaker deal is struck.","failure":"The talks collapse over details."},"b":{"label":"Welcome it and build slowly","success":"Talks build step by step.","partial":"Talks continue without results.","failure":"The thaw ends."},"c":{"label":"Stay on guard","result":"The thaw cools. The chance to build trust passes."}}}}};
+const MODEL = {"dials":["Calm between big powers","Open trade and travel","Wars contained","Rules for AI","Speed AI spreads","Access to energy","Cutting emissions","Climate stability","Coping with climate harm","Who shares the gains","Ageing and migration balance","Trust","Reliable information","Institutions able to act","Shock resistance","Power not concentrated"],"scenarios":{"Steered":[4,4,4,5,4,4,4,2,4,3,4,4,4,5,4,4],"Fortress":[2,2,2,3,4,2,2,2,2,2,2,4,3,3,3,3],"Hollow":[4,5,3,1,5,5,3,2,2,1,2,1,2,2,1,1],"Crisis":[1,1,1,1,2,1,1,2,1,1,1,1,1,1,1,2]},"start":[2,3,2,2,5,1.5,1.5,3,2,2,2.5,2,2,2.5,1.5,2],"weights":[2,1,1,2,1,2,1,1,1,1,1,2,1,1,2,2],"params":{"drift":{"8":-0.3,"6":0.15,"7":0.15,"16":-0.15},"fb_up":0.4,"fb_dn":0.2,"odds_shift":0.05,"effect_scale":1.0,"shock_scale":0.7,"event_extra":0.25,"neg_event_bias":1.0,"fail_trust":0.4,"neg_scale":0.6},"cards":{"N1":{"era":1,"title":"Nuclear arms: new limits or none?","base":0.4,"options":[{"label":"a","effects":{"1":1.5,"3":0.5,"12":0.3},"cond":null},{"label":"b","effects":{"1":0.7,"3":0.2},"cond":null},{"label":"c","effects":{"1":-1.0,"3":-0.7,"12":-0.3},"cond":null}]},"C1":{"era":1,"title":"Wars: settle, or freeze the front?","base":0.35,"options":[{"label":"a","effects":{"3":1.3,"1":0.5,"12":0.1,"15":0.3},"cond":null},{"label":"b","effects":{"3":0.6,"1":0.2,"15":-0.2},"cond":null},{"label":"c","effects":{"3":-0.5,"15":-0.3,"12":-0.1},"cond":null}]},"I1":{"era":1,"title":"Should the super-rich pay a global minimum tax?","base":0.3,"options":[{"label":"a","effects":{"16":1.2,"10":0.8,"12":0.3,"14":0.3,"2":-0.3,"1":-0.2},"cond":"d1"},{"label":"b","effects":{"16":0.4,"10":0.3},"cond":null},{"label":"c","effects":{"16":-0.5,"10":-0.4,"12":-0.2},"cond":null}]},"N2O":{"era":2,"title":"Should AI be bound by treaty?","base":0.4,"options":[{"label":"a","effects":{"4":2.5,"5":-0.5,"12":0.3,"14":0.5,"13":0.5,"2":-0.2,"16":0.3},"cond":"cap"},{"label":"b","effects":{"4":1.2,"2":0.3,"5":-0.1},"cond":null},{"label":"c","effects":{"4":-1.0,"2":0.4,"6":0.6,"10":-0.6,"12":-0.3,"5":0.1,"16":-0.5},"cond":null}]},"N2S":{"era":2,"title":"Key metals: team up or compete?","base":0.45,"options":[{"label":"a","effects":{"15":0.7,"2":-0.7,"1":-0.4},"cond":null},{"label":"b","effects":{"15":1.0,"2":0.6,"1":0.5,"12":0.2,"10":-0.2},"cond":"d1"},{"label":"c","effects":{"15":-0.3,"2":-1.2,"1":-0.7,"12":-0.3},"cond":null}]},"C2":{"era":2,"title":"Poor-country debt: relief or repay?","base":0.5,"options":[{"label":"a","effects":{"10":0.6,"15":0.6,"14":0.3,"12":0.2,"2":-0.2},"cond":null},{"label":"b","effects":{"10":0.2,"15":0.2},"cond":null},{"label":"c","effects":{"10":-0.7,"15":-0.5,"12":-0.3,"11":-0.1},"cond":null}]},"I2":{"era":2,"title":"Who really owns what? Lift the veil on offshore wealth?","base":0.4,"options":[{"label":"a","effects":{"16":1.0,"13":0.4,"12":0.4,"14":0.4,"2":-0.2},"cond":null},{"label":"b","effects":{"16":0.5,"12":0.1},"cond":null},{"label":"c","effects":{"16":-0.4,"12":-0.3},"cond":null}]},"N3O":{"era":3,"title":"Ending fossil fuels: who pays?","base":0.45,"options":[{"label":"a","effects":{"7":1.2,"9":1.5,"6":1.2,"10":0.3,"12":0.3,"15":0.6,"3":-0.2},"cond":null},{"label":"b","effects":{"7":0.6,"9":0.3},"cond":null},{"label":"c","effects":{"7":-0.3,"9":-0.3,"12":-0.2},"cond":null}]},"N3S":{"era":3,"title":"Power for all: who pays?","base":0.5,"options":[{"label":"a","effects":{"6":1.5,"7":0.5,"14":0.3,"10":0.3,"15":-0.2},"cond":null},{"label":"b","effects":{"6":0.8,"7":0.3},"cond":null},{"label":"c","effects":{"6":0.3,"7":-0.8,"9":-0.3,"15":-0.2},"cond":null}]},"C3":{"era":3,"title":"Tax imports by carbon footprint?","base":0.45,"options":[{"label":"a","effects":{"7":1.0,"2":0.2,"12":0.3,"1":0.3,"10":-0.2},"cond":null},{"label":"b","effects":{"7":0.6,"10":0.4,"2":-0.1,"12":0.2},"cond":null},{"label":"c","effects":{"7":0.4,"2":-1.0,"1":-0.4,"12":-0.3},"cond":null}]},"R3":{"era":3,"title":"Arms control, round two?","base":0.55,"options":[{"label":"a","effects":{"1":0.8,"3":0.3,"12":0.2,"4":0.3},"cond":null},{"label":"b","effects":{"1":0.3},"cond":null},{"label":"c","effects":{"1":-0.8,"3":-0.5,"12":-0.3},"cond":null}]},"N4O":{"era":4,"title":"Fix the UN or let it shrink?","base":0.4,"options":[{"label":"a","effects":{"14":1.5,"12":0.5,"15":1.0},"cond":null},{"label":"b","effects":{"14":0.4},"cond":null},{"label":"c","effects":{"14":-1.0,"12":-0.4,"15":-0.5,"1":-0.3},"cond":null}]},"N4S":{"era":4,"title":"Regulate online lies across borders?","base":0.45,"options":[{"label":"a","effects":{"13":1.5,"12":0.3,"2":-0.2},"cond":"cap"},{"label":"b","effects":{"13":0.6},"cond":null},{"label":"c","effects":{"13":-0.5,"12":-0.2},"cond":null}]},"C4":{"era":4,"title":"Share virus samples and vaccines?","base":0.45,"options":[{"label":"a","effects":{"15":1.2,"14":0.5,"12":0.3,"10":0.3,"2":-0.1},"cond":null},{"label":"b","effects":{"15":0.4},"cond":null},{"label":"c","effects":{"15":-0.4,"12":-0.3,"14":-0.3},"cond":null}]},"R4":{"era":4,"title":"AI rules: tighten or relax?","base":0.5,"options":[{"label":"a","effects":{"4":1.2,"5":-0.3,"13":0.2,"2":-0.1},"cond":null},{"label":"b","effects":{"4":0.2},"cond":null},{"label":"c","effects":{"4":-0.8,"5":0.3,"10":-0.3},"cond":null}]},"I3":{"era":4,"title":"Big tech and AI giants: break them up, regulate them, or let them grow?","base":0.35,"options":[{"label":"a","effects":{"16":1.3,"10":0.4,"12":0.2,"13":0.3,"5":-0.3,"2":-0.2},"cond":null},{"label":"b","effects":{"16":0.6,"13":0.2},"cond":null},{"label":"c","effects":{"16":-0.8,"10":-0.4,"13":-0.3,"5":0.3},"cond":null}]},"N5O":{"era":5,"title":"Should AI profits be taxed globally?","base":0.4,"options":[{"label":"a","effects":{"10":1.4,"11":0.3,"12":0.3,"14":0.3,"2":-0.1,"16":0.4},"cond":null},{"label":"b","effects":{"10":0.8},"cond":null},{"label":"c","effects":{"10":-0.7,"14":-0.3,"12":-0.3,"16":-0.4},"cond":null}]},"N5S":{"era":5,"title":"Foreign workers for ageing societies?","base":0.4,"options":[{"label":"a","effects":{"11":1.5,"10":0.5,"12":0.3},"cond":null},{"label":"b","effects":{"11":0.7},"cond":null},{"label":"c","effects":{"11":-0.7,"3":-0.2,"12":-0.2},"cond":null}]},"C5":{"era":5,"title":"Share AI power with poorer nations?","base":0.45,"options":[{"label":"a","effects":{"10":0.8,"5":0.3,"12":0.3,"4":-0.3},"cond":null},{"label":"b","effects":{"10":0.3,"5":0.3,"4":-0.4},"cond":null},{"label":"c","effects":{"10":-0.5,"5":-0.1,"2":-0.3,"12":-0.2},"cond":null}]},"R5":{"era":5,"title":"Climate: raise the bar or hold?","base":0.55,"options":[{"label":"a","effects":{"7":0.9,"9":0.3,"12":0.2,"2":-0.1},"cond":null},{"label":"b","effects":{"7":0.1},"cond":null},{"label":"c","effects":{"7":-0.6,"12":-0.2,"9":-0.2},"cond":null}]},"I4":{"era":5,"title":"Money in politics: cap it, expose it, or leave it?","base":0.35,"options":[{"label":"a","effects":{"16":1.2,"12":0.6,"14":0.4,"13":0.3},"cond":null},{"label":"b","effects":{"16":0.5,"12":0.2},"cond":null},{"label":"c","effects":{"16":-0.7,"12":-0.5,"14":-0.3},"cond":null}]}},"events":{"pandemic":{"kind":"surprise","title":"A new pandemic spreads","shock":{"15":-0.5,"10":-0.3,"12":-0.2,"2":-0.2},"resilienceDial":15,"options":[{"label":"a","effects":{"15":0.6,"12":0.3,"14":0.2},"base":0.45},{"label":"b","effects":{"15":0.3},"base":0.85},{"label":"c","effects":{"12":-0.2,"14":-0.2},"base":1}]},"crash":{"kind":"surprise","title":"A financial crash","shock":{"10":-0.4,"2":-0.3,"12":-0.2,"15":-0.3},"resilienceDial":15,"options":[{"label":"a","effects":{"10":0.4,"15":0.3,"12":0.2,"14":0.2},"base":0.45},{"label":"b","effects":{"10":0.2,"15":0.1},"base":0.85},{"label":"c","effects":{"10":-0.3,"12":-0.3,"2":-0.2},"base":1}]},"aiincident":{"kind":"surprise","title":"A serious AI incident","shock":{"13":-0.4,"12":-0.3,"15":-0.2},"resilienceDial":4,"options":[{"label":"a","effects":{"4":1.0,"12":0.3,"13":0.2,"14":0.2,"5":-0.2},"base":0.45},{"label":"b","effects":{"4":0.4},"base":0.85},{"label":"c","effects":{"4":-0.3,"12":-0.2,"16":-0.2},"base":1}]},"climatedisaster":{"kind":"surprise","title":"A climate disaster hits several countries","shock":{"9":-0.3,"10":-0.2,"6":-0.2,"12":-0.1},"resilienceDial":9,"options":[{"label":"a","effects":{"9":0.6,"10":0.3,"12":0.3,"7":0.2},"base":0.45},{"label":"b","effects":{"9":0.3},"base":0.85},{"label":"c","effects":{"12":-0.3,"10":-0.2},"base":1}]},"energyspike":{"kind":"surprise","title":"An energy price spike","shock":{"6":-0.3,"10":-0.3,"12":-0.2,"2":-0.1},"resilienceDial":15,"options":[{"label":"a","effects":{"7":0.4,"6":0.4,"12":0.2,"15":0.3},"base":0.45},{"label":"b","effects":{"6":0.2,"10":0.1},"base":0.85},{"label":"c","effects":{"1":-0.3,"2":-0.4,"12":-0.2},"base":1}]},"flareup":{"kind":"surprise","title":"A clash between great powers","shock":{"1":-0.4,"3":-0.4,"2":-0.2,"12":-0.1},"resilienceDial":15,"options":[{"label":"a","effects":{"1":0.7,"3":0.4,"12":0.2},"base":0.45},{"label":"b","effects":{"1":0.3,"3":0.1},"base":0.85},{"label":"c","effects":{"1":-0.5,"3":-0.4},"base":1}]},"leak":{"kind":"surprise","title":"A leak exposes the offshore wealth of the powerful","shock":{"12":-0.2,"13":-0.1},"resilienceDial":14,"options":[{"label":"a","effects":{"16":0.8,"12":0.4,"14":0.2,"13":0.2},"base":0.45},{"label":"b","effects":{"16":0.3,"12":0.1},"base":0.85},{"label":"c","effects":{"16":-0.2,"12":-0.3},"base":1}]},"tariffs":{"kind":"unilateral","title":"A big economy slaps on sweeping tariffs","shock":{"2":-0.5,"1":-0.2,"10":-0.1},"resilienceDial":15,"options":[{"label":"a","effects":{"2":0.5,"1":0.2,"12":0.2},"base":0.45},{"label":"b","effects":{"2":0.2},"base":0.85},{"label":"c","effects":{"2":-0.4,"1":-0.3,"12":-0.2},"base":1}]},"exportban":{"kind":"unilateral","title":"A producer bans exports of metals or chips","shock":{"15":-0.4,"2":-0.3,"1":-0.1},"resilienceDial":15,"options":[{"label":"a","effects":{"15":0.6,"2":0.3,"1":0.2},"base":0.45},{"label":"b","effects":{"15":0.3},"base":0.85},{"label":"c","effects":{"1":-0.3,"2":-0.3},"base":1}]},"ailawdelay":{"kind":"unilateral","title":"A leading bloc delays and waters down its AI law","shock":{"4":-0.4,"16":-0.1},"resilienceDial":14,"options":[{"label":"a","effects":{"4":0.7,"12":0.2,"14":0.2},"base":0.45},{"label":"b","effects":{"4":0.3},"base":0.85},{"label":"c","effects":{"4":-0.3,"16":-0.3},"base":1}]},"mediapurchase":{"kind":"unilateral","title":"A tech billionaire buys a global media network","shock":{"16":-0.4,"13":-0.3,"12":-0.1},"resilienceDial":14,"options":[{"label":"a","effects":{"16":0.7,"13":0.4,"12":0.2,"14":0.2},"base":0.45},{"label":"b","effects":{"16":0.3,"13":0.2},"base":0.85},{"label":"c","effects":{"16":-0.4,"13":-0.3},"base":1}]},"cleanbreakthrough":{"kind":"luck","title":"A breakthrough makes clean power far cheaper","shock":{"7":0.5,"6":0.4},"resilienceDial":15,"options":[{"label":"a","effects":{"10":0.5,"16":0.3,"6":0.3,"12":0.2},"base":0.45},{"label":"b","effects":{"10":0.2,"6":0.1},"base":0.85},{"label":"c","effects":{"16":-0.3,"10":-0.2},"base":1}]},"thaw":{"kind":"luck","title":"An unexpected thaw between rivals","shock":{"1":0.4,"12":0.2},"resilienceDial":15,"options":[{"label":"a","effects":{"1":0.8,"3":0.4,"12":0.4,"14":0.2},"base":0.45},{"label":"b","effects":{"1":0.3,"12":0.1},"base":0.85},{"label":"c","effects":{"1":-0.3},"base":1}]},"audittools":{"kind":"luck","title":"Cheap, trusted tools to audit AI systems appear","shock":{"4":0.4,"13":0.2,"14":0.2},"resilienceDial":14,"options":[{"label":"a","effects":{"4":0.8,"12":0.3,"14":0.3,"16":0.2},"base":0.45},{"label":"b","effects":{"4":0.3},"base":0.85},{"label":"c","effects":{"16":-0.2,"4":-0.1},"base":1}]},"reformwave":{"kind":"luck","title":"A wave of public demand for reform sweeps several democracies","shock":{"12":0.3,"14":0.2,"16":0.2},"resilienceDial":14,"options":[{"label":"a","effects":{"16":0.8,"12":0.4,"14":0.4,"10":0.3},"base":0.45},{"label":"b","effects":{"16":0.3,"12":0.2},"base":0.85},{"label":"c","effects":{"12":-0.2},"base":1}]},"rejoin":{"kind":"unilateral","title":"A major power rejoins an international body","shock":{"14":0.4,"12":0.3,"1":0.2},"resilienceDial":14,"options":[{"label":"a","effects":{"14":0.6,"12":0.4,"1":0.3},"base":0.45},{"label":"b","effects":{"14":0.2},"base":0.85},{"label":"c","effects":{"14":-0.2},"base":1}]}},"mod":{"R3":{"a":[1.3,1.4,0.15],"b":[1,1,0],"c":[0.6,0.8,-0.15]},"R4":{"a":[1.2,1.3,0.15],"b":[1,1,0],"c":[0.7,0.8,-0.15],"none":[0.7,0.8,-0.15]},"R5":{"a":[1.3,1.3,0.15],"b":[1,1,0],"c":[0.6,0.8,-0.15]}},"prior":{"R3":"N1","R4":"N2O","R5":"C3"},"capital":{"start":8,"fail":2,"partial":1,"win":1,"era":1},"eventsAfterFirstDecision":true};
+/* Engine for 2042 - A Seat at the Table. Port of sim6.py / sim7.py (setting D capital). Pure, no DOM. */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const clip = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+
+const EVENT_WEIGHT = {
+  pandemic: D => 1.0 + .35 * (3 - D[14]) + .2 * (3 - D[11]),
+  crash: D => 1.0 + .3 * (3 - D[9]) + .2 * (3 - D[14]),
+  aiincident: D => 0.8 + .3 * (D[4] - 3) + .3 * (3 - D[3]),
+  climatedisaster: D => 1.2 + .3 * (3 - D[7]),
+  energyspike: D => 1.0 + .25 * (3 - D[5]) + .2 * (3 - D[6]),
+  flareup: D => 0.8 + .5 * (3 - D[0]),
+  leak: D => 0.8 + .2 * (D[15] < 2.5 ? 1 : 0),
+  tariffs: D => 1.0 + .3 * (3 - D[0]),
+  exportban: D => 0.9 + .3 * (3 - D[0]) + .2 * (3 - D[14]),
+  ailawdelay: D => 1.0 + .2 * (D[4] - 3),
+  mediapurchase: D => 0.8 + .35 * (3 - D[15]) + .2 * (D[4] - 3),
+  cleanbreakthrough: D => 0.9,
+  thaw: D => 0.6 + .15 * (D[0] - 2),
+  audittools: D => 0.9,
+  reformwave: D => 0.8,
+  rejoin: D => 0.7 + .1 * (D[0] - 2),
+};
+
+function prepModel(M) {
+  const fx = o => { const r = {}; for (const k in o) r[+k] = o[k]; return r; };
+  const cards = {}, events = {};
+  for (const id in M.cards) cards[id] = { ...M.cards[id], id, options: M.cards[id].options.map(o => ({ ...o, effects: fx(o.effects) })) };
+  for (const id in M.events) events[id] = { ...M.events[id], id, shock: fx(M.events[id].shock), options: M.events[id].options.map(o => ({ ...o, effects: fx(o.effects) })) };
+  return { ...M, cards, events, drift: fx(M.params.drift) };
+}
+
+function makeEngine(Mraw, seed, opts) {
+  opts = opts || {};
+  const M = prepModel(Mraw), P = M.params, CAP = M.capital;
+  const names = ['Steered', 'Fortress', 'Hollow', 'Crisis'];
+  const R = { Steered: .175, Fortress: .175, Hollow: .18, Crisis: .18 };
+  const W = M.weights;
+  const dist = (a, b) => { let s = 0, t = 0; for (let i = 0; i < 16; i++) { s += W[i] * Math.abs(a[i] - b[i]); t += W[i]; } return s / (4 * t); };
+  const rng = mulberry32(seed);
+  const g = D => (D[0] + D[11]) / 2;
+  const posture = D => (g(D) >= 2.5 - 1e-9 ? 'O' : 'S');
+
+  const st = {
+    D: M.start.slice(), prior: {}, used: new Set(), hist: [], cap: CAP.start, lost: false, lostNow: false,
+    era: 0, steps: [], si: 0, eraCards: [], eraStartD: null, nDec: 0, outcome: null,
+  };
+
+  function oddsFor(D, base, label, shift) {
+    shift = shift || 0;
+    if (label === 'c') return 1;
+    if (label === 'b') return clip(0.85 + 0.05 * (g(D) - 2.5), 0.6, 0.95);
+    return clip(base + 0.10 * (g(D) - 2.5) + 0.05 * (D[13] - 2.5) + shift + P.odds_shift, 0.08, 0.9);
+  }
+  function applyEffects(D0, eff, cond, label, factor) {
+    const D = D0.slice();
+    const m = clip(0.35 * g(D), 0.5, 1.4) * P.effect_scale;
+    let c = 1;
+    if (cond === 'cap' && D[13] < 2.5) c = 0.7;
+    if (cond === 'd1' && D[0] < 2.5) c = 0.6;
+    const pos = m * c * factor;
+    for (const k in eff) { const v = eff[k]; D[k - 1] += v > 0 ? v * pos : v * P.neg_scale; }
+    const s = (eff[10] || 0) + (eff[13] || 0);
+    D[11] += 0.3 * s * (s > 0 ? pos : 1);
+    if (label === 'a' && factor === 0) D[11] -= P.fail_trust;
+    if (D[11] <= 2.0 + 1e-9) { D[3] = Math.min(D[3], 3.5); D[14] = Math.min(D[14], 3.5); }
+    return D.map(x => clip(x, 1, 5));
+  }
+  function eraEnd(D0) {
+    const D = D0.slice(), gg = g(D);
+    if (gg >= 3.0) for (const k of [1, 2, 3, 12, 14]) D[k - 1] += P.fb_up;
+    else if (gg < 2.0) for (const k of [1, 2, 3, 12]) D[k - 1] -= P.fb_dn;
+    for (const k in M.drift) D[k - 1] += M.drift[k];
+    if (D[11] <= 2.0 + 1e-9) { D[3] = Math.min(D[3], 3.5); D[14] = Math.min(D[14], 3.5); }
+    return D.map(x => clip(x, 1, 5));
+  }
+  function applyShock(D0, ev) {
+    const D = D0.slice();
+    const s = clip(1.6 - 0.3 * D[ev.resilienceDial - 1], 0.4, 1.4);
+    for (const k in ev.shock) { const v = ev.shock[k]; D[k - 1] += v < 0 ? v * s * P.shock_scale : v; }
+    return D.map(x => clip(x, 1, 5));
+  }
+  function drawEvent() {
+    const ids = Object.keys(M.events).filter(i => !st.used.has(i));
+    const w = ids.map(i => Math.max(0.05, EVENT_WEIGHT[i](st.D) * (M.events[i].kind !== 'luck' ? P.neg_event_bias : 1)));
+    const tot = w.reduce((a, b) => a + b, 0);
+    let u = rng() * tot, k = 0;
+    while (k < ids.length - 1 && u >= w[k]) { u -= w[k]; k++; }
+    st.used.add(ids[k]);
+    return ids[k];
+  }
+  function cardOptions(cid) {
+    const card = M.cards[cid]; let mod = null;
+    if (M.mod[cid]) { const key = st.prior[M.prior[cid]] || 'none'; mod = M.mod[cid][M.mod[cid][key] ? key : 'none']; }
+    return card.options.map(o => {
+      let e = { ...o.effects }, shift = 0;
+      if (mod) {
+        if (o.label === 'a') { for (const k in e) if (e[k] > 0) e[k] *= mod[0]; shift = mod[2]; }
+        if (o.label === 'c') { for (const k in e) if (e[k] < 0) e[k] *= mod[1]; }
+      }
+      return { lab: o.label, eff: e, cond: o.cond, shift };
+    });
+  }
+
+  const ERA_CARDS = {
+    1: () => ['N1', 'C1', 'I1'],
+    2: p => ['N2' + p, 'C2', 'I2'], 3: p => ['N3' + p, 'C3', 'R3'],
+    4: p => ['N4' + p, 'C4', 'R4', 'I3'], 5: p => ['N5' + p, 'C5', 'R5', 'I4'],
+  };
+  const TOTAL_DECISIONS = 17;
+
+  function startEra(era) {
+    st.era = era; st.eraStartD = st.D.slice();
+    const nEv = 1 + (era > 1 && rng() < P.event_extra ? 1 : 0);
+    const nCards = era === 1 ? 3 : (era === 2 || era === 3 ? 3 : 4);
+    const steps = [];
+    if (era === 1) {
+      steps.push({ t: 'brief' });
+      for (let i = 0; i < nCards; i++) { if (i === 1) steps.push({ t: 'event', slot: 'first' }); steps.push({ t: 'card', i }); }
+    } else {
+      steps.push({ t: 'event', slot: 'open' }); steps.push({ t: 'brief' });
+      for (let i = 0; i < nCards; i++) { if (nEv === 2 && i === 2) steps.push({ t: 'event', slot: 'mid' }); steps.push({ t: 'card', i }); }
+    }
+    steps.push({ t: 'recap' });
+    st.steps = steps; st.si = 0;
+  }
+
+  function capCharge(out, bold) {
+    if (st.lost) return 0;
+    const before = st.cap; let d = 0;
+    if (out === 'failure') d = -CAP.fail;
+    else if (out === 'partial') d = -CAP.partial;
+    else if (out === 'success' && bold) d = Math.min(CAP.start, st.cap + CAP.win) - st.cap;
+    st.cap += d;
+    if (st.cap <= 0) { st.cap = 0; st.lost = true; st.lostNow = true; }
+    return d;
+  }
+
+  function materialise(step) {
+    if (step.data) return step.data;
+    let d;
+    if (step.t === 'brief') {
+      const mood = posture(st.D);
+      if (st.era > 1) st.eraCards = ERA_CARDS[st.era](mood); else st.eraCards = ERA_CARDS[1]();
+      d = { t: 'brief', era: st.era, mood, cards: st.eraCards.length };
+    } else if (step.t === 'card') {
+      const cid = st.eraCards[step.i];
+      const base = M.cards[cid].base;
+      const options = cardOptions(cid).map(o => ({ ...o, p: oddsFor(st.D, base, o.lab, o.shift) }));
+      let ctx = null;
+      if (M.prior[cid]) ctx = st.prior[M.prior[cid]] || 'none';
+      d = { t: 'card', id: cid, era: st.era, n: st.nDec + 1, options, base, ctxKey: ctx };
+    } else if (step.t === 'event') {
+      const eid = drawEvent(); const ev = M.events[eid];
+      const before = st.D.slice(); st.D = applyShock(st.D, ev);
+      const options = ev.options.map(o => ({ lab: o.label, eff: { ...o.effects }, cond: null, shift: 0, p: oddsFor(st.D, .45, o.label, 0) }));
+      d = { t: 'event', id: eid, kind: ev.kind, era: st.era, before, options };
+    } else if (step.t === 'recap') {
+      const before = st.D.slice();
+      st.D = eraEnd(st.D);
+      let refill = 0;
+      if (!st.lost) { const c0 = st.cap; st.cap = Math.min(CAP.start, st.cap + CAP.era); refill = st.cap - c0; }
+      d = { t: 'recap', era: st.era, start: st.eraStartD.slice(), before, refill };
+    }
+    step.data = d; return d;
+  }
+
+  function current() {
+    if (st.era === 0) return { t: 'idle' };
+    if (st.si >= st.steps.length) return { t: 'end' };
+    return materialise(st.steps[st.si]);
+  }
+
+  function choose(lab, auto) {
+    const cur = current();
+    const o = cur.options.find(x => x.lab === lab);
+    const D0 = st.D.slice();
+    let out = 'success', f = 1, u = null;
+    if (lab !== 'c') { u = rng(); if (u < o.p) { out = 'success'; f = 1; } else if (u < o.p + (1 - o.p) * 0.4) { out = 'partial'; f = .5; } else { out = 'failure'; f = 0; } }
+    st.D = applyEffects(st.D, o.eff, o.cond, lab, f);
+    if (cur.t === 'card') { if (Object.values(M.prior).includes(cur.id)) st.prior[cur.id] = lab; st.nDec++; }
+    const capBefore = st.cap;
+    const capDelta = auto ? 0 : capCharge(out, lab === 'a');
+    const res = { kind: cur.t, id: cur.id, lab, out, p: o.p, u, before: D0, after: st.D.slice(), capDelta, capBefore, capAfter: st.cap, lostNow: st.lostNow, auto: !!auto };
+    st.hist.push({ kind: cur.t, id: cur.id, lab, out, p: o.p, rolled: lab !== 'c', auto: !!auto, era: st.era });
+    st.outcome = res;
+    return res;
+  }
+
+  function advance() {
+    st.lostNow = false; st.outcome = null;
+    const step = st.steps[st.si];
+    st.si++;
+    if (step && step.t === 'recap') {
+      if (st.era < 5) startEra(st.era + 1);
+    }
+  }
+
+  function autoFinish() {
+    let guard = 0;
+    while (guard++ < 200) {
+      const c = current();
+      if (c.t === 'end') break;
+      if (c.t === 'card' || c.t === 'event') choose('b', true);
+      advance();
+    }
+  }
+
+  function ending() {
+    const ds = {}; for (const n of names) ds[n] = dist(st.D, M.scenarios[n]);
+    const order = names.slice().sort((a, b) => ds[a] - ds[b]);
+    const nearest = order[0], second = order[1];
+    const inside = names.filter(n => ds[n] <= R[n]);
+    let kind = 'leaning';
+    if (inside.length === 1 && inside[0] === nearest) kind = 'clearly';
+    else if (ds[second] - ds[nearest] < 0.03) kind = 'between';
+    const rolls = st.hist.filter(h => h.rolled);
+    const wins = rolls.filter(h => h.out === 'success').length;
+    const exp = rolls.reduce((a, h) => a + h.p, 0);
+    const luck = wins - exp;
+    return { ds, order, nearest, second, kind, rolls: rolls.length, wins, luckTail: luck < -1.2 ? 'low' : luck > 1.2 ? 'high' : 'mid', D: st.D.slice() };
+  }
+
+  return { st, M, dist, g, posture, startEra, current, choose, advance, autoFinish, ending, names, R, TOTAL_DECISIONS, oddsFor };
+}
+
+
+
+</script>
+<script>
+(function () {
+'use strict';
+const C = CONTENT;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SHORT = ['Peace', 'Planet', 'Tech & truth', 'Fairness', 'Trust'];
+const FNAMES = C.futures;
+const TOTAL = 17;
+const X0 = MODEL.start.slice();
+const trendOf = {}; C.trends.forEach(t => t.debates.forEach(d => trendOf[d] = t.title));
+
+let eng = null, D = X0.slice(), phase = 'title', introIdx = 0, selected = null, panelOpen = false, refD = X0.slice(), lastOutcome = null, seed = 0;
+
+/* ---------- helpers ---------- */
+const avg = (D, ids) => ids.reduce((a, k) => a + D[k - 1], 0) / ids.length;
+const clState = v => v < 2.2 ? 'Fragile' : v < 3.4 ? 'Mixed' : 'Solid';
+const dialWord = (k, v) => { const d = C.dials[k]; return v < 2.4 ? d.low : v < 3.6 ? d.mid : d.high; };
+const oddsWord = p => C.oddsWords.find(o => p <= o.max).label;
+const oddsCls = p => p > .6 ? 'hi' : p > .35 ? 'mid' : 'lo';
+const pctMatch = d => Math.round(clip(100 * (1 - d / 0.55), 0, 100));
+const yearsOf = era => C.eras[era - 1].years.replace('-', '–');
+const dist4 = D => { const r = {}; ['Steered', 'Fortress', 'Hollow', 'Crisis'].forEach(n => { let s = 0, t = 0; for (let i = 0; i < 16; i++) { s += MODEL.weights[i] * Math.abs(D[i] - MODEL.scenarios[n][i]); t += MODEL.weights[i]; } r[n] = s / (4 * t); }); return r; };
+const mood = D => (D[0] + D[11]) / 2 >= 2.5 - 1e-9 ? 'O' : 'S';
+function setStage(html, cls) {
+  const s = $('#stage'); s.innerHTML = html; if (s.firstElementChild) s.firstElementChild.classList.add('enter');
+  if (cls !== 'noscroll') { try { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); } }
+}
+const btn = (id, label, cls) => `<button class="btn ${cls || ''}" id="${id}">${esc(label)}</button>`;
+const on = (id, fn) => { const e = document.getElementById(id); if (e) e.addEventListener('click', fn); };
+
+/* ---------- world scene ---------- */
+const lerp = (a, b, t) => a + (b - a) * t;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (c1, c2, t) => { const a = hex(c1), b = hex(c2); return '#' + a.map((x, i) => Math.round(lerp(x, b[i], t)).toString(16).padStart(2, '0')).join(''); };
+const BLD = [[112, 14, 34], [124, 18, 52], [141, 12, 40], [152, 20, 62], [173, 14, 44], [186, 22, 56], [209, 12, 36], [220, 18, 66], [239, 14, 48], [252, 22, 40], [275, 12, 58], [288, 18, 46], [305, 14, 36], [318, 20, 54], [341, 12, 30]];
+const WIN = [];
+(function () { let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; BLD.forEach((b, i) => { for (let y = 0; y < b[2]; y += 8) for (let x = 0; x < b[1]; x += 6) if (rnd() < .75) WIN.push([i, x + 3, y + 5, rnd()]); }); })();
+const TOWERS = [[162, 13, 62], [262, 15, 72]];
+const TURB = [[28, 139, 30], [60, 132, 36], [92, 138, 28], [372, 136, 32]];
+
+function buildScene() {
+  let s = `<svg id="scene" viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An illustrated world that changes with your choices">
+<defs><linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s1" offset=".6"/><stop id="s2" offset="1"/></linearGradient>
+<radialGradient id="gSun"><stop offset="0" stop-color="#FFF1BE" stop-opacity=".95"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="215" fill="url(#gSky)"/>
+<g id="stars" opacity="0">${[[30, 20], [70, 44], [118, 14], [160, 36], [210, 22], [250, 50], [330, 18], [372, 40], [48, 70], [190, 62], [286, 34], [140, 66]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="1.1" fill="#fff"/>`).join('')}</g>
+<g id="sunG"><circle cx="318" cy="84" r="54" fill="url(#gSun)"/><circle id="sun" cx="318" cy="84" r="15" fill="#FFE29A"/></g>
+<g id="clouds">
+ <g class="cloud" style="animation-delay:-4s"><g id="c1"><ellipse cx="70" cy="42" rx="34" ry="9"/><ellipse cx="92" cy="36" rx="24" ry="9"/><ellipse cx="52" cy="37" rx="20" ry="8"/></g></g>
+ <g class="cloud" style="animation-delay:-11s"><g id="c2"><ellipse cx="228" cy="56" rx="40" ry="10"/><ellipse cx="252" cy="49" rx="26" ry="10"/><ellipse cx="206" cy="50" rx="22" ry="8"/></g></g>
+ <g class="cloud" style="animation-delay:-18s"><g id="c3"><ellipse cx="350" cy="30" rx="30" ry="8"/><ellipse cx="368" cy="25" rx="20" ry="8"/></g></g>
+</g>
+<path id="hillFar" d="M0 140 Q50 112 120 130 T250 124 T400 134 V215 H0Z"/>
+<g id="turbines">${TURB.map((t, i) => `<g id="t${i}" opacity="0"><line x1="${t[0]}" y1="${t[1]}" x2="${t[0]}" y2="${t[1] + t[2] * .75}" stroke="#E9EEF3" stroke-width="1.6"/><g class="rotor" style="transform-origin:${t[0]}px ${t[1]}px"><line x1="${t[0]}" y1="${t[1]}" x2="${t[0]}" y2="${t[1] - 13}" stroke="#F4F7FA" stroke-width="1.4"/><line x1="${t[0]}" y1="${t[1]}" x2="${t[0] + 11.3}" y2="${t[1] + 6.5}" stroke="#F4F7FA" stroke-width="1.4"/><line x1="${t[0]}" y1="${t[1]}" x2="${t[0] - 11.3}" y2="${t[1] + 6.5}" stroke="#F4F7FA" stroke-width="1.4"/></g></g>`).join('')}</g>
+<path id="hillMid" d="M0 164 Q80 138 170 156 T330 148 T400 156 V215 H0Z"/>
+<g id="city">`;
+  BLD.forEach((b, i) => { s += `<rect class="bld" data-i="${i}" x="${b[0]}" width="${b[1]}" y="0" height="0"/>`; });
+  WIN.forEach((w, i) => { s += `<rect class="win" data-i="${i}" x="${BLD[w[0]][0] + w[1]}" width="2.4" height="3.2" opacity="0"/>`; });
+  TOWERS.forEach((t, i) => { s += `<rect class="tow" data-i="${i}" x="${t[0]}" width="${t[1]}" y="0" height="0"/><rect class="cap" data-i="${i}" x="${t[0] - 2}" width="${t[1] + 4}" height="4" y="0" fill="#E6B340"/>`; });
+  s += `</g>
+<g id="stacks"><rect x="30" y="140" width="9" height="30" fill="#2A3445"/><rect x="46" y="146" width="8" height="24" fill="#2A3445"/>${[0, 1, 2, 3].map(i => `<g class="smoke" style="animation-delay:${-i * 1.2}s"><circle class="puff" cx="${35 + i * 6}" cy="${132 - i * 6}" r="${5 + i}"/></g>`).join('')}</g>
+<path id="hillNear" d="M0 186 Q100 170 200 182 T400 178 V215 H0Z"/>
+<rect id="water" x="0" y="0" width="400" height="80"/>
+<g id="bridge" stroke-linecap="round"><g id="bl"><rect x="-20" y="190" width="200" height="4" rx="1"/><line x1="0" y1="194" x2="0" y2="215" stroke-width="3"/><line x1="60" y1="194" x2="60" y2="215" stroke-width="3"/><line x1="120" y1="194" x2="120" y2="215" stroke-width="3"/></g><g id="br"><rect x="220" y="190" width="200" height="4" rx="1"/><line x1="280" y1="194" x2="280" y2="215" stroke-width="3"/><line x1="340" y1="194" x2="340" y2="215" stroke-width="3"/><line x1="400" y1="194" x2="400" y2="215" stroke-width="3"/></g></g>
+<rect id="haze" width="400" height="215" opacity="0"/>
+</svg>`;
+  $('#sceneWrap').innerHTML = s;
+}
+function setA(id, k, v) { const e = document.getElementById(id); if (e) e.setAttribute(k, v); }
+function setS(sel, prop, v) { document.querySelectorAll(sel).forEach(e => e.style[prop] = v); }
+function updateScene(D) {
+  const calm = clip(((D[0] + D[2] + D[11] + D[13]) / 4 - 1) / 4, 0, 1);       // 0 gloom .. 1 calm
+  const gloom = 1 - calm;
+  setA('s0', 'stop-color', mix('#262A40', '#6E9ED6', calm));
+  setA('s1', 'stop-color', mix('#5B4A5F', '#F2C6A2', calm));
+  setA('s2', 'stop-color', mix('#A86F58', '#FBE4B9', calm));
+  setA('stars', 'opacity', clip((gloom - .45) * 2, 0, .9));
+  const haze = clip((5 - D[7]) * .09 + (5 - D[6]) * .05, 0, .4);
+  setA('haze', 'fill', mix('#B8A48C', '#7B6A62', gloom)); setA('haze', 'opacity', haze);
+  setA('sun', 'fill', mix('#E58A55', '#FFE29A', calm)); setA('sunG', 'opacity', clip(.25 + calm * .75 - haze * .6, .15, 1));
+  const cc = mix('#3C404F', '#FFFFFF', calm);
+  ['c1', 'c2', 'c3'].forEach((id, i) => { setA(id, 'fill', cc); setA(id, 'opacity', clip(.25 + gloom * (.75 + i * .1) - calm * .1, .15, .95)); });
+  setA('hillFar', 'fill', mix('#3E3F52', '#9FB5A8', calm)); setA('hillMid', 'fill', mix('#2F3A3F', '#6E9A7C', calm)); setA('hillNear', 'fill', mix('#1E2A2E', '#4F7F63', calm));
+  // city
+  const base = 164, spread = .4 + .6 * (5 - D[15]) / 4;
+  const mean = BLD.reduce((a, b) => a + b[2], 0) / BLD.length;
+  const bc = mix('#1C2233', '#38496A', calm);
+  document.querySelectorAll('.bld').forEach(e => { const b = BLD[+e.dataset.i]; const h = mean + (b[2] - mean) * spread + 4; e.setAttribute('y', base - h); e.setAttribute('height', h + 6); e.style.fill = bc; e.dataset.h = h; });
+  const tcol = mix('#0F131F', '#222C44', calm);
+  const grow = (5 - D[15]) / 4;
+  document.querySelectorAll('.tow').forEach(e => { const t = TOWERS[+e.dataset.i]; const h = t[2] * .55 + t[2] * 1.1 * grow; e.setAttribute('y', base - h); e.setAttribute('height', h + 6); e.style.fill = tcol; e.dataset.h = h; });
+  document.querySelectorAll('.cap').forEach(e => { const t = TOWERS[+e.dataset.i]; const h = t[2] * .55 + t[2] * 1.1 * grow; e.setAttribute('y', base - h - 3); e.style.opacity = clip((grow - .2) * 1.3, 0, 1); });
+  // windows lit by access to energy and daylight
+  const lit = clip((D[5] - 1) / 4 * .85 + .1, 0, 1) * (.35 + gloom * .65);
+  const wc = mix('#FFD27A', '#FFE9B0', calm);
+  document.querySelectorAll('.win').forEach(e => { const w = WIN[+e.dataset.i]; const b = BLD[w[0]]; const bh = +document.querySelector(`.bld[data-i="${w[0]}"]`).dataset.h; const y = base - bh + 5 + w[2] * (bh / b[2]); e.setAttribute('y', y); e.style.fill = wc; e.style.opacity = (w[3] < lit && w[2] * (bh / b[2]) < bh - 6) ? .95 : 0; });
+  // turbines and smoke
+  [1.8, 2.6, 3.4, 4.2].forEach((th, i) => { const e = document.getElementById('t' + i); if (e) e.style.opacity = D[6] > th ? 1 : 0; });
+  setS('.puff', 'fill', mix('#6B6663', '#8A8582', calm)); setS('.puff', 'opacity', clip((4.2 - D[6]) / 3 * .85, 0, .85));
+  setS('#stacks rect', 'opacity', clip((4.4 - D[6]) / 2, .15, 1));
+  // water: floods as climate stability falls
+  const L = 14 + (5 - D[7]) / 4 * 36;
+  setA('water', 'y', 215 - L); setA('water', 'fill', mix('#1F3447', '#3F7FA6', calm)); setA('water', 'opacity', .92);
+  // bridge: trade and calm keep it whole
+  const coop = clip(((D[0] + D[1]) / 2 - 1) / 4, 0, 1), gap = (1 - coop) * 64;
+  const bcol = mix('#10151F', '#2C364C', calm);
+  document.getElementById('bridge').style.stroke = bcol; document.getElementById('bridge').style.fill = bcol;
+  document.getElementById('bl').style.transform = `translateX(${-gap / 2}px)`; document.getElementById('br').style.transform = `translateX(${gap / 2}px)`;
+}
+
+/* ---------- HUD and status ---------- */
+function pips(cap, popIdx) { let s = ''; for (let i = 0; i < 8; i++) s += `<b class="${i < cap ? 'on' : ''} ${i === popIdx ? 'pop' : ''}"></b>`; return `<span class="pips" role="img" aria-label="Political capital ${cap} of 8">${s}</span>`; }
+function clusterRows() {
+  return C.clusters.map((cl, i) => { const v = avg(D, cl.dials), r = avg(refD, cl.dials), d = v - r; return { cl, i, v, st: clState(v), d, arrow: d > .12 ? ['up', '▲', 'rose'] : d < -.12 ? ['down', '▼', 'fell'] : ['flat', '–', 'steady'] }; });
+}
+function renderHud() {
+  if (!eng || phase === 'title' || phase === 'intro' || phase === 'end') { $('#hud').hidden = true; if (phase === 'end') renderStatus(); else $('#status').hidden = true; return; }
+  const st = eng.st, cur = eng.current();
+  $('#hud').hidden = false;
+  const nd = Math.min(st.nDec + (cur.t === 'card' && !st.outcome ? 1 : 0), TOTAL);
+  const m = mood(D), mo = C.moods[m];
+  $('#hud').innerHTML = `<div class="hud-row"><div><div class="era-name">${yearsOf(st.era)}</div><div class="sub">Decision ${Math.max(nd, 1)} of ${TOTAL}</div></div>
+   <div style="display:grid;gap:6px;justify-items:end"><span class="chip ${m}"><i></i>${esc(mo.name)}</span><span style="display:flex;align-items:center"><span class="cap-lab">Capital</span>${pips(st.cap, st.outcome && st.outcome.capDelta ? Math.max(0, Math.min(7, st.cap - (st.outcome.capDelta > 0 ? 1 : 0))) : -1)}</span></div></div>
+   <div class="eras">${[1, 2, 3, 4, 5].map(e => `<i class="${e < st.era ? 'done' : e === st.era ? 'now' : ''}"></i>`).join('')}</div>`;
+  renderStatus();
+}
+function renderStatus() {
+  const rows = clusterRows(); const s = $('#status'); s.hidden = false;
+  const strip = rows.map(r => `<div class="cl st-${r.st}"><div class="cl-top"><span>${SHORT[r.i]}</span><span class="arrow ${r.arrow[0]}" aria-label="${r.arrow[2]}">${r.arrow[1]}</span></div><div class="bar"><i style="width:${Math.round((r.v - 1) / 4 * 100)}%"></i></div></div>`).join('');
+  let html = `<button class="strip-btn" id="stripBtn" aria-expanded="${panelOpen}"><div class="strip">${strip}</div><div class="strip-hint"><span>State of the world</span><span>${panelOpen ? 'Hide detail' : 'Show detail'}</span></div></button>`;
+  if (panelOpen) {
+    html += `<div class="panel" style="margin-top:10px">` + rows.map(r => `<div class="row"><div class="row-head"><span>${esc(r.cl.name)}</span><span class="st-word ${r.st}">${r.st} <span class="arrow ${r.arrow[0]}">${r.arrow[1]}</span></span></div><div class="dials">${r.cl.dials.map(k => `${esc(C.dials[k].name)}: ${esc(dialWord(k, D[k - 1]))}`).join('. ')}.</div></div>`).join('');
+    if (eng && eng.st.era >= 3 || phase === 'end') {
+      const ds = dist4(D);
+      html += `<div class="futures-gauge"><div class="row-head"><span>How close to each future</span></div>` + ['Steered', 'Fortress', 'Hollow', 'Crisis'].map(n => `<div class="fg-row"><span>${esc(FNAMES[n].name)}</span><div class="bar"><i style="width:${pctMatch(ds[n])}%"></i></div><span class="pct">${pctMatch(ds[n])}%</span></div>`).join('') + `</div>`;
+    }
+    html += `</div>`;
+  }
+  s.innerHTML = html;
+  on('stripBtn', () => { panelOpen = !panelOpen; renderStatus(); });
+}
+function setWorld(newD, markRef) { D = newD.slice(); updateScene(D); if (markRef) refD = D.slice(); }
+
+/* ---------- title and intro ---------- */
+function showTitle() {
+  phase = 'title'; D = X0.slice(); updateScene(D); renderHud(); $('#status').hidden = true;
+  setStage(`<section class="card"><h1>${esc(C.title)}</h1><p class="lede">${esc(C.subtitle)}</p>
+   <p class="why">About 15 minutes. Nothing you do here leaves your device.</p>${btn('go', 'Begin')}</section>`, 'noscroll');
+  on('go', () => { introIdx = 0; showIntro(); });
+}
+function showIntro() {
+  phase = 'intro'; const it = C.intro[introIdx]; let extra = '';
+  if (it.id === 'trends') extra = `<ul class="trend-list">${C.trends.map(t => `<li><h3>${esc(t.title)}</h3><span class="why">${esc(t.text)}</span></li>`).join('')}</ul>`;
+  if (it.id === 'futures') extra = `<div class="fut-list">${['Steered', 'Fortress', 'Hollow', 'Crisis'].map(n => `<div class="fut"><b>${esc(FNAMES[n].name)}</b><span>${esc(FNAMES[n].tagline)} ${esc(FNAMES[n].text)}</span></div>`).join('')}</div>`;
+  if (it.id === 'today') { const ds = dist4(X0); extra = `<div class="futures-gauge" style="border:0;padding:0"><div class="row-head ui"><span>How close the world is to each future today</span></div>${['Steered', 'Fortress', 'Hollow', 'Crisis'].map(n => `<div class="fg-row"><span>${esc(FNAMES[n].name)}</span><div class="bar"><i style="width:${pctMatch(ds[n])}%"></i></div><span class="pct">${pctMatch(ds[n])}%</span></div>`).join('')}</div>`; }
+  const last = introIdx === C.intro.length - 1;
+  setStage(`<section class="card"><div class="dots" aria-hidden="true">${C.intro.map((_, i) => `<i class="${i === introIdx ? 'on' : ''}"></i>`).join('')}</div>
+   <h2>${esc(it.heading)}</h2>${it.body.map(b => `<p>${esc(b)}</p>`).join('')}${extra}
+   <div class="btn-row">${introIdx > 0 ? btn('back', 'Back', 'ghost') : ''}${btn('next', last ? 'Take your seat' : 'Next')}</div></section>`);
+  on('back', () => { introIdx--; showIntro(); }); on('next', () => { if (last) startGame(); else { introIdx++; showIntro(); } });
+}
+
+/* ---------- game flow ---------- */
+function startGame() {
+  seed = Math.floor(Math.random() * 1e9);
+  eng = makeEngine(MODEL, seed); eng.startEra(1);
+  D = eng.st.D.slice(); refD = D.slice(); selected = null; lastOutcome = null; panelOpen = false;
+  step();
+}
+function step() {
+  const cur = eng.current(); selected = null;
+  if (cur.t === 'end') return showEnd();
+  setWorld(eng.st.D, false);
+  if (cur.t === 'brief') { phase = 'brief'; renderHud(); return showBrief(cur); }
+  if (cur.t === 'card') { phase = 'card'; renderHud(); return showCard(cur); }
+  if (cur.t === 'event') { phase = 'event'; renderHud(); return showEvent(cur); }
+  if (cur.t === 'recap') { phase = 'recap'; return showRecap(cur); }
+}
+function showBrief(cur) {
+  const e = C.eras[cur.era - 1]; const text = cur.era === 1 ? e.intro : e[cur.mood]; const mo = C.moods[cur.mood];
+  setStage(`<section class="card"><div class="meta"><span class="tag">${yearsOf(cur.era)}</span><span class="chip ${cur.mood}"><i></i>${esc(mo.name)}</span></div>
+   <h2>${cur.era === 1 ? 'January 2027' : 'A new era begins'}</h2><p class="lede">${esc(text)}</p><p class="why">${esc(mo.text)}</p>
+   <p class="why">${cur.cards} debates this era.</p>${btn('go', 'Open the first debate')}</section>`);
+  on('go', () => { eng.advance(); step(); });
+}
+function optionsHtml(cur, data, isEvent) {
+  const labs = ['a', 'b', 'c'];
+  return `<div class="opts" role="group" aria-label="Your choices">` + labs.map(l => {
+    const o = cur.options.find(x => x.lab === l), d = data.options[l];
+    const odds = l === 'c' ? `<span class="odds sure">No roll</span>` : `<span class="odds ${oddsCls(o.p)}">${esc(oddsWord(o.p))}</span>`;
+    return `<button class="opt" data-l="${l}" aria-pressed="false"><div class="opt-top"><span class="opt-label">${esc(d.label)}</span>${odds}</div>${!isEvent && d.price ? `<span class="opt-price">${esc(d.price)}</span>` : ''}</button>`;
+  }).join('') + `</div><div class="dock">${btn('decide', 'Choose an answer')}</div>`;
+}
+function wireOptions(cur) {
+  const b = document.getElementById('decide'); b.disabled = true;
+  document.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => {
+    selected = o.dataset.l; document.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === o ? 'true' : 'false'));
+    b.disabled = false; b.textContent = 'Decide';
+  }));
+  b.addEventListener('click', () => { if (selected) decide(cur); });
+}
+function showCard(cur) {
+  const d = C.debates[cur.id], hook = d.hook; let ctx = '';
+  if (d.context && cur.ctxKey && d.context[cur.ctxKey]) ctx = `<p class="ctx">${esc(d.context[cur.ctxKey])}</p>`;
+  setStage(`<section class="card"><div class="meta"><span class="tag">${esc(trendOf[cur.id] || 'Debate')}</span><span>${yearsOf(cur.era)}</span></div>
+   <h2>${esc(d.ask)}</h2><p class="why">${esc(d.why)}</p>${ctx}
+   <div class="news"><span class="ui" style="font-weight:700">In the news</span><span>${esc(hook.text)}</span><span class="src">${esc(hook.source)}${hook.asOf ? ', ' + esc(hook.asOf) : ''}</span>${hook.thin ? `<span class="thin">The evidence here is thin.</span>` : ''}</div>
+   ${optionsHtml(cur, d, false)}</section>`);
+  wireOptions(cur);
+}
+function showEvent(cur) {
+  const ev = C.events[cur.id];
+  setStage(`<section class="card"><div class="meta"><span class="tag ${cur.kind}">${esc(ev.kindLabel)}</span><span>${yearsOf(cur.era)}</span></div>
+   <h2>${esc(ev.title)}</h2><p>${esc(ev.setup)}</p><p class="shock ${cur.kind === 'luck' ? 'luck' : ''}">${esc(ev.shock)}</p>
+   <p class="ui" style="font-weight:700">How do you respond?</p>${optionsHtml(cur, ev, true)}</section>`);
+  wireOptions(cur);
+}
+
+function decide(cur) {
+  const res = eng.choose(selected); lastOutcome = res;
+  const data = cur.t === 'card' ? C.debates[cur.id] : C.events[cur.id];
+  if (res.lab === 'c') return showOutcome(res, cur, data);
+  // the roll
+  const p = res.p, pp = (1 - p) * .4, pf = (1 - p) * .6;
+  setStage(`<section class="card"><div class="meta"><span class="tag">The roll</span></div><h2>${esc(data.options[res.lab].label)}</h2>
+   <p class="why">The bar shows the odds. The marker lands where the dice fall.</p>
+   <div class="track" aria-hidden="true"><span class="s" style="width:${p * 100}%"></span><span class="p" style="width:${pp * 100}%"></span><span class="f" style="width:${pf * 100}%"></span><i class="marker" id="mk"></i></div>
+   <div class="legend"><span>It works</span><span>Half a win</span><span>It fails</span></div></section>`, 'noscroll');
+  requestAnimationFrame(() => requestAnimationFrame(() => { const m = document.getElementById('mk'); if (m) m.style.left = (res.u * 100) + '%'; }));
+  setTimeout(() => showOutcome(res, cur, data), reduce ? 300 : 1900);
+}
+function showOutcome(res, cur, data) {
+  const o = data.options[res.lab]; const outKey = res.lab === 'c' ? 'none' : res.out;
+  const text = res.lab === 'c' ? o.result : o[res.out];
+  const head = res.lab === 'c' ? 'You held back' : C.outcomeHeads[res.out];
+  setWorld(eng.st.D, false);
+  // changes
+  const ch = [];
+  for (let k = 1; k <= 16; k++) { const d = res.after[k - 1] - res.before[k - 1]; if (Math.abs(d) >= .15) ch.push([k, d]); }
+  ch.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  const chips = ch.slice(0, 5).map(([k, d]) => `<span class="dchip ${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'} ${esc(C.dials[k].name)}</span>`).join('');
+  const K = C.capital; let capTxt = '';
+  if (res.capDelta <= -K.fail) capTxt = K.lose_fail; else if (res.capDelta < 0) capTxt = K.lose_partial; else if (res.capDelta > 0) capTxt = K.gain_win;
+  const lowWarn = !res.lostNow && eng.st.cap <= K.fail && eng.st.cap > 0;
+  renderHud();
+  setStage(`<section class="card"><div class="meta"><span class="tag">${cur.t === 'card' ? esc(C.debates[cur.id].ask.length > 0 ? (trendOf[cur.id] || 'Debate') : '') : esc(C.events[cur.id].kindLabel)}</span><span>${esc(o.label)}</span></div>
+   <div class="out-head out-${outKey}" role="status">${esc(head)}</div><p class="lede">${esc(text)}</p>
+   ${chips ? `<div class="chips" aria-label="What changed">${chips}</div>` : ''}
+   ${capTxt ? `<div class="capline"><span>${esc(capTxt)}</span>${pips(eng.st.cap, -1)}</div>` : ''}
+   ${lowWarn ? `<p class="warnbox">${esc(K.low)}</p>` : ''}
+   <div class="dock">${btn('cont', res.lostNow ? 'Continue' : 'Next')}</div></section>`);
+  on('cont', () => { if (res.lostNow) return showLost(); eng.advance(); step(); });
+}
+function showLost() {
+  const K = C.capital; phase = 'lost';
+  setStage(`<section class="card"><div class="meta"><span class="tag surprise">Seat lost</span></div><h2>${esc(K.lost_title)}</h2><p class="lede">${esc(K.lost_text)}</p>${btn('see', 'See where the world ended up')}</section>`);
+  on('see', () => { eng.advance(); eng.autoFinish(); step(); });
+}
+function showRecap(cur) {
+  const stBefore = D.slice(); setWorld(eng.st.D, false);
+  const afterD = eng.st.D;
+  const rows = C.clusters.map((cl, i) => { const v = avg(afterD, cl.dials), r = avg(cur.start, cl.dials), d = v - r; const a = d > .12 ? ['up', '▲', 'rose'] : d < -.12 ? ['down', '▼', 'fell'] : ['flat', '–', 'steady']; return `<div class="row"><div class="row-head"><span>${esc(cl.name)}</span><span class="st-word ${clState(v)}">${clState(v)} <span class="arrow ${a[0]}" aria-label="${a[2]}">${a[1]}</span></span></div></div>`; }).join('');
+  refD = cur.start.slice();
+  renderHud();
+  const last = cur.era === 5;
+  setStage(`<section class="card"><div class="meta"><span class="tag">${yearsOf(cur.era)} is over</span></div><h2>${last ? 'The last decisions are made' : 'Where the world stands'}</h2>
+   <div class="panel" style="border:0;padding:0">${rows}</div>
+   <p class="why">Over three years the climate keeps warming, and demand for energy keeps growing. ${cur.refill ? esc(C.capital.gain_era) : ''}</p>
+   <div class="dock">${btn('cont', last ? 'See the world in 2042' : 'Start the next era')}</div></section>`);
+  on('cont', () => { eng.advance(); step(); });
+}
+
+/* ---------- ending ---------- */
+function showEnd() {
+  phase = 'end'; const en = eng.ending(); D = en.D.slice(); updateScene(D); renderHud(); refD = X0.slice(); panelOpen = false; renderStatus(); $('#status').hidden = true;
+  const E = C.ending, f = FNAMES[en.nearest], sec = FNAMES[en.second];
+  const line = en.kind === 'clearly' ? E.clearly.replace('{name}', f.name) : en.kind === 'between' ? E.between.replace('{a}', f.name).replace('{b}', sec.name) : E.leaning.replace('{name}', f.name);
+  const lost = eng.st.lost;
+  const luck = E.luck.replace('{w}', en.wins).replace('{n}', en.rolls).replace('{tail}', E.luck_tails[en.luckTail]);
+  const matches = en.order.map((n, i) => `<div class="m-row ${i === 0 ? 'top' : ''}"><span>${esc(FNAMES[n].name)}</span><div class="bar"><i style="width:${pctMatch(en.ds[n])}%"></i></div><span class="pct">${pctMatch(en.ds[n])}%</span></div>`).join('');
+  const log = eng.st.hist.map(h => { const t = h.kind === 'card' ? C.debates[h.id].options[h.lab].label : C.events[h.id].options[h.lab].label; const ttl = h.kind === 'card' ? C.debates[h.id].ask : C.events[h.id].title; return `<div><i class="${h.lab === 'c' ? '' : h.out}"></i><span><small>${yearsOf(h.era)}${h.auto ? ', on autopilot' : ''}</small><br>${esc(ttl)}<br><small>${esc(t)}${h.lab === 'c' ? '' : ' – ' + esc(C.outcomeHeads[h.out])}</small></span></div>`; }).join('');
+  const dials = Array.from({ length: 16 }, (_, i) => { const k = i + 1, v = en.D[i]; return `<div class="dial-row"><span>${esc(C.dials[k].name)}</span><span>${esc(dialWord(k, v))}</span><div class="bar st-${v < 2.2 ? 'Fragile' : v < 3.4 ? 'Mixed' : 'Solid'}"><i style="width:${(v - 1) / 4 * 100}%"></i></div></div>`; }).join('');
+  const share = E.share.replace('{name}', f.name);
+  setStage(`<section class="card"><div class="meta"><span class="tag">January 2042</span>${lost ? `<span class="tag surprise">Seat lost, then autopilot</span>` : ''}</div>
+   <p class="ui" style="color:var(--ink2)">${esc(E.nearest.replace('{name}', '').trim() || 'Closest to')}</p>
+   <h1 class="end-name">${esc(f.name)}</h1><p class="lede">${esc(f.tagline)}</p><p>${esc(line)}</p><p class="why">${esc(f.text)}</p>
+   <ul class="feel">${f.feel.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+   <div class="matches" aria-label="How close each future is">${matches}</div>
+   ${lost ? `<p class="warnbox">${esc(C.capital.lost_text)}</p>` : ''}
+   <p>${esc(luck)}</p>
+   <details><summary>Your decisions</summary><div class="log">${log}</div></details>
+   <details><summary>The world in 2042, dial by dial</summary><div class="dial-rows">${dials}</div></details>
+   <p class="note">${esc(E.note)} Game number ${seed}.</p>
+   <div class="btn-row">${btn('copy', 'Copy result', 'ghost')}${btn('again', E.replay)}</div><textarea class="copybox" id="cb" rows="3" readonly hidden>${esc(share)}</textarea></section>`);
+  on('again', () => { showTitle(); });
+  on('copy', () => { const b = $('#copy'); const done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy result', 1800); };
+    try { navigator.clipboard.writeText(share).then(done, fb); } catch (e) { fb(); }
+    function fb() { const t = $('#cb'); t.hidden = false; t.select(); } });
+}
+
+buildScene(); showTitle();
+})();
+</script>

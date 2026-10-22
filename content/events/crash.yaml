@@ -1,0 +1,21 @@
+# Event crash
+id: crash
+kind: surprise
+kindLabel: Surprise
+title: A financial crash
+setup: A big bank fails and markets tumble. Credit dries up around the world.
+shock: Jobs vanish, trade falls and trust in the system wobbles.
+options:
+  a:
+    label: "Coordinate: a joint backstop and stimulus"
+    success: Central banks and governments act together. The crash is contained and the recovery shares the pain more fairly.
+    partial: The backstop works but arrives late. Many lose jobs first.
+    failure: Governments cannot agree. Markets keep falling.
+  b:
+    label: Support the banks and workers who need it most
+    success: Targeted support steadies the system.
+    partial: Support helps a few.
+    failure: Support misses most people.
+  c:
+    label: "Austerity: cut spending to restore confidence"
+    result: Governments cut spending. The recovery is slow, inequality widens and trust falls.

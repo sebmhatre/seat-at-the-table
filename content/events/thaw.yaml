@@ -1,0 +1,21 @@
+# Event thaw
+id: thaw
+kind: luck
+kindLabel: A stroke of luck
+title: An unexpected thaw between rivals
+setup: Two rival powers unexpectedly agree to talk. Leaders hint at a new start.
+shock: Tension eases and talks open.
+options:
+  a:
+    label: Seize it with a deal that can be checked
+    success: A verifiable deal is struck. Calm and trust rise, and wars are easier to contain.
+    partial: A weaker deal is struck.
+    failure: The talks collapse over details.
+  b:
+    label: Welcome it and build slowly
+    success: Talks build step by step.
+    partial: Talks continue without results.
+    failure: The thaw ends.
+  c:
+    label: Stay on guard
+    result: The thaw cools. The chance to build trust passes.

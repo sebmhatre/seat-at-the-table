@@ -1,0 +1,28 @@
+# Debate N4O
+id: N4O
+era: 4
+ask: Should the UN and other global bodies be reformed, or left to shrink?
+why: Reform needs the biggest funders to pay while trust is low. Budget cuts need no decision at all.
+hook:
+  text: The UN80 plan proposes cutting the UN Secretariat's 3.7 billion dollar budget by 20% and has more than fifty merger ideas. The Secretary-General's term ends in December 2026.
+  source: CFR, The UN80 Initiative
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: Deep reform of the UN, IMF and trade bodies, properly funded
+    price: Needs a high-trust world to pass.
+    success: Agencies are merged and properly funded. International bodies can act faster.
+    partial: Some agencies merge and funding rises, but the biggest reforms are delayed.
+    failure: Reform collapses over who gets what, and agencies are left weaker than before.
+  b:
+    label: Trim and merge agencies
+    price: A small gain.
+    success: Some agencies merge and costs fall, but the system stays as it is.
+    partial: A couple of mergers go through.
+    failure: The merger plans stall.
+  c:
+    label: Cut funding and walk away
+    price: Weaker institutions, less trust, less resilience.
+    result: Countries withdraw and global bodies lose reach.
+context: null

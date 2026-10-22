@@ -1,0 +1,31 @@
+# Debate R3
+id: R3
+era: 3
+ask: "Arms control, round two: widen it, renew it or let it lapse?"
+why: Three years on, the rules for nuclear weapons, or the lack of them, shape what is possible. New technology, such as AI-enabled weapons, space and cyber, is outrunning old treaties.
+hook:
+  text: New START expired on 5 February 2026 with no replacement. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen in November 2026.
+  source: Arms Control Association
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: Widen it to cover AI-enabled weapons, space and cyber
+    price: Needs rivals to accept new inspections.
+    success: Arms control expands to the new weapons that worry military planners, and the chance of a surprise attack falls.
+    partial: The new rules cover space and cyber but not AI weapons.
+    failure: Rivals refuse new inspections. The talks stall and tensions rise.
+  b:
+    label: Renew the existing deal as it stands
+    price: The agreement falls behind new technology.
+    success: The limits continue. Nothing new is added.
+    partial: The deal is renewed for a shorter period.
+    failure: Renewal talks drag on and the deal expires.
+  c:
+    label: Let it lapse
+    price: Calm and trust fall.
+    result: Limits disappear and each power plans for the worst.
+context:
+  a: Three years ago the big powers signed a treaty. Inspectors and trust are already in place, so widening it is easier.
+  b: Three years ago you settled for hotlines. There is something to build on, but not much.
+  c: Three years ago there were no talks. With no treaty to extend, rivals are wary of starting from nothing.

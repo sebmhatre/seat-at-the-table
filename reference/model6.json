@@ -1,0 +1,1555 @@
+{
+ "dials": [
+  "Calm between big powers",
+  "Open trade and travel",
+  "Wars contained",
+  "Rules for AI",
+  "Speed AI spreads",
+  "Access to energy",
+  "Cutting emissions",
+  "Climate stability",
+  "Coping with climate harm",
+  "Who shares the gains",
+  "Ageing and migration balance",
+  "Trust",
+  "Reliable information",
+  "Institutions able to act",
+  "Shock resistance",
+  "Power not concentrated"
+ ],
+ "scenarios": {
+  "Steered": [
+   4,
+   4,
+   4,
+   5,
+   4,
+   4,
+   4,
+   2,
+   4,
+   3,
+   4,
+   4,
+   4,
+   5,
+   4,
+   4
+  ],
+  "Fortress": [
+   2,
+   2,
+   2,
+   3,
+   4,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   4,
+   3,
+   3,
+   3,
+   3
+  ],
+  "Hollow": [
+   4,
+   5,
+   3,
+   1,
+   5,
+   5,
+   3,
+   2,
+   2,
+   1,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1
+  ],
+  "Crisis": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2
+  ]
+ },
+ "start": [
+  2,
+  3,
+  2,
+  2,
+  5,
+  1.5,
+  1.5,
+  3,
+  2,
+  2,
+  2.5,
+  2,
+  2,
+  2.5,
+  1.5,
+  2
+ ],
+ "weights": [
+  2,
+  1,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  2,
+  2
+ ],
+ "params": {
+  "drift": {
+   "8": -0.3,
+   "6": 0.15,
+   "7": 0.15,
+   "16": -0.15
+  },
+  "fb_up": 0.4,
+  "fb_dn": 0.2,
+  "odds_shift": 0.05,
+  "effect_scale": 1.0,
+  "shock_scale": 0.7,
+  "event_extra": 0.25,
+  "neg_event_bias": 1.0,
+  "fail_trust": 0.4,
+  "neg_scale": 0.6
+ },
+ "cards": {
+  "N1": {
+   "era": 1,
+   "title": "Nuclear arms: new limits or none?",
+   "base": 0.4,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "1": 1.5,
+      "3": 0.5,
+      "12": 0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "1": 0.7,
+      "3": 0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "1": -1.0,
+      "3": -0.7,
+      "12": -0.3
+     },
+     "cond": null
+    }
+   ]
+  },
+  "C1": {
+   "era": 1,
+   "title": "Wars: settle, or freeze the front?",
+   "base": 0.35,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "3": 1.3,
+      "1": 0.5,
+      "12": 0.1,
+      "15": 0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "3": 0.6,
+      "1": 0.2,
+      "15": -0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "3": -0.5,
+      "15": -0.3,
+      "12": -0.1
+     },
+     "cond": null
+    }
+   ]
+  },
+  "I1": {
+   "era": 1,
+   "title": "Should the super-rich pay a global minimum tax?",
+   "base": 0.3,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "16": 1.2,
+      "10": 0.8,
+      "12": 0.3,
+      "14": 0.3,
+      "2": -0.3,
+      "1": -0.2
+     },
+     "cond": "d1"
+    },
+    {
+     "label": "b",
+     "effects": {
+      "16": 0.4,
+      "10": 0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "16": -0.5,
+      "10": -0.4,
+      "12": -0.2
+     },
+     "cond": null
+    }
+   ]
+  },
+  "N2O": {
+   "era": 2,
+   "title": "Should AI be bound by treaty?",
+   "base": 0.4,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "4": 2.5,
+      "5": -0.5,
+      "12": 0.3,
+      "14": 0.5,
+      "13": 0.5,
+      "2": -0.2,
+      "16": 0.3
+     },
+     "cond": "cap"
+    },
+    {
+     "label": "b",
+     "effects": {
+      "4": 1.2,
+      "2": 0.3,
+      "5": -0.1
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "4": -1.0,
+      "2": 0.4,
+      "6": 0.6,
+      "10": -0.6,
+      "12": -0.3,
+      "5": 0.1,
+      "16": -0.5
+     },
+     "cond": null
+    }
+   ]
+  },
+  "N2S": {
+   "era": 2,
+   "title": "Key metals: team up or compete?",
+   "base": 0.45,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "15": 0.7,
+      "2": -0.7,
+      "1": -0.4
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "15": 1.0,
+      "2": 0.6,
+      "1": 0.5,
+      "12": 0.2,
+      "10": -0.2
+     },
+     "cond": "d1"
+    },
+    {
+     "label": "c",
+     "effects": {
+      "15": -0.3,
+      "2": -1.2,
+      "1": -0.7,
+      "12": -0.3
+     },
+     "cond": null
+    }
+   ]
+  },
+  "C2": {
+   "era": 2,
+   "title": "Poor-country debt: relief or repay?",
+   "base": 0.5,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "10": 0.6,
+      "15": 0.6,
+      "14": 0.3,
+      "12": 0.2,
+      "2": -0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "10": 0.2,
+      "15": 0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "10": -0.7,
+      "15": -0.5,
+      "12": -0.3,
+      "11": -0.1
+     },
+     "cond": null
+    }
+   ]
+  },
+  "I2": {
+   "era": 2,
+   "title": "Who really owns what? Lift the veil on offshore wealth?",
+   "base": 0.4,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "16": 1.0,
+      "13": 0.4,
+      "12": 0.4,
+      "14": 0.4,
+      "2": -0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "16": 0.5,
+      "12": 0.1
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "16": -0.4,
+      "12": -0.3
+     },
+     "cond": null
+    }
+   ]
+  },
+  "N3O": {
+   "era": 3,
+   "title": "Ending fossil fuels: who pays?",
+   "base": 0.45,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "7": 1.2,
+      "9": 1.5,
+      "6": 1.2,
+      "10": 0.3,
+      "12": 0.3,
+      "15": 0.6,
+      "3": -0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "7": 0.6,
+      "9": 0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "7": -0.3,
+      "9": -0.3,
+      "12": -0.2
+     },
+     "cond": null
+    }
+   ]
+  },
+  "N3S": {
+   "era": 3,
+   "title": "Power for all: who pays?",
+   "base": 0.5,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "6": 1.5,
+      "7": 0.5,
+      "14": 0.3,
+      "10": 0.3,
+      "15": -0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "6": 0.8,
+      "7": 0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "6": 0.3,
+      "7": -0.8,
+      "9": -0.3,
+      "15": -0.2
+     },
+     "cond": null
+    }
+   ]
+  },
+  "C3": {
+   "era": 3,
+   "title": "Tax imports by carbon footprint?",
+   "base": 0.45,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "7": 1.0,
+      "2": 0.2,
+      "12": 0.3,
+      "1": 0.3,
+      "10": -0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "7": 0.6,
+      "10": 0.4,
+      "2": -0.1,
+      "12": 0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "7": 0.4,
+      "2": -1.0,
+      "1": -0.4,
+      "12": -0.3
+     },
+     "cond": null
+    }
+   ]
+  },
+  "R3": {
+   "era": 3,
+   "title": "Arms control, round two?",
+   "base": 0.55,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "1": 0.8,
+      "3": 0.3,
+      "12": 0.2,
+      "4": 0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "1": 0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "1": -0.8,
+      "3": -0.5,
+      "12": -0.3
+     },
+     "cond": null
+    }
+   ]
+  },
+  "N4O": {
+   "era": 4,
+   "title": "Fix the UN or let it shrink?",
+   "base": 0.4,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "14": 1.5,
+      "12": 0.5,
+      "15": 1.0
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "14": 0.4
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "14": -1.0,
+      "12": -0.4,
+      "15": -0.5,
+      "1": -0.3
+     },
+     "cond": null
+    }
+   ]
+  },
+  "N4S": {
+   "era": 4,
+   "title": "Regulate online lies across borders?",
+   "base": 0.45,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "13": 1.5,
+      "12": 0.3,
+      "2": -0.2
+     },
+     "cond": "cap"
+    },
+    {
+     "label": "b",
+     "effects": {
+      "13": 0.6
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "13": -0.5,
+      "12": -0.2
+     },
+     "cond": null
+    }
+   ]
+  },
+  "C4": {
+   "era": 4,
+   "title": "Share virus samples and vaccines?",
+   "base": 0.45,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "15": 1.2,
+      "14": 0.5,
+      "12": 0.3,
+      "10": 0.3,
+      "2": -0.1
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "15": 0.4
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "15": -0.4,
+      "12": -0.3,
+      "14": -0.3
+     },
+     "cond": null
+    }
+   ]
+  },
+  "R4": {
+   "era": 4,
+   "title": "AI rules: tighten or relax?",
+   "base": 0.5,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "4": 1.2,
+      "5": -0.3,
+      "13": 0.2,
+      "2": -0.1
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "4": 0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "4": -0.8,
+      "5": 0.3,
+      "10": -0.3
+     },
+     "cond": null
+    }
+   ]
+  },
+  "I3": {
+   "era": 4,
+   "title": "Big tech and AI giants: break them up, regulate them, or let them grow?",
+   "base": 0.35,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "16": 1.3,
+      "10": 0.4,
+      "12": 0.2,
+      "13": 0.3,
+      "5": -0.3,
+      "2": -0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "16": 0.6,
+      "13": 0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "16": -0.8,
+      "10": -0.4,
+      "13": -0.3,
+      "5": 0.3
+     },
+     "cond": null
+    }
+   ]
+  },
+  "N5O": {
+   "era": 5,
+   "title": "Should AI profits be taxed globally?",
+   "base": 0.4,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "10": 1.4,
+      "11": 0.3,
+      "12": 0.3,
+      "14": 0.3,
+      "2": -0.1,
+      "16": 0.4
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "10": 0.8
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "10": -0.7,
+      "14": -0.3,
+      "12": -0.3,
+      "16": -0.4
+     },
+     "cond": null
+    }
+   ]
+  },
+  "N5S": {
+   "era": 5,
+   "title": "Foreign workers for ageing societies?",
+   "base": 0.4,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "11": 1.5,
+      "10": 0.5,
+      "12": 0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "11": 0.7
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "11": -0.7,
+      "3": -0.2,
+      "12": -0.2
+     },
+     "cond": null
+    }
+   ]
+  },
+  "C5": {
+   "era": 5,
+   "title": "Share AI power with poorer nations?",
+   "base": 0.45,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "10": 0.8,
+      "5": 0.3,
+      "12": 0.3,
+      "4": -0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "10": 0.3,
+      "5": 0.3,
+      "4": -0.4
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "10": -0.5,
+      "5": -0.1,
+      "2": -0.3,
+      "12": -0.2
+     },
+     "cond": null
+    }
+   ]
+  },
+  "R5": {
+   "era": 5,
+   "title": "Climate: raise the bar or hold?",
+   "base": 0.55,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "7": 0.9,
+      "9": 0.3,
+      "12": 0.2,
+      "2": -0.1
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "7": 0.1
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "7": -0.6,
+      "12": -0.2,
+      "9": -0.2
+     },
+     "cond": null
+    }
+   ]
+  },
+  "I4": {
+   "era": 5,
+   "title": "Money in politics: cap it, expose it, or leave it?",
+   "base": 0.35,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "16": 1.2,
+      "12": 0.6,
+      "14": 0.4,
+      "13": 0.3
+     },
+     "cond": null
+    },
+    {
+     "label": "b",
+     "effects": {
+      "16": 0.5,
+      "12": 0.2
+     },
+     "cond": null
+    },
+    {
+     "label": "c",
+     "effects": {
+      "16": -0.7,
+      "12": -0.5,
+      "14": -0.3
+     },
+     "cond": null
+    }
+   ]
+  }
+ },
+ "events": {
+  "pandemic": {
+   "kind": "surprise",
+   "title": "A new pandemic spreads",
+   "shock": {
+    "15": -0.5,
+    "10": -0.3,
+    "12": -0.2,
+    "2": -0.2
+   },
+   "resilienceDial": 15,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "15": 0.6,
+      "12": 0.3,
+      "14": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "15": 0.3
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "12": -0.2,
+      "14": -0.2
+     },
+     "base": 1
+    }
+   ]
+  },
+  "crash": {
+   "kind": "surprise",
+   "title": "A financial crash",
+   "shock": {
+    "10": -0.4,
+    "2": -0.3,
+    "12": -0.2,
+    "15": -0.3
+   },
+   "resilienceDial": 15,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "10": 0.4,
+      "15": 0.3,
+      "12": 0.2,
+      "14": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "10": 0.2,
+      "15": 0.1
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "10": -0.3,
+      "12": -0.3,
+      "2": -0.2
+     },
+     "base": 1
+    }
+   ]
+  },
+  "aiincident": {
+   "kind": "surprise",
+   "title": "A serious AI incident",
+   "shock": {
+    "13": -0.4,
+    "12": -0.3,
+    "15": -0.2
+   },
+   "resilienceDial": 4,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "4": 1.0,
+      "12": 0.3,
+      "13": 0.2,
+      "14": 0.2,
+      "5": -0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "4": 0.4
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "4": -0.3,
+      "12": -0.2,
+      "16": -0.2
+     },
+     "base": 1
+    }
+   ]
+  },
+  "climatedisaster": {
+   "kind": "surprise",
+   "title": "A climate disaster hits several countries",
+   "shock": {
+    "9": -0.3,
+    "10": -0.2,
+    "6": -0.2,
+    "12": -0.1
+   },
+   "resilienceDial": 9,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "9": 0.6,
+      "10": 0.3,
+      "12": 0.3,
+      "7": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "9": 0.3
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "12": -0.3,
+      "10": -0.2
+     },
+     "base": 1
+    }
+   ]
+  },
+  "energyspike": {
+   "kind": "surprise",
+   "title": "An energy price spike",
+   "shock": {
+    "6": -0.3,
+    "10": -0.3,
+    "12": -0.2,
+    "2": -0.1
+   },
+   "resilienceDial": 15,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "7": 0.4,
+      "6": 0.4,
+      "12": 0.2,
+      "15": 0.3
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "6": 0.2,
+      "10": 0.1
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "1": -0.3,
+      "2": -0.4,
+      "12": -0.2
+     },
+     "base": 1
+    }
+   ]
+  },
+  "flareup": {
+   "kind": "surprise",
+   "title": "A clash between great powers",
+   "shock": {
+    "1": -0.4,
+    "3": -0.4,
+    "2": -0.2,
+    "12": -0.1
+   },
+   "resilienceDial": 15,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "1": 0.7,
+      "3": 0.4,
+      "12": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "1": 0.3,
+      "3": 0.1
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "1": -0.5,
+      "3": -0.4
+     },
+     "base": 1
+    }
+   ]
+  },
+  "leak": {
+   "kind": "surprise",
+   "title": "A leak exposes the offshore wealth of the powerful",
+   "shock": {
+    "12": -0.2,
+    "13": -0.1
+   },
+   "resilienceDial": 14,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "16": 0.8,
+      "12": 0.4,
+      "14": 0.2,
+      "13": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "16": 0.3,
+      "12": 0.1
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "16": -0.2,
+      "12": -0.3
+     },
+     "base": 1
+    }
+   ]
+  },
+  "tariffs": {
+   "kind": "unilateral",
+   "title": "A big economy slaps on sweeping tariffs",
+   "shock": {
+    "2": -0.5,
+    "1": -0.2,
+    "10": -0.1
+   },
+   "resilienceDial": 15,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "2": 0.5,
+      "1": 0.2,
+      "12": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "2": 0.2
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "2": -0.4,
+      "1": -0.3,
+      "12": -0.2
+     },
+     "base": 1
+    }
+   ]
+  },
+  "exportban": {
+   "kind": "unilateral",
+   "title": "A producer bans exports of metals or chips",
+   "shock": {
+    "15": -0.4,
+    "2": -0.3,
+    "1": -0.1
+   },
+   "resilienceDial": 15,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "15": 0.6,
+      "2": 0.3,
+      "1": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "15": 0.3
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "1": -0.3,
+      "2": -0.3
+     },
+     "base": 1
+    }
+   ]
+  },
+  "ailawdelay": {
+   "kind": "unilateral",
+   "title": "A leading bloc delays and waters down its AI law",
+   "shock": {
+    "4": -0.4,
+    "16": -0.1
+   },
+   "resilienceDial": 14,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "4": 0.7,
+      "12": 0.2,
+      "14": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "4": 0.3
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "4": -0.3,
+      "16": -0.3
+     },
+     "base": 1
+    }
+   ]
+  },
+  "mediapurchase": {
+   "kind": "unilateral",
+   "title": "A tech billionaire buys a global media network",
+   "shock": {
+    "16": -0.4,
+    "13": -0.3,
+    "12": -0.1
+   },
+   "resilienceDial": 14,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "16": 0.7,
+      "13": 0.4,
+      "12": 0.2,
+      "14": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "16": 0.3,
+      "13": 0.2
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "16": -0.4,
+      "13": -0.3
+     },
+     "base": 1
+    }
+   ]
+  },
+  "cleanbreakthrough": {
+   "kind": "luck",
+   "title": "A breakthrough makes clean power far cheaper",
+   "shock": {
+    "7": 0.5,
+    "6": 0.4
+   },
+   "resilienceDial": 15,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "10": 0.5,
+      "16": 0.3,
+      "6": 0.3,
+      "12": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "10": 0.2,
+      "6": 0.1
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "16": -0.3,
+      "10": -0.2
+     },
+     "base": 1
+    }
+   ]
+  },
+  "thaw": {
+   "kind": "luck",
+   "title": "An unexpected thaw between rivals",
+   "shock": {
+    "1": 0.4,
+    "12": 0.2
+   },
+   "resilienceDial": 15,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "1": 0.8,
+      "3": 0.4,
+      "12": 0.4,
+      "14": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "1": 0.3,
+      "12": 0.1
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "1": -0.3
+     },
+     "base": 1
+    }
+   ]
+  },
+  "audittools": {
+   "kind": "luck",
+   "title": "Cheap, trusted tools to audit AI systems appear",
+   "shock": {
+    "4": 0.4,
+    "13": 0.2,
+    "14": 0.2
+   },
+   "resilienceDial": 14,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "4": 0.8,
+      "12": 0.3,
+      "14": 0.3,
+      "16": 0.2
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "4": 0.3
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "16": -0.2,
+      "4": -0.1
+     },
+     "base": 1
+    }
+   ]
+  },
+  "reformwave": {
+   "kind": "luck",
+   "title": "A wave of public demand for reform sweeps several democracies",
+   "shock": {
+    "12": 0.3,
+    "14": 0.2,
+    "16": 0.2
+   },
+   "resilienceDial": 14,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "16": 0.8,
+      "12": 0.4,
+      "14": 0.4,
+      "10": 0.3
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "16": 0.3,
+      "12": 0.2
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "12": -0.2
+     },
+     "base": 1
+    }
+   ]
+  },
+  "rejoin": {
+   "kind": "unilateral",
+   "title": "A major power rejoins an international body",
+   "shock": {
+    "14": 0.4,
+    "12": 0.3,
+    "1": 0.2
+   },
+   "resilienceDial": 14,
+   "options": [
+    {
+     "label": "a",
+     "effects": {
+      "14": 0.6,
+      "12": 0.4,
+      "1": 0.3
+     },
+     "base": 0.45
+    },
+    {
+     "label": "b",
+     "effects": {
+      "14": 0.2
+     },
+     "base": 0.85
+    },
+    {
+     "label": "c",
+     "effects": {
+      "14": -0.2
+     },
+     "base": 1
+    }
+   ]
+  }
+ },
+ "mod": {
+  "R3": {
+   "a": [
+    1.3,
+    1.4,
+    0.15
+   ],
+   "b": [
+    1,
+    1,
+    0
+   ],
+   "c": [
+    0.6,
+    0.8,
+    -0.15
+   ]
+  },
+  "R4": {
+   "a": [
+    1.2,
+    1.3,
+    0.15
+   ],
+   "b": [
+    1,
+    1,
+    0
+   ],
+   "c": [
+    0.7,
+    0.8,
+    -0.15
+   ],
+   "none": [
+    0.7,
+    0.8,
+    -0.15
+   ]
+  },
+  "R5": {
+   "a": [
+    1.3,
+    1.3,
+    0.15
+   ],
+   "b": [
+    1,
+    1,
+    0
+   ],
+   "c": [
+    0.6,
+    0.8,
+    -0.15
+   ]
+  }
+ },
+ "prior": {
+  "R3": "N1",
+  "R4": "N2O",
+  "R5": "C3"
+ },
+ "capital": {
+  "start": 8,
+  "fail": 2,
+  "partial": 1,
+  "win": 1,
+  "era": 1
+ },
+ "eventsAfterFirstDecision": true
+}

@@ -1,0 +1,28 @@
+# Debate N3O
+id: N3O
+era: 3
+ask: Should the world set a date to end fossil fuels, and who pays?
+why: A phase-out works only if poor countries and oil-producing countries are paid to join it. Governments worry about jobs, prices and who carries the cost.
+hook:
+  text: The UN climate summit, COP31, meets in Antalya on 9-20 November 2026.
+  source: UNU
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: A phase-out roadmap with tripled adaptation aid and energy finance
+    price: Oil-producing states lose income, which raises the risk of instability.
+    success: A fossil-fuel end date is set. Money flows into clean power and into flood and drought defences.
+    partial: A date is set, but the money falls short. Clean power grows and adaptation lags.
+    failure: Talks end without a date. Oil producers walk away, and trust falls.
+  b:
+    label: Only willing countries sign, aid stays flat
+    price: Modest gains.
+    success: A coalition starts the phase-out while others keep burning.
+    partial: The coalition forms but is small.
+    failure: Even the coalition cannot agree on a date.
+  c:
+    label: No new commitments
+    price: Emissions cuts slip and trust falls.
+    result: Existing pledges stay and slip. Emissions cuts fall behind and trust in the talks weakens.
+context: null

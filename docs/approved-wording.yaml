@@ -1,0 +1,18 @@
+# Wording changes the owner has approved. npm run check:wording allows these and nothing else.
+# Paths use the shape of reference/content6.json.
+edits:
+  - path: trends.7.title
+    old: Shocks and resilience
+    new: Shocks that compound
+    note: Approved in session 1 (owner's wording for T8).
+  - path: trends.7.text
+    old: Pandemics, crashes and supply cuts keep arriving. Countries and companies keep stockpiles thin, and international bodies are short of money.
+    new: Shocks rarely come alone. A war, a crash, a pandemic or a flood each leaves the world weaker for the next. Thin stocks and short-funded global bodies make every hit worse.
+    note: Approved in session 1 (option C, a grade 3.8 version of the owner's T8 wording, which scored 11.5).
+removed:
+  - path: intro.how
+    reason: '"How a game works" screen removed (PLAN.md)'
+  - path: intro.futures
+    reason: futures intro screen removed (futures only shown at the ending)
+  - path: intro.today
+    reason: '"The world today" screen removed (it names the futures)'

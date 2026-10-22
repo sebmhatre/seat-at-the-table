@@ -1,0 +1,21 @@
+# Event pandemic
+id: pandemic
+kind: surprise
+kindLabel: Surprise
+title: A new pandemic spreads
+setup: A new virus spreads across several continents. Hospitals fill and borders close.
+shock: Health systems strain, trade slows and people lose trust in officials.
+options:
+  a:
+    label: "Coordinate: share data, vaccines and funding"
+    success: Countries share data and doses. The outbreak is contained faster than expected, and cooperation grows stronger.
+    partial: Sharing starts late. The outbreak is contained, at a cost.
+    failure: Countries hoard supplies. The outbreak runs on and trust takes another hit.
+  b:
+    label: Help the hardest-hit places
+    success: Targeted help slows the spread where it is worst.
+    partial: Aid arrives late but helps.
+    failure: Aid is too thin to matter.
+  c:
+    label: Look after your own
+    result: Borders close and each country fends for itself. Trust and cooperation both drop.

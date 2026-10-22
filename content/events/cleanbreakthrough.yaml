@@ -1,0 +1,21 @@
+# Event cleanbreakthrough
+id: cleanbreakthrough
+kind: luck
+kindLabel: A stroke of luck
+title: A breakthrough makes clean power far cheaper
+setup: A new battery and solar breakthrough slashes the cost of clean power.
+shock: Clean power gets far cheaper and reaches more people.
+options:
+  a:
+    label: Share the licences openly
+    success: Open licences spread the technology fast. More households get power and the gains are widely shared.
+    partial: Licences are shared with some countries.
+    failure: Patent fights slow the spread.
+  b:
+    label: Let the market roll it out
+    success: Markets roll it out, in rich countries first.
+    partial: Rollout is slow and uneven.
+    failure: Rollout stalls.
+  c:
+    label: Let a few firms control it
+    result: A few firms hold the patents. Prices fall slowly and the gains are concentrated.

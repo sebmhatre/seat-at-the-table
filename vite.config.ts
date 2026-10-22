@@ -1,0 +1,22 @@
+/// <reference types="vitest/config" />
+import { defineConfig } from 'vite';
+import preact from '@preact/preset-vite';
+import { resolve } from 'node:path';
+
+export default defineConfig({
+  // Relative base so the built folder runs from any path or static host.
+  base: './',
+  plugins: [preact()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        smoke: resolve(import.meta.dirname, 'smoke.html'),
+      },
+    },
+  },
+  test: {
+    include: ['tests/unit/**/*.test.ts'],
+    testTimeout: 60_000,
+  },
+});

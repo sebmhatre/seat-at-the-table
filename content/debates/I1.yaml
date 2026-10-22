@@ -1,0 +1,28 @@
+# Debate I1
+id: I1
+era: 1
+ask: Should the super-rich pay a global minimum tax?
+why: Supporters say billionaires pay a smaller share of their wealth than ordinary workers, and a floor would fix that. Critics say the rich can move money and homes abroad, and that taxing wealth could hurt jobs and investment.
+hook:
+  text: In October 2025 France's National Assembly voted 228 to 172 against a minimum 2% tax on wealth above 100 million euros, and a softer 3% version on assets above 10 million also failed. Supporters estimate a global version could raise about 250 billion dollars a year from roughly 3,000 billionaires.
+  source: The Local France; CleanTechnica (an advocacy estimate)
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: A global 2% minimum tax on the richest, with an exit tax
+    price: The rich may move, and it needs big powers to cooperate.
+    success: The G20 backs a minimum tax. Billionaires pay at least 2% of their wealth, and the money funds public services.
+    partial: A smaller club of countries adopts the tax, with loopholes. Some wealth moves, but revenue still flows.
+    failure: The plan is watered down in talks and then dropped. Anger grows, and wealthy donors fight harder.
+  b:
+    label: Tighten the existing minimum tax and share tax data
+    price: It leaves personal wealth mostly untouched.
+    success: Countries share data and close a few loopholes. The very rich pay a bit more.
+    partial: Data sharing starts, but it has gaps.
+    failure: Countries cannot agree even on sharing data.
+  c:
+    label: No deal, countries compete on tax
+    price: Wealth piles up and trust falls.
+    result: Countries compete to attract the rich with low taxes, and wealth piles up at the top.
+context: null

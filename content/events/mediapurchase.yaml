@@ -1,0 +1,21 @@
+# Event mediapurchase
+id: mediapurchase
+kind: unilateral
+kindLabel: One government acts alone
+title: A tech billionaire buys a global media network
+setup: A tech billionaire buys a global news network and starts reshaping its coverage.
+shock: Power over information concentrates and trust in the news falls.
+options:
+  a:
+    label: Agree cross-border rules on media ownership
+    success: Allied governments set ownership and transparency rules. The network's influence is checked.
+    partial: Rules pass in some countries only.
+    failure: Courts and lobbyists block the rules.
+  b:
+    label: Require editorial transparency
+    success: The network must publish who decides what runs.
+    partial: The rules apply to some outlets.
+    failure: The network ignores the rules.
+  c:
+    label: Say nothing
+    result: The purchase goes ahead. Power over information concentrates and trust falls.

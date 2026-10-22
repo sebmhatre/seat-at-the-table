@@ -1,0 +1,128 @@
+// The rules behind npm run check:content. Returns plain-English problems (errors stop the check).
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { type Files, ROOT, closest, debatesOf, eventsOf, textLines, where } from './content.ts';
+import { LIMIT, grade, type Baseline } from './readability.ts';
+
+export interface Report { errors: string[]; warnings: string[] }
+
+const REQUIRED_FILES = ['ui.yaml', 'story.yaml', 'trends.yaml', 'eras.yaml', 'clusters.yaml', 'dials.yaml',
+  'capital.yaml', 'futures.yaml', 'ending.yaml', 'images.yaml'];
+const OUTCOME_KEYS = ['success', 'partial', 'failure', 'result'];
+const MAX_OUTCOME_WORDS = 36;
+// Text in these files is only shown at the ending. Everything else is shown before it.
+const ENDING_FILES = new Set(['futures.yaml', 'ending.yaml']);
+
+const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+const hint = (id: string, ids: string[]) => { const c = closest(id, ids); return c ? ` Did you mean "${c}"?` : ''; };
+
+export function validate(files: Files, model: any, baseline: Baseline | null, assetsDir = join(ROOT, 'assets')): Report {
+  const errors: string[] = [], warnings: string[] = [];
+  for (const f of REQUIRED_FILES) if (!files[f]) errors.push(`content/${f} is missing.`);
+  if (errors.length) return { errors, warnings };
+
+  const debates = debatesOf(files), events = eventsOf(files);
+  const debateIds = Object.keys(debates), eventIds = Object.keys(events);
+  const cardIds = Object.keys(model.cards), modelEventIds = Object.keys(model.events);
+
+  // ---- ids: files, model and content must agree
+  for (const [id, d] of Object.entries<any>(debates)) {
+    if (d?.id !== id) errors.push(`content/debates/${id}.yaml says its id is "${d?.id}". The id must match the file name, ${id}.`);
+    if (!model.cards[id]) errors.push(`content/debates/${id}.yaml has no matching debate in model/cards.json.${hint(id, cardIds)}`);
+    else if (d.era !== model.cards[id].era) errors.push(`Debate ${id} is in era ${d.era} in content/ but era ${model.cards[id].era} in model/cards.json.`);
+  }
+  for (const id of cardIds) if (!debates[id]) errors.push(`model/cards.json has a debate ${id}, but there is no content/debates/${id}.yaml.${hint(id, debateIds)}`);
+  for (const [id, e] of Object.entries<any>(events)) {
+    if (e?.id !== id) errors.push(`content/events/${id}.yaml says its id is "${e?.id}". The id must match the file name, ${id}.`);
+    if (!model.events[id]) errors.push(`content/events/${id}.yaml has no matching event in model/events.json.${hint(id, modelEventIds)}`);
+    else if (e.kind !== model.events[id].kind) errors.push(`Event ${id} is a "${e.kind}" in content/ but a "${model.events[id].kind}" in model/events.json.`);
+  }
+  for (const id of modelEventIds) if (!events[id]) errors.push(`model/events.json has an event ${id}, but there is no content/events/${id}.yaml.${hint(id, eventIds)}`);
+  for (const [era, list] of Object.entries<string[]>(model.params.schedule))
+    for (const slot of list)
+      for (const id of slot.includes('*') ? [slot.replace('*', 'O'), slot.replace('*', 'S')] : [slot])
+        if (!model.cards[id]) errors.push(`model/params.json schedules debate ${id} in era ${era}, but no such debate exists.${hint(id, cardIds)}`);
+
+  // ---- trends
+  const trends: any[] = files['trends.yaml'].trends ?? [];
+  const fed = new Set<string>(trends.flatMap((t) => t.debates ?? []));
+  // Suggest debates that no trend lists yet first: a typo usually means one of those.
+  const suggestions = [...debateIds.filter((id) => !fed.has(id)), ...debateIds.filter((id) => fed.has(id))];
+  for (const t of trends) {
+    const list: string[] = t.debates ?? [];
+    if (!list.length) errors.push(`Trend ${t.id} (${t.title}) feeds no debate. Every trend needs at least one debate in content/trends.yaml.`);
+    for (const id of list) if (!debates[id]) errors.push(`Trend ${t.id} lists a debate "${id}", but there is no debate with that id.${hint(id, suggestions)}`);
+  }
+  for (const id of debateIds) if (!fed.has(id)) errors.push(`Debate ${id} is not listed under any trend in content/trends.yaml.`);
+
+  // ---- options and outcome text
+  const checkOptions = (kind: string, id: string, item: any) => {
+    const opts = item?.options ?? {};
+    for (const lab of ['a', 'b', 'c']) {
+      const o = opts[lab];
+      if (!o) { errors.push(`${kind} ${id} has no option "${lab}". Every ${kind.toLowerCase()} needs options a, b and c.`); continue; }
+      if (!o.label?.trim()) errors.push(`${kind} ${id}, option ${lab}, has no label.`);
+      const need = lab === 'c' ? ['result'] : ['success', 'partial', 'failure'];
+      for (const k of need) if (!o[k]?.trim?.()) errors.push(`${kind} ${id}, option ${lab}, has no "${k}" outcome text.`);
+    }
+    for (const lab of Object.keys(opts)) if (!['a', 'b', 'c'].includes(lab)) errors.push(`${kind} ${id} has an unknown option "${lab}". Options must be a, b and c.`);
+  };
+  for (const [id, d] of Object.entries<any>(debates)) checkOptions('Debate', id, d);
+  for (const [id, e] of Object.entries<any>(events)) checkOptions('Event', id, e);
+  for (const id of ['R3', 'R4', 'R5']) {
+    const look = model.cards[id]?.secondLook;
+    if (look) for (const k of Object.keys(look.mod)) if (!debates[id]?.context?.[k]) errors.push(`Debate ${id} has no context text for an earlier choice of "${k}".`);
+  }
+
+  // ---- clusters, dials, futures
+  const dialIds = Object.keys(files['dials.yaml'].dials ?? {});
+  if (dialIds.length !== model.dials.count) errors.push(`content/dials.yaml has ${dialIds.length} dials, but the model has ${model.dials.count}.`);
+  for (const c of files['clusters.yaml'].clusters ?? [])
+    for (const k of c.dials ?? []) if (!files['dials.yaml'].dials?.[k]) errors.push(`Cluster "${c.id}" uses dial ${k}, which does not exist in content/dials.yaml.`);
+  const futures = files['futures.yaml'].futures ?? {};
+  for (const id of Object.keys(model.dials.scenarios)) if (!futures[id]) errors.push(`The model scores a future "${id}", but content/futures.yaml has no text for it.${hint(id, Object.keys(futures))}`);
+  for (const id of Object.keys(futures)) if (!model.dials.scenarios[id]) errors.push(`content/futures.yaml has a future "${id}" that the model does not score.${hint(id, Object.keys(model.dials.scenarios))}`);
+  if (files['ui.yaml'].settings?.showFuturesGauge !== false) errors.push('content/ui.yaml must set settings.showFuturesGauge to false. The futures are not shown before the ending.');
+
+  // ---- images
+  const slots = files['images.yaml'].slots ?? {};
+  for (const [id, s] of Object.entries<any>(slots)) {
+    if (!s?.alt?.trim()) errors.push(`Picture slot "${id}" in content/images.yaml has no alt text.`);
+    if (!s?.generated) {
+      if (!s?.file?.trim()) errors.push(`Picture slot "${id}" in content/images.yaml has no file.`);
+      else if (!existsSync(join(assetsDir, s.file))) errors.push(`Picture slot "${id}" points to assets/${s.file}, but that file does not exist.`);
+    }
+  }
+  const panelIds = new Set<string>();
+  for (const p of files['story.yaml'].panels ?? []) {
+    if (panelIds.has(p.id)) errors.push(`Story panel id "${p.id}" is used twice in content/story.yaml.`);
+    panelIds.add(p.id);
+    if (!p.image) warnings.push(`Story panel ${p.id} has no picture slot yet.`);
+    else if (!slots[p.image]) errors.push(`Story panel ${p.id} uses picture slot "${p.image}", which is not in content/images.yaml.${hint(p.image, Object.keys(slots))}`);
+    if (!p.text?.trim()) warnings.push(`Story panel ${p.id} has no text yet.`);
+  }
+
+  // ---- text lines
+  const names: string[] = [], taglines: string[] = [];
+  for (const f of Object.values<any>(futures)) { if (f?.name) names.push(f.name); if (f?.tagline) taglines.push(f.tagline); }
+  for (const line of textLines(files)) {
+    if (OUTCOME_KEYS.includes(line.key) && words(line.text) > MAX_OUTCOME_WORDS)
+      errors.push(`${where(line)} is ${words(line.text)} words long. Outcome lines can be at most ${MAX_OUTCOME_WORDS} words.`);
+    if (!ENDING_FILES.has(line.file)) {
+      for (const n of names) if (line.text.toLowerCase().includes(n.toLowerCase()))
+        errors.push(`${where(line)} names the future "${n}". Futures can only be named at the ending.`);
+      for (const t of taglines) if (line.text.includes(t))
+        errors.push(`${where(line)} uses a future's description ("${t}"). Futures can only be described at the ending.`);
+    }
+    // reading grade
+    const g = grade(line.text), key = `${line.file}#${line.path}`, base = baseline?.lines[key];
+    if (base && base.text === line.text) {
+      if (g > base.grade + 0.05) errors.push(`${where(line)} now reads at grade ${g}, worse than its baseline of ${base.grade}.`);
+      else if (g > LIMIT) warnings.push(`grade ${g.toFixed(1)}: ${where(line)} (existing wording)`);
+    } else if (base) {
+      if (g > LIMIT) errors.push(`${where(line)} was edited and reads at grade ${g}. Edited lines must be grade ${LIMIT} or below. Text: "${line.text}"`);
+      else if (g > base.grade + 0.05) errors.push(`${where(line)} was edited and reads at grade ${g}, worse than its baseline of ${base.grade}.`);
+    } else if (g > LIMIT) errors.push(`${where(line)} is new and reads at grade ${g}. New lines must be grade ${LIMIT} or below. Text: "${line.text}"`);
+  }
+  return { errors, warnings };
+}

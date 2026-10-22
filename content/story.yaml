@@ -1,0 +1,42 @@
+# Illustrated story intro. Placeholder: ten empty panels, written in session 3.
+panels:
+  - id: p01
+    text: ""
+    image: ""
+    transition: line-by-line
+  - id: p02
+    text: ""
+    image: ""
+    transition: line-by-line
+  - id: p03
+    text: ""
+    image: ""
+    transition: line-by-line
+  - id: p04
+    text: ""
+    image: ""
+    transition: line-by-line
+  - id: p05
+    text: ""
+    image: ""
+    transition: line-by-line
+  - id: p06
+    text: ""
+    image: ""
+    transition: line-by-line
+  - id: p07
+    text: ""
+    image: ""
+    transition: line-by-line
+  - id: p08
+    text: ""
+    image: ""
+    transition: line-by-line
+  - id: p09
+    text: ""
+    image: ""
+    transition: line-by-line
+  - id: p10
+    text: ""
+    image: ""
+    transition: line-by-line

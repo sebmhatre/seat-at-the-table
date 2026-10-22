@@ -1,0 +1,28 @@
+# Debate N3S
+id: N3S
+era: 3
+ask: Who should pay to get power to people who have none?
+why: Public money reaches places investors avoid, but adds to poor countries' debts. Private money moves faster but goes where profits are.
+hook:
+  text: Mission 300, from the World Bank and African Development Bank, has connected 64 million people toward a goal of 300 million by 2030. Nearly 600 million Africans still lack electricity.
+  source: GNA, 2026
+  asOf: late 2026
+  thin: false
+options:
+  a:
+    label: A big development-bank scale-up
+    price: More debt for poor borrowers, which leaves them less resilient.
+    success: Development banks lend at scale, and tens of millions more households get power.
+    partial: Banks lend more, but projects are slow and some stall.
+    failure: Banks cannot raise the capital. Grid plans are shelved.
+  b:
+    label: A club of willing donors for clean power
+    price: A smaller gain.
+    success: Donors fund grids and solar. Progress is real but patchy.
+    partial: Pledges are made, but only some are paid.
+    failure: The donor club never reaches its target.
+  c:
+    label: A patchwork of efforts, with more gas
+    price: Emissions rise and climate harm bites harder.
+    result: Scattered projects and new gas plants lock in emissions and leave many still in the dark.
+context: null

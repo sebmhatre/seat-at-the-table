@@ -1,0 +1,21 @@
+# Event leak
+id: leak
+kind: surprise
+kindLabel: Surprise
+title: A leak exposes the offshore wealth of the powerful
+setup: A leak reveals how the powerful hide their wealth abroad. Voters are furious.
+shock: Trust in leaders drops and anger spreads.
+options:
+  a:
+    label: Use the moment to push for open registers
+    success: Anger turns into reform. Governments agree tougher rules on hidden wealth, and trust in institutions recovers.
+    partial: Some reform passes, and some is watered down.
+    failure: Defenders of secrecy win the argument and the anger fades.
+  b:
+    label: Order investigations and promise reform
+    success: Investigations expose some wrongdoing.
+    partial: A few cases go to court.
+    failure: The inquiry fizzles out.
+  c:
+    label: Let the story fade
+    result: Nothing changes. Hidden wealth stays hidden and trust falls.

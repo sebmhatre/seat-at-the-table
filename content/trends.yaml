@@ -1,0 +1,58 @@
+# The eight trends, with the debates each feeds. Ids never change.
+heading: Eight forces are reshaping the world
+intro:
+  - Every debate in this game grows out of one of these eight trends.
+trends:
+  - id: T1
+    title: Frontier AI
+    text: A handful of firms are building AI systems that grow more capable every year. No binding international rules cover them yet.
+    debates:
+      - N2O
+      - R4
+      - I3
+  - id: T2
+    title: Rivalry and nuclear arms
+    text: The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules.
+    debates:
+      - N1
+      - R3
+      - C1
+  - id: T3
+    title: Critical metals
+    text: Phones, electric cars and AI chips depend on a few metals that a few countries control. Export bans have become a tool of power.
+    debates:
+      - N2S
+  - id: T4
+    title: Climate and adaptation
+    text: Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause.
+    debates:
+      - N3O
+      - C3
+      - R5
+  - id: T5
+    title: Hunger for power
+    text: AI data centres use huge amounts of electricity, while hundreds of millions of people still have no reliable power at all.
+    debates:
+      - N3S
+  - id: T6
+    title: AI, work and wealth
+    text: AI may create vast wealth, but the gains are flowing to a few firms and a few people. Wealth at the very top has been growing fast.
+    debates:
+      - I1
+      - I2
+      - N5O
+      - C5
+  - id: T7
+    title: Truth online
+    text: Fake content is cheap to make and fast to spread. Trust in news is low, and elections are targets for money and influence from abroad.
+    debates:
+      - N4S
+      - I4
+  - id: T8
+    title: Shocks that compound
+    text: Shocks rarely come alone. A war, a crash, a pandemic or a flood each leaves the world weaker for the next. Thin stocks and short-funded global bodies make every hit worse.
+    debates:
+      - N4O
+      - C4
+      - C2
+      - N5S

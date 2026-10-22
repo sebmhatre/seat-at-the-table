@@ -1,0 +1,21 @@
+# Event climatedisaster
+id: climatedisaster
+kind: surprise
+kindLabel: Surprise
+title: A climate disaster hits several countries
+setup: Floods, heat and drought hit several countries at once. Millions lose homes and crops.
+shock: Harm from the climate grows, and poorer countries are hit hardest.
+options:
+  a:
+    label: Agree an emergency loss-and-damage fund
+    success: An emergency fund pays for rescue and rebuilding. Countries see the value of working together and push on with climate action.
+    partial: The fund opens but is small.
+    failure: Donors argue and the money does not arrive.
+  b:
+    label: Each country handles its own relief
+    success: National relief eases the worst of it.
+    partial: Relief is patchy.
+    failure: Relief does not arrive in time.
+  c:
+    label: Move on without a response
+    result: No joint response follows. Poorer countries are left to cope, and trust falls.
