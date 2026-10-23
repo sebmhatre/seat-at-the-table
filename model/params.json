@@ -5,15 +5,25 @@
     "8": -0.3,
     "16": -0.15
   },
-  "fb_up": 0.4,
-  "fb_dn": 0.2,
+  "fb_up": 0.35,
+  "fb_dn": 0.3,
   "odds_shift": 0.05,
   "effect_scale": 1,
   "shock_scale": 0.7,
   "event_extra": 0.25,
   "neg_event_bias": 1,
-  "fail_trust": 0.4,
+  "fail_trust": 0.8,
   "neg_scale": 0.6,
+  "oddsMood": 0.11,
+  "boldWin": 0.95,
+  "failBack": 0.2,
+  "luckScale": 0.7,
+  "eventAScale": 0.85,
+  "optionC": {
+    "gainScale": 1.1,
+    "costScale": 0.9,
+    "moodFree": true
+  },
   "capitalSetting": "D",
   "capitalSettings": {
     "D": {

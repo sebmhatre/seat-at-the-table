@@ -15,14 +15,22 @@ options:
     success: The fighting stops under a deal. Peacekeepers and rebuilding money move in, and neighbours feel safer.
     partial: A ceasefire holds along most of the front. Peacekeepers deploy slowly and the rebuilding fund is smaller than promised.
     failure: The deal falls through at the last signature. Fighting resumes, and the guarantors lose face.
+    backers: mediators and the countries that would guarantee a deal
+    case: Binding guarantees and money to rebuild give peace the best chance to last.
   b:
     label: A ceasefire freeze, guarantees later
     price: A frozen conflict that drains resources.
     success: The guns fall silent, but the borders stay disputed and troops stay on alert.
     partial: The ceasefire holds in places and breaks in others.
     failure: The freeze collapses within months and the fighting returns.
+    backers: neighbouring states and aid groups
+    case: Stop the killing now. The hard questions can wait.
   c:
-    label: No settlement
-    price: The war grinds on.
-    result: The war continues, with more refugees, damaged economies and tense neighbours.
+    label: Arm the defender to push the invader back
+    price: More fighting, and a longer, costlier war.
+    backers: the defender's closest allies
+    case: A deal that rewards land taken by force invites the next war.
+    success: The defender wins back ground. Others think twice before they invade, and allies stand closer.
+    partial: The front moves a little. The war goes on, but the defender holds.
+    failure: The push stalls. Losses mount on both sides, and the war drags on.
 context: null

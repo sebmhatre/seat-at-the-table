@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { content, fill } from '../content/index.ts';
 import { model, type ChoiceResult, type Engine, type Label, type Step } from '../engine/index.ts';
 import {
-  avg, clusterState, dialWord, distances, label, oddsClass, oddsWord, pctMatch, reducedMotion, trendOf, trendTitleOf, yearsOf,
+  avg, clusterState, dialWord, distances, label, missingTrendsLine, oddsClass, oddsWord, pctMatch, reducedMotion, trendOf, trendTitleOf, yearsOf,
 } from '../game/format.ts';
 import { hintSeen } from '../game/storage.ts';
 import { Btn, Dock, Hint, Pips } from './parts.tsx';
@@ -90,7 +90,7 @@ export function Brief({ step, onGo }: { step: Extract<Step, { t: 'brief' }>; onG
 }
 
 // ---------------------------------------------------------------- debate and event
-function Options({ step, data, isEvent, onDecide }: { step: CardStep | EventStep; data: any; isEvent: boolean; onDecide: (l: Label) => void }) {
+function Options({ step, data, onDecide }: { step: CardStep | EventStep; data: any; onDecide: (l: Label) => void }) {
   const [sel, setSel] = useState<Label | null>(null);
   return (
     <>
@@ -102,9 +102,11 @@ function Options({ step, data, isEvent, onDecide }: { step: CardStep | EventStep
             <button type="button" class="opt" key={l} data-lab={l} aria-pressed={sel === l} onClick={() => setSel(l)}>
               <div class="opt-top">
                 <span class="opt-label">{d.label}</span>
-                {l === 'c' ? <span class="odds sure">{label('noRoll')}</span> : <span class={`odds ${oddsClass(o.p)}`} data-odds>{oddsWord(o.p)}</span>}
+                {o.rolls ? <span class={`odds ${oddsClass(o.p)}`} data-odds>{oddsWord(o.p)}</span> : <span class="odds sure">{label('noRoll')}</span>}
               </div>
-              {!isEvent && d.price && <span class="opt-price">{d.price}</span>}
+              <span class="opt-backed" data-backers>{label('backedBy', { backers: d.backers })}</span>
+              {d.price && <span class="opt-price">{d.price}</span>}
+              {sel === l && <span class="opt-case" data-case>{d.case}</span>}
             </button>
           );
         })}
@@ -129,7 +131,7 @@ export function Debate({ step, onDecide }: { step: CardStep; onDecide: (l: Label
         <span class="src">{hook.source}{hook.asOf ? `, ${hook.asOf}` : ''}</span>
         {hook.thin && <span class="thin">{label('thinEvidence')}</span>}
       </div>
-      <Options key={step.id} step={step} data={d} isEvent={false} onDecide={onDecide} />
+      <Options key={step.id} step={step} data={d} onDecide={onDecide} />
     </section>
   );
 }
@@ -143,7 +145,7 @@ export function EventCard({ step, onDecide }: { step: EventStep; onDecide: (l: L
       <p>{ev.setup}</p>
       <p class={`shock ${step.kind === 'luck' ? 'luck' : ''}`}>{ev.shock}</p>
       <p class="ask-respond">{label('howRespond')}</p>
-      <Options key={step.id} step={step} data={ev} isEvent onDecide={onDecide} />
+      <Options key={step.id} step={step} data={ev} onDecide={onDecide} />
     </section>
   );
 }
@@ -185,7 +187,7 @@ export function Roll({ res, data, onDone }: { res: ChoiceResult; data: any; onDo
 export function Outcome({ res, engine, onNext }: { res: ChoiceResult; engine: Engine; onNext: () => void }) {
   const data = res.kind === 'card' ? C.debates[res.id] : C.events[res.id];
   const o = data.options[res.lab];
-  const none = res.lab === 'c';
+  const none = res.u === null; // a certain option: no roll, no outcome word
   const changes: [number, number][] = [];
   for (let k = 1; k <= 16; k++) { const d = res.after[k - 1] - res.before[k - 1]; if (Math.abs(d) >= 0.15) changes.push([k, d]); }
   changes.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
@@ -257,6 +259,7 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
   const line = en.kind === 'clearly' ? fill(E.clearly, { name: f.name }) : en.kind === 'between' ? fill(E.between, { a: f.name, b: sec.name }) : fill(E.leaning, { name: f.name });
   const lost = engine.st.lost;
   const luck = fill(E.luck, { w: en.wins, n: en.rolls, tail: E.luck_tails[en.luckTail] });
+  const missing = missingTrendsLine(engine.st.hist);
   const ds = distances(en.D);
   const share = fill(E.share, { name: f.name });
   const [copied, setCopied] = useState(false);
@@ -300,17 +303,18 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
             const d = h.kind === 'card' ? C.debates[h.id] : C.events[h.id];
             return (
               <div key={i}>
-                <i class={h.lab === 'c' ? '' : h.out} />
+                <i class={h.rolled ? h.out : ''} />
                 <span>
                   <small>{yearsOf(h.era)}{h.auto ? label('onAutopilot') : ''}</small><br />
                   {h.kind === 'card' ? d.ask : d.title}<br />
-                  <small>{d.options[h.lab].label}{h.lab === 'c' ? '' : ` – ${C.ui.outcomeHeads[h.out]}`}</small>
+                  <small>{d.options[h.lab].label}{h.rolled ? ` – ${C.ui.outcomeHeads[h.out]}` : ''}</small>
                 </span>
               </div>
             );
           })}
         </div>
       </details>
+      {missing && <p class="missing" data-missing>{missing}</p>}
       <details>
         <summary>{label('dialByDial')}</summary>
         <div class="dial-rows">

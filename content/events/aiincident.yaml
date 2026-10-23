@@ -1,6 +1,7 @@
 # Event aiincident
 id: aiincident
 kind: surprise
+trend: T1
 kindLabel: Surprise
 title: A serious AI incident
 setup: A powerful AI system is used in a huge fraud and cyberattack. Banks and hospitals are hit.
@@ -11,11 +12,18 @@ options:
     success: An emergency audit regime is agreed. Rules tighten, and trust in oversight recovers a little.
     partial: Audits start in some countries only.
     failure: Governments argue over who audits whom. The moment passes.
+    backers: safety researchers and regulators
+    case: Quick checks find the weak spot before the next attack.
   b:
     label: Ask labs to follow voluntary safeguards
     success: Labs agree new safeguards and publish incident reports.
     partial: Some labs sign up.
     failure: Few labs follow through.
+    backers: the AI labs
+    case: Labs know their systems best and can act at once.
   c:
-    label: Play it down
-    result: Officials call it a one-off. Rules weaken, trust falls and a few firms get stronger.
+    label: Treat it as a crime, not an AI problem
+    price: The weakness may be used again.
+    backers: AI firms and some police and security agencies
+    case: Catch and punish the people behind it, since new rules would weigh on everyone else.
+    result: Police chase the attackers and AI rules stay as they are. Firms keep moving fast, but the weakness is not fixed.

@@ -15,16 +15,22 @@ options:
     success: Targets rise and more countries join the pricing club. Emissions fall faster and trust grows.
     partial: Targets rise in some countries. The club grows a little.
     failure: Countries refuse to raise targets and blame each other.
+    backers: climate groups and the carbon-pricing club
+    case: Faster cuts now cost less than the damage later.
   b:
     label: Hold targets where they are
     price: Little gain.
     success: Targets stay put. Progress continues at the same pace.
     partial: Targets stay, but compliance weakens.
     failure: Targets slip as countries miss them.
+    backers: many governments and businesses
+    case: Steady targets let firms plan, and people can trust the promises.
   c:
-    label: Delay deadlines and water down targets
-    price: Trust and coping with climate harm both fall.
-    result: Deadlines slip and targets weaken. Emissions cuts stall and the damage grows.
+    label: Keep bills low and slow the timetable
+    price: Emissions cuts slow, and climate harm grows.
+    backers: governments facing high bills, and some industries
+    case: People only back climate action they can pay for, so a slower pace keeps support.
+    result: Deadlines move back to keep bills down. Public support holds, but emissions cuts slow and the damage grows.
 context:
   a: Six years ago a linked club shared a carbon price. Raising targets together is easier.
   b: Six years ago border taxes spread with exemptions. Raising targets is possible, but contested.

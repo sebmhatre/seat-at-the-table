@@ -15,14 +15,20 @@ options:
     success: The G20 backs a minimum tax. Billionaires pay at least 2% of their wealth, and the money funds public services.
     partial: A smaller club of countries adopts the tax, with loopholes. Some wealth moves, but revenue still flows.
     failure: The plan is watered down in talks and then dropped. Anger grows, and wealthy donors fight harder.
+    backers: tax justice campaigners and many voters
+    case: A floor stops the richest paying a smaller share of their wealth than workers do.
   b:
     label: Tighten the existing minimum tax and share tax data
     price: It leaves personal wealth mostly untouched.
     success: Countries share data and close a few loopholes. The very rich pay a bit more.
     partial: Data sharing starts, but it has gaps.
     failure: Countries cannot agree even on sharing data.
+    backers: tax officials in most rich countries
+    case: Closing gaps in the rules raises money with no new global fight.
   c:
-    label: No deal, countries compete on tax
-    price: Wealth piles up and trust falls.
-    result: Countries compete to attract the rich with low taxes, and wealth piles up at the top.
+    label: Cut taxes to bring in investment
+    price: Less money for public services, and wealth gathers at the top.
+    backers: low-tax countries and business groups
+    case: Low taxes bring investment and jobs, and the rich pay more when they stay.
+    result: Taxes fall and investors arrive. Growth picks up, but the gap between the richest and everyone else widens.
 context: null

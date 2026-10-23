@@ -50,22 +50,30 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     era: 0, steps: [], si: 0, eraCards: [], eraStartD: [], nDec: 0, outcome: null,
   };
 
-  // Chance that an option fully succeeds. Option c is not rolled.
-  function oddsFor(D: number[], base: number, label: Label, shift = 0): number {
-    if (label === 'c') return 1;
+  // Chance that an option fully succeeds. Option c is certain unless the model gives it a rollBase.
+  function oddsFor(D: number[], base: number, label: Label, shift = 0, rollBase?: number): number {
+    if (label === 'c') return rollBase === undefined ? 1 : clip(rollBase + 0.05 * (gauge(D) - 2.5), 0.3, 0.95);
     if (label === 'b') return clip(0.85 + 0.05 * (gauge(D) - 2.5), 0.6, 0.95);
-    return clip(base + 0.10 * (gauge(D) - 2.5) + 0.05 * (D[13] - 2.5) + shift + P.odds_shift, 0.08, 0.9);
+    return clip(base + P.oddsMood * (gauge(D) - 2.5) + 0.05 * (D[13] - 2.5) + shift + P.odds_shift, 0.08, 0.9);
   }
 
   // factor: 1 success, 0.5 partial, 0 failure. Gains scale with mood, conditions and factor; prices always apply.
-  function applyEffects(D0: number[], eff: Effects, cond: Option['cond'], label: Label, factor: number): number[] {
+  // Option c is a choice a country can make alone, so its gains do not depend on the mood (optionC.moodFree).
+  function applyEffects(D0: number[], eff: Effects, cond: Option['cond'], label: Label, factor: number, isEvent = false): number[] {
     const D = D0.slice();
     const m = clip(0.35 * gauge(D), 0.5, 1.4) * P.effect_scale;
     let c = 1;
     if (cond === 'cap' && D[13] < 2.5) c = 0.7;
     if (cond === 'd1' && D[0] < 2.5) c = 0.6;
-    const pos = m * c * factor;
-    for (const k in eff) { const v = eff[k]; D[+k - 1] += v > 0 ? v * pos : v * P.neg_scale; }
+    let kb = 1;
+    if (label === 'a' && factor > 0) kb = P.boldWin;
+    if (label === 'a' && isEvent) kb *= P.eventAScale;
+    if (label === 'c') kb *= P.optionC.gainScale;
+    const pos = (label === 'c' && P.optionC.moodFree ? 1 : m) * c * factor * kb;
+    const neg = P.neg_scale * (label === 'c' ? P.optionC.costScale : 1);
+    for (const k in eff) { const v = eff[k]; D[+k - 1] += v > 0 ? v * pos : v * neg; }
+    // A failed bold option backfires: the dials it aimed to raise fall back a little.
+    if (label === 'a' && factor === 0) for (const k in eff) if (eff[k] > 0) D[+k - 1] -= eff[k] * P.failBack;
     const s = (eff[10] || 0) + (eff[13] || 0);
     D[11] += 0.3 * s * (s > 0 ? pos : 1);
     if (label === 'a' && factor === 0) D[11] -= P.fail_trust;
@@ -85,7 +93,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
   function applyShock(D0: number[], ev: EventModel): number[] {
     const D = D0.slice();
     const s = clip(1.6 - 0.3 * D[ev.resilienceDial - 1], 0.4, 1.4);
-    for (const k in ev.shock) { const v = ev.shock[k]; D[+k - 1] += v < 0 ? v * s * P.shock_scale : v; }
+    for (const k in ev.shock) { const v = ev.shock[k]; D[+k - 1] += v < 0 ? v * s * P.shock_scale : v * P.luckScale; }
     return D.map((x) => clip(x, 1, 5));
   }
 
@@ -108,7 +116,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     return ids[k];
   }
 
-  function cardOptions(cid: string): Omit<Option, 'p'>[] {
+  function cardOptions(cid: string): (Omit<Option, 'p'> & { rollBase?: number })[] {
     const card = M.cards[cid];
     let mod: [number, number, number] | undefined;
     if (card.secondLook) {
@@ -122,7 +130,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
         if (o.label === 'a') { for (const k in e) if (e[k] > 0) e[k] *= mod[0]; shift = mod[2]; }
         if (o.label === 'c') { for (const k in e) if (e[k] < 0) e[k] *= mod[1]; }
       }
-      return { lab: o.label, eff: e, cond: o.cond, shift };
+      return { lab: o.label, eff: e, cond: o.cond, shift, rolls: o.label !== 'c' || o.rollBase !== undefined, rollBase: o.rollBase };
     });
   }
 
@@ -170,14 +178,17 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     } else if (step.t === 'card') {
       const cid = st.eraCards[step.i!];
       const base = M.cards[cid].base;
-      const options = cardOptions(cid).map((o) => ({ ...o, p: oddsFor(st.D, base, o.lab, o.shift) }));
+      const options = cardOptions(cid).map(({ rollBase, ...o }) => ({ ...o, p: oddsFor(st.D, base, o.lab, o.shift, rollBase) }));
       const look = M.cards[cid].secondLook;
       const ctxKey = look ? st.prior[look.after] || 'none' : null;
       d = { t: 'card', id: cid, era: st.era, n: st.nDec + 1, options, base, ctxKey };
     } else if (step.t === 'event') {
       const eid = drawEvent(); const ev = M.events[eid];
       const before = st.D.slice(); st.D = applyShock(st.D, ev);
-      const options = ev.options.map((o) => ({ lab: o.label, eff: { ...o.effects }, cond: null, shift: 0, p: oddsFor(st.D, 0.45, o.label, 0) }));
+      const options: Option[] = ev.options.map((o) => ({
+        lab: o.label, eff: { ...o.effects }, cond: null, shift: 0,
+        rolls: o.label !== 'c' || o.rollBase !== undefined, p: oddsFor(st.D, 0.45, o.label, 0, o.rollBase),
+      }));
       d = { t: 'event', id: eid, kind: ev.kind, era: st.era, before, options };
     } else {
       const before = st.D.slice();
@@ -203,13 +214,13 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     const o = cur.options.find((x) => x.lab === lab)!;
     const D0 = st.D.slice();
     let out: Outcome = 'success', f = 1, u: number | null = null;
-    if (lab !== 'c') {
+    if (o.rolls) {
       u = rng();
       if (u < o.p) { out = 'success'; f = 1; }
       else if (u < o.p + (1 - o.p) * P.partialShare) { out = 'partial'; f = 0.5; }
       else { out = 'failure'; f = 0; }
     }
-    st.D = applyEffects(st.D, o.eff, o.cond, lab, f);
+    st.D = applyEffects(st.D, o.eff, o.cond, lab, f, cur.t === 'event');
     if (cur.t === 'card') { if (priorIds.has(cur.id)) st.prior[cur.id] = lab; st.nDec++; }
     const capBefore = st.cap;
     const capDelta = auto ? 0 : capCharge(out, lab === 'a');
@@ -217,7 +228,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
       kind: cur.t, id: cur.id, lab, out, p: o.p, u, before: D0, after: st.D.slice(),
       capDelta, capBefore, capAfter: st.cap, lostNow: st.lostNow, auto,
     };
-    st.hist.push({ kind: cur.t, id: cur.id, lab, out, p: o.p, rolled: lab !== 'c', auto, era: st.era });
+    st.hist.push({ kind: cur.t, id: cur.id, lab, out, p: o.p, rolled: o.rolls, auto, era: st.era });
     st.outcome = res;
     return res;
   }

@@ -15,14 +15,20 @@ options:
     success: Club members share a carbon price and recognise each other's rules. Trade inside the club flows freely and emissions fall.
     partial: A smaller club forms. Trade rules are patchy at the edges.
     failure: The club collapses over whose carbon price counts.
+    backers: the EU and many climate economists
+    case: One shared carbon price rewards clean firms in every country.
   b:
     label: Border taxes with exemptions and aid for poorer exporters
     price: A moderate gain, with friction among trading partners.
     success: Carbon border taxes spread with exemptions, and poorer exporters get help.
     partial: Taxes spread, but the aid is thin.
     failure: Exemptions become a loophole and the taxes lose their bite.
+    backers: poorer exporting countries and trade officials
+    case: Help and a few breaks keep poor exporters from being shut out.
   c:
-    label: Each bloc taxes alone
-    price: Open trade collapses and tension rises.
-    result: Rival border taxes and retaliation shrink trade between blocs.
+    label: Pay for clean industry at home instead of taxing imports
+    price: Big public bills, less open trade and friction with partners.
+    backers: industrial states and manufacturing unions
+    case: Paying for clean plants at home cuts emissions and makes jobs, with no tax on trade.
+    result: Governments pay firms to build clean factories at home. Emissions fall and jobs grow, but partners complain of unfair help.
 context: null

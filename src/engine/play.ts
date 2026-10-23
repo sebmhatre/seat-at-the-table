@@ -1,17 +1,51 @@
 // Plays whole games with a player strategy. Used by tests, calibration and the smoke page.
-import { makeEngine, type EngineOptions } from './engine.ts';
+import { makeEngine, type Engine, type EngineOptions } from './engine.ts';
 import { mulberry32, type Rng } from './rng.ts';
-import type { ChoiceResult, Ending, HistoryEntry, Label, Model, Step } from './types.ts';
+import type { ChoiceResult, Ending, FutureId, HistoryEntry, Label, Model, Step } from './types.ts';
 
-export type Player = (step: Extract<Step, { t: 'card' | 'event' }>) => Label;
+type ChoiceStep = Extract<Step, { t: 'card' | 'event' }>;
+// engine is needed only by players that look ahead (expert, thoughtful, seekers).
+export type Player = (step: ChoiceStep, engine?: Engine) => Label;
 
+// Expected distance to a future after taking an option (as reference/sim6.py expected_dist).
+export function expectedDistance(e: Engine, model: Model, step: ChoiceStep, lab: Label, target: FutureId): number {
+  const o = step.options.find((x) => x.lab === lab)!;
+  const outs: [number, number][] = o.rolls ? [[o.p, 1], [(1 - o.p) * model.params.partialShare, 0.5], [(1 - o.p) * (1 - model.params.partialShare), 0]] : [[1, 1]];
+  let tot = 0;
+  for (const [pr, f] of outs) if (pr > 0) tot += pr * e.dist(e.applyEffects(e.st.D, o.eff, o.cond, lab, f, step.t === 'event'), model.dials.scenarios[target]);
+  return tot;
+}
+export function bestFor(e: Engine, model: Model, step: ChoiceStep, target: FutureId): Label {
+  let best: Label = 'b', bd = Infinity;
+  for (const lab of ['a', 'b', 'c'] as Label[]) { const d = expectedDistance(e, model, step, lab, target); if (d < bd - 1e-12) { bd = d; best = lab; } }
+  return best;
+}
+
+const rand = (rng: Rng): Label => (['a', 'b', 'c'] as const)[Math.floor(rng() * 3)];
 // Player types from reference/calibration.md. Each gets its own seeded random numbers.
-export const PLAYERS: Record<string, (rng: Rng) => Player> = {
-  random: (rng) => () => (['a', 'b', 'c'] as const)[Math.floor(rng() * 3)],
-  typical: (rng) => () => { const u = rng(); return u < 0.3 ? 'a' : u < 0.8 ? 'b' : 'c'; }, // 30% bold, 50% modest, 20% none
+// The expert always takes the option with the best expected distance to Steered; thoughtful players do that
+// part of the time and choose at random otherwise; the seekers aim at another future.
+// The four players that need no model (used by the smoke page and older tests).
+export const PLAYERS: Record<'random' | 'typical' | 'bold' | 'modest', (rng: Rng) => Player> = {
+  random: (rng) => () => rand(rng),
+  typical: (rng) => () => { const u = rng(); return u < 0.3 ? 'a' : u < 0.8 ? 'b' : 'c'; },
   bold: () => () => 'a',
   modest: () => () => 'b',
 };
+
+export function makePlayers(model: Model): Record<string, (rng: Rng) => Player> {
+  const expert = (t: FutureId): Player => (s, e) => bestFor(e!, model, s, t);
+  const thoughtful = (q: number, t: FutureId = 'Steered') => (rng: Rng): Player => (s, e) => (rng() < q ? expert(t)(s, e) : rand(rng));
+  return {
+    ...PLAYERS, // typical: 30% bold, 50% modest, 20% option c
+    readsOdds: () => (s) => (s.options.find((o) => o.lab === 'a')!.p > 0.6 ? 'a' : 'b'), // bold when "Likely" or "Very likely"
+    thoughtful50: thoughtful(0.5),
+    thoughtful70: thoughtful(0.7),
+    expert: () => expert('Steered'),
+    fortressSeeker70: thoughtful(0.7, 'Fortress'),
+    hollowSeeker70: thoughtful(0.7, 'Hollow'),
+  };
+}
 
 export interface GameResult { ending: Ending; lost: boolean; decisions: number; hist: HistoryEntry[]; cap: number }
 
@@ -22,7 +56,7 @@ export function playGame(model: Model, seed: number, player: Player, opts: Engin
     const c = e.current();
     if (c.t === 'end') break;
     if (c.t === 'card' || c.t === 'event') {
-      const r = e.choose(player(c));
+      const r = e.choose(player(c, e));
       e.advance();
       if (r.lostNow) { e.autoFinish(); break; }
     } else e.advance();
@@ -50,8 +84,9 @@ export function replay(model: Model, seed: number, choices: Label[], opts: Engin
 
 // Seed scheme for repeatable runs: game i uses engine seed i + 1 and player seed 1e6 + i.
 export const playerSeed = (i: number) => 1_000_000 + i;
-export function playMany(model: Model, kind: keyof typeof PLAYERS, n: number) {
+export function playMany(model: Model, kind: string, n: number, opts: EngineOptions = {}) {
+  const P = makePlayers(model);
   const results: GameResult[] = [];
-  for (let i = 0; i < n; i++) results.push(playGame(model, i + 1, PLAYERS[kind](mulberry32(playerSeed(i)))));
+  for (let i = 0; i < n; i++) results.push(playGame(model, i + 1, P[kind](mulberry32(playerSeed(i))), opts));
   return results;
 }

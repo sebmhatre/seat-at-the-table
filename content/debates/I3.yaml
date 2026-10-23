@@ -15,14 +15,20 @@ options:
     success: Allied regulators can split dominant firms and force their services to work with rivals. New competitors appear and power spreads out.
     partial: The powers are agreed but used rarely. Rivals gain a little room.
     failure: Courts and lobbying block the plan, and the giants grow stronger.
+    backers: competition lawyers and small firms
+    case: Breaking up giants lets new rivals in and spreads power.
   b:
     label: Strict conduct rules, no break-up
     price: A smaller gain.
     success: Rules ban self-preferencing and unfair deals. Firms comply, and small rivals breathe easier.
     partial: The rules pass, but enforcement is slow.
     failure: Firms find ways around the rules.
+    backers: regulators in the EU and elsewhere
+    case: Firm conduct rules curb abuse without slowing progress.
   c:
-    label: Let scale win and back national champions
-    price: More concentrated power and less trust in information.
-    result: A few giants dominate markets and media. Governments protect their own champions, and power concentrates.
+    label: Back our own giant firms
+    price: Power gathers in a few giant firms.
+    backers: industry ministries and the largest tech firms
+    case: Only giant firms can pay for the chips and research needed to keep up with rivals.
+    result: Governments back their own giants. Research races ahead, but a few firms gain power over markets and news.
 context: null

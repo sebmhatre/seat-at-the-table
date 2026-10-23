@@ -1,6 +1,7 @@
 # Event tariffs
 id: tariffs
 kind: unilateral
+trend: T8
 kindLabel: One government acts alone
 title: A big economy slaps on sweeping tariffs
 setup: One big economy imposes sweeping tariffs on its trading partners, without asking anyone.
@@ -11,11 +12,18 @@ options:
     success: Trading partners agree a joint response, and the tariffs are softened. Trade recovers.
     partial: A smaller coalition forms, and the tariffs stay.
     failure: Partners cannot agree, and each cuts its own deal.
+    backers: trading nations and exporters
+    case: Standing together gives partners the weight to make it change.
   b:
     label: Negotiate quietly and seek exemptions
     success: Exemptions are won for some goods.
     partial: A few exemptions are won.
     failure: The talks go nowhere.
+    backers: exporters with a lot to lose
+    case: Quiet talks can win relief without a trade war.
   c:
     label: Retaliate with tariffs of your own
-    result: Tit-for-tat tariffs spread. Trade between blocs shrinks and tension rises.
+    price: Prices rise and trade between blocs shrinks.
+    backers: industries hit by the tariffs, and their workers
+    case: Matching tariffs show the policy has a cost and protect jobs at home.
+    result: Tariffs are matched. Industries at home are shielded, but prices rise and trade between blocs shrinks.

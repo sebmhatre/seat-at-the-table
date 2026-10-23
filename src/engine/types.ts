@@ -16,7 +16,8 @@ export interface DialsModel {
 export interface CardModel {
   era: number;
   base: number;
-  options: { label: Label; effects: Effects; cond: 'cap' | 'd1' | null }[];
+  // rollBase: option c rolls with this base chance (otherwise option c is certain).
+  options: { label: Label; effects: Effects; cond: 'cap' | 'd1' | null; rollBase?: number }[];
   // "Second look" debates: odds and effects depend on the choice made in an earlier debate.
   secondLook?: { after: string; mod: Record<string, [number, number, number]> };
 }
@@ -33,7 +34,7 @@ export interface EventModel {
   resilienceDial: number;
   shock: Effects;
   weight: { base: number; terms: WeightTerm[] };
-  options: { label: Label; effects: Effects; base: number }[];
+  options: { label: Label; effects: Effects; base: number; rollBase?: number }[];
 }
 
 export interface Params {
@@ -47,6 +48,12 @@ export interface Params {
   neg_event_bias: number;
   fail_trust: number;
   neg_scale: number;
+  oddsMood: number;     // how much the mood moves a bold option's odds
+  boldWin: number;      // scales the gains of a bold option that succeeds or half-succeeds
+  failBack: number;     // when a bold option fails, the dials it aimed to raise fall back by this share
+  luckScale: number;    // scales the positive shocks of events
+  eventAScale: number;  // scales the gains of option a on events
+  optionC: { gainScale: number; costScale: number; moodFree: boolean }; // option c: a choice made alone
   // Political capital rules. capitalSetting picks one; D is the game's setting, C is an easier one.
   capitalSetting: CapitalSettingId;
   capitalSettings: Record<CapitalSettingId, CapitalSetting>;
@@ -72,7 +79,8 @@ export interface Option {
   eff: Effects;
   cond: 'cap' | 'd1' | null;
   shift: number;
-  p: number; // chance of full success (1 for option c, which is not rolled)
+  rolls: boolean; // false for a certain option c
+  p: number; // chance of full success (1 for an option that is not rolled)
 }
 
 export type Step =

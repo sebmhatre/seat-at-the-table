@@ -15,14 +15,20 @@ options:
     success: A levy on AI and digital profits pays a dividend, and the public holds stakes in the biggest AI firms. The gains reach more people.
     partial: A levy is agreed, but at a low rate and with many exemptions.
     failure: Opposition led by the US sinks the levy, and firms shift profits further.
+    backers: developing countries and tax justice groups
+    case: A global levy shares AI's gains with every country, not only the hosts.
   b:
     label: Extend the existing minimum tax only
     price: A modest gain.
     success: Minimum-tax rules are extended, and firms still shift some profits.
     partial: The minimum tax is extended in a few countries.
     failure: Countries cannot agree on the extension.
+    backers: most rich countries
+    case: Building on rules we already have is quicker and avoids double tax.
   c:
-    label: No deal, firms shop for the lowest tax
-    price: Gains concentrate and trust weakens.
-    result: Firms move profits to the lowest-tax places, and the gains from AI pool at the top.
+    label: Tax AI at home and spend it at home
+    price: Firms move profits around, and poorer countries get little.
+    backers: national governments wary of global tax deals
+    case: Each country should set its own taxes and spend the money on its own people.
+    result: Countries tax AI firms in their own way. Rich countries collect more, but poorer countries see little of the gains.
 context: null

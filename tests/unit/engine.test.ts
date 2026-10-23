@@ -11,7 +11,7 @@ describe('odds', () => {
   });
   it('raises bold odds with mood and institutions', () => {
     const D = flat(2.5); D[0] = 3.5; D[11] = 3.5; D[13] = 3.5;
-    expect(eng().oddsFor(D, 0.4, 'a')).toBeCloseTo(0.4 + 0.1 + 0.05 + model.params.odds_shift);
+    expect(eng().oddsFor(D, 0.4, 'a')).toBeCloseTo(0.4 + model.params.oddsMood + 0.05 + model.params.odds_shift);
   });
   it('keeps bold odds between 0.08 and 0.9', () => {
     expect(eng().oddsFor(flat(1), 0.1, 'a')).toBe(0.08);
@@ -28,10 +28,24 @@ describe('odds', () => {
 
 describe('effects', () => {
   const D = flat(3); // gauge 3, so gains are scaled by 0.35 * 3 = 1.05
-  it('scales gains by mood and by the outcome', () => {
-    expect(eng().applyEffects(D, { 1: 1 }, null, 'a', 1)[0]).toBeCloseTo(4.05);
-    expect(eng().applyEffects(D, { 1: 1 }, null, 'a', 0.5)[0]).toBeCloseTo(3.525);
+  const W = model.params.boldWin;
+  it('scales gains by mood and by the outcome (bold gains also by boldWin)', () => {
+    expect(eng().applyEffects(D, { 1: 1 }, null, 'b', 1)[0]).toBeCloseTo(4.05);
+    expect(eng().applyEffects(D, { 1: 1 }, null, 'a', 1)[0]).toBeCloseTo(3 + 1.05 * W);
+    expect(eng().applyEffects(D, { 1: 1 }, null, 'a', 0.5)[0]).toBeCloseTo(3 + 0.525 * W);
     expect(eng().applyEffects(D, { 1: 1 }, null, 'b', 0)[0]).toBeCloseTo(3);
+  });
+  it('makes a failed bold option backfire on the dials it aimed to raise', () => {
+    expect(eng().applyEffects(D, { 1: 1 }, null, 'a', 0)[0]).toBeCloseTo(3 - model.params.failBack);
+  });
+  it('gives option c its gains whatever the mood, scaled by optionC', () => {
+    const C = model.params.optionC;
+    const tense = flat(1.5); // gauge 1.5: mood scaling would give 0.525
+    expect(eng().applyEffects(tense, { 2: 1 }, null, 'c', 1)[1]).toBeCloseTo(1.5 + (C.moodFree ? 1 : 0.525) * C.gainScale);
+    expect(eng().applyEffects(D, { 2: -1 }, null, 'c', 1)[1]).toBeCloseTo(3 - model.params.neg_scale * C.costScale);
+  });
+  it('scales gains of option a on events by eventAScale', () => {
+    expect(eng().applyEffects(D, { 1: 1 }, null, 'a', 1, true)[0]).toBeCloseTo(3 + 1.05 * W * model.params.eventAScale);
   });
   it('always applies prices, scaled by neg_scale', () => {
     expect(eng().applyEffects(D, { 2: -1 }, null, 'a', 0)[1]).toBeCloseTo(3 - model.params.neg_scale);
@@ -45,8 +59,8 @@ describe('effects', () => {
   it('weakens conditional gains when institutions or calm are low', () => {
     const low = flat(3); low[13] = 2; low[0] = 2;
     const m = Math.min(1.4, Math.max(0.5, 0.35 * ((low[0] + low[11]) / 2)));
-    expect(eng().applyEffects(low, { 4: 1 }, 'cap', 'a', 1)[3]).toBeCloseTo(3 + m * 0.7);
-    expect(eng().applyEffects(low, { 4: 1 }, 'd1', 'a', 1)[3]).toBeCloseTo(3 + m * 0.6);
+    expect(eng().applyEffects(low, { 4: 1 }, 'cap', 'b', 1)[3]).toBeCloseTo(3 + m * 0.7);
+    expect(eng().applyEffects(low, { 4: 1 }, 'd1', 'b', 1)[3]).toBeCloseTo(3 + m * 0.6);
   });
   it('caps AI rules and shock resistance at 3.5 when trust is 2 or less', () => {
     const lowTrust = flat(5); lowTrust[11] = 2;
@@ -56,6 +70,37 @@ describe('effects', () => {
   it('keeps every dial between 1 and 5', () => {
     const out = eng().applyEffects(flat(4.9), { 1: 5, 2: -9 }, null, 'a', 1);
     expect(out[0]).toBe(5); expect(out[1]).toBe(1);
+  });
+});
+
+describe('option c', () => {
+  it('is certain where the model gives no rollBase, and rolls where it does (C1, flareup)', () => {
+    const rolling = new Set([...Object.entries(model.cards), ...Object.entries(model.events)]
+      .filter(([, x]: any) => x.options.find((o: any) => o.label === 'c').rollBase !== undefined).map(([id]) => id));
+    expect([...rolling].sort()).toEqual(['C1', 'flareup']);
+    let certain = 0, rolled = 0;
+    for (let seed = 1; seed <= 200; seed++) {
+      const e = makeEngine(model, seed); e.startEra(1);
+      for (let g = 0; g < 400; g++) {
+        const c = e.current();
+        if (c.t === 'end') break;
+        if (c.t === 'card' || c.t === 'event') {
+          const o = c.options.find((x) => x.lab === 'c')!;
+          expect(o.rolls).toBe(rolling.has(c.id));
+          const r = e.choose('c');
+          if (rolling.has(c.id)) { expect(r.u).not.toBeNull(); rolled++; } else { expect(r.u).toBeNull(); expect(r.out).toBe('success'); certain++; }
+          e.advance(); if (r.lostNow) { e.autoFinish(); break; }
+        } else e.advance();
+      }
+    }
+    expect(rolled).toBeGreaterThan(100);
+    expect(certain).toBeGreaterThan(1000);
+  });
+  it('gives every option c at least one gain and one cost', () => {
+    for (const x of [...Object.values(model.cards), ...Object.values(model.events)] as any[]) {
+      const v = Object.values<number>(x.options.find((o: any) => o.label === 'c').effects);
+      expect(v.some((n) => n > 0) && v.some((n) => n < 0)).toBe(true);
+    }
   });
 });
 

@@ -15,16 +15,22 @@ options:
     success: Rules gain audits, compute limits and incident reporting. Safety improves and trust recovers a little.
     partial: Some tougher rules pass, but only in some regions.
     failure: Rival labs lobby the changes down. The rules stay weak and the incident is forgotten.
+    backers: safety researchers and groups for the people harmed
+    case: A serious incident shows the old rules were too weak.
   b:
     label: Hold the line
     price: Little gain.
     success: Rules stay as they are.
     partial: Rules stay, but enforcement thins.
     failure: Rules drift as countries stop enforcing them.
+    backers: regulators and many firms
+    case: Steady rules let firms plan and give the rules time to work.
   c:
-    label: Relax to keep up in the race
-    price: Gains concentrate and rules weaken.
-    result: Rules are loosened and AI spreads faster. A few firms gain most.
+    label: Ease the rules to keep the lead in AI
+    price: Weaker rules, and the gains gather in a few firms.
+    backers: AI firms and security officials worried about rivals
+    case: If careful countries slow down, less careful rivals will set the pace.
+    result: Rules are eased and AI spreads faster. The lead is kept for now, while a few firms gain most.
 context:
   a: Four years ago a binding treaty set red lines. Audits and regulators already exist, so tightening is easier.
   b: Four years ago shared standards were agreed. There is a base to build on, but it depends on goodwill.

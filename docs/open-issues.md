@@ -1,8 +1,10 @@
 # Open issues
 
-These are left for the owner to decide. None of them has been applied. Each lists the options and one recommendation.
+These were left for the owner to decide. Each lists the options and one recommendation.
 
-## 1. T5's text does not match its debate
+**Status after session 3:** the owner approved six trends (T3 merged into T2, T5 into T4) and event-to-trend tags. That resolves issues 1 and 3; issue 2 stays as recommended (I3 under T1); issue 4 was resolved in session 1. See `docs/trend-necessity.md`.
+
+## 1. T5's text does not match its debate (resolved: T5 merged into T4)
 
 T5 "Hunger for power" opens with AI data centres. Its only debate, N3S, asks who should pay to get power to people who have none. The data-centre half of the text has no debate.
 
@@ -14,7 +16,7 @@ T5 "Hunger for power" opens with AI data centres. Its only debate, N3S, asks who
 
 **Recommended: A.** It is a text change only, so the engine and calibration are untouched.
 
-## 2. I3 (break up big tech) is filed under T1
+## 2. I3 (break up big tech) is filed under T1 (kept under T1)
 
 I3 is mostly about concentrated power, which is close to T6 "AI, work and wealth".
 
@@ -25,7 +27,7 @@ I3 is mostly about concentrated power, which is close to T6 "AI, work and wealth
 
 **Recommended: A.** Moving it would leave T1 thin and make T6 heavier. The tag shown on the I3 card ("Frontier AI") is still accurate, since the firms in question are AI giants.
 
-## 3. T3 and T5 are often missing from a game
+## 3. T3 and T5 are often missing from a game (resolved: six trends, events tagged)
 
 T3 "Critical metals" and T5 "Hunger for power" each feed a single debate that appears only in a tense mood (N2S in era 2, N3S in era 3). The game introduces all eight trends, but many games never show a T3 or T5 debate.
 
@@ -46,7 +48,7 @@ Share of 2,000 games where the player sees at least one T3 or T5 item (prototype
 
 **Recommended: A, then measure again.** It needs no wording or model change and raises reach the most for the players who see these trends least. If reach is still too low for always-bold players, add B for T5 in session 6.
 
-## 4. The approved T8 text (raised in Part B)
+## 4. The approved T8 text (resolved: option C wording)
 
 The owner's T8 title was applied as given. The owner first gave this text, which read at grade 11.5:
 

@@ -3,12 +3,15 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Files, ROOT, closest, debatesOf, eventsOf, textLines, where } from './content.ts';
 import { LIMIT, grade, type Baseline } from './readability.ts';
+import { lineApproved, loadApprovals, type Approvals } from './approvals.ts';
 
 export interface Report { errors: string[]; warnings: string[] }
 
 const REQUIRED_FILES = ['ui.yaml', 'story.yaml', 'trends.yaml', 'eras.yaml', 'clusters.yaml', 'dials.yaml',
   'capital.yaml', 'futures.yaml', 'ending.yaml', 'images.yaml'];
 const OUTCOME_KEYS = ['success', 'partial', 'failure', 'result'];
+// Short phrases that Flesch-Kincaid cannot score fairly. The owner exempted "backers" in session 3.
+const GRADE_EXEMPT = new Set(['backers']);
 const MAX_OUTCOME_WORDS = 36;
 // Text in these files is only shown at the ending. Everything else is shown before it.
 const ENDING_FILES = new Set(['futures.yaml', 'ending.yaml']);
@@ -16,7 +19,7 @@ const ENDING_FILES = new Set(['futures.yaml', 'ending.yaml']);
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const hint = (id: string, ids: string[]) => { const c = closest(id, ids); return c ? ` Did you mean "${c}"?` : ''; };
 
-export function validate(files: Files, model: any, baseline: Baseline | null, assetsDir = join(ROOT, 'assets')): Report {
+export function validate(files: Files, model: any, baseline: Baseline | null, assetsDir = join(ROOT, 'assets'), approvals: Approvals = loadApprovals()): Report {
   const errors: string[] = [], warnings: string[] = [];
   for (const f of REQUIRED_FILES) if (!files[f]) errors.push(`content/${f} is missing.`);
   if (errors.length) return { errors, warnings };
@@ -56,19 +59,31 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   for (const id of debateIds) if (!fed.has(id)) errors.push(`Debate ${id} is not listed under any trend in content/trends.yaml.`);
 
   // ---- options and outcome text
-  const checkOptions = (kind: string, id: string, item: any) => {
+  const checkOptions = (kind: string, id: string, item: any, m: any) => {
     const opts = item?.options ?? {};
     for (const lab of ['a', 'b', 'c']) {
       const o = opts[lab];
       if (!o) { errors.push(`${kind} ${id} has no option "${lab}". Every ${kind.toLowerCase()} needs options a, b and c.`); continue; }
       if (!o.label?.trim()) errors.push(`${kind} ${id}, option ${lab}, has no label.`);
-      const need = lab === 'c' ? ['result'] : ['success', 'partial', 'failure'];
+      if (!o.backers?.trim?.()) errors.push(`${kind} ${id}, option ${lab}, has no "backers" (who supports it).`);
+      if (!o.case?.trim?.()) errors.push(`${kind} ${id}, option ${lab}, has no "case" (their best argument).`);
+      // Options a and b always roll. Option c rolls only if the model gives it a rollBase.
+      const rolls = lab !== 'c' || m?.options?.find((x: any) => x.label === 'c')?.rollBase !== undefined;
+      const need = rolls ? ['success', 'partial', 'failure'] : ['result'];
       for (const k of need) if (!o[k]?.trim?.()) errors.push(`${kind} ${id}, option ${lab}, has no "${k}" outcome text.`);
+      const extra = rolls ? ['result'] : ['success', 'partial', 'failure'];
+      for (const k of extra) if (o[k]) errors.push(`${kind} ${id}, option ${lab}, has "${k}" text, but it ${rolls ? 'rolls, so it needs success, partial and failure instead' : 'is certain, so it needs only "result"'}.`);
     }
     for (const lab of Object.keys(opts)) if (!['a', 'b', 'c'].includes(lab)) errors.push(`${kind} ${id} has an unknown option "${lab}". Options must be a, b and c.`);
   };
-  for (const [id, d] of Object.entries<any>(debates)) checkOptions('Debate', id, d);
-  for (const [id, e] of Object.entries<any>(events)) checkOptions('Event', id, e);
+  for (const [id, d] of Object.entries<any>(debates)) checkOptions('Debate', id, d, model.cards[id]);
+  for (const [id, e] of Object.entries<any>(events)) checkOptions('Event', id, e, model.events[id]);
+  // Events are tagged to a trend, so a trend can reach the table through an event too.
+  const trendIdsAll = (files['trends.yaml'].trends ?? []).map((t: any) => t.id);
+  for (const [id, e] of Object.entries<any>(events)) {
+    if (!e?.trend) errors.push(`Event ${id} has no trend. Add "trend:" with one of ${trendIdsAll.join(', ')}.`);
+    else if (!trendIdsAll.includes(e.trend)) errors.push(`Event ${id} is tagged to trend "${e.trend}", which is not in content/trends.yaml.${hint(e.trend, trendIdsAll)}`);
+  }
   for (const id of ['R3', 'R4', 'R5']) {
     const look = model.cards[id]?.secondLook;
     if (look) for (const k of Object.keys(look.mod)) if (!debates[id]?.context?.[k]) errors.push(`Debate ${id} has no context text for an earlier choice of "${k}".`);
@@ -115,6 +130,8 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   }
 
   // ---- text lines
+  const byText = new Map<string, { text: string; grade: number }>();
+  for (const [k, v] of Object.entries(baseline?.lines ?? {})) byText.set(`${k.split('#')[0]}#${v.text}`, v);
   const names: string[] = [], taglines: string[] = [];
   for (const f of Object.values<any>(futures)) { if (f?.name) names.push(f.name); if (f?.tagline) taglines.push(f.tagline); }
   for (const line of textLines(files)) {
@@ -127,14 +144,21 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
         errors.push(`${where(line)} uses a future's description ("${t}"). Futures can only be described at the ending.`);
     }
     // reading grade
-    const g = grade(line.text), key = `${line.file}#${line.path}`, base = baseline?.lines[key];
-    if (base && base.text === line.text) {
-      if (g > base.grade + 0.05) errors.push(`${where(line)} now reads at grade ${g}, worse than its baseline of ${base.grade}.`);
+    if (GRADE_EXEMPT.has(line.key)) continue;
+    const g = grade(line.text), key = `${line.file}#${line.path}`;
+    // Unchanged wording is found by its text, so moving a line (for example, removing a trend) is not an edit.
+    const same = baseline ? (baseline.lines[key]?.text === line.text ? baseline.lines[key] : byText.get(`${line.file}#${line.text}`)) : undefined;
+    const base = baseline?.lines[key];
+    if (same) {
+      if (g > same.grade + 0.05) errors.push(`${where(line)} now reads at grade ${g}, worse than its baseline of ${same.grade}.`);
       else if (g > LIMIT) warnings.push(`grade ${g.toFixed(1)}: ${where(line)} (existing wording)`);
-    } else if (base) {
+    } else if (lineApproved(approvals, files, line.file, line.path, line.text) || !base) {
+      // Approved new wording counts as a new line: it only has to meet the grade limit.
+      if (g > LIMIT) errors.push(`${where(line)} is new and reads at grade ${g}. New lines must be grade ${LIMIT} or below. Text: "${line.text}"`);
+    } else {
       if (g > LIMIT) errors.push(`${where(line)} was edited and reads at grade ${g}. Edited lines must be grade ${LIMIT} or below. Text: "${line.text}"`);
       else if (g > base.grade + 0.05) errors.push(`${where(line)} was edited and reads at grade ${g}, worse than its baseline of ${base.grade}.`);
-    } else if (g > LIMIT) errors.push(`${where(line)} is new and reads at grade ${g}. New lines must be grade ${LIMIT} or below. Text: "${line.text}"`);
+    }
   }
   return { errors, warnings };
 }

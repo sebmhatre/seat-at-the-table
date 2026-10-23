@@ -15,16 +15,22 @@ options:
     success: Arms control expands to the new weapons that worry military planners, and the chance of a surprise attack falls.
     partial: The new rules cover space and cyber but not AI weapons.
     failure: Rivals refuse new inspections. The talks stall and tensions rise.
+    backers: arms control groups and states without nuclear weapons
+    case: New weapons need new rules before they cause a crisis.
   b:
     label: Renew the existing deal as it stands
     price: The agreement falls behind new technology.
     success: The limits continue. Nothing new is added.
     partial: The deal is renewed for a shorter period.
     failure: Renewal talks drag on and the deal expires.
+    backers: the nuclear powers' diplomats
+    case: Keeping what works is safer than starting all over.
   c:
-    label: Let it lapse
-    price: Calm and trust fall.
-    result: Limits disappear and each power plans for the worst.
+    label: Rely on strong forces and new defences
+    price: Calm and trust between the powers fall.
+    backers: defence planners in several powers
+    case: Old treaties cannot keep up with new weapons, so strong defences keep the peace.
+    result: The old limits lapse and each power builds new defences. Attack stays too risky, but the powers grow warier of each other.
 context:
   a: Three years ago the big powers signed a treaty. Inspectors and trust are already in place, so widening it is easier.
   b: Three years ago you settled for hotlines. There is something to build on, but not much.

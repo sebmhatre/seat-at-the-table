@@ -15,14 +15,20 @@ options:
     success: Poorer countries get computing, data and training, so AI reaches them sooner and the gains are shared more widely.
     partial: The fund opens with less money than planned. A few countries benefit.
     failure: Donors do not pay in and the fund is never set up.
+    backers: poorer countries and UN agencies
+    case: A shared fund stops AI widening the gap between rich and poor.
   b:
     label: Open AI models and voluntary gifts
     price: A smaller gain, and rules weaken.
     success: AI spreads through open models, without safeguards.
     partial: Some firms release open models and others do not.
     failure: The gifts dry up and nothing is shared.
+    backers: open-source developers and some firms
+    case: Open models spread the gains fast and cheaply.
   c:
-    label: Each country keeps its own
-    price: The gains concentrate and trust falls.
-    result: Poorer countries fall behind, and the gains from AI stay concentrated.
+    label: Share AI only with trusted partners
+    price: Poor countries fall further behind.
+    backers: security officials and the leading AI countries
+    case: Sharing strong AI with everyone could put it in the wrong hands.
+    result: AI is shared only with trusted partners. Safeguards hold, but poor countries fall further behind.
 context: null

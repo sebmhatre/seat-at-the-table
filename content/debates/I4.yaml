@@ -15,14 +15,20 @@ options:
     success: Countries adopt common limits on political money and publish lobbying records. Elections get cleaner and trust recovers.
     partial: A group of democracies adopt the rules. Enforcement is uneven.
     failure: Parties that benefit from the current system block the rules.
+    backers: clean-politics campaigners and many voters
+    case: Caps and open records stop big donors and foreign states buying sway.
   b:
     label: "Transparency only: publish donors and ads"
     price: A smaller gain.
     success: Donations and political ads must be published. Sunlight helps, but money still flows.
     partial: Publishing rules apply in some places.
     failure: The rules are written with loopholes.
+    backers: transparency groups and election watchdogs
+    case: Sunlight lets voters judge for themselves, with no limits on speech.
   c:
-    label: No limits
-    price: Power concentrates and trust falls.
-    result: Money buys more influence. Trust in politics falls and power concentrates.
+    label: Protect giving to politics as free speech
+    price: Big money keeps its sway over politics.
+    backers: civil liberties groups and many donors
+    case: Giving to a cause is a form of speech, and limits help those already in power.
+    result: Political giving stays open. New challengers can raise money too, but big donors keep the most sway.
 context: null

@@ -2,6 +2,7 @@
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parse } from 'yaml';
 import { makeEngine } from '../../src/engine/engine.ts';
 import type { Label, Model } from '../../src/engine/types.ts';
 import { expect, expectNoFutures, expectNoSideScroll, futures, test, ui } from './fixtures.ts';
@@ -51,7 +52,7 @@ const click = (page: Page, sel: string) => act(page, () => page.click(sel));
 const passRoll = (page: Page) => act(page, () => page.locator('#roll-next').click({ timeout: 1500 }).catch(() => {}));
 
 // Plays from the current screen to the ending. pick() chooses for each debate or event.
-async function playToEnd(page: Page, seed: number, pick: (n: number) => Label, opts: { checkOdds?: boolean; stopAfter?: number } = {}) {
+async function playToEnd(page: Page, seed: number, pick: (n: number) => Label, opts: { checkOdds?: boolean; stopAfter?: number; onCard?: (page: Page) => Promise<void> } = {}) {
   const choices: Label[] = [];
   for (let guard = 0; guard < 300; guard++) {
     const ph = await phase(page);
@@ -70,11 +71,14 @@ async function playToEnd(page: Page, seed: number, pick: (n: number) => Label, o
           const step = engineAt(seed, choices);
           expect(step.t === 'card' || step.t === 'event').toBe(true);
           if (step.t === 'card' || step.t === 'event') {
-            for (const o of step.options.filter((x) => x.lab !== 'c'))
-              await expect(page.locator(`.opt[data-lab="${o.lab}"] [data-odds]`)).toHaveText(oddsWordFor(o.p));
+            for (const o of step.options) {
+              if (o.rolls) await expect(page.locator(`.opt[data-lab="${o.lab}"] [data-odds]`)).toHaveText(oddsWordFor(o.p));
+              else await expect(page.locator(`.opt[data-lab="${o.lab}"] .odds`)).toHaveText(ui.labels.noRoll);
+            }
           }
         }
         const lab = pick(choices.length);
+        if (opts.onCard) await opts.onCard(page);
         await page.click(`.opt[data-lab="${lab}"]`);
         await click(page, '#decide');
         choices.push(lab);
@@ -90,8 +94,9 @@ test('a) full scripted run from title to ending, with odds words matching the en
   const seed = 123;
   await page.goto(`/#seed=${seed}`);
   await expect(page.locator('[data-panel="p01"]')).toBeVisible();
-  // Story: ten panels, ending on T8 then the handoff.
-  for (let i = 1; i <= 10; i++) {
+  // Story: every panel in content/story.yaml, ending on T8 then the handoff.
+  const panels = (parse(readFileSync(join(import.meta.dirname, '..', '..', 'content', 'story.yaml'), 'utf8')).panels as unknown[]).length;
+  for (let i = 1; i <= panels; i++) {
     await expect(page.locator(`[data-panel="p${String(i).padStart(2, '0')}"]`)).toBeVisible();
     await expectNoFutures(page, `story panel ${i}`);
     await click(page, '#next');
@@ -185,5 +190,31 @@ test('copy result falls back to selectable text when there is no clipboard', asy
   await page.click('#copy');
   await expect(page.locator('#share-text')).toBeVisible();
   await expect(page.locator('#share-text')).toHaveValue(new RegExp(ui.title.replace(/[-]/g, '\\-')));
+});
+
+test('every debate card shows who backs each of its three options, and the case when one is picked', async ({ page }) => {
+  const debates = JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', 'model', 'cards.json'), 'utf8'));
+  const seen = new Set<string>();
+  const onCard = async (p: Page) => {
+    if (!(await p.locator('[data-debate]').count())) return; // an event card
+    const id = (await p.locator('[data-debate]').getAttribute('data-debate'))!;
+    for (const lab of ['a', 'b', 'c']) {
+      const backed = p.locator(`.opt[data-lab="${lab}"] [data-backers]`);
+      await expect(backed, `${id} option ${lab} has no backers line`).toHaveCount(1);
+      expect((await backed.innerText()).length, `${id} option ${lab} backers line is empty`).toBeGreaterThan(ui.labels.backedBy.replace('{backers}', '').length);
+    }
+    await p.click('.opt[data-lab="b"]');
+    await expect(p.locator('.opt[data-lab="b"] [data-case]')).toBeVisible();
+    seen.add(id);
+  };
+  // Two always-modest games (seeds 1 and 9) between them meet all 21 debates, in both moods.
+  for (const seed of [1, 9]) {
+    await page.goto(`/#seed=${seed}`);
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(`/#seed=${seed}`); await page.reload();
+    await click(page, '#skip');
+    await playToEnd(page, seed, () => 'b', { onCard });
+  }
+  expect([...seen].sort()).toEqual(Object.keys(debates).sort());
 });
 

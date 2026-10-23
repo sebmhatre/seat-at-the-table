@@ -15,14 +15,20 @@ options:
     success: A global standard is agreed. Real owners must be named, and secrecy havens face penalties. Dirty money gets harder to hide.
     partial: A register is agreed, but access is limited to officials and journalists. Some havens sign up and others stay out.
     failure: Privacy challenges and haven resistance sink the plan. The secrecy rules stay as they were.
+    backers: anti-corruption groups and investigative journalists
+    case: Naming real owners makes stolen and untaxed money hard to hide.
   b:
     label: Each country keeps a register, shared with tax authorities only
     price: Limited public scrutiny.
     success: Tax authorities share owner data. Evasion gets harder, but the public sees little.
     partial: Sharing starts among a few countries.
     failure: Countries cannot agree on what to share and the effort fades.
+    backers: tax authorities and many EU states
+    case: Officials get the data they need, and private people stay safe.
   c:
-    label: Leave the secrecy rules as they are
-    price: Hidden wealth and lower trust.
-    result: Secrecy continues. Hidden wealth grows, and trust in fairness drops.
+    label: Keep owners' names private
+    price: Hidden wealth stays hidden, and suspicion of the rich grows.
+    backers: privacy groups and financial centres
+    case: Naming owners in public can put them at risk, and courts have sided with them.
+    result: Owners' names stay private. Money keeps flowing through financial centres, and many still suspect the rich.
 context: null

@@ -15,14 +15,20 @@ options:
     success: Big platforms label AI-made content and remove proven falsehoods across borders. People trust what they read a little more.
     partial: Rules apply in some regions. Platforms comply unevenly.
     failure: Platforms resist and the rules are struck down in court. Trust in news falls further.
+    backers: election officials and fact-checkers
+    case: Binding rules for big platforms cut fakes at the source.
   b:
     label: A voluntary code with a hard deadline
     price: A modest gain.
     success: Most big platforms comply with the code.
     partial: A few platforms sign up.
     failure: The code is ignored.
+    backers: big platforms and media groups
+    case: A firm deadline pushes action and leaves room to adjust.
   c:
-    label: Do nothing for now
-    price: Trust in information slips.
-    result: Fake content spreads and trust in news erodes.
+    label: Let each country set its own media rules
+    price: Fakes cross borders freely, and rules differ from place to place.
+    backers: governments wary of rules made abroad
+    case: Each country knows its own media and voters best.
+    result: Each country sets its own rules. Voters trust local rules more, but fake content still crosses borders.
 context: null

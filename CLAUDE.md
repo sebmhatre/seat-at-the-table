@@ -28,9 +28,12 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 ## Game rules (keep exactly)
 - Five eras (2027-29, 2030-32, 2033-35, 2036-38, 2039-41) and 17 decisions (3, 3, 3, 4, 4).
 - The first event is held until after the first decision. Later eras open with an event; a second event (25% chance) comes before the third debate.
+- Six trends (T1, T2, T4, T6, T7, T8; T3 merged into T2 and T5 into T4 in session 3). Every event is tagged to a trend (`trend:` in `content/events/*.yaml`).
+- Three options per debate and event: a ambitious, b step by step, c a principled alternative. Every option has `backers` and `case`. Option c is certain unless the model gives it a `rollBase` (C1 and `flareup` roll).
+- Balance parameters (session 3, Set 2, `docs/balance-proposal.md`) live in `model/params.json`: `oddsMood`, `boldWin`, `failBack` (a failed bold option backfires), `luckScale`, `eventAScale`, `optionC` (option c gains ignore mood and are scaled), plus `fail_trust`, `fb_up`, `fb_dn`.
 - Political capital, setting D: start 8; failure -2; partial -1; bold success +1; +1 per era; capped at 8. The game is lost at 0, and the rest plays on autopilot with modest choices, with no further capital charges. Loss is checked after every roll, events included.
 - `capitalSetting` in `model/params.json` picks the rules (D is the default and the only one the screens use). Setting C (easy: partial costs 0) works in the engine and is tested, and must not appear anywhere on screen.
-- `tests/unit/parity.test.ts` checks that the engine plays the same games as `reference/engine.js`. `tests/unit/calibration.test.ts` checks 2,000 seeded runs per player (random, typical, always bold, always modest) against `reference/calibration.md` within 3 points.
+- `tests/unit/parity.test.ts` checks that the engine, given the prototype's option c effects and old parameters, plays the same games as `reference/engine.js`. `tests/unit/calibration.test.ts` checks 2,000 seeded runs for each of ten players (random, typical, always bold, always modest, reads the odds, thoughtful 50% and 70%, expert, Fortress and Hollow seekers) against `reference/calibration.md` within 3 points: ending mix, clearly Steered and lost seats.
 - The four futures are never named or described before the ending. `content/ui.yaml` keeps `showFuturesGauge: false`; the gauge is built, so turning it on works.
 
 ## Saving, seeds and hints
@@ -41,9 +44,11 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 ## Content check (`npm run check:content`)
 Stops with a plain-English message for: a missing or misspelled id; a debate or event without options a, b and c or without outcome text; an outcome line over 36 words; a trend with no debate; a picture slot with no file or no alt text; a futures name or tagline in any text shown before the ending (anything outside `futures.yaml` and `ending.yaml`).
 
-Reading grade uses the published package **text-readability 1.1.1** (Flesch-Kincaid grade; syllables from the `syllable` package). The baseline is in `docs/readability-baseline.md` and `.json`. Existing lines above grade 7 are warnings only. New or edited lines above grade 7 fail, and so does any line whose score is worse than its baseline. Flesch-Kincaid is unreliable on very short lines.
+Every option needs `backers` and `case`. A certain option c needs `result`; a rolling one needs `success`, `partial` and `failure`. Every event needs a valid `trend`.
 
-The wording check compares content with `reference/content6.json` field by field. Interface labels that are not in `content6.json` must appear in `reference/template.html`, or be listed under `added` in `docs/approved-wording.yaml`. It does not notice an interface label being deleted.
+Reading grade uses the published package **text-readability 1.1.1** (Flesch-Kincaid grade; syllables from the `syllable` package). The baseline is in `docs/readability-baseline.md` and `.json`. Existing lines above grade 7 are warnings only (unchanged lines are found by their text, so moving a line is not an edit). New or edited lines above grade 7 fail, and so does an unapproved edit whose score is worse than its baseline; approved wording counts as new. `backers` phrases are exempt (owner, session 3). Flesch-Kincaid is unreliable on very short lines.
+
+The wording check compares content with `reference/content6.json` field by field (trends and intro screens by id). Interface labels that are not in `content6.json` must appear in `reference/template.html`, or be listed under `added` in `docs/approved-wording.yaml`. Debate and event options are approved whole, by id, with a fingerprint of their text (`options` in that file), so any later change to an option shows up. It does not notice an interface label being deleted.
 
 The string check (`npm run check:strings`) fails if visible English is written into `src/`: JSX text, or words in `aria-label`, `title`, `placeholder` or `alt` attributes. Tests, console messages, comments and `src/smoke.ts` are exempt.
 
@@ -58,6 +63,7 @@ The story (`content/story.yaml`) is an opening panel, the eight trends, then a h
 ## The six-session plan (from reference/PLAN.md)
 1. Gate and foundation (done: trend check, content in YAML, model in JSON, checks, engine, tests).
 2. Playable without art (done: full game loop, saving, seeds, hints, phone layout, string check).
+   Session 3 Part A/B0 (done): six trends, a real option c, backers and case, balance Set 2.
 3. Look and feel: style tiles, illustration system, text transitions, upgraded world scene.
 4. Illustration set.
 5. Polish and hardening.

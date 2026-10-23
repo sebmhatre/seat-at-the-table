@@ -1,6 +1,7 @@
 # Event audittools
 id: audittools
 kind: luck
+trend: T1
 kindLabel: A stroke of luck
 title: Cheap, trusted tools to audit AI systems appear
 setup: Cheap, trusted tools appear that let anyone audit the safety of AI systems.
@@ -11,11 +12,18 @@ options:
     success: Audits become routine worldwide. Rules are enforced and trust grows.
     partial: Audits are written into law in some places.
     failure: Firms lobby the mandate away.
+    backers: safety researchers and regulators
+    case: Cheap audits make it possible to check every big system.
   b:
     label: Encourage voluntary audits
     success: Many labs adopt the audit tools.
     partial: A few labs adopt them.
     failure: Almost no one uses them.
+    backers: AI labs and standards groups
+    case: Labs adopt good tools fast when the choice is theirs.
   c:
-    label: Ignore the tools
-    result: Nobody uses the tools. A chance to strengthen oversight passes.
+    label: Keep audits in government hands
+    price: Officials gain power over AI, and no one else can check.
+    backers: security agencies
+    case: Only trusted officials should check the strongest AI.
+    result: Officials run the audits. Checks are strict, but no one else sees the results.

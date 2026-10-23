@@ -15,14 +15,20 @@ options:
     success: The treaty is signed. Inspectors return, missile numbers are capped, and the risk of a nuclear miscalculation falls.
     partial: A thinner deal is signed. Some limits and some inspections return, but the big powers keep arguing over the rest.
     failure: Talks collapse over inspections. Each side blames the other, and trust drops.
+    backers: arms control groups and most countries without nuclear weapons
+    case: Only limits that can be checked stop a costly and dangerous race.
   b:
     label: Only hotlines and risk-reduction steps
     price: Weapons stay uncapped.
     success: Hotlines and test notices are agreed. Accidents become less likely, but arsenals keep growing.
     partial: A few hotlines are set up. They help at the margins, and little else changes.
     failure: Even the small steps stall. Talks lapse without a deal.
+    backers: military planners and career diplomats
+    case: Hotlines cut the risk of a mistake now, with no wait for a treaty.
   c:
-    label: No talks, build up
-    price: An arms race and less trust.
-    result: No limits remain. Every power plans for an arms race, and the world grows tenser.
+    label: Build up deterrence
+    price: A new arms race, with more tension and spending.
+    backers: defence ministries in several nuclear powers
+    case: Strong forces make attack too risky, and a deal no one can check invites cheating.
+    result: Each power builds up its forces. Open attack looks too risky to try, but tension and spending climb.
 context: null

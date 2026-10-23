@@ -36,7 +36,7 @@ labels:
   openFirstDebate: Open the first debate
   chooseAnswer: Choose an answer
   decide: Decide
-  noRoll: No roll
+  noRoll: Certain
   inTheNews: In the news
   thinEvidence: The evidence here is thin.
   debateTag: Debate
@@ -47,7 +47,7 @@ labels:
   rollSuccess: It works
   rollPartial: Half a win
   rollFailure: It fails
-  heldBack: You held back
+  heldBack: Decision made
   whatChanged: What changed
   continue: Continue
   seatLostTag: Seat lost
@@ -84,8 +84,13 @@ labels:
   restartYes: Start again
   restartNo: Keep my game
   saveCleared: Your saved game came from an older version, so it was cleared.
+  # Session 3 additions.
+  backedBy: Backed by {backers}
+  missingOne: "One trend never reached your table: {list}. Another game may bring it."
+  missingMany: "{n} trends never reached your table: {list}. Another game may bring them."
+  listAnd: and
 # One-time hints. Each shows once per player (approved for now).
 hints:
-  firstAnswer: Bold deals can fail. The word beside each answer shows how likely it is to work.
+  firstAnswer: Bold deals can fail. The word beside each answer shows how likely it is to work. Some answers are certain.
   firstRoll: The marker lands at random. Where it stops decides how your choice turns out.
   firstCapital: Political capital is how much room you have to take risks. If it runs out, you lose your seat.

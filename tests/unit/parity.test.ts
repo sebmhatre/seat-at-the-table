@@ -1,4 +1,5 @@
-// The TypeScript engine must play exactly the same games as the prototype's reference/engine.js.
+// Given the prototype's option c effects and its old parameters, the engine must play exactly the same
+// games as reference/engine.js. This guards the engine's core rules through the session 3 changes.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -10,6 +11,21 @@ const mod = { exports: {} as any };
 new Function('module', readFileSync(join(REF, 'engine.js'), 'utf8'))(mod);
 const ref = mod.exports;
 const model6 = JSON.parse(readFileSync(join(REF, 'model6.json'), 'utf8'));
+
+// The current model with the prototype's option c effects and the parameters before session 3.
+const legacy = structuredClone(model) as typeof model;
+for (const [id, c] of Object.entries<any>(model6.cards)) {
+  const o = legacy.cards[id].options.find((x) => x.label === 'c')!;
+  o.effects = c.options.find((x: any) => x.label === 'c').effects; delete o.rollBase;
+}
+for (const [id, ev] of Object.entries<any>(model6.events)) {
+  const o = legacy.events[id].options.find((x) => x.label === 'c')!;
+  o.effects = ev.options.find((x: any) => x.label === 'c').effects; delete o.rollBase;
+}
+Object.assign(legacy.params, {
+  ...model6.params, oddsMood: 0.10, boldWin: 1, failBack: 0, luckScale: 1, eventAScale: 1,
+  optionC: { gainScale: 1, costScale: 1, moodFree: false },
+});
 
 function run(make: () => any, player: (c: any) => string) {
   const e = make(); e.startEra(1);
@@ -26,7 +42,7 @@ describe('parity with reference/engine.js', () => {
   for (const kind of Object.keys(PLAYERS) as (keyof typeof PLAYERS)[]) {
     it(`plays identical ${kind} games for 300 seeds`, () => {
       for (let i = 0; i < 300; i++) {
-        const a = run(() => makeEngine(model, i + 1), PLAYERS[kind](mulberry32(7 + i)));
+        const a = run(() => makeEngine(legacy, i + 1), PLAYERS[kind](mulberry32(7 + i)));
         const b = run(() => ref.makeEngine(model6, i + 1), PLAYERS[kind](mulberry32(7 + i)));
         expect(a).toEqual(b);
       }

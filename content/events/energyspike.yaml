@@ -1,6 +1,7 @@
 # Event energyspike
 id: energyspike
 kind: surprise
+trend: T4
 kindLabel: Surprise
 title: An energy price spike
 setup: Oil and gas prices double after a supply cut. Bills soar and factories close.
@@ -11,11 +12,18 @@ options:
     success: Joint stockpile releases calm prices, and a push for clean power starts to pay off.
     partial: The stockpiles help for a few months.
     failure: Countries release stockpiles at different times and prices stay high.
+    backers: climate groups and energy agencies
+    case: Shared stocks calm prices now, and clean power ends the next spike.
   b:
     label: Subsidise bills for households
     success: Subsidies ease the pain for households.
     partial: Subsidies reach only some.
     failure: Subsidies add to debt without easing prices.
+    backers: consumer groups
+    case: Help with bills protects households while prices settle.
   c:
-    label: Ban exports and hoard fuel
-    result: Countries hoard fuel and ban exports. Trade falls and rivals blame each other.
+    label: Drill more at home
+    price: More emissions, and new wells take years to pay off.
+    backers: energy producers and households worried about bills
+    case: More fuel from home cuts prices and dependence on others.
+    result: Countries drill more at home. Supplies feel safer and prices ease over time, but emissions rise.

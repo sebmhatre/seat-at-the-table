@@ -33,6 +33,21 @@ export const trendOf = (d: number): Trend =>
 export const trendTitleOf: Record<string, string> = {};
 for (const t of C.trends.trends) for (const d of t.debates) trendTitleOf[d] = t.title;
 
+// The trends a player met while holding their seat (through debates, or events tagged to a trend), and the
+// line naming any they never met. Autopilot choices after a lost seat do not count.
+export function missingTrendsLine(hist: { kind: 'card' | 'event'; id: string; auto: boolean }[]): string | null {
+  const met = new Set<string>();
+  for (const h of hist) {
+    if (h.auto) continue;
+    const t = h.kind === 'card' ? C.trends.trends.find((x: any) => x.debates.includes(h.id))?.id : C.events[h.id]?.trend;
+    if (t) met.add(t);
+  }
+  const missing = (C.trends.trends as { id: string; title: string }[]).filter((t) => !met.has(t.id)).map((t) => t.title);
+  if (!missing.length) return null;
+  const list = missing.length === 1 ? missing[0] : `${missing.slice(0, -1).join(', ')} ${label('listAnd')} ${missing[missing.length - 1]}`;
+  return missing.length === 1 ? label('missingOne', { list }) : label('missingMany', { n: missing.length, list });
+}
+
 export const reducedMotion = () => {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
 };

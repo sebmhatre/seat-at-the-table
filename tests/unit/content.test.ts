@@ -11,7 +11,7 @@ describe('browser content loader', () => {
     expect(content.ui.settings.showFuturesGauge).toBe(false);
     expect(Object.keys(content.debates).sort()).toEqual(Object.keys(model.cards).sort());
     expect(Object.keys(content.events).sort()).toEqual(Object.keys(model.events).sort());
-    expect(content.story.panels).toHaveLength(10);
+    expect(content.story.panels).toHaveLength(8); // opening, six trends, handoff
   });
   it('can name the ending of a played game (what the smoke page prints)', () => {
     const r = playGame(model, 42, PLAYERS.random(mulberry32(42)));
@@ -27,9 +27,9 @@ describe('check:content rules', () => {
 
   it('passes the converted content apart from reading grade', () => expect(errorsFor(fresh())).toEqual([]));
   it('catches a misspelled id, with a suggestion', () => {
-    const f = fresh(); f['trends.yaml'].trends[2].debates = ['N2X'];
+    const f = fresh(); f['trends.yaml'].trends.find((t: any) => t.id === 'T2').debates = ['N1', 'R3', 'C1', 'N2X'];
     const e = errorsFor(f).join('\n');
-    expect(e).toMatch(/lists a debate "N2X".*Did you mean "N2[OS]"/);
+    expect(e).toMatch(/lists a debate "N2X".*Did you mean "N2S"/);
     expect(e).toMatch(/Debate N2S is not listed under any trend/);
   });
   it('catches a missing option and missing outcome text', () => {
@@ -38,13 +38,26 @@ describe('check:content rules', () => {
     expect(e).toMatch(/Debate N1 has no option "c"/);
     expect(e).toMatch(/Event crash, option a, has no "partial" outcome text/);
   });
+  it('catches an option without backers or case, and an event without a trend', () => {
+    const f = fresh(); delete f['debates/N1.yaml'].options.b.backers; f['events/thaw.yaml'].options.c.case = ''; delete f['events/leak.yaml'].trend;
+    const e = errorsFor(f).join('\n');
+    expect(e).toMatch(/Debate N1, option b, has no "backers"/);
+    expect(e).toMatch(/Event thaw, option c, has no "case"/);
+    expect(e).toMatch(/Event leak has no trend/);
+  });
+  it('needs three outcomes for a rolling option c and one result for a certain one', () => {
+    const f = fresh(); f['debates/C1.yaml'].options.c.result = 'x'; delete f['debates/N1.yaml'].options.c.result;
+    const e = errorsFor(f).join('\n');
+    expect(e).toMatch(/Debate C1, option c, has "result" text, but it rolls/);
+    expect(e).toMatch(/Debate N1, option c, has no "result" outcome text/);
+  });
   it('catches an outcome line over 36 words', () => {
     const f = fresh(); f['debates/C2.yaml'].options.b.success = Array(37).fill('word').join(' ') + '.';
     expect(errorsFor(f).join('\n')).toMatch(/37 words long/);
   });
   it('catches a trend with no debate', () => {
-    const f = fresh(); f['trends.yaml'].trends[4].debates = [];
-    expect(errorsFor(f).join('\n')).toMatch(/Trend T5 .* feeds no debate/);
+    const f = fresh(); f['trends.yaml'].trends.find((t: any) => t.id === 'T7').debates = [];
+    expect(errorsFor(f).join('\n')).toMatch(/Trend T7 .* feeds no debate/);
   });
   it('catches a picture slot with no file or no alt text', () => {
     const f = fresh(); f['images.yaml'].slots.extra = { file: '', alt: '' };

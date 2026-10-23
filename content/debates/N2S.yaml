@@ -15,14 +15,20 @@ options:
     success: Friendly countries get guaranteed supply. Outsiders pay more, and some retaliate.
     partial: The club forms with few members. Supply improves a little.
     failure: Members cannot agree on prices and the club falls apart, leaving suppliers wary.
+    backers: the US and its closest allies
+    case: A club of friends guarantees supply and fair prices for its members.
   b:
     label: A wide G7-plus deal with a price index and shared stockpile
     price: Higher costs for buyers. Tense relations weaken it.
     success: Supplies and a stockpile are shared. Shortages become less likely, and trade flows more freely.
     partial: The stockpile is built but small. Prices are steadier than before.
     failure: Rival camps cannot agree on the index and the talks end.
+    backers: the EU, Japan and many producer countries
+    case: A wide deal shares supply and avoids splitting the world into camps.
   c:
-    label: Export bans and a trade war
-    price: Open trade collapses.
-    result: Metals become a weapon. Prices swing, and trade between camps shrinks.
+    label: Build our own mines and refineries
+    price: Higher costs, less open trade and more tension with rivals.
+    backers: industry unions and national security officials
+    case: Making our own supplies keeps jobs at home and stops rivals using them against us.
+    result: Countries build their own mines and plants. Supplies are safer at home, but costs rise and trade between camps shrinks.
 context: null

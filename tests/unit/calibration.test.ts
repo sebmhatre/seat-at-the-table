@@ -6,28 +6,33 @@ import { FUTURES, model, playMany } from '../../src/engine/index.ts';
 
 const RUNS = 2000, TOLERANCE = 3;
 const md = readFileSync(join(import.meta.dirname, '..', '..', 'reference', 'calibration.md'), 'utf8');
-// Rows look like: | typical (30% bold, ...) | 12 | 36 | 9 | 42 | about 24% |
-const targets: Record<string, { mix: number[]; lost: number }> = {};
-for (const row of md.split('\n').filter((l) => /^\| (random|typical|always)/.test(l))) {
+const current = md.split('## Before session 3')[0];
+// Row names in calibration.md, mapped to the players in src/engine/play.ts.
+const NAMES: Record<string, string> = {
+  random: 'random', typical: 'typical', 'always bold': 'bold', 'always modest': 'modest', 'reads the odds': 'readsOdds',
+  'thoughtful 50%': 'thoughtful50', 'thoughtful 70%': 'thoughtful70', expert: 'expert',
+  'Fortress seeker 70%': 'fortressSeeker70', 'Hollow seeker 70%': 'hollowSeeker70',
+};
+const targets: Record<string, number[]> = {};
+for (const row of current.split('\n').filter((l) => /^\| [A-Za-z]/.test(l) && !l.startsWith('| Player'))) {
   const cells = row.split('|').map((s) => s.trim()).filter(Boolean);
-  const name = cells[0].startsWith('always ') ? cells[0].slice(7) : cells[0].split(' ')[0];
-  targets[name] = { mix: cells.slice(1, 5).map(Number), lost: Number(cells[5].match(/\d+/)![0]) };
+  const name = Object.keys(NAMES).find((n) => cells[0] === n || cells[0].startsWith(n + ' ('));
+  if (name) targets[NAMES[name]] = cells.slice(1, 7).map(Number);
 }
 
 describe('calibration against reference/calibration.md', () => {
-  it('found all four player types in calibration.md', () => {
-    expect(Object.keys(targets).sort()).toEqual(['bold', 'modest', 'random', 'typical']);
-  });
-  for (const kind of ['random', 'typical', 'bold', 'modest'] as const) {
-    it(`${kind}: ending mix and lost seats within ${TOLERANCE} points (${RUNS} runs)`, () => {
+  it('found all ten player types', () => expect(Object.keys(targets).sort()).toEqual(Object.values(NAMES).sort()));
+  for (const kind of Object.values(NAMES)) {
+    it(`${kind}: ending mix, clearly Steered and lost seats within ${TOLERANCE} points (${RUNS} runs)`, () => {
       const res = playMany(model, kind, RUNS);
       const pct = (n: number) => (100 * n) / RUNS;
-      const mix = FUTURES.map((f) => pct(res.filter((r) => r.ending.nearest === f).length));
-      const lost = pct(res.filter((r) => r.lost).length);
-      const t = targets[kind];
-      console.log(`${kind.padEnd(8)} ${FUTURES.map((f, i) => `${f} ${mix[i].toFixed(1)} (target ${t.mix[i]})`).join(', ')}, lost ${lost.toFixed(1)} (about ${t.lost})`);
-      mix.forEach((m, i) => expect(Math.abs(m - t.mix[i]), `${FUTURES[i]}`).toBeLessThanOrEqual(TOLERANCE));
-      expect(Math.abs(lost - t.lost), 'lost seat').toBeLessThanOrEqual(TOLERANCE);
+      const got = [
+        ...FUTURES.map((f) => pct(res.filter((r) => r.ending.nearest === f).length)),
+        pct(res.filter((r) => r.ending.nearest === 'Steered' && r.ending.kind === 'clearly').length),
+        pct(res.filter((r) => r.lost).length),
+      ];
+      const labels = [...FUTURES, 'clearly Steered', 'lost seat'];
+      got.forEach((g, i) => expect(Math.abs(g - targets[kind][i]), `${kind} ${labels[i]}: ${g.toFixed(1)} vs ${targets[kind][i]}`).toBeLessThanOrEqual(TOLERANCE));
     });
   }
 });

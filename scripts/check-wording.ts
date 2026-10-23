@@ -4,16 +4,12 @@
 // new wording together. Only the edits listed in docs/approved-wording.yaml are allowed.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parse } from 'yaml';
 import { ROOT, loadContent, loadModel, debatesOf, eventsOf, textLines } from './lib/content.ts';
+import { loadApprovals, optionApproved } from './lib/approvals.ts';
 
 const content6 = JSON.parse(readFileSync(join(ROOT, 'reference', 'content6.json'), 'utf8'));
 const template = readFileSync(join(ROOT, 'reference', 'template.html'), 'utf8');
-const approvals = parse(readFileSync(join(ROOT, 'docs', 'approved-wording.yaml'), 'utf8')) as {
-  edits: { path: string; old: string; new: string }[];
-  removed: { path: string; reason: string }[];
-  added?: { file: string; path: string; text: string }[];
-};
+const approvals = loadApprovals();
 const addedOk = (file: string, path: string, text: string) =>
   (approvals.added ?? []).some((a) => a.file === file && a.path === path && a.text === text);
 
@@ -57,10 +53,20 @@ const rebuilt: any = {
   debates: Object.fromEntries(Object.keys(debates).map((id) => [id, take(`debates/${id}.yaml`, '')])),
   events: Object.fromEntries(Object.keys(events).map((id) => [id, take(`events/${id}.yaml`, '')])),
 };
-// The prototype keyed intro screens by position; match them by id instead.
+// The prototype keyed intro screens and trends by position; match them by id instead.
 const byId = (list: any[]) => Object.fromEntries((list ?? []).map((x: any) => [x.id, x]));
-const ref = { ...content6, intro: byId(content6.intro) };
+const ref = { ...content6, intro: byId(content6.intro), trends: byId(content6.trends) };
 rebuilt.intro = byId(rebuilt.intro);
+rebuilt.trends = byId(rebuilt.trends);
+// Lists of ids (which debates a trend feeds, an event's trend) are not wording; check:content checks them.
+const notWording = (p: string) => /\.debates\.\d+$/.test(p) || /^events\.[^.]+\.trend$/.test(p);
+// A whole debate or event option approved by fingerprint (docs/approved-wording.yaml, options).
+const optionOk = (p: string) => {
+  const m = p.match(/^(debates|events)\.([^.]+)\.options\.([abc])\./);
+  if (!m) return false;
+  const item = (m[1] === 'debates' ? debates : events)[m[2]];
+  return optionApproved(approvals, `${m[2]}.${m[3]}`, item?.options?.[m[3]]);
+};
 
 // ---- compare every leaf
 type Diff = { path: string; old: unknown; new: unknown; status: string };
@@ -76,13 +82,14 @@ const approved = (path: string, o: unknown, n: unknown) =>
 const removed = (path: string) => approvals.removed.find((r) => path === r.path || path.startsWith(r.path + '.'));
 for (const [p, o] of A) {
   const n = B.has(p) ? B.get(p) : undefined;
-  if (o === n) continue;
+  if (o === n || notWording(p)) continue;
   if (n === undefined) {
     const r = removed(p);
-    diffs.push({ path: p, old: o, new: '(not in content/)', status: r ? `allowed: ${r.reason}` : 'NOT ALLOWED: text is missing' });
-  } else diffs.push({ path: p, old: o, new: n, status: approved(p, o, n) ? 'allowed: approved edit' : 'NOT ALLOWED: wording changed' });
+    diffs.push({ path: p, old: o, new: '(not in content/)', status: r ? `allowed: ${r.reason}` : optionOk(p) ? 'allowed: approved option' : 'NOT ALLOWED: text is missing' });
+  } else diffs.push({ path: p, old: o, new: n, status: approved(p, o, n) ? 'allowed: approved edit' : optionOk(p) ? 'allowed: approved option' : 'NOT ALLOWED: wording changed' });
 }
-for (const [p, n] of B) if (!A.has(p) && n !== undefined) diffs.push({ path: p, old: '(not in reference)', new: n, status: 'NOT ALLOWED: new text' });
+for (const [p, n] of B) if (!A.has(p) && n !== undefined && !notWording(p))
+  diffs.push({ path: p, old: '(not in reference)', new: n, status: optionOk(p) ? 'allowed: approved option' : 'NOT ALLOWED: new text' });
 
 // ---- interface labels and other text not in content6.json must be found in template.html
 const fromTemplate = (s: string) => s.split(/\{[a-z]+\}/i).every((seg) => !seg.trim() || template.includes(seg));

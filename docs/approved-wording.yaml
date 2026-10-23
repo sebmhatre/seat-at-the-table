@@ -1,21 +1,20 @@
-# Wording changes the owner has approved. npm run check:wording allows these and nothing else.
-# Paths use the shape of reference/content6.json.
+# Wording changes the owner has approved. npm run check:wording allows these and nothing else, and
+# npm run check:content treats them as new lines (grade 7 or below), not as edits of older wording.
+#
+# edits: changes to the prototype's wording. path is in the shape of reference/content6.json (trends and
+#   intro screens by id); file and at say where the line lives now in content/.
 edits:
-  - path: trends.7.title
-    old: Shocks and resilience
-    new: Shocks that compound
-    note: Approved in session 1 (owner's wording for T8).
-  - path: trends.7.text
-    old: Pandemics, crashes and supply cuts keep arriving. Countries and companies keep stockpiles thin, and international bodies are short of money.
-    new: Shocks rarely come alone. A war, a crash, a pandemic or a flood each leaves the world weaker for the next. Thin stocks and short-funded global bodies make every hit worse.
-    note: Approved in session 1 (option C, a grade 3.8 version of the owner's T8 wording, which scored 11.5).
-# New lines of text the owner has approved (not in the prototype). file is under content/.
-# Example: - { file: story.yaml, path: panels.0.text, text: "..." }
+  - { path: trends.T8.title, file: trends.yaml, at: trends.5.title, old: "Shocks and resilience", new: "Shocks that compound", note: "Session 1 (owner's wording for T8)." }
+  - { path: trends.T8.text, file: trends.yaml, at: trends.5.text, old: "Pandemics, crashes and supply cuts keep arriving. Countries and companies keep stockpiles thin, and international bodies are short of money.", new: "Shocks rarely come alone. A war, a crash, a pandemic or a flood each leaves the world weaker for the next. Thin stocks and short-funded global bodies make every hit worse.", note: "Session 1 (option C, a grade 3.8 version of the owner's T8 wording)." }
+  - { path: intro.trends.heading, file: trends.yaml, at: heading, old: "Eight forces are reshaping the world", new: "Six forces are reshaping the world", note: "Session 3: six trends approved; the count follows." }
+  - { path: intro.trends.body.0, file: trends.yaml, at: intro.0, old: "Every debate in this game grows out of one of these eight trends.", new: "Every debate in this game grows out of one of these six trends.", note: "Session 3: six trends approved; the count follows." }
+
+# added: new lines that are not in the prototype. file is under content/, path as the checks print it.
 added:
-  # Approved for now in session 2 ("go with current wording for now"); the owner may change them later.
-  - { file: story.yaml, path: panels.0.text, text: "It is January 2027. You have a seat at the table where the world makes its biggest choices. Eight big trends are shaping what comes next." }
-  - { file: story.yaml, path: panels.9.text, text: "Fifteen years of choices start now." }
-  - { file: ui.yaml, path: hints.firstAnswer, text: "Bold deals can fail. The word beside each answer shows how likely it is to work." }
+  # Session 2, approved for now ("go with current wording for now"). The opening panel's count changed
+  # from eight to six in session 3, when six trends were approved.
+  - { file: story.yaml, path: panels.0.text, text: "It is January 2027. You have a seat at the table where the world makes its biggest choices. Six big trends are shaping what comes next." }
+  - { file: story.yaml, path: panels.7.text, text: "Fifteen years of choices start now." }
   - { file: ui.yaml, path: hints.firstRoll, text: "The marker lands at random. Where it stops decides how your choice turns out." }
   - { file: ui.yaml, path: hints.firstCapital, text: "Political capital is how much room you have to take risks. If it runs out, you lose your seat." }
   - { file: ui.yaml, path: labels.skipStory, text: "Skip the story" }
@@ -24,10 +23,61 @@ added:
   - { file: ui.yaml, path: labels.restartYes, text: "Start again" }
   - { file: ui.yaml, path: labels.restartNo, text: "Keep my game" }
   - { file: ui.yaml, path: labels.saveCleared, text: "Your saved game came from an older version, so it was cleared." }
+  # Session 3, approved with the option c proposal (its list of interface changes).
+  - { file: ui.yaml, path: hints.firstAnswer, text: "Bold deals can fail. The word beside each answer shows how likely it is to work. Some answers are certain." }
+  - { file: ui.yaml, path: labels.heldBack, text: "Decision made" }
+  - { file: ui.yaml, path: labels.noRoll, text: "Certain" }
+  - { file: ui.yaml, path: labels.backedBy, text: "Backed by {backers}" }
+  # Session 3, approved with the six-trend design ("trends that never reached your table").
+  - { file: ui.yaml, path: labels.missingOne, text: "One trend never reached your table: {list}. Another game may bring it." }
+  - { file: ui.yaml, path: labels.missingMany, text: "{n} trends never reached your table: {list}. Another game may bring them." }
+  - { file: ui.yaml, path: labels.listAnd, text: "and" }
+
 removed:
-  - path: intro.how
-    reason: '"How a game works" screen removed (PLAN.md)'
-  - path: intro.futures
-    reason: futures intro screen removed (futures only shown at the ending)
-  - path: intro.today
-    reason: '"The world today" screen removed (it names the futures)'
+  - { path: intro.how, reason: '"How a game works" screen removed (PLAN.md)' }
+  - { path: intro.futures, reason: futures intro screen removed (futures only shown at the ending) }
+  - { path: intro.today, reason: '"The world today" screen removed (it names the futures)' }
+  - { path: trends.T3, reason: "Session 3: critical metals merged into T2 (docs/trend-necessity.md)" }
+  - { path: trends.T5, reason: "Session 3: hunger for power merged into T4 (docs/trend-necessity.md)" }
+
+# options: whole options approved by id, with a fingerprint of all their text (label, price, backers, case
+# and outcome lines). Session 3: every option's new backers and case, and option c's new wording, from
+# docs/option-c-proposal.yaml. Any later change to an option's text changes its fingerprint.
+options:
+  C1: { a: "a452a336", b: "8381396c", c: "0c217aa1" }
+  C2: { a: "4f72e9d6", b: "b6cb0adb", c: "f4c41f4e" }
+  C3: { a: "c498c5d6", b: "ea3c1543", c: "769eb0fa" }
+  C4: { a: "d6009540", b: "6d68f790", c: "7b13d9b7" }
+  C5: { a: "2910f0b5", b: "e16b4982", c: "631a78f9" }
+  I1: { a: "4a15dd65", b: "f4143461", c: "0c2c8347" }
+  I2: { a: "083be4d0", b: "21f3581a", c: "d65f1082" }
+  I3: { a: "5f572a3a", b: "9a3a41f6", c: "c2e2ad51" }
+  I4: { a: "049cd65a", b: "c0e68d84", c: "47d0ca0f" }
+  N1: { a: "3f8c421a", b: "8b603011", c: "7bfade55" }
+  N2O: { a: "b6d6984e", b: "f61413d2", c: "cc2973f7" }
+  N2S: { a: "0cc7f505", b: "5bdfa5a6", c: "4fe6fe45" }
+  N3O: { a: "fb6322f8", b: "ce3c95d8", c: "64ca08ad" }
+  N3S: { a: "861c431e", b: "af674b74", c: "37c1b91a" }
+  N4O: { a: "e06b1739", b: "20b21bb4", c: "9e769bbb" }
+  N4S: { a: "9e31b64c", b: "6592baca", c: "14f80f1d" }
+  N5O: { a: "008132c0", b: "e2f8b587", c: "827f40f7" }
+  N5S: { a: "adfb7247", b: "a6bb0f13", c: "300849b9" }
+  R3: { a: "4eb801d1", b: "6ee04831", c: "606530c9" }
+  R4: { a: "74064240", b: "99b202ff", c: "72632c1a" }
+  R5: { a: "8b7ef55c", b: "b8b4fc62", c: "749f1dfa" }
+  aiincident: { a: "bd098fea", b: "5b739cdf", c: "8e03b74f" }
+  ailawdelay: { a: "1af3b4a0", b: "86daf255", c: "3191eef9" }
+  audittools: { a: "78b1bf35", b: "b323000f", c: "b1966fe9" }
+  cleanbreakthrough: { a: "7f02bc25", b: "99401143", c: "89fbfcd6" }
+  climatedisaster: { a: "de3a6f22", b: "f05b2ba8", c: "000bf26f" }
+  crash: { a: "3d9917d8", b: "27a97d8b", c: "6ee46844" }
+  energyspike: { a: "a8dde395", b: "29f182d3", c: "aefe5a2c" }
+  exportban: { a: "09177fe8", b: "28e81a35", c: "366e143e" }
+  flareup: { a: "11ded4a5", b: "396ff3e0", c: "f5b27133" }
+  leak: { a: "3e8b70ca", b: "1553d471", c: "bb8457e1" }
+  mediapurchase: { a: "0c79b8cf", b: "50274060", c: "d70a23f8" }
+  pandemic: { a: "629ff8d2", b: "57574acd", c: "540812e6" }
+  reformwave: { a: "5a1fab25", b: "e3f487c2", c: "5342eb43" }
+  rejoin: { a: "44603bfc", b: "09bf5e2d", c: "9cc7e350" }
+  tariffs: { a: "cadec0ac", b: "449057e1", c: "fc388e8c" }
+  thaw: { a: "ad7d8b6a", b: "de326bf0", c: "5f1a79db" }

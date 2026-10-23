@@ -15,14 +15,20 @@ options:
     success: Workers move to where they are needed, and ageing countries keep hospitals and care homes running.
     partial: Agreements are signed, but quotas are small.
     failure: A backlash at home kills the agreements.
+    backers: care providers, employers and migrants' groups
+    case: Workers moving where they are needed keep hospitals and care homes open.
   b:
     label: Regional deals only
     price: A smaller gain.
     success: Regional deals fill some gaps while others stay short-staffed.
     partial: A single regional deal is signed.
     failure: Even regional deals stall.
+    backers: neighbouring countries with close ties
+    case: Regional deals are easier to win support for at home.
   c:
-    label: Closed borders
-    price: Shortages and tension.
-    result: Shortages grow, services shrink and tension rises.
+    label: Train our own workers and use machines in care
+    price: Shortages last for years while training catches up.
+    backers: voters wary of migration and some unions
+    case: Training our own people and using new tools fills jobs, so fewer workers must move here.
+    result: Countries train their own workers and bring in care robots. Wages rise at home, but shortages last for years.
 context: null

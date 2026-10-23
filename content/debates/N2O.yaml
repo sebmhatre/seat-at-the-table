@@ -15,14 +15,20 @@ options:
     success: A treaty sets red lines and independent audits for the biggest AI labs. AI spreads more slowly, but more safely.
     partial: A treaty is signed by fewer countries than hoped. Audits cover only some of the biggest labs.
     failure: The treaty is vetoed in the last round. Labs read it as a green light to keep racing.
+    backers: safety researchers and many smaller countries
+    case: Red lines and audits catch dangers before they spread.
   b:
     label: Shared standards that firms follow voluntarily
     price: Weaker rules, but little slowdown.
     success: Companies adopt common safety standards, but no one can make them.
     partial: Some firms adopt the standards; others ignore them.
     failure: The standards group splits, and each bloc writes its own.
+    backers: big tech firms and standards bodies
+    case: Shared standards can move fast and keep firms on board.
   c:
-    label: No agreement, every country for itself
-    price: Rules collapse and the gains concentrate.
-    result: Each country sets its own rules. AI spreads fast and largely unchecked, and a few firms gain most.
+    label: Let firms move fast under national rules
+    price: Weak rules for AI, and the gains gather in a few firms.
+    backers: AI firms, investors and some national governments
+    case: Fast progress brings cures and growth, and rules can follow once the risks are clear.
+    result: Each country writes its own light rules. AI spreads fast and brings cheap services, while a few firms gain most.
 context: null

@@ -1,6 +1,7 @@
 # Event leak
 id: leak
 kind: surprise
+trend: T6
 kindLabel: Surprise
 title: A leak exposes the offshore wealth of the powerful
 setup: A leak reveals how the powerful hide their wealth abroad. Voters are furious.
@@ -11,11 +12,18 @@ options:
     success: Anger turns into reform. Governments agree tougher rules on hidden wealth, and trust in institutions recovers.
     partial: Some reform passes, and some is watered down.
     failure: Defenders of secrecy win the argument and the anger fades.
+    backers: anti-corruption campaigners
+    case: Public anger is the best chance to pass rules that stick.
   b:
     label: Order investigations and promise reform
     success: Investigations expose some wrongdoing.
     partial: A few cases go to court.
     failure: The inquiry fizzles out.
+    backers: prosecutors and tax officials
+    case: Police and courts can punish wrongdoing without rushed new laws.
   c:
-    label: Let the story fade
-    result: Nothing changes. Hidden wealth stays hidden and trust falls.
+    label: Protect privacy and leave it to the courts
+    price: Voters see little change and trust falls.
+    backers: privacy and legal groups
+    case: Leaked data can be wrong or unfair, so cases belong in court, not the press.
+    result: The courts take over, slowly and quietly. The law is respected, but voters see little change.

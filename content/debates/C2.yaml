@@ -15,14 +15,20 @@ options:
     success: Indebted countries get clear rules and a pause. Debt crises end sooner, and more money goes to schools and clinics.
     partial: Relief is faster for some countries, but private lenders hold out.
     failure: Lenders refuse the standard rules and the pauses are short-lived.
+    backers: indebted countries and aid groups
+    case: Quick, standard relief frees money for schools and clinics.
   b:
     label: Case by case, a bit quicker
     price: Small gains.
     success: Restructurings still happen one by one, a little faster.
     partial: One or two cases speed up. The rest drag on.
     failure: The new process stalls and the old delays continue.
+    backers: the IMF and most lending governments
+    case: Talks on each case keep lenders willing to lend again.
   c:
-    label: Lenders enforce, no relief
-    price: Distress deepens and trust falls.
-    result: Poor countries cut health, schools and investment to pay. Distress deepens and trust in the system falls.
+    label: Lend only with strict reform conditions
+    price: Deep cuts in poor countries, and anger at lenders.
+    backers: big lenders and some finance ministries
+    case: Clear terms protect the lenders' money and push borrowers to spend it well.
+    result: Loans come with strict conditions. Lenders keep lending, but poor countries cut schools and clinics to pay.
 context: null

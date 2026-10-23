@@ -15,14 +15,20 @@ options:
     success: Development banks lend at scale, and tens of millions more households get power.
     partial: Banks lend more, but projects are slow and some stall.
     failure: Banks cannot raise the capital. Grid plans are shelved.
+    backers: African governments and development banks
+    case: Public banks reach the places that private money skips.
   b:
     label: A club of willing donors for clean power
     price: A smaller gain.
     success: Donors fund grids and solar. Progress is real but patchy.
     partial: Pledges are made, but only some are paid.
     failure: The donor club never reaches its target.
+    backers: donor countries and clean energy groups
+    case: A club of willing donors can move without waiting for a big deal.
   c:
-    label: A patchwork of efforts, with more gas
-    price: Emissions rise and climate harm bites harder.
-    result: Scattered projects and new gas plants lock in emissions and leave many still in the dark.
+    label: Let private investors build what pays, gas included
+    price: More emissions, and the poorest places wait longest.
+    backers: energy firms and some fast-growing economies
+    case: Gas and private money bring power fastest to people who need it now.
+    result: Investors build gas plants and grids where they pay. Power spreads quickly, but emissions rise and remote places wait.
 context: null

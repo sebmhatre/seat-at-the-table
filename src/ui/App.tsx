@@ -51,7 +51,7 @@ export function App() {
   const decide = (lab: Label) => {
     const r = session!.choose(lab);
     setRes(r);
-    setPhase(lab === 'c' ? 'outcome' : 'roll');
+    setPhase(r.u === null ? 'outcome' : 'roll');
   };
   const afterOutcome = () => {
     if (res?.lostNow) { setPhase('lost'); return; }

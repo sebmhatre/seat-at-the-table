@@ -15,14 +15,20 @@ options:
     success: Agencies are merged and properly funded. International bodies can act faster.
     partial: Some agencies merge and funding rises, but the biggest reforms are delayed.
     failure: Reform collapses over who gets what, and agencies are left weaker than before.
+    backers: reformers and many developing countries
+    case: Global problems need global bodies with the money to act.
   b:
     label: Trim and merge agencies
     price: A small gain.
     success: Some agencies merge and costs fall, but the system stays as it is.
     partial: A couple of mergers go through.
     failure: The merger plans stall.
+    backers: the main funders of the UN
+    case: Trimming waste wins back funders without a long fight.
   c:
-    label: Cut funding and walk away
-    price: Weaker institutions, less trust, less resilience.
-    result: Countries withdraw and global bodies lose reach.
+    label: Move money to bodies closer to home
+    price: Global bodies lose reach, and shared problems get less shared help.
+    backers: governments that put sovereignty first, and taxpayers' groups
+    case: Bodies closer to home cost less, act faster and answer to their own voters.
+    result: Money moves to regional and national bodies. They act faster close to home, but global bodies shrink.
 context: null
