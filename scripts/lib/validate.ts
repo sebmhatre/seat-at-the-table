@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { type Files, ROOT, closest, debatesOf, eventsOf, textLines, where } from './content.ts';
 import { LIMIT, grade, type Baseline } from './readability.ts';
 import { lineApproved, loadApprovals, type Approvals } from './approvals.ts';
+import { DRAW_IDS } from '../../src/art/registry.ts';
 
 export interface Report { errors: string[]; warnings: string[] }
 
@@ -104,19 +105,29 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   const slots = files['images.yaml'].slots ?? {};
   for (const [id, s] of Object.entries<any>(slots)) {
     if (!s?.alt?.trim()) errors.push(`Picture slot "${id}" in content/images.yaml has no alt text.`);
-    if (!s?.generated) {
-      if (!s?.file?.trim()) errors.push(`Picture slot "${id}" in content/images.yaml has no file.`);
-      else if (!existsSync(join(assetsDir, s.file))) errors.push(`Picture slot "${id}" points to assets/${s.file}, but that file does not exist.`);
-    }
+    if (s?.caption === undefined) errors.push(`Picture slot "${id}" in content/images.yaml has no caption.`);
+    if (s?.file?.trim()) {
+      // A file the owner supplies, for example assets/art/n1.svg.
+      if (!existsSync(join(assetsDir, '..', s.file))) errors.push(`Picture slot "${id}" points to ${s.file}, but that file does not exist.`);
+    } else if (s?.draw) {
+      if (!DRAW_IDS.includes(s.draw)) errors.push(`Picture slot "${id}" draws "${s.draw}", which is not a built-in drawing.${hint(s.draw, DRAW_IDS)}`);
+    } else errors.push(`Picture slot "${id}" in content/images.yaml has no file and no drawing. Add "file: assets/art/<name>" or "draw: <id>".`);
   }
+  // Every debate, event, era and ending has its picture.
+  const need = [
+    ...debateIds.map((id) => `debate-${id}`), ...eventIds.map((id) => `event-${id}`),
+    ...(files['eras.yaml'].eras ?? []).map((e: any) => `era-${e.n}`), ...Object.keys(model.dials.scenarios).map((f) => `ending-${f}`),
+  ];
+  for (const id of need) if (!slots[id]) errors.push(`content/images.yaml has no picture slot "${id}".${hint(id, Object.keys(slots))}`);
   const panelIds = new Set<string>();
   const panels: any[] = files['story.yaml'].panels ?? [];
   const trendIds = trends.map((t) => t.id);
   for (const p of panels) {
     if (panelIds.has(p.id)) errors.push(`Story panel id "${p.id}" is used twice in content/story.yaml.`);
     panelIds.add(p.id);
-    if (!p.image) warnings.push(`Story panel ${p.id} has no picture slot yet.`);
+    if (!p.image) errors.push(`Story panel ${p.id} has no picture slot.`);
     else if (!slots[p.image]) errors.push(`Story panel ${p.id} uses picture slot "${p.image}", which is not in content/images.yaml.${hint(p.image, Object.keys(slots))}`);
+    else if (p.image.startsWith('ending-')) errors.push(`Story panel ${p.id} uses the ending picture "${p.image}". Ending pictures can only be shown at the ending.`);
     if (p.trend && !trendIds.includes(p.trend)) errors.push(`Story panel ${p.id} shows trend "${p.trend}", which is not in content/trends.yaml.${hint(p.trend, trendIds)}`);
     if (p.trend && p.text) errors.push(`Story panel ${p.id} has both a trend and its own text. A trend panel takes its words from content/trends.yaml.`);
     if (!p.trend && !p.text?.trim()) errors.push(`Story panel ${p.id} has no text and no trend.`);

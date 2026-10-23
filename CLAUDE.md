@@ -14,7 +14,8 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 - `npm test` (Vitest: engine, parity with the prototype, calibration, replay, capital settings, content rules, components)
 - `npm run test:e2e` (Playwright on a 360-pixel phone screen; first run `npx playwright install chromium`)
 - `npm run test:e2e:sandbox`: the same tests where local ports are blocked (Claude's sandbox). It serves `dist/` by request interception (`E2E_NO_SERVER=1`) and runs each test in its own Playwright run, because Chromium only starts there in single-process mode. Set `PLAYWRIGHT_BROWSERS_PATH` to a writable folder first.
-- `npm run check:content`, `npm run check:strings`, `npm run build`
+- `npm run check:content`, `npm run check:strings`, `npm run build`, `npm run check:size` (the build must stay under 1.5 MB)
+- Screenshot tests: `tests/e2e/visual.spec.ts` compares the gallery and scene profiles with stored baselines; update them on purpose with `--update-snapshots`. `ART_REVIEW=1 npx playwright test tests/e2e/art-review.spec.ts` saves review screenshots to `docs/art-review/`.
 - `npm run check:wording` (Claude's guard, not part of tests or build) and `npm run wording:accept` (the owner records hand edits as approved)
 - `npm run baseline:readability -- --force` regenerates the reading-grade baseline. Run it only when the owner asks (last run: session 3).
 - Scripts run with Node 24's built-in TypeScript support (`node scripts/x.ts`), so imports use `.ts` extensions and only erasable syntax (no enums).
@@ -25,6 +26,9 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 - `src/engine/`: pure TypeScript engine (no DOM), seeded with mulberry32. `src/content/`: loads the YAML. `src/smoke.ts` and `smoke.html`: plays one random game and prints the ending in the console (developer only).
 - `src/ui/`: Preact screens (`screens.tsx`), shared parts (`parts.tsx`), the flow (`App.tsx`) and the prototype's world scene (`scene.ts`, a placeholder until session 3). `src/game/`: saving and resuming (`session.ts`), storage (`storage.ts`), display helpers (`format.ts`). `src/styles/`: CSS variables from the prototype, light and dark.
 - `scripts/`: content and wording checks, readability baseline, and the one-time conversion from `reference/`.
+- `src/art/`: the picture system, paper-cut style (session 3). `motifs.tsx` (shapes), `topics.tsx` (21 debate and 16 event pictures), `scenes.tsx` (story panels, era cards, ending scenes), `world.tsx` (the world scene; every dial has a cue, see `docs/world-scene.md`), `Picture.tsx` (draws a slot), `registry.ts` (built-in drawing ids), `art.css` (palette as CSS variables, light and dark; outcome treatments).
+- Pictures are slots in `content/images.yaml`: alt text, caption, and either `draw: <id>` or `file: assets/art/<name>` (SVG, PNG or WebP). Changing draw to file swaps a picture with no code. Ending pictures (`ending-*`) are only ever shown on the ending; `check:content` enforces it.
+- Developer pages (not for players, exempt from the text rules): `/dev/style-tiles/`, `/dev/scenes/` (profiles and a slider per dial), `/dev/art/` (every picture in each outcome treatment).
 - `reference/`: the prototype and its sources. Read only. `content6.json` is the reference for wording.
 
 ## Game rules (keep exactly)
@@ -65,7 +69,7 @@ The story (`content/story.yaml`) is an opening panel, the eight trends, then a h
 ## The six-session plan (from reference/PLAN.md)
 1. Gate and foundation (done: trend check, content in YAML, model in JSON, checks, engine, tests).
 2. Playable without art (done: full game loop, saving, seeds, hints, phone layout, string check).
-   Session 3 Part A/B0 (done): six trends, a real option c, backers and case, balance Set 2.
+   Session 3 (done): six trends, a real option c, backers and case, balance Set 2, the wording workflow, and the picture system (paper cut).
 3. Look and feel: style tiles, illustration system, text transitions, upgraded world scene.
 4. Illustration set.
 5. Polish and hardening.
@@ -73,5 +77,7 @@ The story (`content/story.yaml`) is an opening panel, the eight trends, then a h
 
 Changes from the prototype: all text in YAML under `content/`; mechanics in `model/`; no "How a game works" screen (three one-time hints instead: first answer, first roll, first capital change); an illustrated story intro of about ten panels with line-by-line text transitions; no futures named or described until the ending, and no mid-game futures gauge. Hosting: local first (dev and preview with `--host`), then a free static host; the build is a static folder with a relative base path.
 
-## Note for session 3
-The story intro (`content/story.yaml`, ten text-only panels) should end on the T8 panel, "Shocks that compound", showing the other seven trends as linked and worsening together. The opening and handoff panel text and the hints are approved for now; the owner may change them.
+## Motion and text (session 3)
+- Story panels and era briefs reveal text line by line (tap to show it all); trend pictures get worse as their panel opens; the T8 panel shows the other five trends linked and worsening. Speeds and styles are in `content/ui.yaml` under `settings` (reveal, story, world).
+- After a decision the world scene moves to its new state with a small camera push; era recaps play a time-lapse. Under reduced motion everything is a plain crossfade or instant.
+- Option cards show the topic picture; the outcome keeps it with a treatment: success warm, half a win muted, failure grey; a certain option c adds a fence (going it alone).

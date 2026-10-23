@@ -1,0 +1,45 @@
+/* Picture palette, paper-cut style (session 3, direction A). Pictures use these through var(),
+   so light and dark themes switch without redrawing. */
+:root {
+  --art-bg: #EAE3D5; --art-bg2: #DDE6EA; --art-sky1: #8FC7E3; --art-sky2: #FCE6C4;
+  --art-ground: #6FA88B; --art-ground2: #4F8C72; --art-ground3: #3F7F69;
+  --art-card: #F7F2E9; --art-card2: #E2D8C8; --art-ink: #2D3A40; --art-ink2: #56656C;
+  --art-red: #C8553D; --art-red2: #E07A5F; --art-amber: #E8A33D; --art-gold: #E7C66A;
+  --art-blue: #4F9CC4; --art-blue2: #2F7AA6; --art-wood: #8B5E3C; --art-light: #FFD36B;
+  --art-white: #FFFDF8; --art-grey: #9A948C; --art-steel: #7C8B96; --art-smoke: #6F6A66;
+  --art-shadow: rgba(20, 24, 30, .28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --art-bg: #1C2430; --art-bg2: #18222C; --art-sky1: #16243C; --art-sky2: #3D5C7E;
+    --art-ground: #2E5A4D; --art-ground2: #24493F; --art-ground3: #1A3831;
+    --art-card: #CFC8BC; --art-card2: #A9A196; --art-ink: #0B1016; --art-ink2: #33414C;
+    --art-red: #D2604A; --art-red2: #E8836A; --art-amber: #E8AA4E; --art-gold: #D9B95C;
+    --art-blue: #3C86AE; --art-blue2: #2B6C92; --art-wood: #8A5E40; --art-light: #FFC94F;
+    --art-white: #EDE7DC; --art-grey: #6F6A63; --art-steel: #5E6C77; --art-smoke: #4A4542;
+    --art-shadow: rgba(0, 0, 0, .45);
+  }
+}
+:root[data-theme="dark"] {
+  --art-bg: #1C2430; --art-bg2: #18222C; --art-sky1: #16243C; --art-sky2: #3D5C7E;
+  --art-ground: #2E5A4D; --art-ground2: #24493F; --art-ground3: #1A3831;
+  --art-card: #CFC8BC; --art-card2: #A9A196; --art-ink: #0B1016; --art-ink2: #33414C;
+  --art-red: #D2604A; --art-red2: #E8836A; --art-amber: #E8AA4E; --art-gold: #D9B95C;
+  --art-blue: #3C86AE; --art-blue2: #2B6C92; --art-wood: #8A5E40; --art-light: #FFC94F;
+  --art-white: #EDE7DC; --art-grey: #6F6A63; --art-steel: #5E6C77; --art-smoke: #4A4542;
+  --art-shadow: rgba(0, 0, 0, .45);
+}
+
+.picture { position: relative; border-radius: 14px; overflow: hidden; line-height: 0; background: var(--art-bg); }
+.picture svg, .picture img { width: 100%; height: auto; display: block; }
+/* Outcome treatment (docs/picture-briefs.md): colour plus light. */
+.picture { transition: filter .9s ease; }
+.picture.tr-success { filter: saturate(1.15) brightness(1.04); }
+.picture.tr-success::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 70% 18%, rgba(255, 205, 120, .30), transparent 62%); pointer-events: none; }
+.picture.tr-partial { filter: saturate(.5); }
+.picture.tr-failure { filter: grayscale(.85) brightness(.82) contrast(1.05); }
+.picture.tr-failure::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, transparent 45%, rgba(10, 20, 40, .55)); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .picture { transition: none; } }
+.picture .decided-overlay { position: absolute; inset: 0; width: 100%; height: 100%; animation: fence-up .8s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes fence-up { from { transform: translateY(14%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .picture .decided-overlay { animation: none; } }

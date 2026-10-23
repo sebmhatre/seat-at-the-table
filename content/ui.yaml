@@ -3,6 +3,12 @@ title: 2042 - A Seat at the Table
 subtitle: Steer the world from 2027 to 2042. Every choice has a price, and no choice is guaranteed.
 settings:
   showFuturesGauge: false
+  # Text reveal on story panels, era briefs and the ending: style rise, fade or none.
+  reveal: { lineDelayMs: 450, style: rise }
+  # Story panels: transition pan or fade; worsenMs is how long a trend picture takes to get worse.
+  story: { transition: pan, worsenMs: 2400 }
+  # World scene: change after a decision, time-lapse on era recaps, crossfade under reduced motion.
+  world: { changeMs: 1500, timelapseMs: 2600, crossfadeMs: 400 }
 welcome:
   heading: You have a seat at the table
   body:

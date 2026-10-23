@@ -1,37 +1,36 @@
 # Story intro: an opening panel, the six trends (T8 last), then a one-line handoff.
 # Trend panels take their title and text from content/trends.yaml by trend id.
-# Text only for now: pictures and line-by-line transitions come in session 3.
 # p01 and p10 are session 2 wording, approved for now.
 panels:
   - id: p01
     text: It is January 2027. You have a seat at the table where the world makes its biggest choices. Six big trends are shaping what comes next.
-    image: ""
+    image: story-p01
     transition: line-by-line
   - id: p02
     trend: T1
-    image: ""
+    image: story-T1
     transition: line-by-line
   - id: p03
     trend: T2
-    image: ""
+    image: story-T2
     transition: line-by-line
   - id: p04
     trend: T4
-    image: ""
+    image: story-T4
     transition: line-by-line
   - id: p05
     trend: T6
-    image: ""
+    image: story-T6
     transition: line-by-line
   - id: p06
     trend: T7
-    image: ""
+    image: story-T7
     transition: line-by-line
   - id: p07
     trend: T8
-    image: ""
+    image: story-T8
     transition: line-by-line
   - id: p08
     text: Fifteen years of choices start now.
-    image: ""
+    image: story-p08
     transition: line-by-line

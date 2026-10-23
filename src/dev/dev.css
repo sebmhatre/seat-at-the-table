@@ -1,0 +1,19 @@
+.dev-page { max-width: 1240px; margin: 0 auto; padding: 16px 0 40px; display: grid; gap: 22px; }
+.dev-page h1 { font-size: 30px; }
+.dev-block { display: grid; gap: 12px; }
+.dev-block h2 { font-size: 22px; }
+.dev-world { border-radius: 14px; overflow: hidden; line-height: 0; }
+.dev-world svg { width: 100%; height: auto; display: block; }
+.grid-scenes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.grid-scenes figure, .gallery figure { margin: 0; display: grid; gap: 4px; }
+figcaption { font-family: var(--f-display); font-size: 13px; color: var(--ink2); }
+.sliders { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px 16px; }
+.sliders label { display: grid; gap: 2px; font-family: var(--f-display); font-size: 13px; }
+.sliders input { width: 100%; min-height: 32px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btns button { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-family: var(--f-display); }
+.gallery-row { display: grid; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.gallery-row h3 { font-size: 14px; font-family: var(--f-display); }
+.gallery { display: grid; gap: 8px; grid-template-columns: minmax(0, 420px); }
+.gallery.five { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.alt { font-size: 14px; color: var(--ink2); margin: 0; }

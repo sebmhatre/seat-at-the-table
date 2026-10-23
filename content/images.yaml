@@ -1,7 +1,224 @@
-# Every picture slot: file in assets/, alt text and caption. generated: true means drawn in code.
+# Every picture slot: alt text and caption, and either draw: <id> (a built-in drawing in src/art/)
+# or file: assets/art/<name> (an SVG, PNG or WebP). To swap in your own picture, replace the draw
+# line with a file line. Session 3: alt text and captions are new wording for the owner to approve.
 slots:
   world-scene:
-    generated: true
-    file: ""
+    draw: world
     alt: An illustrated world that changes with your choices
-    caption: ""
+    caption: The world
+  story-p01:
+    draw: story-p01
+    alt: A round table seen from above, with chairs all round and one empty seat.
+    caption: A seat at the table
+  story-T1:
+    draw: story-T1
+    alt: Rows of server racks glowing brighter, with an open rulebook left blank.
+    caption: Frontier AI
+  story-T2:
+    draw: story-T2
+    alt: Two missiles stand in open silos. A torn treaty lies on the table between them.
+    caption: Rivalry and nuclear arms
+  story-T4:
+    draw: story-T4
+    alt: A street of houses with flood water rising under a hot, hazy sun.
+    caption: Climate and adaptation
+  story-T6:
+    draw: story-T6
+    alt: One tall gold tower over a row of small houses, with a stack of coins.
+    caption: AI, work and wealth
+  story-T7:
+    draw: story-T7
+    alt: A phone with speech bubbles around it, some doubled and blurred.
+    caption: Truth online
+  story-T8:
+    draw: story-T8
+    alt: The five other trends, joined by a chain. They grow darker together, and cracks run through them.
+    caption: Shocks that compound
+  story-p08:
+    draw: story-p08
+    alt: The table again, with the empty chair pulled out and waiting.
+    caption: Your seat
+  era-1:
+    draw: era-1
+    alt: The city by the sea at dawn, as the world stands at the start of this era.
+    caption: Dawn
+  era-2:
+    draw: era-2
+    alt: The city by the sea at morning, as the world stands at the start of this era.
+    caption: Morning
+  era-3:
+    draw: era-3
+    alt: The city by the sea at midday, as the world stands at the start of this era.
+    caption: Midday
+  era-4:
+    draw: era-4
+    alt: The city by the sea at afternoon, as the world stands at the start of this era.
+    caption: Afternoon
+  era-5:
+    draw: era-5
+    alt: The city by the sea at dusk, as the world stands at the start of this era.
+    caption: Dusk
+  debate-N1:
+    draw: debate-N1
+    alt: Two missiles in open silos with a negotiating table between them.
+    caption: Nuclear weapons
+  debate-C1:
+    draw: debate-C1
+    alt: A front line of trenches crossed by one road with a barrier gate.
+    caption: The wars
+  debate-I1:
+    draw: debate-I1
+    alt: A large house on a hill above a row of small houses, with a tax form.
+    caption: A tax on the richest
+  debate-N2O:
+    draw: debate-N2O
+    alt: Rows of server racks with a treaty scroll resting between them.
+    caption: Rules for AI
+  debate-N2S:
+    draw: debate-N2S
+    alt: An open-pit mine by the sea, with a cargo ship, a phone and a battery.
+    caption: Key metals
+  debate-C2:
+    draw: debate-C2
+    alt: A heavy ledger wrapped in a chain, beside a small school.
+    caption: Debt
+  debate-I2:
+    draw: debate-I2
+    alt: A small island with a palm tree and a locked safe on the shore.
+    caption: Hidden wealth
+  debate-N3O:
+    draw: debate-N3O
+    alt: An oil derrick and a wind turbine, with a calendar between them.
+    caption: Ending fossil fuels
+  debate-N3S:
+    draw: debate-N3S
+    alt: A village at night with one power line arriving and most windows dark.
+    caption: Power for all
+  debate-C3:
+    draw: debate-C3
+    alt: A port gate with stacked containers, one marked with a smoking chimney.
+    caption: Carbon at the border
+  debate-R3:
+    draw: debate-R3
+    alt: A missile in its silo, a satellite and a drone above a treaty page.
+    caption: Arms control
+  debate-N4O:
+    draw: debate-N4O
+    alt: A large assembly hall with a row of flags and scaffolding against one wall.
+    caption: Global bodies
+  debate-N4S:
+    draw: debate-N4S
+    alt: Two phones on either side of a dashed border, with speech bubbles crossing it.
+    caption: Online lies
+  debate-C4:
+    draw: debate-C4
+    alt: A rack of test tubes, a vaccine vial and a folder with a padlock.
+    caption: Vaccines and patents
+  debate-R4:
+    draw: debate-R4
+    alt: A robot arm next to a big dial. The needle points straight up.
+    caption: AI rules
+  debate-I3:
+    draw: debate-I3
+    alt: One giant building casting a long shadow over small shops.
+    caption: Big tech
+  debate-N5O:
+    draw: debate-N5O
+    alt: Server racks with a stream of coins flowing out to one side.
+    caption: Taxing AI profits
+  debate-N5S:
+    draw: debate-N5S
+    alt: The door of a hospital, with a suitcase near it and a gate far off.
+    caption: Workers for ageing countries
+  debate-C5:
+    draw: debate-C5
+    alt: A large laptop and a small laptop joined by a cable that forms a bridge.
+    caption: Sharing AI
+  debate-R5:
+    draw: debate-R5
+    alt: A tall thermometer beside a target board with arrows.
+    caption: Climate targets
+  debate-I4:
+    draw: debate-I4
+    alt: A ballot box with a pile of banknotes and a speaker's stand.
+    caption: Money in politics
+  event-pandemic:
+    draw: event-pandemic
+    alt: Virus particles over a hospital with an ambulance at the door.
+    caption: A pandemic
+  event-crash:
+    draw: event-crash
+    alt: A falling chart line breaking through the columns of a bank.
+    caption: A crash
+  event-aiincident:
+    draw: event-aiincident
+    alt: A screen with a warning sign and broken lines of code.
+    caption: An AI incident
+  event-climatedisaster:
+    draw: event-climatedisaster
+    alt: Houses in flood water, with a dry, cracked field at one edge.
+    caption: A climate disaster
+  event-energyspike:
+    draw: event-energyspike
+    alt: A fuel pump with a big price tag and an arrow pointing up.
+    caption: Energy prices
+  event-flareup:
+    draw: event-flareup
+    alt: Two warships close together on the sea, with two aircraft above.
+    caption: A clash at sea
+  event-leak:
+    draw: event-leak
+    alt: An open folder spilling papers, each marked with a small lock.
+    caption: A leak
+  event-tariffs:
+    draw: event-tariffs
+    alt: A shipping container held at a dock barrier, with a price tag on it.
+    caption: Tariffs
+  event-exportban:
+    draw: event-exportban
+    alt: A computer chip and a lump of ore beside a closed gate.
+    caption: An export ban
+  event-ailawdelay:
+    draw: event-ailawdelay
+    alt: A rulebook with a calendar page turning over above it.
+    caption: An AI law delayed
+  event-mediapurchase:
+    draw: event-mediapurchase
+    alt: A broadcast tower with a large red tag hanging from it.
+    caption: A media purchase
+  event-rejoin:
+    draw: event-rejoin
+    alt: A long table with chairs, and one chair being pulled back in.
+    caption: A return
+  event-cleanbreakthrough:
+    draw: event-cleanbreakthrough
+    alt: A solar panel and a battery with a bright spark between them.
+    caption: Cheap clean power
+  event-audittools:
+    draw: event-audittools
+    alt: A magnifying glass over a circuit board.
+    caption: Checking AI
+  event-reformwave:
+    draw: event-reformwave
+    alt: A crowd holding blank signs in front of a domed parliament.
+    caption: A wave of reform
+  event-thaw:
+    draw: event-thaw
+    alt: Two chairs facing each other across ice that is melting in the middle.
+    caption: A thaw
+  ending-Steered:
+    draw: ending-Steered
+    alt: "The city in late light, calm and bright: turbines on the hills, the bridge busy, people in the park."
+    caption: Your world in 2042
+  ending-Fortress:
+    draw: ending-Fortress
+    alt: The city in late light. Walls split it into separate parts, and the bridge is broken.
+    caption: Your world in 2042
+  ending-Hollow:
+    draw: ending-Hollow
+    alt: The city in late light. Gold towers shine over patched houses, with screens and ships all round.
+    caption: Your world in 2042
+  ending-Crisis:
+    draw: ending-Crisis
+    alt: The city in late light, with fires, smoke, flood water and a broken bridge.
+    caption: Your world in 2042

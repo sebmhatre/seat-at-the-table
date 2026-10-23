@@ -9,7 +9,7 @@ Rules for every picture:
 - **Only the four ending scenes may show a future's character**, and they appear only on the ending screen.
 - Every picture gets alt text and a caption in `content/images.yaml` (written in Part C, for approval).
 
-Slot ids follow the content ids, so `debate-N1` is the picture for debate N1.
+Slot ids follow the content ids, so `debate-N1` is the picture for debate N1. Story trend panels are named by trend id (`story-T1`), so reordering panels never moves a picture.
 
 ## Story panels (8)
 
@@ -18,12 +18,12 @@ Each trend panel shows its trend in a worsening state. The T8 panel shows the ot
 | Slot | Panel | Pictured |
 |---|---|---|
 | story-p01 | Opening | A round table seen from above, chairs all round, one empty chair with a place card |
-| story-p02 | T1 Frontier AI | Rows of server racks, glowing brighter, with a thin rulebook left open and blank on top |
-| story-p03 | T2 Rivalry and nuclear arms | Two missile silos either side of an empty negotiating table, a treaty page torn in half between them |
-| story-p04 | T4 Climate and adaptation | A street of houses with flood water rising to the windows under a hazy, hot sun |
-| story-p05 | T6 AI, work and wealth | One very tall tower over a row of small houses, with a stack of coins at the foot of the tower |
-| story-p06 | T7 Truth online | A phone screen with many speech bubbles, some of them doubled and blurred like copies |
-| story-p07 | T8 Shocks that compound | The five earlier pictures as tiles joined by a chain; a crack runs from tile to tile and each grows darker |
+| story-T1 | T1 Frontier AI | Rows of server racks, glowing brighter, with a thin rulebook left open and blank on top |
+| story-T2 | T2 Rivalry and nuclear arms | Two missile silos either side of an empty negotiating table, a treaty page torn in half between them |
+| story-T4 | T4 Climate and adaptation | A street of houses with flood water rising to the windows under a hazy, hot sun |
+| story-T6 | T6 AI, work and wealth | One very tall tower over a row of small houses, with a stack of coins at the foot of the tower |
+| story-T7 | T7 Truth online | A phone screen with many speech bubbles, some of them doubled and blurred like copies |
+| story-T8 | T8 Shocks that compound | The five earlier pictures as tiles joined by a chain; a crack runs from tile to tile and each grows darker |
 | story-p08 | Handoff | The table again, seen from the empty chair, which is pulled out and waiting |
 
 ## Era cards (5)

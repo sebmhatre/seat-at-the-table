@@ -7,6 +7,14 @@ import {
 } from '../game/format.ts';
 import { hintSeen } from '../game/storage.ts';
 import { Btn, Dock, Hint, Pips } from './parts.tsx';
+import { PanelStage, Reveal, useProgress } from './visuals.tsx';
+import { Picture } from '../art/Picture.tsx';
+
+// A story picture; trend pictures get worse over settings.story.worsenMs as the panel opens.
+function StoryPicture({ slot, worsens, k }: { slot: string; worsens: boolean; k: string }) {
+  const t = useProgress(C.ui.settings?.story?.worsenMs ?? 2400, k);
+  return <Picture slot={slot} w={worsens ? 0.15 + 0.85 * t : 1} />;
+}
 
 const C = content;
 const CAP = model.params.capitalSettings[model.params.capitalSetting];
@@ -56,15 +64,20 @@ export function Story({ onDone }: { onDone: () => void }) {
   return (
     <section class="card story" data-panel={p.id}>
       <div class="dots" aria-hidden="true">{panels.map((x, j) => <i key={x.id} class={j === i ? 'on' : ''} />)}</div>
-      {trend ? (
-        <>
-          <p class="kicker">{C.trends.heading}</p>
-          <h2>{trend.title}</h2>
-          <p class="lede">{trend.text}</p>
-        </>
-      ) : (
-        <p class="lede story-text">{p.text}</p>
-      )}
+      <PanelStage k={p.id}>
+        <StoryPicture slot={p.image} worsens={!!trend} k={p.id} />
+        <div class="panel-text">
+          {trend ? (
+            <>
+              <p class="kicker">{C.trends.heading}</p>
+              <h2>{trend.title}</h2>
+              <Reveal key={p.id} class="lede" text={trend.text} />
+            </>
+          ) : (
+            <Reveal key={p.id} class="lede story-text" text={p.text} />
+          )}
+        </div>
+      </PanelStage>
       <Dock>
         {i > 0 ? <Btn id="back" ghost onClick={() => setI(i - 1)}>{label('back')}</Btn> : <Btn id="skip" ghost onClick={onDone}>{label('skipStory')}</Btn>}
         <Btn id="next" onClick={() => (last ? onDone() : setI(i + 1))}>{last ? label('takeSeat') : label('next')}</Btn>
@@ -74,14 +87,15 @@ export function Story({ onDone }: { onDone: () => void }) {
 }
 
 // ---------------------------------------------------------------- era brief
-export function Brief({ step, onGo }: { step: Extract<Step, { t: 'brief' }>; onGo: () => void }) {
+export function Brief({ step, D, onGo }: { step: Extract<Step, { t: 'brief' }>; D: number[]; onGo: () => void }) {
   const e = C.eras.eras[step.era - 1];
   const mood = C.eras.moods[step.mood];
   return (
-    <section class="card">
+    <section class="card" data-screen="brief">
+      <Picture slot={`era-${step.era}`} D={D} />
       <div class="meta"><span class="tag">{yearsOf(step.era)}</span><span class={`chip ${step.mood}`}><i />{mood.name}</span></div>
       <h2>{step.era === 1 ? label('firstEraHeading') : label('newEraHeading')}</h2>
-      <p class="lede">{step.era === 1 ? e.intro : e[step.mood]}</p>
+      <Reveal key={step.era} class="lede" text={step.era === 1 ? e.intro : e[step.mood]} />
       <p class="why">{mood.text}</p>
       <p class="why">{label('debatesThisEra', { n: step.cards })}</p>
       <Dock><Btn id="go" onClick={onGo}>{label('openFirstDebate')}</Btn></Dock>
@@ -121,6 +135,7 @@ export function Debate({ step, onDecide }: { step: CardStep; onDecide: (l: Label
   const ctx = d.context && step.ctxKey ? d.context[step.ctxKey] : null;
   return (
     <section class="card" data-debate={step.id}>
+      <Picture slot={`debate-${step.id}`} />
       <div class="meta"><span class="tag">{trendTitleOf[step.id] ?? label('debateTag')}</span><span>{yearsOf(step.era)}</span></div>
       <h2>{d.ask}</h2>
       <p class="why">{d.why}</p>
@@ -140,6 +155,7 @@ export function EventCard({ step, onDecide }: { step: EventStep; onDecide: (l: L
   const ev = C.events[step.id];
   return (
     <section class="card" data-event={step.id}>
+      <Picture slot={`event-${step.id}`} />
       <div class="meta"><span class={`tag ${step.kind}`}>{ev.kindLabel}</span><span>{yearsOf(step.era)}</span></div>
       <h2>{ev.title}</h2>
       <p>{ev.setup}</p>
@@ -196,6 +212,7 @@ export function Outcome({ res, engine, onNext }: { res: ChoiceResult; engine: En
   const lowWarn = !res.lostNow && engine.st.cap <= CAP.fail && engine.st.cap > 0;
   return (
     <section class="card" data-outcome={none ? 'none' : res.out}>
+      <Picture slot={`${res.kind === 'card' ? 'debate' : 'event'}-${res.id}`} outcome={none ? 'decided' : res.out} />
       <div class="meta">
         <span class="tag">{res.kind === 'card' ? (trendTitleOf[res.id] ?? label('debateTag')) : data.kindLabel}</span>
         <span>{o.label}</span>
@@ -277,11 +294,12 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
   };
   return (
     <section class="card ending" data-screen="ending">
+      <Picture slot={`ending-${en.nearest}`} />
       <div class="meta"><span class="tag">{label('endTag')}</span>{lost && <span class="tag surprise">{label('seatLostAutopilot')}</span>}</div>
       <p class="kicker">{fill(E.nearest, { name: '' }).trim()}</p>
       <h1 class="end-name">{f.name}</h1>
       <p class="lede">{f.tagline} <strong class="pct-big">{pctMatch(en.ds[en.nearest])}%</strong></p>
-      <p>{line}</p>
+      <Reveal text={line} />
       <p class="why">{f.text}</p>
       <ul class="feel">{f.feel.map((x: string) => <li key={x}>{x}</li>)}</ul>
       <div class="matches" aria-label={label('howCloseEach')}>

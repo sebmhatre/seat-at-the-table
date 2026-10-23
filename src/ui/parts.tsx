@@ -1,20 +1,12 @@
-// Shared pieces: world scene, heads-up bar, status strip, futures gauge, dock, hint, buttons.
+// Shared pieces: heads-up bar, status strip, futures gauge, dock, hint, buttons.
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { content } from '../content/index.ts';
 import { FUTURES, model, type Engine } from '../engine/index.ts';
 import { avg, clusterState, dialWord, distances, label, pctMatch, trendOf, yearsOf } from '../game/format.ts';
 import { hintSeen, markHintSeen, type HintId } from '../game/storage.ts';
-import { sceneSvg, updateScene } from './scene.ts';
 
 const C = content;
-
-export function Scene({ D }: { D: number[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (ref.current) ref.current.innerHTML = sceneSvg(C.images['world-scene'].alt); }, []);
-  useEffect(() => { if (ref.current) updateScene(ref.current, D); }, [D.join(',')]);
-  return <div class="scene-wrap" ref={ref} />;
-}
 
 export function Btn(props: { id?: string; onClick: () => void; ghost?: boolean; disabled?: boolean; children: ComponentChildren }) {
   return (

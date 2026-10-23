@@ -15,7 +15,8 @@
     "baseline:readability": "node scripts/readability-baseline.ts",
     "check:strings": "node scripts/check-strings.ts",
     "test:e2e:sandbox": "sh scripts/e2e-sandbox.sh",
-    "wording:accept": "node scripts/wording-accept.ts"
+    "wording:accept": "node scripts/wording-accept.ts",
+    "check:size": "node scripts/check-size.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",

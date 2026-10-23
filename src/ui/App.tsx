@@ -4,7 +4,8 @@ import { content } from '../content/index.ts';
 import { model, type ChoiceResult, type Label } from '../engine/index.ts';
 import { checkSave, clearSave, newSeed, resume, seedFromHash, Session } from '../game/session.ts';
 import { reducedMotion } from '../game/format.ts';
-import { Hud, Scene, StatusStrip } from './parts.tsx';
+import { Hud, StatusStrip } from './parts.tsx';
+import { WorldView } from './visuals.tsx';
 import { Brief, Debate, Ending, EventCard, Lost, Outcome, Recap, Roll, Story, Title } from './screens.tsx';
 
 type Phase = 'title' | 'story' | 'play' | 'roll' | 'outcome' | 'lost' | 'end';
@@ -64,6 +65,9 @@ export function App() {
   const eng = session?.engine;
   const D = eng ? eng.st.D : model.dials.start;
   const showHud = eng && (phase === 'play' || phase === 'roll' || phase === 'outcome' || phase === 'lost');
+  // On an era recap the world replays the era as a time-lapse, from its start to now.
+  const curStep = eng && phase === 'play' ? eng.current() : null;
+  const replayFrom = curStep?.t === 'recap' ? curStep.start : undefined;
 
   let screen = null;
   if (phase === 'title') screen = <Title canContinue={canContinue} cleared={saved.kind === 'stale'} onContinue={doContinue} onNew={startNew} />;
@@ -74,7 +78,7 @@ export function App() {
   else if (phase === 'end' && eng) screen = <Ending engine={eng} seed={session!.seed} onAgain={again} />;
   else if (phase === 'play' && eng) {
     const cur = eng.current();
-    if (cur.t === 'brief') screen = <Brief key={`b${cur.era}`} step={cur} onGo={advance} />;
+    if (cur.t === 'brief') screen = <Brief key={`b${cur.era}`} step={cur} D={eng.st.D} onGo={advance} />;
     else if (cur.t === 'card') screen = <Debate key={`c${cur.id}`} step={cur} onDecide={decide} />;
     else if (cur.t === 'event') screen = <EventCard key={`e${cur.id}`} step={cur} onDecide={decide} />;
     else if (cur.t === 'recap') screen = <Recap key={`r${cur.era}`} step={cur} onNext={advance} />;
@@ -84,7 +88,8 @@ export function App() {
     <div id="layout" data-phase={phase}>
       <div id="left">
         {showHud && <Hud engine={eng!} />}
-        <Scene D={D} />
+        {/* The story and the ending have their own pictures, so the world scene steps aside there. */}
+        {phase !== 'story' && phase !== 'end' && <WorldView D={D} replayFrom={replayFrom} alt={content.images['world-scene'].alt} />}
         {showHud && <StatusStrip D={D} refD={eng!.st.eraStartD.length ? eng!.st.eraStartD : D} era={eng!.st.era} />}
       </div>
       <main id="stage" aria-live="polite" data-key={`${phase}:${eng?.st.era ?? 0}:${eng?.st.si ?? 0}:${eng?.st.hist.length ?? 0}`}>{screen}</main>

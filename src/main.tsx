@@ -3,6 +3,7 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/newsreader';
 import './styles/base.css';
 import './styles/game.css';
+import './art/art.css';
 import { content } from './content/index.ts';
 import { App } from './ui/App.tsx';
 

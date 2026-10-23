@@ -13,6 +13,8 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         smoke: resolve(import.meta.dirname, 'smoke.html'),
         styleTiles: resolve(import.meta.dirname, 'dev/style-tiles/index.html'),
+        scenes: resolve(import.meta.dirname, 'dev/scenes/index.html'),
+        art: resolve(import.meta.dirname, 'dev/art/index.html'),
       },
     },
   },

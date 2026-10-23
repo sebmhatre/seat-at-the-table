@@ -13,6 +13,18 @@ const baselinePath = join(ROOT, BASELINE_FILE);
 const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null;
 
 const { errors, warnings } = loadErrors.length ? { errors: loadErrors, warnings: [] } : validate(files, model, baseline);
+
+// Ending pictures (slots named ending-...) may only be drawn on the ending screen: in src/ui they may
+// appear only inside the Ending component.
+for (const f of ['App.tsx', 'parts.tsx', 'screens.tsx']) {
+  const src = readFileSync(join(ROOT, 'src', 'ui', f), 'utf8');
+  const start = f === 'screens.tsx' ? src.indexOf('export function Ending(') : -1;
+  let i = src.indexOf('ending-');
+  while (i >= 0) {
+    if (start < 0 || i < start) errors.push(`src/ui/${f} uses an ending picture outside the ending screen (line ${src.slice(0, i).split('\n').length}). Ending pictures can only be shown at the ending.`);
+    i = src.indexOf('ending-', i + 1);
+  }
+}
 if (!baseline) warnings.unshift(`No ${BASELINE_FILE} yet, so every line over the grade limit counts as new. Run npm run baseline:readability once.`);
 
 console.log('Content check\n');

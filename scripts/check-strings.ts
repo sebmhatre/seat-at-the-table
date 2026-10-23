@@ -39,7 +39,7 @@ for (const f of files) {
         problems.push(`${at} has the words "${m[3]}" written into its ${m[1]} attribute. Put them in content/ and read them from there.`);
     // JSX text between tags, in .tsx files
     if (f.endsWith('.tsx'))
-      for (const m of line.matchAll(/>([^<>{}]*)</g)) {
+      for (const m of line.matchAll(/(?<![=-])>([^<>{}]*)</g)) { // not after => or ->
         const t = m[1].trim();
         if (/[A-Za-z]{2,}/.test(t) && !/[=();&|?:]/.test(t))
           problems.push(`${at} has the words "${t}" written into the page. Put them in content/ and read them from there.`);
