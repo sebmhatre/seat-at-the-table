@@ -1,0 +1,675 @@
+# Option C proposal (session 3, A2). A proposal only: nothing here is applied to the game yet.
+#
+# Every option gets two new fields: backers (who supports it, generic groups only) and case (their best
+# argument, one plain line). Option c gets a new label, price, result text and effects.
+#   rolls: false  -> c is certain (no roll). Its gains are applied in full, scaled by the world's mood.
+#   rolls: <base> -> c rolls like the other options, with that base chance of full success. It has three
+#                    outcome texts. Its prices apply whatever the roll, as for options a and b.
+# effects: dial number -> change, in the same scale as model/cards.json (gains are scaled by mood and
+# outcome; costs by neg_scale 0.6). Dials: 1 calm, 2 open trade, 3 wars contained, 4 rules for AI,
+# 5 speed AI spreads, 6 access to energy, 7 cutting emissions, 8 climate stability, 9 coping with climate
+# harm, 10 who shares the gains, 11 ageing and migration, 12 trust, 13 reliable information,
+# 14 institutions, 15 shock resistance, 16 power not concentrated.
+# route: where this c tends to pull the world (Fortress, Hollow, mixed), from docs/balance-proposal.md.
+
+debates:
+  N1:
+    a:
+      backers: arms control groups and most countries without nuclear weapons
+      case: Only limits that can be checked stop a costly and dangerous race.
+    b:
+      backers: military planners and career diplomats
+      case: Hotlines cut the risk of a mistake now, with no wait for a treaty.
+    c:
+      label: Build up deterrence
+      price: A new arms race, with more tension and spending.
+      backers: defence ministries in several nuclear powers
+      case: Strong forces make attack too risky, and a deal no one can check invites cheating.
+      rolls: false
+      result: Each power builds up its forces. Open attack looks too risky to try, but tension and spending climb.
+      effects: { 1: -0.8, 3: 0.4, 12: -0.3, 15: 0.3 }
+      route: Fortress
+
+  C1:
+    a:
+      backers: mediators and the countries that would guarantee a deal
+      case: Binding guarantees and money to rebuild give peace the best chance to last.
+    b:
+      backers: neighbouring states and aid groups
+      case: Stop the killing now. The hard questions can wait.
+    c:
+      label: Arm the defender to push the invader back
+      price: More fighting, and a longer, costlier war.
+      backers: the defender's closest allies
+      case: A deal that rewards land taken by force invites the next war.
+      rolls: 0.4
+      success: The defender wins back ground. Others think twice before they invade, and allies stand closer.
+      partial: The front moves a little. The war goes on, but the defender holds.
+      failure: The push stalls. Losses mount on both sides, and the war drags on.
+      effects: { 3: -0.4, 12: 0.4, 14: 0.3, 15: -0.3 }
+      route: mixed
+
+  I1:
+    a:
+      backers: tax justice campaigners and many voters
+      case: A floor stops the richest paying a smaller share of their wealth than workers do.
+    b:
+      backers: tax officials in most rich countries
+      case: Closing gaps in the rules raises money with no new global fight.
+    c:
+      label: Cut taxes to bring in investment
+      price: Less money for public services, and wealth gathers at the top.
+      backers: low-tax countries and business groups
+      case: Low taxes bring investment and jobs, and the rich pay more when they stay.
+      rolls: false
+      result: Taxes fall and investors arrive. Growth picks up, but the gap between the richest and everyone else widens.
+      effects: { 2: 0.4, 5: 0.2, 10: -0.4, 16: -0.5 }
+      route: Hollow
+
+  N2O:
+    a:
+      backers: safety researchers and many smaller countries
+      case: Red lines and audits catch dangers before they spread.
+    b:
+      backers: big tech firms and standards bodies
+      case: Shared standards can move fast and keep firms on board.
+    c:
+      label: Let firms move fast under national rules
+      price: Weak rules for AI, and the gains gather in a few firms.
+      backers: AI firms, investors and some national governments
+      case: Fast progress brings cures and growth, and rules can follow once the risks are clear.
+      rolls: false
+      result: Each country writes its own light rules. AI spreads fast and brings cheap services, while a few firms gain most.
+      effects: { 2: 0.4, 4: -1.0, 5: 0.3, 6: 0.5, 10: -0.5, 12: -0.2, 16: -0.5 }
+      route: Hollow
+
+  N2S:
+    a:
+      backers: the US and its closest allies
+      case: A club of friends guarantees supply and fair prices for its members.
+    b:
+      backers: the EU, Japan and many producer countries
+      case: A wide deal shares supply and avoids splitting the world into camps.
+    c:
+      label: Build our own mines and refineries
+      price: Higher costs, less open trade and more tension with rivals.
+      backers: industry unions and national security officials
+      case: Making our own supplies keeps jobs at home and stops rivals using them against us.
+      rolls: false
+      result: Countries build their own mines and plants. Supplies are safer at home, but costs rise and trade between camps shrinks.
+      effects: { 1: -0.3, 2: -0.8, 10: 0.2, 15: 0.6 }
+      route: Fortress
+
+  C2:
+    a:
+      backers: indebted countries and aid groups
+      case: Quick, standard relief frees money for schools and clinics.
+    b:
+      backers: the IMF and most lending governments
+      case: Talks on each case keep lenders willing to lend again.
+    c:
+      label: Lend only with strict reform conditions
+      price: Deep cuts in poor countries, and anger at lenders.
+      backers: big lenders and some finance ministries
+      case: Clear terms protect the lenders' money and push borrowers to spend it well.
+      rolls: false
+      result: Loans come with strict conditions. Lenders keep lending, but poor countries cut schools and clinics to pay.
+      effects: { 2: 0.3, 10: -0.6, 11: -0.1, 12: -0.3, 14: 0.2 }
+      route: mixed
+
+  I2:
+    a:
+      backers: anti-corruption groups and investigative journalists
+      case: Naming real owners makes stolen and untaxed money hard to hide.
+    b:
+      backers: tax authorities and many EU states
+      case: Officials get the data they need, and private people stay safe.
+    c:
+      label: Keep owners' names private
+      price: Hidden wealth stays hidden, and suspicion of the rich grows.
+      backers: privacy groups and financial centres
+      case: Naming owners in public can put them at risk, and courts have sided with them.
+      rolls: false
+      result: Owners' names stay private. Money keeps flowing through financial centres, and many still suspect the rich.
+      effects: { 2: 0.4, 12: -0.2, 16: -0.4 }
+      route: Hollow
+
+  N3O:
+    a:
+      backers: island states and climate groups
+      case: A firm date and real money give every country a reason to move.
+    b:
+      backers: a coalition of willing countries
+      case: Willing countries can start now and not wait for everyone.
+    c:
+      label: Keep fuel cheap and save energy jobs
+      price: Emissions cuts slow, and climate harm grows.
+      backers: oil-producing states and energy workers' unions
+      case: Cheap, steady energy keeps bills down and jobs safe while clean power grows.
+      rolls: false
+      result: Fuel stays cheap and energy jobs are kept. Bills stay low, but emissions cuts fall behind.
+      effects: { 6: 0.5, 7: -0.6, 9: -0.2, 10: 0.2 }
+      route: Hollow
+
+  N3S:
+    a:
+      backers: African governments and development banks
+      case: Public banks reach the places that private money skips.
+    b:
+      backers: donor countries and clean energy groups
+      case: A club of willing donors can move without waiting for a big deal.
+    c:
+      label: Let private investors build what pays, gas included
+      price: More emissions, and the poorest places wait longest.
+      backers: energy firms and some fast-growing economies
+      case: Gas and private money bring power fastest to people who need it now.
+      rolls: false
+      result: Investors build gas plants and grids where they pay. Power spreads quickly, but emissions rise and remote places wait.
+      effects: { 6: 0.6, 7: -0.6, 10: -0.2, 16: -0.2 }
+      route: Hollow
+
+  C3:
+    a:
+      backers: the EU and many climate economists
+      case: One shared carbon price rewards clean firms in every country.
+    b:
+      backers: poorer exporting countries and trade officials
+      case: Help and a few breaks keep poor exporters from being shut out.
+    c:
+      label: Pay for clean industry at home instead of taxing imports
+      price: Big public bills, less open trade and friction with partners.
+      backers: industrial states and manufacturing unions
+      case: Paying for clean plants at home cuts emissions and makes jobs, with no tax on trade.
+      rolls: false
+      result: Governments pay firms to build clean factories at home. Emissions fall and jobs grow, but partners complain of unfair help.
+      effects: { 1: -0.3, 2: -0.5, 7: 0.5, 10: 0.2 }
+      route: Fortress
+
+  R3:
+    a:
+      backers: arms control groups and states without nuclear weapons
+      case: New weapons need new rules before they cause a crisis.
+    b:
+      backers: the nuclear powers' diplomats
+      case: Keeping what works is safer than starting all over.
+    c:
+      label: Rely on strong forces and new defences
+      price: Calm and trust between the powers fall.
+      backers: defence planners in several powers
+      case: Old treaties cannot keep up with new weapons, so strong defences keep the peace.
+      rolls: false
+      result: The old limits lapse and each power builds new defences. Attack stays too risky, but the powers grow warier of each other.
+      effects: { 1: -0.7, 3: 0.2, 12: -0.3, 15: 0.3 }
+      route: Fortress
+
+  N4O:
+    a:
+      backers: reformers and many developing countries
+      case: Global problems need global bodies with the money to act.
+    b:
+      backers: the main funders of the UN
+      case: Trimming waste wins back funders without a long fight.
+    c:
+      label: Move money to bodies closer to home
+      price: Global bodies lose reach, and shared problems get less shared help.
+      backers: governments that put sovereignty first, and taxpayers' groups
+      case: Bodies closer to home cost less, act faster and answer to their own voters.
+      rolls: false
+      result: Money moves to regional and national bodies. They act faster close to home, but global bodies shrink.
+      effects: { 1: -0.3, 12: 0.3, 14: -0.8, 15: 0.2 }
+      route: Fortress
+
+  N4S:
+    a:
+      backers: election officials and fact-checkers
+      case: Binding rules for big platforms cut fakes at the source.
+    b:
+      backers: big platforms and media groups
+      case: A firm deadline pushes action and leaves room to adjust.
+    c:
+      label: Let each country set its own media rules
+      price: Fakes cross borders freely, and rules differ from place to place.
+      backers: governments wary of rules made abroad
+      case: Each country knows its own media and voters best.
+      rolls: false
+      result: Each country sets its own rules. Voters trust local rules more, but fake content still crosses borders.
+      effects: { 2: -0.2, 12: 0.2, 13: -0.4 }
+      route: Fortress
+
+  C4:
+    a:
+      backers: poorer countries and global health groups
+      case: Sharing samples and doses fast keeps us all safe.
+    b:
+      backers: several rich countries with vaccine makers
+      case: Deals between countries can move faster than a treaty.
+    c:
+      label: Protect patents to pay for research
+      price: Poorer countries wait longer for vaccines.
+      backers: drug makers and the countries that host them
+      case: Profits pay for the next vaccine, so giving them away could slow research.
+      rolls: false
+      result: Patents stay in place and research money keeps flowing. New vaccines come, but poorer countries get them last.
+      effects: { 2: 0.2, 10: -0.3, 12: -0.3, 15: 0.2 }
+      route: mixed
+
+  R4:
+    a:
+      backers: safety researchers and groups for the people harmed
+      case: A serious incident shows the old rules were too weak.
+    b:
+      backers: regulators and many firms
+      case: Steady rules let firms plan and give the rules time to work.
+    c:
+      label: Ease the rules to keep the lead in AI
+      price: Weaker rules, and the gains gather in a few firms.
+      backers: AI firms and security officials worried about rivals
+      case: If careful countries slow down, less careful rivals will set the pace.
+      rolls: false
+      result: Rules are eased and AI spreads faster. The lead is kept for now, while a few firms gain most.
+      effects: { 2: 0.2, 4: -0.8, 5: 0.4, 10: -0.3 }
+      route: Hollow
+
+  I3:
+    a:
+      backers: competition lawyers and small firms
+      case: Breaking up giants lets new rivals in and spreads power.
+    b:
+      backers: regulators in the EU and elsewhere
+      case: Firm conduct rules curb abuse without slowing progress.
+    c:
+      label: Back our own giant firms
+      price: Power gathers in a few giant firms.
+      backers: industry ministries and the largest tech firms
+      case: Only giant firms can pay for the chips and research needed to keep up with rivals.
+      rolls: false
+      result: Governments back their own giants. Research races ahead, but a few firms gain power over markets and news.
+      effects: { 5: 0.4, 10: -0.3, 13: -0.2, 15: 0.2, 16: -0.8 }
+      route: Hollow
+
+  N5O:
+    a:
+      backers: developing countries and tax justice groups
+      case: A global levy shares AI's gains with every country, not only the hosts.
+    b:
+      backers: most rich countries
+      case: Building on rules we already have is quicker and avoids double tax.
+    c:
+      label: Tax AI at home and spend it at home
+      price: Firms move profits around, and poorer countries get little.
+      backers: national governments wary of global tax deals
+      case: Each country should set its own taxes and spend the money on its own people.
+      rolls: false
+      result: Countries tax AI firms in their own way. Rich countries collect more, but poorer countries see little of the gains.
+      effects: { 2: -0.3, 10: 0.3, 12: 0.2, 16: -0.2 }
+      route: Fortress
+
+  N5S:
+    a:
+      backers: care providers, employers and migrants' groups
+      case: Workers moving where they are needed keep hospitals and care homes open.
+    b:
+      backers: neighbouring countries with close ties
+      case: Regional deals are easier to win support for at home.
+    c:
+      label: Train our own workers and use machines in care
+      price: Shortages last for years while training catches up.
+      backers: voters wary of migration and some unions
+      case: Training our own people and using new tools fills jobs, so fewer workers must move here.
+      rolls: false
+      result: Countries train their own workers and bring in care robots. Wages rise at home, but shortages last for years.
+      effects: { 2: -0.2, 5: 0.3, 10: 0.2, 11: -0.5 }
+      route: mixed
+
+  C5:
+    a:
+      backers: poorer countries and UN agencies
+      case: A shared fund stops AI widening the gap between rich and poor.
+    b:
+      backers: open-source developers and some firms
+      case: Open models spread the gains fast and cheaply.
+    c:
+      label: Share AI only with trusted partners
+      price: Poor countries fall further behind.
+      backers: security officials and the leading AI countries
+      case: Sharing strong AI with everyone could put it in the wrong hands.
+      rolls: false
+      result: AI is shared only with trusted partners. Safeguards hold, but poor countries fall further behind.
+      effects: { 2: -0.3, 4: 0.2, 10: -0.5, 12: -0.2, 16: -0.2 }
+      route: Fortress
+
+  R5:
+    a:
+      backers: climate groups and the carbon-pricing club
+      case: Faster cuts now cost less than the damage later.
+    b:
+      backers: many governments and businesses
+      case: Steady targets let firms plan, and people can trust the promises.
+    c:
+      label: Keep bills low and slow the timetable
+      price: Emissions cuts slow, and climate harm grows.
+      backers: governments facing high bills, and some industries
+      case: People only back climate action they can pay for, so a slower pace keeps support.
+      rolls: false
+      result: Deadlines move back to keep bills down. Public support holds, but emissions cuts slow and the damage grows.
+      effects: { 6: 0.3, 7: -0.6, 9: -0.2, 12: 0.2 }
+      route: mixed
+
+  I4:
+    a:
+      backers: clean-politics campaigners and many voters
+      case: Caps and open records stop big donors and foreign states buying sway.
+    b:
+      backers: transparency groups and election watchdogs
+      case: Sunlight lets voters judge for themselves, with no limits on speech.
+    c:
+      label: Protect giving to politics as free speech
+      price: Big money keeps its sway over politics.
+      backers: civil liberties groups and many donors
+      case: Giving to a cause is a form of speech, and limits help those already in power.
+      rolls: false
+      result: Political giving stays open. New challengers can raise money too, but big donors keep the most sway.
+      effects: { 12: -0.4, 14: -0.2, 16: 0.2 }
+      route: Hollow
+
+events:
+  pandemic:
+    a:
+      backers: health agencies and scientists
+      case: Germs do not stop at borders, so sharing data and doses works best.
+    b:
+      backers: aid groups
+      case: Help where the outbreak is worst slows it for everyone.
+    c:
+      label: Secure supplies for our own people first
+      price: Others wait for help, and trust between countries falls.
+      backers: governments under pressure at home
+      case: Leaders must protect their own people first, then send help abroad.
+      rolls: false
+      result: Countries keep their own doses and gear. People at home are protected sooner, but others wait and trust falls.
+      effects: { 2: -0.3, 12: -0.2, 15: 0.3 }
+
+  crash:
+    a:
+      backers: central banks and the G20
+      case: When banks and governments act together, the panic stops.
+    b:
+      backers: unions and small business groups
+      case: Help aimed at those hit hardest costs less and works faster.
+    c:
+      label: "Austerity: cut spending to restore confidence"
+      price: A slow recovery, with the poorest hit hardest.
+      backers: finance ministries and bond investors
+      case: Lower debt calms lenders and keeps borrowing costs down.
+      rolls: false
+      result: Governments cut spending. Lenders are calmed, but the recovery is slow and the gap between rich and poor widens.
+      effects: { 10: -0.4, 12: -0.2, 15: 0.3 }
+      note: Label kept. It already names a decision with a principle.
+
+  aiincident:
+    a:
+      backers: safety researchers and regulators
+      case: Quick checks find the weak spot before the next attack.
+    b:
+      backers: the AI labs
+      case: Labs know their systems best and can act at once.
+    c:
+      label: Treat it as a crime, not an AI problem
+      price: The weakness may be used again.
+      backers: AI firms and some police and security agencies
+      case: Catch and punish the people behind it, since new rules would weigh on everyone else.
+      rolls: false
+      result: Police chase the attackers and AI rules stay as they are. Firms keep moving fast, but the weakness is not fixed.
+      effects: { 4: -0.2, 5: 0.3, 12: -0.1, 14: 0.1 }
+
+  climatedisaster:
+    a:
+      backers: poorer countries and aid groups
+      case: Those who did least to cause the harm should not pay alone.
+    b:
+      backers: most national governments
+      case: Each country knows its own needs and acts fastest at home.
+    c:
+      label: Let insurance pay to rebuild
+      price: The poorest cannot afford cover and are left behind.
+      backers: insurers and investors
+      case: Insurance spreads the risk and gets money to rebuild fast.
+      rolls: false
+      result: Insurers pay to rebuild where people have cover. Those places recover fast, but the poorest are left behind.
+      effects: { 2: 0.1, 9: 0.3, 10: -0.4, 12: -0.1 }
+
+  energyspike:
+    a:
+      backers: climate groups and energy agencies
+      case: Shared stocks calm prices now, and clean power ends the next spike.
+    b:
+      backers: consumer groups
+      case: Help with bills protects households while prices settle.
+    c:
+      label: Drill more at home
+      price: More emissions, and new wells take years to pay off.
+      backers: energy producers and households worried about bills
+      case: More fuel from home cuts prices and dependence on others.
+      rolls: false
+      result: Countries drill more at home. Supplies feel safer and prices ease over time, but emissions rise.
+      effects: { 6: 0.3, 7: -0.5, 12: -0.1, 15: 0.1 }
+
+  flareup:
+    a:
+      backers: neutral states and mediators
+      case: Leaders talking face to face can stop an accident becoming a war.
+    b:
+      backers: seasoned diplomats
+      case: Quiet talks let both sides step back without losing face.
+    c:
+      label: Show strength to deter the next move
+      price: Tension rises, and one mistake could start a war.
+      backers: defence planners and allies near the sea
+      case: Backing down invites more pushing, and a firm answer deters it.
+      rolls: 0.5
+      success: The show of strength works. The rival pulls back, and neighbours feel safer.
+      partial: Both sides hold their ground. The standoff cools slowly.
+      failure: The rival answers in kind. Ships crowd the sea and the risk of war grows.
+      effects: { 1: -0.4, 3: 0.4, 15: 0.2 }
+
+  leak:
+    a:
+      backers: anti-corruption campaigners
+      case: Public anger is the best chance to pass rules that stick.
+    b:
+      backers: prosecutors and tax officials
+      case: Police and courts can punish wrongdoing without rushed new laws.
+    c:
+      label: Protect privacy and leave it to the courts
+      price: Voters see little change and trust falls.
+      backers: privacy and legal groups
+      case: Leaked data can be wrong or unfair, so cases belong in court, not the press.
+      rolls: false
+      result: The courts take over, slowly and quietly. The law is respected, but voters see little change.
+      effects: { 12: -0.3, 14: 0.2, 16: -0.2 }
+
+  tariffs:
+    a:
+      backers: trading nations and exporters
+      case: Standing together gives partners the weight to make it change.
+    b:
+      backers: exporters with a lot to lose
+      case: Quiet talks can win relief without a trade war.
+    c:
+      label: Retaliate with tariffs of your own
+      price: Prices rise and trade between blocs shrinks.
+      backers: industries hit by the tariffs, and their workers
+      case: Matching tariffs show the policy has a cost and protect jobs at home.
+      rolls: false
+      result: Tariffs are matched. Industries at home are shielded, but prices rise and trade between blocs shrinks.
+      effects: { 1: -0.3, 2: -0.4, 10: 0.1, 15: 0.2 }
+      note: Label kept. It already names a decision.
+
+  exportban:
+    a:
+      backers: allied governments
+      case: A shared stockpile and new suppliers break the hold of one producer.
+    b:
+      backers: recycling firms and mining states
+      case: New sources take time but end the dependence for good.
+    c:
+      label: Strike a deal with the producer to keep supplies flowing
+      price: We rely even more on one supplier.
+      backers: manufacturers that need the parts now
+      case: Keeping the factories open matters more than a win.
+      rolls: false
+      result: A deal reopens supplies on the producer's terms. Factories restart fast, but we rely on that supplier even more.
+      effects: { 1: 0.1, 2: 0.3, 15: -0.4 }
+
+  ailawdelay:
+    a:
+      backers: safety groups and other blocs
+      case: A common baseline stops a race to the weakest rules.
+    b:
+      backers: regulators at home
+      case: Strong rules at home keep trust high whatever others do.
+    c:
+      label: Match the delay to stay competitive
+      price: AI rules weaken in more places.
+      backers: AI firms and investors
+      case: Stricter rules than rivals only push firms and jobs elsewhere.
+      rolls: false
+      result: Others match the delay. Firms stay and invest, but AI rules weaken in more places.
+      effects: { 2: 0.1, 4: -0.3, 5: 0.3, 16: -0.2 }
+
+  mediapurchase:
+    a:
+      backers: media unions and allied governments
+      case: Shared rules on ownership stop one person shaping what millions read.
+    b:
+      backers: journalists' groups
+      case: Showing who decides what runs lets readers judge for themselves.
+    c:
+      label: Leave ownership to the market and the courts
+      price: One owner gains a lot of sway over the news.
+      backers: free press groups wary of state control, and investors
+      case: Letting governments pick who owns the news is a bigger danger than one owner.
+      rolls: false
+      result: The purchase goes ahead under the usual laws. Governments stay out of the news, but one owner gains wide sway.
+      effects: { 2: 0.2, 13: -0.2, 16: -0.3 }
+
+  rejoin:
+    a:
+      backers: the body's leaders and smaller members
+      case: Fixing the body with the returning power on board makes it stronger.
+    b:
+      backers: most members
+      case: A quiet welcome avoids stirring up old fights.
+    c:
+      label: Set terms before it comes back
+      price: The return is slower and relations cool.
+      backers: members who stayed and paid their share
+      case: A power that left once should commit to its share before it gets a full say.
+      rolls: false
+      result: The power agrees to pay its share before it returns. The body is on firmer ground, but relations cool.
+      effects: { 1: -0.2, 12: -0.1, 14: 0.3 }
+
+  cleanbreakthrough:
+    a:
+      backers: developing countries and climate groups
+      case: Free licences get cheap clean power to all, fast.
+    b:
+      backers: energy firms and economists
+      case: Markets scale up what works without public money.
+    c:
+      label: Keep the patents to reward the inventors
+      price: Prices fall slowly and the gains gather in a few firms.
+      backers: the inventing firms and their investors
+      case: Patents pay for the next breakthrough, and free licences would slow it.
+      rolls: false
+      result: The inventors keep their patents and invest the profits. Prices fall slowly, and a few firms gain most.
+      effects: { 6: 0.2, 7: 0.2, 10: -0.3, 16: -0.3 }
+
+  audittools:
+    a:
+      backers: safety researchers and regulators
+      case: Cheap audits make it possible to check every big system.
+    b:
+      backers: AI labs and standards groups
+      case: Labs adopt good tools fast when the choice is theirs.
+    c:
+      label: Keep audits in government hands
+      price: Officials gain power over AI, and no one else can check.
+      backers: security agencies
+      case: Only trusted officials should check the strongest AI.
+      rolls: false
+      result: Officials run the audits. Checks are strict, but no one else sees the results.
+      effects: { 4: 0.3, 12: -0.1, 14: 0.1, 16: -0.2 }
+
+  reformwave:
+    a:
+      backers: reform campaigners
+      case: Public demand like this is rare, so use it for lasting change.
+    b:
+      backers: the main parties
+      case: A few visible wins show change is possible without chaos.
+    c:
+      label: Keep things steady and avoid rushed laws
+      price: Voters lose faith in change.
+      backers: senior officials and cautious voters
+      case: Laws written in anger are often badly made and hard to undo.
+      rolls: false
+      result: Leaders promise a careful review and pass nothing fast. Things stay steady, but voters lose faith in change.
+      effects: { 12: -0.2, 14: 0.2, 16: -0.1 }
+
+  thaw:
+    a:
+      backers: peace groups and trading partners
+      case: A deal that can be checked turns a moment into lasting calm.
+    b:
+      backers: diplomats
+      case: Small steps build trust without big risks.
+    c:
+      label: Stay on guard
+      price: The chance for calm may pass.
+      backers: intelligence agencies and allies near the rival
+      case: Rivals have used talks before to buy time, so trust must be earned.
+      rolls: false
+      result: Talks go ahead, but defences stay up. Nothing is risked, and the chance for calm passes.
+      effects: { 1: -0.2, 15: 0.2 }
+      note: Label kept. It already names a decision with a principle.
+
+# Fresh-eyes pass: lines a sceptical reader could see as tilting towards one side.
+# New lines (in this proposal) were fixed where noted; existing lines are listed for the owner to decide.
+fresh_eyes:
+  new_lines:
+    - { where: C1.c.label, text: "Arm the defender to push the invader back", note: "Uses 'defender' and 'invader'. Accurate for the war in the hook, but names a side. A neutral form: 'Help one side win back its land'." }
+    - { where: C1.a.case, text: "Binding guarantees and money to rebuild give peace the best chance to last.", note: "'The best chance' claims more than a case should. Could be 'a real chance'." }
+    - { where: I1.c.case, text: "Low taxes bring investment and jobs, and the rich pay more when they stay.", note: "A contested claim, fairly stated as the backers' view; check it reads as theirs on screen ('Backed by...')." }
+    - { where: I1.a.case, text: "A floor stops the richest paying a smaller share of their wealth than workers do.", note: "Also contested. Mirrors the existing 'why' line, which says 'Supporters say'." }
+    - { where: aiincident.c.case, text: "(was) Catch and punish the crooks...", note: "Fixed: 'crooks' was informal and loaded. Now 'the people behind it'." }
+    - { where: I2.c.price, text: "(was) ...and some people suspect the worst.", note: "Fixed: read as a sneer at critics. Now 'suspicion of the rich grows'." }
+    - { where: thaw.c.result, text: "Talks go ahead, but defences stay up. Nothing is risked, and the chance for calm passes.", note: "Ends on the cost. Fair, but every c result ends on 'but' plus a cost; a and b successes do not. Consider varying the order." }
+    - { where: crash.c.label, text: "Austerity: cut spending to restore confidence", note: "Existing wording, kept. 'Austerity' is a loaded word for some readers." }
+  existing_lines:
+    - { where: N4O.why, text: "Reform needs the biggest funders to pay while trust is low. Budget cuts need no decision at all.", note: "The second sentence mocks the cut option. With option c now 'move money to regional and national bodies', it is also no longer accurate." }
+    - { where: N2O.why, text: "Binding rules may lock in the wrong ones and slow useful progress. No rules leave the race to whoever moves fastest.", note: "Balanced, but 'no rules' no longer describes option c (national rules)." }
+    - { where: N5S.a.price, text: "Political backlash, which this game does not capture.", note: "Talks about the game itself, and A3 suggests the game should now capture it (a trust cost)." }
+    - { where: tariffs.title, text: "A big economy slaps on sweeping tariffs", note: "'Slaps on' is loaded. 'imposes' is neutral." }
+    - { where: "option c prices (old)", text: "e.g. 'Wealth piles up and trust falls.', 'Open trade collapses.'", note: "Replaced by this proposal." }
+    - { where: "a and b success lines", text: "e.g. 'Elections get cleaner and trust recovers.'", note: "Fine as outcomes. But no success line for a or b ever mentions a downside, while every c result does. Session 6 could add one honest cost to a few a successes." }
+
+# Interface text that must change if this is approved (wording to approve in Part B):
+ui_changes:
+  - key: 'heldBack ("You held back")' 
+    why: Option c is no longer holding back.
+    proposal: "Decision made"
+  - key: 'noRoll ("No roll")' 
+    why: Most c options are still certain; two now roll and show an odds word instead.
+    proposal: "Certain"
+  - key: hints.firstAnswer
+    why: Should mention that the third answer is certain but limited.
+    proposal: "Bold deals can fail. The word beside each answer shows how likely it is to work. Some answers are certain."
+  - key: new label backedBy
+    proposal: "Backed by {backers}"
+  - key: ending decision log
+    why: Rolling c options need an outcome word in the log; certain ones show none.
+    proposal: no new words
+  - key: reference/calibration.md typical player
+    why: 'The "20% none" in its description becomes "20% option c".' 
+    proposal: "typical (30% bold, 50% modest, 20% option c)"
