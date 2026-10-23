@@ -24,7 +24,8 @@ export function World({ D, time }: WorldProps) {
   const flood = clip((wall - water) / 10, 0, 1);           // water over the wall: the low town floods
   const tower = 46 + (1 - spread) * 104;                  // one tower dominates when power is concentrated
   const sky1 = mix('#4F4658', C.sky1, mood), sky2 = mix('#9C7B68', C.sky2, mood);
-  const tint = time === undefined ? null : time < 0.5 ? mix('#FFB070', '#FFFFFF', time * 2) : mix('#FFFFFF', '#FF8A5C', (time - 0.5) * 2);
+  // Era cards: dawn is cool blue, midday clear, dusk warm orange.
+  const tint = time === undefined ? null : time < 0.5 ? mix('#A9BDF2', '#FFFFFF', time * 2) : mix('#FFFFFF', '#F07A3C', (time - 0.5) * 2);
   return (
     <svg viewBox="0 0 400 225" aria-hidden="true" focusable="false" class="world-svg">
       <defs>
@@ -121,7 +122,7 @@ export function World({ D, time }: WorldProps) {
         {Array.from({ length: Math.round(trade * 3) }, (_, i) => <g key={i} transform={`translate(${40 + i * 130} ${Math.max(water, 206) + 8})`}><path d="M0 0 h40 l-6 7 h-28Z" fill={C.ink2} /><rect x="6" y="-7" width="10" height="7" fill={C.red} /><rect x="18" y="-7" width="10" height="7" fill={C.blue} /></g>)}
         {[0, 1].map((k) => { const g = (1 - trade) * 26, x0 = k ? 200 + g : -10 - g, piv = k ? 200 + g : 200 - g; return <g key={k} transform={`rotate(${(k ? -1 : 1) * (1 - trade) * 4} ${piv} 200)`}><rect x={x0} y="198" width="210" height="4" rx="2" />{[0, 1, 2, 3].map((p) => <rect key={p} x={x0 + 24 + p * 52} y="202" width="3" height="10" />)}</g>; })}
       </g>
-      {tint && <rect width="400" height="225" fill={tint} style={{ mixBlendMode: 'multiply' }} opacity=".35" />}
+      {tint && <rect width="400" height="225" fill={tint} style={{ mixBlendMode: 'multiply' }} opacity=".5" />}
     </svg>
   );
 }

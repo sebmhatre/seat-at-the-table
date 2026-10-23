@@ -71,7 +71,7 @@ The story (`content/story.yaml`) is an opening panel, the eight trends, then a h
 2. Playable without art (done: full game loop, saving, seeds, hints, phone layout, string check).
    Session 3 (done): six trends, a real option c, backers and case, balance Set 2, the wording workflow, and the picture system (paper cut).
 3. Look and feel: style tiles, illustration system, text transitions, upgraded world scene.
-4. Illustration set.
+4. Illustration set (done: dark-mode fix, six pictures redrawn, seasonal era cards). See `docs/progress.md` for where things stand.
 5. Polish and hardening.
 6. Content review and release.
 

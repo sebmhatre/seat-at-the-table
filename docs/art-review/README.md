@@ -27,3 +27,16 @@ ART_REVIEW=1 npx playwright test tests/e2e/art-review.spec.ts
 **Recommendation: A, paper cut.** It is the most legible at phone size, carries the most visible change in the world, and is affordable to draw for all 54 briefs. B is a good second if you want a more serious, editorial tone.
 
 **Weakest pieces still on the sheet:** the isometric nuclear table (too small to read at 360 px), ink line's world at phone size (busy), and the success seal in A and B (a small dot that is easy to miss; Part C would make the outcome motif larger).
+
+## Session 3, Part C and session 4: the picture set
+
+Screenshots now cover the game at 360 pixels (`game-*.png`), the world profiles (`scenes-profiles-*.png`) and the full gallery at phone and desktop width, in light and dark (`gallery-*.jpg`). Retake them all with `ART_REVIEW=1` and the spec above.
+
+What session 4 changed, after a review at phone size in both themes:
+
+- **Dark mode:** the "ink" colour (tables, outlines, silo hatches, server racks) was nearly the same as the dark background, so objects vanished. Dark mode now uses a lighter slate ink. This touched every picture.
+- **Redrawn:** N2S (a stepped mine pit under hills, a ship at the shore, a large phone and battery whose charge follows the outcome), N3S (a moonlit village; lit windows follow the outcome, and failure drops the power line), C3 (a port crane lifting the chimney-marked container over the stacks), N5O (a data centre with a stream of coins into one stack, or several on success), I4 (a speaker's stand, a large ballot box and banknotes; success locks the money away, failure sends it towards the box), C1 (a road into the distance through two trench lines with wire and a barrier).
+- **Era cards:** each era now has its own season over the live world (snowy dawn, spring blossom, golden midday field, autumn trees, dusk lights), and stronger light from cool dawn to warm dusk.
+- **Earlier in Part C:** the leak, AI-law-delay and flare-up pictures were enlarged, the returning chair in "rejoin" became amber, and a certain option c gained a fence.
+
+**Weakest pictures now, honestly:** the flare-up ships are still small at 360 px; the story T6 and T7 panels are clear but plain; and the ending scenes reuse the world scene, so Steered and Hollow endings differ mainly in the tower and sparkle. These are the best candidates for commissioned art (one line each in `content/images.yaml`).

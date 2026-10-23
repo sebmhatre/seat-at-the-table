@@ -75,6 +75,16 @@ export const T8: Draw = ({ w = 1 }) => {
   );
 };
 
+// Seasons for the era cards: winter dawn, spring, high summer, autumn, and winter dusk with lights.
+function Season({ era }: { era: number }) {
+  const dots = (n: number, f: (i: number) => JSX.Element) => Array.from({ length: n }, (_, i) => f(i));
+  if (era === 1) return <g>{dots(40, (i) => <circle key={i} cx={(i * 97) % 400} cy={(i * 53) % 190} r={1 + (i % 3) * 0.6} fill="#fff" opacity=".85" />)}<path d="M0 116 Q70 82 150 102 T300 98 T400 106 V112 Q300 104 230 108 T150 108 Q70 90 0 122Z" fill="#fff" opacity=".75" /></g>;
+  if (era === 2) return <g>{[[34, 132], [60, 128], [118, 136], [338, 130], [372, 136]].map(([x, y], i) => <g key={i}><rect x={x - 1.5} y={y} width="3" height="12" fill={C.wood} />{dots(6, (k) => <circle key={k} cx={x + Math.cos(k) * 7} cy={y - 2 + Math.sin(k) * 5} r="4" fill="#F4B6C8" />)}</g>)}{dots(3, (i) => <path key={i} d={`M${90 + i * 26} ${40 + i * 8} q5 -5 10 0 q5 -5 10 0`} stroke={C.ink} stroke-width="1.5" fill="none" />)}</g>;
+  if (era === 3) return <g><rect y="0" width="400" height="225" fill="#FFD27A" opacity=".12" /><path d="M0 146 Q70 128 150 142 L150 162 H0Z" fill="#E9C65A" opacity=".9" />{dots(12, (i) => <circle key={i} cx={8 + i * 12} cy={146 - (i % 3) * 3} r="3" fill="#F2B33D" />)}{dots(3, (i) => <path key={i} d={`M${120 + i * 30} ${30 + i * 6} q5 -5 10 0 q5 -5 10 0`} stroke={C.ink} stroke-width="1.5" fill="none" />)}</g>;
+  if (era === 4) return <g>{[[34, 132], [60, 128], [118, 136], [338, 130], [372, 136]].map(([x, y], i) => <g key={i}><rect x={x - 1.5} y={y} width="3" height="12" fill={C.wood} />{dots(6, (k) => <circle key={k} cx={x + Math.cos(k) * 7} cy={y - 2 + Math.sin(k) * 5} r="4" fill={k % 2 ? '#D9772E' : '#C9452E'} />)}</g>)}{dots(14, (i) => <ellipse key={i} cx={(i * 71) % 400} cy={30 + ((i * 37) % 120)} rx="2.5" ry="1.4" fill="#D9772E" transform={`rotate(${i * 40} ${(i * 71) % 400} ${30 + ((i * 37) % 120)})`} />)}</g>;
+  return <g>{dots(24, (i) => <circle key={i} cx={(i * 89) % 400} cy={(i * 41) % 70} r="1.2" fill="#fff" />)}<path d="M120 150 Q200 136 300 150" stroke={C.ink} stroke-width="1" fill="none" />{dots(9, (i) => <circle key={i} cx={124 + i * 22} cy={150 - Math.sin((i / 8) * Math.PI) * 12} r="2.5" fill={C.light} />)}</g>;
+}
+
 const scenario = (id: 'Steered' | 'Fortress' | 'Hollow' | 'Crisis') => model.dials.scenarios[id];
 
 export const SCENES: Record<string, Draw> = {
@@ -82,7 +92,10 @@ export const SCENES: Record<string, Draw> = {
   'story-T1': T1, 'story-T2': T2, 'story-T4': T4, 'story-T6': T6, 'story-T7': T7, 'story-T8': T8,
   'story-p08': () => <TopTable pulled />,
   // Era cards: the live world at the start of the era; light moves from dawn (era 1) to dusk (era 5).
-  ...Object.fromEntries([1, 2, 3, 4, 5].map((e) => [`era-${e}`, ({ D }: SceneProps) => <World D={D ?? model.dials.start} time={(e - 1) / 4} />])),
+  // Each era also has its own season, so the five cards look different whatever the world's state.
+  ...Object.fromEntries([1, 2, 3, 4, 5].map((e) => [`era-${e}`, ({ D }: SceneProps) => (
+    <svg viewBox="0 0 400 225" aria-hidden="true" focusable="false"><World D={D ?? model.dials.start} time={(e - 1) / 4} /><Season era={e} /></svg>
+  )])),
   // Ending scenes: the world at each future's profile, in late light, with the future's character.
   'ending-Steered': () => <World D={scenario('Steered')} time={0.8} />,
   'ending-Fortress': () => <World D={scenario('Fortress')} time={0.8} />,

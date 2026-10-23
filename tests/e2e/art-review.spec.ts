@@ -34,6 +34,16 @@ for (const [name, width] of [['phone', 360], ['desktop', 1280]] as const) {
   });
 }
 
+test('gallery in dark mode at phone width', async ({ page }) => {
+  test.skip(!only('gallery'));
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/dev/art/');
+  for (const g of ['Story panels', 'Era cards', 'Debates', 'Events', 'Endings']) {
+    await page.locator(`[data-block="${g}"]`).screenshot({ path: join(OUT, `gallery-dark-${g.toLowerCase().replace(' ', '-')}-phone.jpg`), type: 'jpeg', quality: 72 });
+  }
+});
+
 // The game at 360 pixels: story, a debate, an event, an outcome, an era recap and the ending.
 test('game screens at 360 pixels', async ({ page }) => {
   test.skip(!only('game'));
