@@ -34,6 +34,333 @@ added:
   - { file: ui.yaml, path: labels.missingOne, text: "One trend never reached your table: {list}. Another game may bring it." }
   - { file: ui.yaml, path: labels.missingMany, text: "{n} trends never reached your table: {list}. Another game may bring them." }
   - { file: ui.yaml, path: labels.listAnd, text: "and" }
+  - file: images.yaml
+    path: slots.world-scene.caption
+    text: The world
+  - file: images.yaml
+    path: slots.story-p01.alt
+    text: A round table seen from above, with chairs all round and one empty seat.
+  - file: images.yaml
+    path: slots.story-p01.caption
+    text: A seat at the table
+  - file: images.yaml
+    path: slots.story-T1.alt
+    text: Rows of server racks glowing brighter, with an open rulebook left blank.
+  - file: images.yaml
+    path: slots.story-T1.caption
+    text: Frontier AI
+  - file: images.yaml
+    path: slots.story-T2.alt
+    text: Two missiles stand in open silos. A torn treaty lies on the table between them.
+  - file: images.yaml
+    path: slots.story-T2.caption
+    text: Rivalry and nuclear arms
+  - file: images.yaml
+    path: slots.story-T4.alt
+    text: A street of houses with flood water rising under a hot, hazy sun.
+  - file: images.yaml
+    path: slots.story-T4.caption
+    text: Climate and adaptation
+  - file: images.yaml
+    path: slots.story-T6.alt
+    text: One tall gold tower over a row of small houses, with a stack of coins.
+  - file: images.yaml
+    path: slots.story-T6.caption
+    text: AI, work and wealth
+  - file: images.yaml
+    path: slots.story-T7.alt
+    text: A phone with speech bubbles around it, some doubled and blurred.
+  - file: images.yaml
+    path: slots.story-T7.caption
+    text: Truth online
+  - file: images.yaml
+    path: slots.story-T8.alt
+    text: The five other trends, joined by a chain. They grow darker together, and cracks run through them.
+  - file: images.yaml
+    path: slots.story-T8.caption
+    text: Shocks that compound
+  - file: images.yaml
+    path: slots.story-p08.alt
+    text: The table again, with the empty chair pulled out and waiting.
+  - file: images.yaml
+    path: slots.story-p08.caption
+    text: Your seat
+  - file: images.yaml
+    path: slots.era-1.alt
+    text: The city by the sea at dawn, as the world stands at the start of this era.
+  - file: images.yaml
+    path: slots.era-1.caption
+    text: Dawn
+  - file: images.yaml
+    path: slots.era-2.alt
+    text: The city by the sea at morning, as the world stands at the start of this era.
+  - file: images.yaml
+    path: slots.era-2.caption
+    text: Morning
+  - file: images.yaml
+    path: slots.era-3.alt
+    text: The city by the sea at midday, as the world stands at the start of this era.
+  - file: images.yaml
+    path: slots.era-3.caption
+    text: Midday
+  - file: images.yaml
+    path: slots.era-4.alt
+    text: The city by the sea at afternoon, as the world stands at the start of this era.
+  - file: images.yaml
+    path: slots.era-4.caption
+    text: Afternoon
+  - file: images.yaml
+    path: slots.era-5.alt
+    text: The city by the sea at dusk, as the world stands at the start of this era.
+  - file: images.yaml
+    path: slots.era-5.caption
+    text: Dusk
+  - file: images.yaml
+    path: slots.debate-N1.alt
+    text: Two missiles in open silos with a negotiating table between them.
+  - file: images.yaml
+    path: slots.debate-N1.caption
+    text: Nuclear weapons
+  - file: images.yaml
+    path: slots.debate-C1.alt
+    text: A front line of trenches crossed by one road with a barrier gate.
+  - file: images.yaml
+    path: slots.debate-C1.caption
+    text: The wars
+  - file: images.yaml
+    path: slots.debate-I1.alt
+    text: A large house on a hill above a row of small houses, with a tax form.
+  - file: images.yaml
+    path: slots.debate-I1.caption
+    text: A tax on the richest
+  - file: images.yaml
+    path: slots.debate-N2O.alt
+    text: Rows of server racks with a treaty scroll resting between them.
+  - file: images.yaml
+    path: slots.debate-N2O.caption
+    text: Rules for AI
+  - file: images.yaml
+    path: slots.debate-N2S.alt
+    text: An open-pit mine by the sea, with a cargo ship, a phone and a battery.
+  - file: images.yaml
+    path: slots.debate-N2S.caption
+    text: Key metals
+  - file: images.yaml
+    path: slots.debate-C2.alt
+    text: A heavy ledger wrapped in a chain, beside a small school.
+  - file: images.yaml
+    path: slots.debate-C2.caption
+    text: Debt
+  - file: images.yaml
+    path: slots.debate-I2.alt
+    text: A small island with a palm tree and a locked safe on the shore.
+  - file: images.yaml
+    path: slots.debate-I2.caption
+    text: Hidden wealth
+  - file: images.yaml
+    path: slots.debate-N3O.alt
+    text: An oil derrick and a wind turbine, with a calendar between them.
+  - file: images.yaml
+    path: slots.debate-N3O.caption
+    text: Ending fossil fuels
+  - file: images.yaml
+    path: slots.debate-N3S.alt
+    text: A village at night with one power line arriving and most windows dark.
+  - file: images.yaml
+    path: slots.debate-N3S.caption
+    text: Power for all
+  - file: images.yaml
+    path: slots.debate-C3.alt
+    text: A port gate with stacked containers, one marked with a smoking chimney.
+  - file: images.yaml
+    path: slots.debate-C3.caption
+    text: Carbon at the border
+  - file: images.yaml
+    path: slots.debate-R3.alt
+    text: A missile in its silo, a satellite and a drone above a treaty page.
+  - file: images.yaml
+    path: slots.debate-R3.caption
+    text: Arms control
+  - file: images.yaml
+    path: slots.debate-N4O.alt
+    text: A large assembly hall with a row of flags and scaffolding against one wall.
+  - file: images.yaml
+    path: slots.debate-N4O.caption
+    text: Global bodies
+  - file: images.yaml
+    path: slots.debate-N4S.alt
+    text: Two phones on either side of a dashed border, with speech bubbles crossing it.
+  - file: images.yaml
+    path: slots.debate-N4S.caption
+    text: Online lies
+  - file: images.yaml
+    path: slots.debate-C4.alt
+    text: A rack of test tubes, a vaccine vial and a folder with a padlock.
+  - file: images.yaml
+    path: slots.debate-C4.caption
+    text: Vaccines and patents
+  - file: images.yaml
+    path: slots.debate-R4.alt
+    text: A robot arm next to a big dial. The needle points straight up.
+  - file: images.yaml
+    path: slots.debate-R4.caption
+    text: AI rules
+  - file: images.yaml
+    path: slots.debate-I3.alt
+    text: One giant building casting a long shadow over small shops.
+  - file: images.yaml
+    path: slots.debate-I3.caption
+    text: Big tech
+  - file: images.yaml
+    path: slots.debate-N5O.alt
+    text: Server racks with a stream of coins flowing out to one side.
+  - file: images.yaml
+    path: slots.debate-N5O.caption
+    text: Taxing AI profits
+  - file: images.yaml
+    path: slots.debate-N5S.alt
+    text: The door of a hospital, with a suitcase near it and a gate far off.
+  - file: images.yaml
+    path: slots.debate-N5S.caption
+    text: Workers for ageing countries
+  - file: images.yaml
+    path: slots.debate-C5.alt
+    text: A large laptop and a small laptop joined by a cable that forms a bridge.
+  - file: images.yaml
+    path: slots.debate-C5.caption
+    text: Sharing AI
+  - file: images.yaml
+    path: slots.debate-R5.alt
+    text: A tall thermometer beside a target board with arrows.
+  - file: images.yaml
+    path: slots.debate-R5.caption
+    text: Climate targets
+  - file: images.yaml
+    path: slots.debate-I4.alt
+    text: A ballot box with a pile of banknotes and a speaker's stand.
+  - file: images.yaml
+    path: slots.debate-I4.caption
+    text: Money in politics
+  - file: images.yaml
+    path: slots.event-pandemic.alt
+    text: Virus particles over a hospital with an ambulance at the door.
+  - file: images.yaml
+    path: slots.event-pandemic.caption
+    text: A pandemic
+  - file: images.yaml
+    path: slots.event-crash.alt
+    text: A falling chart line breaking through the columns of a bank.
+  - file: images.yaml
+    path: slots.event-crash.caption
+    text: A crash
+  - file: images.yaml
+    path: slots.event-aiincident.alt
+    text: A screen with a warning sign and broken lines of code.
+  - file: images.yaml
+    path: slots.event-aiincident.caption
+    text: An AI incident
+  - file: images.yaml
+    path: slots.event-climatedisaster.alt
+    text: Houses in flood water, with a dry, cracked field at one edge.
+  - file: images.yaml
+    path: slots.event-climatedisaster.caption
+    text: A climate disaster
+  - file: images.yaml
+    path: slots.event-energyspike.alt
+    text: A fuel pump with a big price tag and an arrow pointing up.
+  - file: images.yaml
+    path: slots.event-energyspike.caption
+    text: Energy prices
+  - file: images.yaml
+    path: slots.event-flareup.alt
+    text: Two warships close together on the sea, with two aircraft above.
+  - file: images.yaml
+    path: slots.event-flareup.caption
+    text: A clash at sea
+  - file: images.yaml
+    path: slots.event-leak.alt
+    text: An open folder spilling papers, each marked with a small lock.
+  - file: images.yaml
+    path: slots.event-leak.caption
+    text: A leak
+  - file: images.yaml
+    path: slots.event-tariffs.alt
+    text: A shipping container held at a dock barrier, with a price tag on it.
+  - file: images.yaml
+    path: slots.event-tariffs.caption
+    text: Tariffs
+  - file: images.yaml
+    path: slots.event-exportban.alt
+    text: A computer chip and a lump of ore beside a closed gate.
+  - file: images.yaml
+    path: slots.event-exportban.caption
+    text: An export ban
+  - file: images.yaml
+    path: slots.event-ailawdelay.alt
+    text: A rulebook with a calendar page turning over above it.
+  - file: images.yaml
+    path: slots.event-ailawdelay.caption
+    text: An AI law delayed
+  - file: images.yaml
+    path: slots.event-mediapurchase.alt
+    text: A broadcast tower with a large red tag hanging from it.
+  - file: images.yaml
+    path: slots.event-mediapurchase.caption
+    text: A media purchase
+  - file: images.yaml
+    path: slots.event-rejoin.alt
+    text: A long table with chairs, and one chair being pulled back in.
+  - file: images.yaml
+    path: slots.event-rejoin.caption
+    text: A return
+  - file: images.yaml
+    path: slots.event-cleanbreakthrough.alt
+    text: A solar panel and a battery with a bright spark between them.
+  - file: images.yaml
+    path: slots.event-cleanbreakthrough.caption
+    text: Cheap clean power
+  - file: images.yaml
+    path: slots.event-audittools.alt
+    text: A magnifying glass over a circuit board.
+  - file: images.yaml
+    path: slots.event-audittools.caption
+    text: Checking AI
+  - file: images.yaml
+    path: slots.event-reformwave.alt
+    text: A crowd holding blank signs in front of a domed parliament.
+  - file: images.yaml
+    path: slots.event-reformwave.caption
+    text: A wave of reform
+  - file: images.yaml
+    path: slots.event-thaw.alt
+    text: Two chairs facing each other across ice that is melting in the middle.
+  - file: images.yaml
+    path: slots.event-thaw.caption
+    text: A thaw
+  - file: images.yaml
+    path: slots.ending-Steered.alt
+    text: "The city in late light, calm and bright: turbines on the hills, the bridge busy, people in the park."
+  - file: images.yaml
+    path: slots.ending-Steered.caption
+    text: Your world in 2042
+  - file: images.yaml
+    path: slots.ending-Fortress.alt
+    text: The city in late light. Walls split it into separate parts, and the bridge is broken.
+  - file: images.yaml
+    path: slots.ending-Fortress.caption
+    text: Your world in 2042
+  - file: images.yaml
+    path: slots.ending-Hollow.alt
+    text: The city in late light. Gold towers shine over patched houses, with screens and ships all round.
+  - file: images.yaml
+    path: slots.ending-Hollow.caption
+    text: Your world in 2042
+  - file: images.yaml
+    path: slots.ending-Crisis.alt
+    text: The city in late light, with fires, smoke, flood water and a broken bridge.
+  - file: images.yaml
+    path: slots.ending-Crisis.caption
+    text: Your world in 2042
 
 removed:
   - { path: intro.how, reason: '"How a game works" screen removed (PLAN.md)' }
