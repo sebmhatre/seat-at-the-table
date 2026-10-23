@@ -6,6 +6,7 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadContent, textLines } from './lib/content.ts';
 import { BASELINE_FILE, LIMIT, PACKAGE, grade, type Baseline } from './lib/readability.ts';
+import { GRADE_MIN_WORDS } from './lib/validate.ts';
 
 const target = join(ROOT, BASELINE_FILE);
 if (existsSync(target) && !process.argv.includes('--force')) {
@@ -23,17 +24,17 @@ const baseline: Baseline = {
 };
 writeFileSync(target, JSON.stringify(baseline, null, 1) + '\n');
 
-const over = lines.filter((l) => l.grade > LIMIT).sort((a, b) => b.grade - a.grade);
-const short = over.filter((l) => l.text.split(/\s+/).length <= 4);
+const long = lines.filter((l) => l.text.trim().split(/\s+/).length >= GRADE_MIN_WORDS);
+const over = long.filter((l) => l.grade > LIMIT).sort((a, b) => b.grade - a.grade);
 const md = [
   '# Readability baseline',
   '',
-  `Measured ${baseline.measured} with ${PACKAGE} (Flesch-Kincaid grade), on the wording converted from \`reference/content6.json\` before any approved edits.`,
+  `Measured ${baseline.measured} with ${PACKAGE} (Flesch-Kincaid grade), on the wording in \`content/\` at that date. Regenerated in session 3 at the owner's request, after the 12-word minimum was introduced.`,
   '',
-  `- Lines measured: ${lines.length}`,
-  `- Lines above grade ${LIMIT}: ${over.length}, of which ${short.length} are four words or fewer`,
+  `- Lines measured: ${lines.length}, of which ${long.length} have ${GRADE_MIN_WORDS} words or more`,
+  `- Lines of ${GRADE_MIN_WORDS} words or more above grade ${LIMIT}: ${over.length}`,
   '',
-  `Flesch-Kincaid is unreliable on very short lines: one two-syllable word scores about 8.4, so many short labels appear below. None of this wording has been changed. \`npm run check:content\` shows these lines as warnings only. It fails for any new or edited line above grade ${LIMIT}, and for any line whose score is worse than its baseline.`,
+  `Flesch-Kincaid is unreliable on short lines, so lines under ${GRADE_MIN_WORDS} words never fail or warn on grade. None of the wording below has been changed. \`npm run check:content\` shows these lines as warnings only. It fails for any new or edited line above grade ${LIMIT} that the owner has not approved, and for any unapproved edit that reads worse than its baseline.`,
   '',
   '| Grade | Where | Text |',
   '|---|---|---|',
@@ -41,4 +42,4 @@ const md = [
   '',
 ].join('\n');
 writeFileSync(join(ROOT, 'docs', 'readability-baseline.md'), md);
-console.log(`Measured ${lines.length} lines; ${over.length} above grade ${LIMIT}. Wrote ${BASELINE_FILE} and docs/readability-baseline.md.`);
+console.log(`Measured ${lines.length} lines; ${over.length} of ${GRADE_MIN_WORDS}+ words above grade ${LIMIT}. Wrote ${BASELINE_FILE} and docs/readability-baseline.md.`);

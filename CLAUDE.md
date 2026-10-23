@@ -4,7 +4,8 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 
 ## Before you write code
 - Read `reference/README.md` and every file it lists, plus `reference/PLAN.md`, `docs/trend-check.md` and `docs/open-issues.md`, before writing any code.
-- Never change wording that the owner has not approved. Approved changes are listed in `docs/approved-wording.yaml`; `npm run check:wording` must show no "NOT ALLOWED" lines. If a check fails on wording, report it; do not reword to make it pass.
+- **The owner's own edits to `content/` are always allowed.** Nothing in `npm test` or the build checks wording, so a hand edit can never block anything. After editing by hand, the owner runs `npm run wording:accept`, which records the current wording as approved in `docs/approved-wording.yaml`.
+- **Claude never changes wording that the owner has not approved.** `npm run check:wording` is a guard for Claude's sessions: run it before and after any session that touches wording. At the start, any "NOT ALLOWED" line is an owner edit not yet accepted: ask, do not undo it. At the end, list every new or changed line for approval. If a check fails on wording, report it; do not reword to make it pass.
 - Text never goes in code. Every word a player sees lives in `content/` (YAML). Code reads it from there. Odds, effects and parameters live in `model/` (JSON) and never in `content/`.
 - Ids never change (trends T1-T8, debates such as N1 and R3, events such as `pandemic`).
 
@@ -13,8 +14,9 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 - `npm test` (Vitest: engine, parity with the prototype, calibration, replay, capital settings, content rules, components)
 - `npm run test:e2e` (Playwright on a 360-pixel phone screen; first run `npx playwright install chromium`)
 - `npm run test:e2e:sandbox`: the same tests where local ports are blocked (Claude's sandbox). It serves `dist/` by request interception (`E2E_NO_SERVER=1`) and runs each test in its own Playwright run, because Chromium only starts there in single-process mode. Set `PLAYWRIGHT_BROWSERS_PATH` to a writable folder first.
-- `npm run check:content`, `npm run check:wording`, `npm run check:strings`, `npm run build`
-- `npm run baseline:readability` was run once, before any approved edit. Do not re-run it without the owner's say.
+- `npm run check:content`, `npm run check:strings`, `npm run build`
+- `npm run check:wording` (Claude's guard, not part of tests or build) and `npm run wording:accept` (the owner records hand edits as approved)
+- `npm run baseline:readability -- --force` regenerates the reading-grade baseline. Run it only when the owner asks (last run: session 3).
 - Scripts run with Node 24's built-in TypeScript support (`node scripts/x.ts`), so imports use `.ts` extensions and only erasable syntax (no enums).
 
 ## Layout
@@ -46,7 +48,7 @@ Stops with a plain-English message for: a missing or misspelled id; a debate or 
 
 Every option needs `backers` and `case`. A certain option c needs `result`; a rolling one needs `success`, `partial` and `failure`. Every event needs a valid `trend`.
 
-Reading grade uses the published package **text-readability 1.1.1** (Flesch-Kincaid grade; syllables from the `syllable` package). The baseline is in `docs/readability-baseline.md` and `.json`. Existing lines above grade 7 are warnings only (unchanged lines are found by their text, so moving a line is not an edit). New or edited lines above grade 7 fail, and so does an unapproved edit whose score is worse than its baseline; approved wording counts as new. `backers` phrases are exempt (owner, session 3). Flesch-Kincaid is unreliable on very short lines.
+Reading grade uses the published package **text-readability 1.1.1** (Flesch-Kincaid grade; syllables from the `syllable` package). The baseline is in `docs/readability-baseline.md` and `.json`. Lines under 12 words never fail or warn on grade (Flesch-Kincaid cannot score short lines fairly). For longer lines: unchanged wording above grade 7 is a warning (found by its text, so moving a line is not an edit); wording the owner approved above grade 7 is a warning; any other new or edited line above grade 7 fails, and so does an unapproved edit that reads worse than its baseline.
 
 The wording check compares content with `reference/content6.json` field by field (trends and intro screens by id). Interface labels that are not in `content6.json` must appear in `reference/template.html`, or be listed under `added` in `docs/approved-wording.yaml`. Debate and event options are approved whole, by id, with a fingerprint of their text (`options` in that file), so any later change to an option shows up. It does not notice an interface label being deleted.
 

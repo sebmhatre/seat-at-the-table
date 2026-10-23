@@ -69,11 +69,24 @@ describe('check:content rules', () => {
     const f = fresh(); f['eras.yaml'].eras[0].intro += ' It looks like Fortress Blocs.';
     expect(errorsFor(f).join('\n')).toMatch(/names the future "Fortress Blocs"/);
   });
-  it('fails a new line above grade 7 but only warns for existing ones', () => {
-    const f = fresh(); f['ui.yaml'].labels.extra = 'Notwithstanding institutional considerations, multilateral coordination mechanisms remain extraordinarily underdeveloped.';
-    const baseline = { package: '', measured: '', lines: { 'dials.yaml#dials.13.name': { text: 'Reliable information', grade: 32.4 } } };
-    const r = validate(f, m, baseline);
+  const LONG = 'Notwithstanding numerous institutional considerations, multilateral coordination mechanisms consistently remain extraordinarily underdeveloped across participating jurisdictions.';
+  const OLD = 'Comprehensive international negotiations frequently necessitate considerable diplomatic flexibility, institutional patience and sustained multilateral commitment.';
+  it('fails a new line of 12 words or more above grade 7, but only warns for existing ones', () => {
+    const f = fresh(); f['ui.yaml'].labels.extra = LONG; f['ui.yaml'].labels.old = OLD;
+    const baseline = { package: '', measured: '', lines: { 'ui.yaml#labels.old': { text: OLD, grade: 40 } } };
+    const r = validate(f, m, baseline, undefined, { edits: [], removed: [] });
     expect(r.errors.join('\n')).toMatch(/labels.extra is new and reads at grade/);
-    expect(r.warnings.join('\n')).toMatch(/dials.13.name \(existing wording\)/);
+    expect(r.warnings.join('\n')).toMatch(/labels.old \(existing wording\)/);
+  });
+  it('never fails or warns on grade for lines under 12 words', () => {
+    const f = fresh(); f['ui.yaml'].labels.extra = 'Notwithstanding institutional considerations, multilateral coordination remains underdeveloped.';
+    const r = validate(f, m, null, undefined, { edits: [], removed: [] });
+    expect([...r.errors, ...r.warnings].join('\n')).not.toMatch(/labels.extra/);
+  });
+  it('only warns for a long line the owner has approved', () => {
+    const f = fresh(); f['ui.yaml'].labels.extra = LONG;
+    const r = validate(f, m, null, undefined, { edits: [], removed: [], added: [{ file: 'ui.yaml', path: 'labels.extra', text: LONG }] });
+    expect(r.errors.join('\n')).not.toMatch(/labels.extra/);
+    expect(r.warnings.join('\n')).toMatch(/labels.extra \(approved by the owner\)/);
   });
 });

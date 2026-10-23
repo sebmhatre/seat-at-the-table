@@ -1,6 +1,6 @@
 {
  "package": "text-readability 1.1.1",
- "measured": "2026-10-22",
+ "measured": "2026-10-23",
  "lines": {
   "capital.yaml#capital.name": {
    "text": "Political capital",
@@ -126,6 +126,14 @@
    "text": "The deal falls through at the last signature. Fighting resumes, and the guarantors lose face.",
    "grade": 3.9
   },
+  "debates/C1.yaml#options.a.backers": {
+   "text": "mediators and the countries that would guarantee a deal",
+   "grade": 8
+  },
+  "debates/C1.yaml#options.a.case": {
+   "text": "Binding guarantees and money to rebuild give peace the best chance to last.",
+   "grade": 6
+  },
   "debates/C1.yaml#options.b.label": {
    "text": "A ceasefire freeze, guarantees later",
    "grade": 10
@@ -146,17 +154,41 @@
    "text": "The freeze collapses within months and the fighting returns.",
    "grade": 6.8
   },
+  "debates/C1.yaml#options.b.backers": {
+   "text": "neighbouring states and aid groups",
+   "grade": 2.9
+  },
+  "debates/C1.yaml#options.b.case": {
+   "text": "Stop the killing now. The hard questions can wait.",
+   "grade": 0.3
+  },
   "debates/C1.yaml#options.c.label": {
-   "text": "No settlement",
-   "grade": 8.8
+   "text": "Arm the defender to push the invader back",
+   "grade": 5.2
   },
   "debates/C1.yaml#options.c.price": {
-   "text": "The war grinds on.",
-   "grade": -2.3
+   "text": "More fighting, and a longer, costlier war.",
+   "grade": 6
   },
-  "debates/C1.yaml#options.c.result": {
-   "text": "The war continues, with more refugees, damaged economies and tense neighbours.",
-   "grade": 9.9
+  "debates/C1.yaml#options.c.backers": {
+   "text": "the defender's closest allies",
+   "grade": 9.6
+  },
+  "debates/C1.yaml#options.c.case": {
+   "text": "A deal that rewards land taken by force invites the next war.",
+   "grade": 4.4
+  },
+  "debates/C1.yaml#options.c.success": {
+   "text": "The defender wins back ground. Others think twice before they invade, and allies stand closer.",
+   "grade": 5
+  },
+  "debates/C1.yaml#options.c.partial": {
+   "text": "The front moves a little. The war goes on, but the defender holds.",
+   "grade": 1.1
+  },
+  "debates/C1.yaml#options.c.failure": {
+   "text": "The push stalls. Losses mount on both sides, and the war drags on.",
+   "grade": -1.4
   },
   "debates/C2.yaml#ask": {
    "text": "Should poor countries get faster debt relief?",
@@ -198,6 +230,14 @@
    "text": "Lenders refuse the standard rules and the pauses are short-lived.",
    "grade": 6
   },
+  "debates/C2.yaml#options.a.backers": {
+   "text": "indebted countries and aid groups",
+   "grade": 5.2
+  },
+  "debates/C2.yaml#options.a.case": {
+   "text": "Quick, standard relief frees money for schools and clinics.",
+   "grade": 4.4
+  },
   "debates/C2.yaml#options.b.label": {
    "text": "Case by case, a bit quicker",
    "grade": 0.9
@@ -218,16 +258,32 @@
    "text": "The new process stalls and the old delays continue.",
    "grade": 4.4
   },
+  "debates/C2.yaml#options.b.backers": {
+   "text": "the IMF and most lending governments",
+   "grade": 4.5
+  },
+  "debates/C2.yaml#options.b.case": {
+   "text": "Talks on each case keep lenders willing to lend again.",
+   "grade": 3.7
+  },
   "debates/C2.yaml#options.c.label": {
-   "text": "Lenders enforce, no relief",
-   "grade": 7.2
+   "text": "Lend only with strict reform conditions",
+   "grade": 6.8
   },
   "debates/C2.yaml#options.c.price": {
-   "text": "Distress deepens and trust falls.",
-   "grade": 2.9
+   "text": "Deep cuts in poor countries, and anger at lenders.",
+   "grade": 3.3
+  },
+  "debates/C2.yaml#options.c.backers": {
+   "text": "big lenders and some finance ministries",
+   "grade": 6.8
+  },
+  "debates/C2.yaml#options.c.case": {
+   "text": "Clear terms protect the lenders' money and push borrowers to spend it well.",
+   "grade": 6
   },
   "debates/C2.yaml#options.c.result": {
-   "text": "Poor countries cut health, schools and investment to pay. Distress deepens and trust in the system falls.",
+   "text": "Loans come with strict conditions. Lenders keep lending, but poor countries cut schools and clinics to pay.",
    "grade": 4.2
   },
   "debates/C3.yaml#ask": {
@@ -270,6 +326,14 @@
    "text": "The club collapses over whose carbon price counts.",
    "grade": 5.2
   },
+  "debates/C3.yaml#options.a.backers": {
+   "text": "the EU and many climate economists",
+   "grade": 8
+  },
+  "debates/C3.yaml#options.a.case": {
+   "text": "One shared carbon price rewards clean firms in every country.",
+   "grade": 4.8
+  },
   "debates/C3.yaml#options.b.label": {
    "text": "Border taxes with exemptions and aid for poorer exporters",
    "grade": 9.2
@@ -290,17 +354,33 @@
    "text": "Exemptions become a loophole and the taxes lose their bite.",
    "grade": 6
   },
+  "debates/C3.yaml#options.b.backers": {
+   "text": "poorer exporting countries and trade officials",
+   "grade": 10.4
+  },
+  "debates/C3.yaml#options.b.case": {
+   "text": "Help and a few breaks keep poor exporters from being shut out.",
+   "grade": 4.4
+  },
   "debates/C3.yaml#options.c.label": {
-   "text": "Each bloc taxes alone",
-   "grade": 3.7
+   "text": "Pay for clean industry at home instead of taxing imports",
+   "grade": 6
   },
   "debates/C3.yaml#options.c.price": {
-   "text": "Open trade collapses and tension rises.",
-   "grade": 8
+   "text": "Big public bills, less open trade and friction with partners.",
+   "grade": 4.8
+  },
+  "debates/C3.yaml#options.c.backers": {
+   "text": "industrial states and manufacturing unions",
+   "grade": 19.4
+  },
+  "debates/C3.yaml#options.c.case": {
+   "text": "Paying for clean plants at home cuts emissions and makes jobs, with no tax on trade.",
+   "grade": 4.8
   },
   "debates/C3.yaml#options.c.result": {
-   "text": "Rival border taxes and retaliation shrink trade between blocs.",
-   "grade": 10.3
+   "text": "Governments pay firms to build clean factories at home. Emissions fall and jobs grow, but partners complain of unfair help.",
+   "grade": 6
   },
   "debates/C4.yaml#ask": {
    "text": "Should countries share virus samples and vaccine profits?",
@@ -342,6 +422,14 @@
    "text": "Drug firms and their governments block the deal.",
    "grade": 2.9
   },
+  "debates/C4.yaml#options.a.backers": {
+   "text": "poorer countries and global health groups",
+   "grade": 4.5
+  },
+  "debates/C4.yaml#options.a.case": {
+   "text": "Sharing samples and doses fast keeps us all safe.",
+   "grade": 3.3
+  },
   "debates/C4.yaml#options.b.label": {
    "text": "Voluntary, bilateral deals",
    "grade": 21
@@ -362,17 +450,33 @@
    "text": "Countries sign nothing and rely on goodwill.",
    "grade": 6
   },
+  "debates/C4.yaml#options.b.backers": {
+   "text": "several rich countries with vaccine makers",
+   "grade": 8
+  },
+  "debates/C4.yaml#options.b.case": {
+   "text": "Deals between countries can move faster than a treaty.",
+   "grade": 4.4
+  },
   "debates/C4.yaml#options.c.label": {
-   "text": "Talks fail, no treaty",
-   "grade": 1.3
+   "text": "Protect patents to pay for research",
+   "grade": 4.5
   },
   "debates/C4.yaml#options.c.price": {
-   "text": "Less resilience, trust and capacity.",
-   "grade": 12.3
+   "text": "Poorer countries wait longer for vaccines.",
+   "grade": 6.8
+  },
+  "debates/C4.yaml#options.c.backers": {
+   "text": "drug makers and the countries that host them",
+   "grade": 2.9
+  },
+  "debates/C4.yaml#options.c.case": {
+   "text": "Profits pay for the next vaccine, so giving them away could slow research.",
+   "grade": 6
   },
   "debates/C4.yaml#options.c.result": {
-   "text": "Countries hoard samples and vaccines, and the next outbreak finds the world less ready.",
-   "grade": 6.4
+   "text": "Patents stay in place and research money keeps flowing. New vaccines come, but poorer countries get them last.",
+   "grade": 4.4
   },
   "debates/C5.yaml#ask": {
    "text": "Should rich countries share AI computing power and skills with poorer ones?",
@@ -414,6 +518,14 @@
    "text": "Donors do not pay in and the fund is never set up.",
    "grade": 3.3
   },
+  "debates/C5.yaml#options.a.backers": {
+   "text": "poorer countries and UN agencies",
+   "grade": 7.6
+  },
+  "debates/C5.yaml#options.a.case": {
+   "text": "A shared fund stops AI widening the gap between rich and poor.",
+   "grade": 4.4
+  },
   "debates/C5.yaml#options.b.label": {
    "text": "Open AI models and voluntary gifts",
    "grade": 8
@@ -434,17 +546,33 @@
    "text": "The gifts dry up and nothing is shared.",
    "grade": 0.5
   },
+  "debates/C5.yaml#options.b.backers": {
+   "text": "open-source developers and some firms",
+   "grade": 10
+  },
+  "debates/C5.yaml#options.b.case": {
+   "text": "Open models spread the gains fast and cheaply.",
+   "grade": 4.1
+  },
   "debates/C5.yaml#options.c.label": {
-   "text": "Each country keeps its own",
-   "grade": 0.5
+   "text": "Share AI only with trusted partners",
+   "grade": 4.5
   },
   "debates/C5.yaml#options.c.price": {
-   "text": "The gains concentrate and trust falls.",
-   "grade": 2.1
+   "text": "Poor countries fall further behind.",
+   "grade": 5.2
+  },
+  "debates/C5.yaml#options.c.backers": {
+   "text": "security officials and the leading AI countries",
+   "grade": 10.7
+  },
+  "debates/C5.yaml#options.c.case": {
+   "text": "Sharing strong AI with everyone could put it in the wrong hands.",
+   "grade": 4.4
   },
   "debates/C5.yaml#options.c.result": {
-   "text": "Poorer countries fall behind, and the gains from AI stay concentrated.",
-   "grade": 6.4
+   "text": "AI is shared only with trusted partners. Safeguards hold, but poor countries fall further behind.",
+   "grade": 5
   },
   "debates/I1.yaml#ask": {
    "text": "Should the super-rich pay a global minimum tax?",
@@ -486,6 +614,14 @@
    "text": "The plan is watered down in talks and then dropped. Anger grows, and wealthy donors fight harder.",
    "grade": 3.1
   },
+  "debates/I1.yaml#options.a.backers": {
+   "text": "tax justice campaigners and many voters",
+   "grade": 8
+  },
+  "debates/I1.yaml#options.a.case": {
+   "text": "A floor stops the richest paying a smaller share of their wealth than workers do.",
+   "grade": 5.6
+  },
   "debates/I1.yaml#options.b.label": {
    "text": "Tighten the existing minimum tax and share tax data",
    "grade": 8
@@ -506,17 +642,33 @@
    "text": "Countries cannot agree even on sharing data.",
    "grade": 9.6
   },
+  "debates/I1.yaml#options.b.backers": {
+   "text": "tax officials in most rich countries",
+   "grade": 4.5
+  },
+  "debates/I1.yaml#options.b.case": {
+   "text": "Closing gaps in the rules raises money with no new global fight.",
+   "grade": 4.4
+  },
   "debates/I1.yaml#options.c.label": {
-   "text": "No deal, countries compete on tax",
-   "grade": 2.1
+   "text": "Cut taxes to bring in investment",
+   "grade": 4.5
   },
   "debates/I1.yaml#options.c.price": {
-   "text": "Wealth piles up and trust falls.",
-   "grade": -1.5
+   "text": "Less money for public services, and wealth gathers at the top.",
+   "grade": 6.4
+  },
+  "debates/I1.yaml#options.c.backers": {
+   "text": "low-tax countries and business groups",
+   "grade": 5.2
+  },
+  "debates/I1.yaml#options.c.case": {
+   "text": "Low taxes bring investment and jobs, and the rich pay more when they stay.",
+   "grade": 4
   },
   "debates/I1.yaml#options.c.result": {
-   "text": "Countries compete to attract the rich with low taxes, and wealth piles up at the top.",
-   "grade": 6
+   "text": "Taxes fall and investors arrive. Growth picks up, but the gap between the richest and everyone else widens.",
+   "grade": 6.8
   },
   "debates/I2.yaml#ask": {
    "text": "Who really owns what? Should the veil on offshore wealth be lifted?",
@@ -558,6 +710,14 @@
    "text": "Privacy challenges and haven resistance sink the plan. The secrecy rules stay as they were.",
    "grade": 6.2
   },
+  "debates/I2.yaml#options.a.backers": {
+   "text": "anti-corruption groups and investigative journalists",
+   "grade": 21.8
+  },
+  "debates/I2.yaml#options.a.case": {
+   "text": "Naming real owners makes stolen and untaxed money hard to hide.",
+   "grade": 6.4
+  },
   "debates/I2.yaml#options.b.label": {
    "text": "Each country keeps a register, shared with tax authorities only",
    "grade": 8.4
@@ -578,17 +738,33 @@
    "text": "Countries cannot agree on what to share and the effort fades.",
    "grade": 5.2
   },
+  "debates/I2.yaml#options.b.backers": {
+   "text": "tax authorities and many EU states",
+   "grade": 6.8
+  },
+  "debates/I2.yaml#options.b.case": {
+   "text": "Officials get the data they need, and private people stay safe.",
+   "grade": 6.4
+  },
   "debates/I2.yaml#options.c.label": {
-   "text": "Leave the secrecy rules as they are",
-   "grade": 2.5
+   "text": "Keep owners' names private",
+   "grade": 3.7
   },
   "debates/I2.yaml#options.c.price": {
-   "text": "Hidden wealth and lower trust.",
-   "grade": 2.9
+   "text": "Hidden wealth stays hidden, and suspicion of the rich grows.",
+   "grade": 4.8
+  },
+  "debates/I2.yaml#options.c.backers": {
+   "text": "privacy groups and financial centres",
+   "grade": 10
+  },
+  "debates/I2.yaml#options.c.case": {
+   "text": "Naming owners in public can put them at risk, and courts have sided with them.",
+   "grade": 4.4
   },
   "debates/I2.yaml#options.c.result": {
-   "text": "Secrecy continues. Hidden wealth grows, and trust in fairness drops.",
-   "grade": 7.2
+   "text": "Owners' names stay private. Money keeps flowing through financial centres, and many still suspect the rich.",
+   "grade": 6.4
   },
   "debates/I3.yaml#ask": {
    "text": "Big tech and AI giants: break them up, regulate them, or let them grow?",
@@ -630,6 +806,14 @@
    "text": "Courts and lobbying block the plan, and the giants grow stronger.",
    "grade": 5.2
   },
+  "debates/I3.yaml#options.a.backers": {
+   "text": "competition lawyers and small firms",
+   "grade": 10
+  },
+  "debates/I3.yaml#options.a.case": {
+   "text": "Breaking up giants lets new rivals in and spreads power.",
+   "grade": 4.8
+  },
   "debates/I3.yaml#options.b.label": {
    "text": "Strict conduct rules, no break-up",
    "grade": 2.9
@@ -650,17 +834,33 @@
    "text": "Firms find ways around the rules.",
    "grade": 0.9
   },
+  "debates/I3.yaml#options.b.backers": {
+   "text": "regulators in the EU and elsewhere",
+   "grade": 8
+  },
+  "debates/I3.yaml#options.b.case": {
+   "text": "Firm conduct rules curb abuse without slowing progress.",
+   "grade": 6.4
+  },
   "debates/I3.yaml#options.c.label": {
-   "text": "Let scale win and back national champions",
-   "grade": 6
+   "text": "Back our own giant firms",
+   "grade": 0.5
   },
   "debates/I3.yaml#options.c.price": {
-   "text": "More concentrated power and less trust in information.",
-   "grade": 10
+   "text": "Power gathers in a few giant firms.",
+   "grade": 3.7
+  },
+  "debates/I3.yaml#options.c.backers": {
+   "text": "industry ministries and the largest tech firms",
+   "grade": 7.2
+  },
+  "debates/I3.yaml#options.c.case": {
+   "text": "Only giant firms can pay for the chips and research needed to keep up with rivals.",
+   "grade": 6
   },
   "debates/I3.yaml#options.c.result": {
-   "text": "A few giants dominate markets and media. Governments protect their own champions, and power concentrates.",
-   "grade": 9.8
+   "text": "Governments back their own giants. Research races ahead, but a few firms gain power over markets and news.",
+   "grade": 5.6
   },
   "debates/I4.yaml#ask": {
    "text": "Money in politics: cap it, expose it or leave it?",
@@ -702,6 +902,14 @@
    "text": "Parties that benefit from the current system block the rules.",
    "grade": 6
   },
+  "debates/I4.yaml#options.a.backers": {
+   "text": "clean-politics campaigners and many voters",
+   "grade": 14.7
+  },
+  "debates/I4.yaml#options.a.case": {
+   "text": "Caps and open records stop big donors and foreign states buying sway.",
+   "grade": 5.6
+  },
   "debates/I4.yaml#options.b.label": {
    "text": "Transparency only: publish donors and ads",
    "grade": 10.4
@@ -722,17 +930,33 @@
    "text": "The rules are written with loopholes.",
    "grade": 2.1
   },
-  "debates/I4.yaml#options.c.label": {
-   "text": "No limits",
-   "grade": 2.9
+  "debates/I4.yaml#options.b.backers": {
+   "text": "transparency groups and election watchdogs",
+   "grade": 12.3
   },
-  "debates/I4.yaml#options.c.price": {
-   "text": "Power concentrates and trust falls.",
+  "debates/I4.yaml#options.b.case": {
+   "text": "Sunlight lets voters judge for themselves, with no limits on speech.",
    "grade": 5.2
   },
+  "debates/I4.yaml#options.c.label": {
+   "text": "Protect giving to politics as free speech",
+   "grade": 6
+  },
+  "debates/I4.yaml#options.c.price": {
+   "text": "Big money keeps its sway over politics.",
+   "grade": 6
+  },
+  "debates/I4.yaml#options.c.backers": {
+   "text": "civil liberties groups and many donors",
+   "grade": 8
+  },
+  "debates/I4.yaml#options.c.case": {
+   "text": "Giving to a cause is a form of speech, and limits help those already in power.",
+   "grade": 6
+  },
   "debates/I4.yaml#options.c.result": {
-   "text": "Money buys more influence. Trust in politics falls and power concentrates.",
-   "grade": 6.6
+   "text": "Political giving stays open. New challengers can raise money too, but big donors keep the most sway.",
+   "grade": 5.4
   },
   "debates/N1.yaml#ask": {
    "text": "Should the nuclear powers agree new limits on their weapons?",
@@ -774,6 +998,14 @@
    "text": "Talks collapse over inspections. Each side blames the other, and trust drops.",
    "grade": 4.5
   },
+  "debates/N1.yaml#options.a.backers": {
+   "text": "arms control groups and most countries without nuclear weapons",
+   "grade": 6.8
+  },
+  "debates/N1.yaml#options.a.case": {
+   "text": "Only limits that can be checked stop a costly and dangerous race.",
+   "grade": 6.8
+  },
   "debates/N1.yaml#options.b.label": {
    "text": "Only hotlines and risk-reduction steps",
    "grade": 10
@@ -794,17 +1026,33 @@
    "text": "Even the small steps stall. Talks lapse without a deal.",
    "grade": 1.7
   },
+  "debates/N1.yaml#options.b.backers": {
+   "text": "military planners and career diplomats",
+   "grade": 14.7
+  },
+  "debates/N1.yaml#options.b.case": {
+   "text": "Hotlines cut the risk of a mistake now, with no wait for a treaty.",
+   "grade": 4
+  },
   "debates/N1.yaml#options.c.label": {
-   "text": "No talks, build up",
-   "grade": -2.3
+   "text": "Build up deterrence",
+   "grade": 5.6
   },
   "debates/N1.yaml#options.c.price": {
-   "text": "An arms race and less trust.",
-   "grade": -1.5
+   "text": "A new arms race, with more tension and spending.",
+   "grade": 2.1
+  },
+  "debates/N1.yaml#options.c.backers": {
+   "text": "defence ministries in several nuclear powers",
+   "grade": 12.7
+  },
+  "debates/N1.yaml#options.c.case": {
+   "text": "Strong forces make attack too risky, and a deal no one can check invites cheating.",
+   "grade": 5.6
   },
   "debates/N1.yaml#options.c.result": {
-   "text": "No limits remain. Every power plans for an arms race, and the world grows tenser.",
-   "grade": 2.7
+   "text": "Each power builds up its forces. Open attack looks too risky to try, but tension and spending climb.",
+   "grade": 4.4
   },
   "debates/N2O.yaml#ask": {
    "text": "Should advanced AI be governed by international law?",
@@ -846,6 +1094,14 @@
    "text": "The treaty is vetoed in the last round. Labs read it as a green light to keep racing.",
    "grade": 2.1
   },
+  "debates/N2O.yaml#options.a.backers": {
+   "text": "safety researchers and many smaller countries",
+   "grade": 12.7
+  },
+  "debates/N2O.yaml#options.a.case": {
+   "text": "Red lines and audits catch dangers before they spread.",
+   "grade": 3.3
+  },
   "debates/N2O.yaml#options.b.label": {
    "text": "Shared standards that firms follow voluntarily",
    "grade": 10.4
@@ -866,17 +1122,33 @@
    "text": "The standards group splits, and each bloc writes its own.",
    "grade": 1.3
   },
+  "debates/N2O.yaml#options.b.backers": {
+   "text": "big tech firms and standards bodies",
+   "grade": 2.1
+  },
+  "debates/N2O.yaml#options.b.case": {
+   "text": "Shared standards can move fast and keep firms on board.",
+   "grade": 1.3
+  },
   "debates/N2O.yaml#options.c.label": {
-   "text": "No agreement, every country for itself",
-   "grade": 8
+   "text": "Let firms move fast under national rules",
+   "grade": 3.7
   },
   "debates/N2O.yaml#options.c.price": {
-   "text": "Rules collapse and the gains concentrate.",
-   "grade": 6.8
+   "text": "Weak rules for AI, and the gains gather in a few firms.",
+   "grade": 2.1
+  },
+  "debates/N2O.yaml#options.c.backers": {
+   "text": "AI firms, investors and some national governments",
+   "grade": 9.6
+  },
+  "debates/N2O.yaml#options.c.case": {
+   "text": "Fast progress brings cures and growth, and rules can follow once the risks are clear.",
+   "grade": 3.2
   },
   "debates/N2O.yaml#options.c.result": {
-   "text": "Each country sets its own rules. AI spreads fast and largely unchecked, and a few firms gain most.",
-   "grade": 3.3
+   "text": "Each country writes its own light rules. AI spreads fast and brings cheap services, while a few firms gain most.",
+   "grade": 2.5
   },
   "debates/N2S.yaml#ask": {
    "text": "Should countries team up to secure the metals in phones and electric cars, or compete?",
@@ -918,6 +1190,14 @@
    "text": "Members cannot agree on prices and the club falls apart, leaving suppliers wary.",
    "grade": 9.5
   },
+  "debates/N2S.yaml#options.a.backers": {
+   "text": "the US and its closest allies",
+   "grade": 2.1
+  },
+  "debates/N2S.yaml#options.a.case": {
+   "text": "A club of friends guarantees supply and fair prices for its members.",
+   "grade": 5.6
+  },
   "debates/N2S.yaml#options.b.label": {
    "text": "A wide G7-plus deal with a price index and shared stockpile",
    "grade": 2.9
@@ -938,17 +1218,33 @@
    "text": "Rival camps cannot agree on the index and the talks end.",
    "grade": 5.2
   },
+  "debates/N2S.yaml#options.b.backers": {
+   "text": "the EU, Japan and many producer countries",
+   "grade": 7.2
+  },
+  "debates/N2S.yaml#options.b.case": {
+   "text": "A wide deal shares supply and avoids splitting the world into camps.",
+   "grade": 4.4
+  },
   "debates/N2S.yaml#options.c.label": {
-   "text": "Export bans and a trade war",
-   "grade": 0.9
+   "text": "Build our own mines and refineries",
+   "grade": 4.5
   },
   "debates/N2S.yaml#options.c.price": {
-   "text": "Open trade collapses.",
-   "grade": 9.2
+   "text": "Higher costs, less open trade and more tension with rivals.",
+   "grade": 4.8
+  },
+  "debates/N2S.yaml#options.c.backers": {
+   "text": "industry unions and national security officials",
+   "grade": 19.8
+  },
+  "debates/N2S.yaml#options.c.case": {
+   "text": "Making our own supplies keeps jobs at home and stops rivals using them against us.",
+   "grade": 5.6
   },
   "debates/N2S.yaml#options.c.result": {
-   "text": "Metals become a weapon. Prices swing, and trade between camps shrinks.",
-   "grade": 4.3
+   "text": "Countries build their own mines and plants. Supplies are safer at home, but costs rise and trade between camps shrinks.",
+   "grade": 2.5
   },
   "debates/N3O.yaml#ask": {
    "text": "Should the world set a date to end fossil fuels, and who pays?",
@@ -990,6 +1286,14 @@
    "text": "Talks end without a date. Oil producers walk away, and trust falls.",
    "grade": 2.1
   },
+  "debates/N3O.yaml#options.a.backers": {
+   "text": "island states and climate groups",
+   "grade": 2.9
+  },
+  "debates/N3O.yaml#options.a.case": {
+   "text": "A firm date and real money give every country a reason to move.",
+   "grade": 4.8
+  },
   "debates/N3O.yaml#options.b.label": {
    "text": "Only willing countries sign, aid stays flat",
    "grade": 3.7
@@ -1010,17 +1314,33 @@
    "text": "Even the coalition cannot agree on a date.",
    "grade": 8.8
   },
+  "debates/N3O.yaml#options.b.backers": {
+   "text": "a coalition of willing countries",
+   "grade": 10
+  },
+  "debates/N3O.yaml#options.b.case": {
+   "text": "Willing countries can start now and not wait for everyone.",
+   "grade": 4.8
+  },
   "debates/N3O.yaml#options.c.label": {
-   "text": "No new commitments",
-   "grade": 5.6
+   "text": "Keep fuel cheap and save energy jobs",
+   "grade": 2.5
   },
   "debates/N3O.yaml#options.c.price": {
-   "text": "Emissions cuts slip and trust falls.",
-   "grade": 2.1
+   "text": "Emissions cuts slow, and climate harm grows.",
+   "grade": 3.7
+  },
+  "debates/N3O.yaml#options.c.backers": {
+   "text": "oil-producing states and energy workers' unions",
+   "grade": 13.9
+  },
+  "debates/N3O.yaml#options.c.case": {
+   "text": "Cheap, steady energy keeps bills down and jobs safe while clean power grows.",
+   "grade": 4.8
   },
   "debates/N3O.yaml#options.c.result": {
-   "text": "Existing pledges stay and slip. Emissions cuts fall behind and trust in the talks weakens.",
-   "grade": 5
+   "text": "Fuel stays cheap and energy jobs are kept. Bills stay low, but emissions cuts fall behind.",
+   "grade": 2.9
   },
   "debates/N3S.yaml#ask": {
    "text": "Who should pay to get power to people who have none?",
@@ -1062,6 +1382,14 @@
    "text": "Banks cannot raise the capital. Grid plans are shelved.",
    "grade": 1.5
   },
+  "debates/N3S.yaml#options.a.backers": {
+   "text": "African governments and development banks",
+   "grade": 14.7
+  },
+  "debates/N3S.yaml#options.a.case": {
+   "text": "Public banks reach the places that private money skips.",
+   "grade": 4.4
+  },
   "debates/N3S.yaml#options.b.label": {
    "text": "A club of willing donors for clean power",
    "grade": 4.1
@@ -1082,17 +1410,33 @@
    "text": "The donor club never reaches its target.",
    "grade": 3.7
   },
+  "debates/N3S.yaml#options.b.backers": {
+   "text": "donor countries and clean energy groups",
+   "grade": 6.8
+  },
+  "debates/N3S.yaml#options.b.case": {
+   "text": "A club of willing donors can move without waiting for a big deal.",
+   "grade": 4.8
+  },
   "debates/N3S.yaml#options.c.label": {
-   "text": "A patchwork of efforts, with more gas",
-   "grade": 2.5
+   "text": "Let private investors build what pays, gas included",
+   "grade": 6.4
   },
   "debates/N3S.yaml#options.c.price": {
-   "text": "Emissions rise and climate harm bites harder.",
+   "text": "More emissions, and the poorest places wait longest.",
+   "grade": 6.4
+  },
+  "debates/N3S.yaml#options.c.backers": {
+   "text": "energy firms and some fast-growing economies",
+   "grade": 12.7
+  },
+  "debates/N3S.yaml#options.c.case": {
+   "text": "Gas and private money bring power fastest to people who need it now.",
    "grade": 6
   },
   "debates/N3S.yaml#options.c.result": {
-   "text": "Scattered projects and new gas plants lock in emissions and leave many still in the dark.",
-   "grade": 6
+   "text": "Investors build gas plants and grids where they pay. Power spreads quickly, but emissions rise and remote places wait.",
+   "grade": 4.6
   },
   "debates/N4O.yaml#ask": {
    "text": "Should the UN and other global bodies be reformed, or left to shrink?",
@@ -1134,6 +1478,14 @@
    "text": "Reform collapses over who gets what, and agencies are left weaker than before.",
    "grade": 8.4
   },
+  "debates/N4O.yaml#options.a.backers": {
+   "text": "reformers and many developing countries",
+   "grade": 14.7
+  },
+  "debates/N4O.yaml#options.a.case": {
+   "text": "Global problems need global bodies with the money to act.",
+   "grade": 6
+  },
   "debates/N4O.yaml#options.b.label": {
    "text": "Trim and merge agencies",
    "grade": 7.2
@@ -1154,17 +1506,33 @@
    "text": "The merger plans stall.",
    "grade": 1.3
   },
+  "debates/N4O.yaml#options.b.backers": {
+   "text": "the main funders of the UN",
+   "grade": 0.9
+  },
+  "debates/N4O.yaml#options.b.case": {
+   "text": "Trimming waste wins back funders without a long fight.",
+   "grade": 3.3
+  },
   "debates/N4O.yaml#options.c.label": {
-   "text": "Cut funding and walk away",
-   "grade": 2.9
+   "text": "Move money to bodies closer to home",
+   "grade": 3.7
   },
   "debates/N4O.yaml#options.c.price": {
-   "text": "Weaker institutions, less trust, less resilience.",
-   "grade": 12.7
+   "text": "Global bodies lose reach, and shared problems get less shared help.",
+   "grade": 4
+  },
+  "debates/N4O.yaml#options.c.backers": {
+   "text": "governments that put sovereignty first, and taxpayers' groups",
+   "grade": 10
+  },
+  "debates/N4O.yaml#options.c.case": {
+   "text": "Bodies closer to home cost less, act faster and answer to their own voters.",
+   "grade": 6.4
   },
   "debates/N4O.yaml#options.c.result": {
-   "text": "Countries withdraw and global bodies lose reach.",
-   "grade": 6
+   "text": "Money moves to regional and national bodies. They act faster close to home, but global bodies shrink.",
+   "grade": 5.4
   },
   "debates/N4S.yaml#ask": {
    "text": "Should online lies and fake content be regulated across borders?",
@@ -1206,6 +1574,14 @@
    "text": "Platforms resist and the rules are struck down in court. Trust in news falls further.",
    "grade": 1.5
   },
+  "debates/N4S.yaml#options.a.backers": {
+   "text": "election officials and fact-checkers",
+   "grade": 15.5
+  },
+  "debates/N4S.yaml#options.a.case": {
+   "text": "Binding rules for big platforms cut fakes at the source.",
+   "grade": 2.5
+  },
   "debates/N4S.yaml#options.b.label": {
    "text": "A voluntary code with a hard deadline",
    "grade": 6
@@ -1226,17 +1602,33 @@
    "text": "The code is ignored.",
    "grade": 1.3
   },
+  "debates/N4S.yaml#options.b.backers": {
+   "text": "big platforms and media groups",
+   "grade": 5.2
+  },
+  "debates/N4S.yaml#options.b.case": {
+   "text": "A firm deadline pushes action and leaves room to adjust.",
+   "grade": 6
+  },
   "debates/N4S.yaml#options.c.label": {
-   "text": "Do nothing for now",
-   "grade": 1.3
+   "text": "Let each country set its own media rules",
+   "grade": 4.1
   },
   "debates/N4S.yaml#options.c.price": {
-   "text": "Trust in information slips.",
-   "grade": 7.2
+   "text": "Fakes cross borders freely, and rules differ from place to place.",
+   "grade": 4
+  },
+  "debates/N4S.yaml#options.c.backers": {
+   "text": "governments wary of rules made abroad",
+   "grade": 6.8
+  },
+  "debates/N4S.yaml#options.c.case": {
+   "text": "Each country knows its own media and voters best.",
+   "grade": 4.4
   },
   "debates/N4S.yaml#options.c.result": {
-   "text": "Fake content spreads and trust in news erodes.",
-   "grade": 2.9
+   "text": "Each country sets its own rules. Voters trust local rules more, but fake content still crosses borders.",
+   "grade": 3.1
   },
   "debates/N5O.yaml#ask": {
    "text": "Should the companies making money from AI pay a global tax?",
@@ -1278,6 +1670,14 @@
    "text": "Opposition led by the US sinks the levy, and firms shift profits further.",
    "grade": 7.2
   },
+  "debates/N5O.yaml#options.a.backers": {
+   "text": "developing countries and tax justice groups",
+   "grade": 8
+  },
+  "debates/N5O.yaml#options.a.case": {
+   "text": "A global levy shares AI's gains with every country, not only the hosts.",
+   "grade": 6
+  },
   "debates/N5O.yaml#options.b.label": {
    "text": "Extend the existing minimum tax only",
    "grade": 10.4
@@ -1298,17 +1698,33 @@
    "text": "Countries cannot agree on the extension.",
    "grade": 8
   },
+  "debates/N5O.yaml#options.b.backers": {
+   "text": "most rich countries",
+   "grade": 0.9
+  },
+  "debates/N5O.yaml#options.b.case": {
+   "text": "Building on rules we already have is quicker and avoids double tax.",
+   "grade": 6.8
+  },
   "debates/N5O.yaml#options.c.label": {
-   "text": "No deal, firms shop for the lowest tax",
-   "grade": 0.5
+   "text": "Tax AI at home and spend it at home",
+   "grade": -0.4
   },
   "debates/N5O.yaml#options.c.price": {
-   "text": "Gains concentrate and trust weakens.",
-   "grade": 5.2
+   "text": "Firms move profits around, and poorer countries get little.",
+   "grade": 6.8
+  },
+  "debates/N5O.yaml#options.c.backers": {
+   "text": "national governments wary of global tax deals",
+   "grade": 9.6
+  },
+  "debates/N5O.yaml#options.c.case": {
+   "text": "Each country should set its own taxes and spend the money on its own people.",
+   "grade": 5.6
   },
   "debates/N5O.yaml#options.c.result": {
-   "text": "Firms move profits to the lowest-tax places, and the gains from AI pool at the top.",
-   "grade": 6
+   "text": "Countries tax AI firms in their own way. Rich countries collect more, but poorer countries see little of the gains.",
+   "grade": 3.7
   },
   "debates/N5S.yaml#ask": {
    "text": "Should countries open up to foreign workers as populations age?",
@@ -1350,6 +1766,14 @@
    "text": "A backlash at home kills the agreements.",
    "grade": 3.7
   },
+  "debates/N5S.yaml#options.a.backers": {
+   "text": "care providers, employers and migrants' groups",
+   "grade": 8
+  },
+  "debates/N5S.yaml#options.a.case": {
+   "text": "Workers moving where they are needed keep hospitals and care homes open.",
+   "grade": 6.8
+  },
   "debates/N5S.yaml#options.b.label": {
    "text": "Regional deals only",
    "grade": 9.2
@@ -1370,17 +1794,33 @@
    "text": "Even regional deals stall.",
    "grade": 7.2
   },
+  "debates/N5S.yaml#options.b.backers": {
+   "text": "neighbouring countries with close ties",
+   "grade": 5.2
+  },
+  "debates/N5S.yaml#options.b.case": {
+   "text": "Regional deals are easier to win support for at home.",
+   "grade": 6
+  },
   "debates/N5S.yaml#options.c.label": {
-   "text": "Closed borders",
-   "grade": 2.9
+   "text": "Train our own workers and use machines in care",
+   "grade": 2.1
   },
   "debates/N5S.yaml#options.c.price": {
-   "text": "Shortages and tension.",
-   "grade": 9.2
+   "text": "Shortages last for years while training catches up.",
+   "grade": 5.2
+  },
+  "debates/N5S.yaml#options.c.backers": {
+   "text": "voters wary of migration and some unions",
+   "grade": 9.6
+  },
+  "debates/N5S.yaml#options.c.case": {
+   "text": "Training our own people and using new tools fills jobs, so fewer workers must move here.",
+   "grade": 6
   },
   "debates/N5S.yaml#options.c.result": {
-   "text": "Shortages grow, services shrink and tension rises.",
-   "grade": 9.6
+   "text": "Countries train their own workers and bring in care robots. Wages rise at home, but shortages last for years.",
+   "grade": 3.5
   },
   "debates/R3.yaml#ask": {
    "text": "Arms control, round two: widen it, renew it or let it lapse?",
@@ -1422,6 +1862,14 @@
    "text": "Rivals refuse new inspections. The talks stall and tensions rise.",
    "grade": 4.1
   },
+  "debates/R3.yaml#options.a.backers": {
+   "text": "arms control groups and states without nuclear weapons",
+   "grade": 5.2
+  },
+  "debates/R3.yaml#options.a.case": {
+   "text": "New weapons need new rules before they cause a crisis.",
+   "grade": 3.7
+  },
   "debates/R3.yaml#options.b.label": {
    "text": "Renew the existing deal as it stands",
    "grade": 3.7
@@ -1442,17 +1890,33 @@
    "text": "Renewal talks drag on and the deal expires.",
    "grade": 4.1
   },
+  "debates/R3.yaml#options.b.backers": {
+   "text": "the nuclear powers' diplomats",
+   "grade": 9.6
+  },
+  "debates/R3.yaml#options.b.case": {
+   "text": "Keeping what works is safer than starting all over.",
+   "grade": 4.4
+  },
   "debates/R3.yaml#options.c.label": {
-   "text": "Let it lapse",
-   "grade": 0.9
+   "text": "Rely on strong forces and new defences",
+   "grade": 6
   },
   "debates/R3.yaml#options.c.price": {
-   "text": "Calm and trust fall.",
-   "grade": -2.3
+   "text": "Calm and trust between the powers fall.",
+   "grade": 2.5
+  },
+  "debates/R3.yaml#options.c.backers": {
+   "text": "defence planners in several powers",
+   "grade": 10
+  },
+  "debates/R3.yaml#options.c.case": {
+   "text": "Old treaties cannot keep up with new weapons, so strong defences keep the peace.",
+   "grade": 6.4
   },
   "debates/R3.yaml#options.c.result": {
-   "text": "Limits disappear and each power plans for the worst.",
-   "grade": 4.4
+   "text": "The old limits lapse and each power builds new defences. Attack stays too risky, but the powers grow warier of each other.",
+   "grade": 6.4
   },
   "debates/R3.yaml#context.a": {
    "text": "Three years ago the big powers signed a treaty. Inspectors and trust are already in place, so widening it is easier.",
@@ -1506,6 +1970,14 @@
    "text": "Rival labs lobby the changes down. The rules stay weak and the incident is forgotten.",
    "grade": 5
   },
+  "debates/R4.yaml#options.a.backers": {
+   "text": "safety researchers and groups for the people harmed",
+   "grade": 6.4
+  },
+  "debates/R4.yaml#options.a.case": {
+   "text": "A serious incident shows the old rules were too weak.",
+   "grade": 4.8
+  },
   "debates/R4.yaml#options.b.label": {
    "text": "Hold the line",
    "grade": -2.7
@@ -1526,17 +1998,33 @@
    "text": "Rules drift as countries stop enforcing them.",
    "grade": 3.7
   },
+  "debates/R4.yaml#options.b.backers": {
+   "text": "regulators and many firms",
+   "grade": 9.6
+  },
+  "debates/R4.yaml#options.b.case": {
+   "text": "Steady rules let firms plan and give the rules time to work.",
+   "grade": 2.1
+  },
   "debates/R4.yaml#options.c.label": {
-   "text": "Relax to keep up in the race",
-   "grade": 0.1
+   "text": "Ease the rules to keep the lead in AI",
+   "grade": -0.4
   },
   "debates/R4.yaml#options.c.price": {
-   "text": "Gains concentrate and rules weaken.",
-   "grade": 5.2
+   "text": "Weaker rules, and the gains gather in a few firms.",
+   "grade": 2.5
+  },
+  "debates/R4.yaml#options.c.backers": {
+   "text": "AI firms and security officials worried about rivals",
+   "grade": 11.1
+  },
+  "debates/R4.yaml#options.c.case": {
+   "text": "If careful countries slow down, less careful rivals will set the pace.",
+   "grade": 4.4
   },
   "debates/R4.yaml#options.c.result": {
-   "text": "Rules are loosened and AI spreads faster. A few firms gain most.",
-   "grade": 0.9
+   "text": "Rules are eased and AI spreads faster. The lead is kept for now, while a few firms gain most.",
+   "grade": 1.1
   },
   "debates/R4.yaml#context.a": {
    "text": "Four years ago a binding treaty set red lines. Audits and regulators already exist, so tightening is easier.",
@@ -1594,6 +2082,14 @@
    "text": "Countries refuse to raise targets and blame each other.",
    "grade": 4.4
   },
+  "debates/R5.yaml#options.a.backers": {
+   "text": "climate groups and the carbon-pricing club",
+   "grade": 6.8
+  },
+  "debates/R5.yaml#options.a.case": {
+   "text": "Faster cuts now cost less than the damage later.",
+   "grade": 3.3
+  },
   "debates/R5.yaml#options.b.label": {
    "text": "Hold targets where they are",
    "grade": 0.5
@@ -1614,17 +2110,33 @@
    "text": "Targets slip as countries miss them.",
    "grade": 2.1
   },
+  "debates/R5.yaml#options.b.backers": {
+   "text": "many governments and businesses",
+   "grade": 13.1
+  },
+  "debates/R5.yaml#options.b.case": {
+   "text": "Steady targets let firms plan, and people can trust the promises.",
+   "grade": 6.4
+  },
   "debates/R5.yaml#options.c.label": {
-   "text": "Delay deadlines and water down targets",
-   "grade": 6.8
+   "text": "Keep bills low and slow the timetable",
+   "grade": 3.7
   },
   "debates/R5.yaml#options.c.price": {
-   "text": "Trust and coping with climate harm both fall.",
-   "grade": 2.9
+   "text": "Emissions cuts slow, and climate harm grows.",
+   "grade": 3.7
+  },
+  "debates/R5.yaml#options.c.backers": {
+   "text": "governments facing high bills, and some industries",
+   "grade": 7.2
+  },
+  "debates/R5.yaml#options.c.case": {
+   "text": "People only back climate action they can pay for, so a slower pace keeps support.",
+   "grade": 6.8
   },
   "debates/R5.yaml#options.c.result": {
-   "text": "Deadlines slip and targets weaken. Emissions cuts stall and the damage grows.",
-   "grade": 4.5
+   "text": "Deadlines move back to keep bills down. Public support holds, but emissions cuts slow and the damage grows.",
+   "grade": 3.3
   },
   "debates/R5.yaml#context.a": {
    "text": "Six years ago a linked club shared a carbon price. Raising targets together is easier.",
@@ -2106,6 +2618,14 @@
    "text": "Governments argue over who audits whom. The moment passes.",
    "grade": 6.2
   },
+  "events/aiincident.yaml#options.a.backers": {
+   "text": "safety researchers and regulators",
+   "grade": 19
+  },
+  "events/aiincident.yaml#options.a.case": {
+   "text": "Quick checks find the weak spot before the next attack.",
+   "grade": 2.5
+  },
   "events/aiincident.yaml#options.b.label": {
    "text": "Ask labs to follow voluntary safeguards",
    "grade": 10.4
@@ -2122,13 +2642,33 @@
    "text": "Few labs follow through.",
    "grade": 1.3
   },
-  "events/aiincident.yaml#options.c.label": {
-   "text": "Play it down",
+  "events/aiincident.yaml#options.b.backers": {
+   "text": "the AI labs",
    "grade": -2.7
   },
+  "events/aiincident.yaml#options.b.case": {
+   "text": "Labs know their systems best and can act at once.",
+   "grade": 1.3
+  },
+  "events/aiincident.yaml#options.c.label": {
+   "text": "Treat it as a crime, not an AI problem",
+   "grade": 0.9
+  },
+  "events/aiincident.yaml#options.c.price": {
+   "text": "The weakness may be used again.",
+   "grade": 2.1
+  },
+  "events/aiincident.yaml#options.c.backers": {
+   "text": "AI firms and some police and security agencies",
+   "grade": 8.8
+  },
+  "events/aiincident.yaml#options.c.case": {
+   "text": "Catch and punish the people behind it, since new rules would weigh on everyone else.",
+   "grade": 6.8
+  },
   "events/aiincident.yaml#options.c.result": {
-   "text": "Officials call it a one-off. Rules weaken, trust falls and a few firms get stronger.",
-   "grade": 3.9
+   "text": "Police chase the attackers and AI rules stay as they are. Firms keep moving fast, but the weakness is not fixed.",
+   "grade": 2.7
   },
   "events/ailawdelay.yaml#kindLabel": {
    "text": "One government acts alone",
@@ -2162,6 +2702,14 @@
    "text": "The bloc ignores the pressure.",
    "grade": 2.9
   },
+  "events/ailawdelay.yaml#options.a.backers": {
+   "text": "safety groups and other blocs",
+   "grade": 5.2
+  },
+  "events/ailawdelay.yaml#options.a.case": {
+   "text": "A common baseline stops a race to the weakest rules.",
+   "grade": 4.8
+  },
   "events/ailawdelay.yaml#options.b.label": {
    "text": "Keep your own rules as they are",
    "grade": -1.2
@@ -2178,13 +2726,33 @@
    "text": "Firms shift to the weaker bloc.",
    "grade": 0.9
   },
+  "events/ailawdelay.yaml#options.b.backers": {
+   "text": "regulators at home",
+   "grade": 9.2
+  },
+  "events/ailawdelay.yaml#options.b.case": {
+   "text": "Strong rules at home keep trust high whatever others do.",
+   "grade": 3.7
+  },
   "events/ailawdelay.yaml#options.c.label": {
-   "text": "Follow suit",
-   "grade": 2.9
+   "text": "Match the delay to stay competitive",
+   "grade": 6.8
+  },
+  "events/ailawdelay.yaml#options.c.price": {
+   "text": "AI rules weaken in more places.",
+   "grade": 2.1
+  },
+  "events/ailawdelay.yaml#options.c.backers": {
+   "text": "AI firms and investors",
+   "grade": 3.7
+  },
+  "events/ailawdelay.yaml#options.c.case": {
+   "text": "Stricter rules than rivals only push firms and jobs elsewhere.",
+   "grade": 6
   },
   "events/ailawdelay.yaml#options.c.result": {
-   "text": "Others copy the delay. AI rules weaken and a few firms gain.",
-   "grade": 2.1
+   "text": "Others match the delay. Firms stay and invest, but AI rules weaken in more places.",
+   "grade": 2.7
   },
   "events/audittools.yaml#kindLabel": {
    "text": "A stroke of luck",
@@ -2218,6 +2786,14 @@
    "text": "Firms lobby the mandate away.",
    "grade": 5.2
   },
+  "events/audittools.yaml#options.a.backers": {
+   "text": "safety researchers and regulators",
+   "grade": 19
+  },
+  "events/audittools.yaml#options.a.case": {
+   "text": "Cheap audits make it possible to check every big system.",
+   "grade": 6
+  },
   "events/audittools.yaml#options.b.label": {
    "text": "Encourage voluntary audits",
    "grade": 21
@@ -2234,13 +2810,33 @@
    "text": "Almost no one uses them.",
    "grade": 2.9
   },
+  "events/audittools.yaml#options.b.backers": {
+   "text": "AI labs and standards groups",
+   "grade": 0.5
+  },
+  "events/audittools.yaml#options.b.case": {
+   "text": "Labs adopt good tools fast when the choice is theirs.",
+   "grade": 1.3
+  },
   "events/audittools.yaml#options.c.label": {
-   "text": "Ignore the tools",
-   "grade": 0.9
+   "text": "Keep audits in government hands",
+   "grade": 5.2
+  },
+  "events/audittools.yaml#options.c.price": {
+   "text": "Officials gain power over AI, and no one else can check.",
+   "grade": 6.4
+  },
+  "events/audittools.yaml#options.c.backers": {
+   "text": "security agencies",
+   "grade": 26.5
+  },
+  "events/audittools.yaml#options.c.case": {
+   "text": "Only trusted officials should check the strongest AI.",
+   "grade": 6.4
   },
   "events/audittools.yaml#options.c.result": {
-   "text": "Nobody uses the tools. A chance to strengthen oversight passes.",
-   "grade": 5.2
+   "text": "Officials run the audits. Checks are strict, but no one else sees the results.",
+   "grade": 3.7
   },
   "events/cleanbreakthrough.yaml#kindLabel": {
    "text": "A stroke of luck",
@@ -2274,6 +2870,14 @@
    "text": "Patent fights slow the spread.",
    "grade": 0.5
   },
+  "events/cleanbreakthrough.yaml#options.a.backers": {
+   "text": "developing countries and climate groups",
+   "grade": 10
+  },
+  "events/cleanbreakthrough.yaml#options.a.case": {
+   "text": "Free licences get cheap clean power to all, fast.",
+   "grade": 3.3
+  },
   "events/cleanbreakthrough.yaml#options.b.label": {
    "text": "Let the market roll it out",
    "grade": 0.9
@@ -2290,13 +2894,33 @@
    "text": "Rollout stalls.",
    "grade": 2.9
   },
+  "events/cleanbreakthrough.yaml#options.b.backers": {
+   "text": "energy firms and economists",
+   "grade": 13.1
+  },
+  "events/cleanbreakthrough.yaml#options.b.case": {
+   "text": "Markets scale up what works without public money.",
+   "grade": 5.2
+  },
   "events/cleanbreakthrough.yaml#options.c.label": {
-   "text": "Let a few firms control it",
-   "grade": 0.9
+   "text": "Keep the patents to reward the inventors",
+   "grade": 6
+  },
+  "events/cleanbreakthrough.yaml#options.c.price": {
+   "text": "Prices fall slowly and the gains gather in a few firms.",
+   "grade": 4
+  },
+  "events/cleanbreakthrough.yaml#options.c.backers": {
+   "text": "the inventing firms and their investors",
+   "grade": 6.8
+  },
+  "events/cleanbreakthrough.yaml#options.c.case": {
+   "text": "Patents pay for the next breakthrough, and free licences would slow it.",
+   "grade": 4.4
   },
   "events/cleanbreakthrough.yaml#options.c.result": {
-   "text": "A few firms hold the patents. Prices fall slowly and the gains are concentrated.",
-   "grade": 3.7
+   "text": "The inventors keep their patents and invest the profits. Prices fall slowly, and a few firms gain most.",
+   "grade": 4.4
   },
   "events/climatedisaster.yaml#kindLabel": {
    "text": "Surprise",
@@ -2330,6 +2954,14 @@
    "text": "Donors argue and the money does not arrive.",
    "grade": 5.2
   },
+  "events/climatedisaster.yaml#options.a.backers": {
+   "text": "poorer countries and aid groups",
+   "grade": 2.9
+  },
+  "events/climatedisaster.yaml#options.a.case": {
+   "text": "Those who did least to cause the harm should not pay alone.",
+   "grade": 2.1
+  },
   "events/climatedisaster.yaml#options.b.label": {
    "text": "Each country handles its own relief",
    "grade": 4.5
@@ -2346,13 +2978,33 @@
    "text": "Relief does not arrive in time.",
    "grade": 2.1
   },
-  "events/climatedisaster.yaml#options.c.label": {
-   "text": "Move on without a response",
+  "events/climatedisaster.yaml#options.b.backers": {
+   "text": "most national governments",
+   "grade": 12.7
+  },
+  "events/climatedisaster.yaml#options.b.case": {
+   "text": "Each country knows its own needs and acts fastest at home.",
    "grade": 2.9
   },
+  "events/climatedisaster.yaml#options.c.label": {
+   "text": "Let insurance pay to rebuild",
+   "grade": 5.2
+  },
+  "events/climatedisaster.yaml#options.c.price": {
+   "text": "The poorest cannot afford cover and are left behind.",
+   "grade": 6.8
+  },
+  "events/climatedisaster.yaml#options.c.backers": {
+   "text": "insurers and investors",
+   "grade": 12.7
+  },
+  "events/climatedisaster.yaml#options.c.case": {
+   "text": "Insurance spreads the risk and gets money to rebuild fast.",
+   "grade": 4.8
+  },
   "events/climatedisaster.yaml#options.c.result": {
-   "text": "No joint response follows. Poorer countries are left to cope, and trust falls.",
-   "grade": 2.3
+   "text": "Insurers pay to rebuild where people have cover. Those places recover fast, but the poorest are left behind.",
+   "grade": 6.8
   },
   "events/crash.yaml#kindLabel": {
    "text": "Surprise",
@@ -2386,6 +3038,14 @@
    "text": "Governments cannot agree. Markets keep falling.",
    "grade": 9.2
   },
+  "events/crash.yaml#options.a.backers": {
+   "text": "central banks and the G20",
+   "grade": 0.5
+  },
+  "events/crash.yaml#options.a.case": {
+   "text": "When banks and governments act together, the panic stops.",
+   "grade": 6.8
+  },
   "events/crash.yaml#options.b.label": {
    "text": "Support the banks and workers who need it most",
    "grade": 2.1
@@ -2402,13 +3062,33 @@
    "text": "Support misses most people.",
    "grade": 3.7
   },
+  "events/crash.yaml#options.b.backers": {
+   "text": "unions and small business groups",
+   "grade": 5.2
+  },
+  "events/crash.yaml#options.b.case": {
+   "text": "Help aimed at those hit hardest costs less and works faster.",
+   "grade": 2.9
+  },
   "events/crash.yaml#options.c.label": {
    "text": "Austerity: cut spending to restore confidence",
    "grade": 12.7
   },
+  "events/crash.yaml#options.c.price": {
+   "text": "A slow recovery, with the poorest hit hardest.",
+   "grade": 6.4
+  },
+  "events/crash.yaml#options.c.backers": {
+   "text": "finance ministries and bond investors",
+   "grade": 10
+  },
+  "events/crash.yaml#options.c.case": {
+   "text": "Lower debt calms lenders and keeps borrowing costs down.",
+   "grade": 4.4
+  },
   "events/crash.yaml#options.c.result": {
-   "text": "Governments cut spending. The recovery is slow, inequality widens and trust falls.",
-   "grade": 9.2
+   "text": "Governments cut spending. Lenders are calmed, but the recovery is slow and the gap between rich and poor widens.",
+   "grade": 5.8
   },
   "events/energyspike.yaml#kindLabel": {
    "text": "Surprise",
@@ -2442,6 +3122,14 @@
    "text": "Countries release stockpiles at different times and prices stay high.",
    "grade": 7.2
   },
+  "events/energyspike.yaml#options.a.backers": {
+   "text": "climate groups and energy agencies",
+   "grade": 10
+  },
+  "events/energyspike.yaml#options.a.case": {
+   "text": "Shared stocks calm prices now, and clean power ends the next spike.",
+   "grade": 3.3
+  },
   "events/energyspike.yaml#options.b.label": {
    "text": "Subsidise bills for households",
    "grade": 9.6
@@ -2458,13 +3146,33 @@
    "text": "Subsidies add to debt without easing prices.",
    "grade": 7.2
   },
+  "events/energyspike.yaml#options.b.backers": {
+   "text": "consumer groups",
+   "grade": 8.8
+  },
+  "events/energyspike.yaml#options.b.case": {
+   "text": "Help with bills protects households while prices settle.",
+   "grade": 6.4
+  },
   "events/energyspike.yaml#options.c.label": {
-   "text": "Ban exports and hoard fuel",
-   "grade": 0.5
+   "text": "Drill more at home",
+   "grade": -2.3
+  },
+  "events/energyspike.yaml#options.c.price": {
+   "text": "More emissions, and new wells take years to pay off.",
+   "grade": 2.5
+  },
+  "events/energyspike.yaml#options.c.backers": {
+   "text": "energy producers and households worried about bills",
+   "grade": 11.9
+  },
+  "events/energyspike.yaml#options.c.case": {
+   "text": "More fuel from home cuts prices and dependence on others.",
+   "grade": 4.8
   },
   "events/energyspike.yaml#options.c.result": {
-   "text": "Countries hoard fuel and ban exports. Trade falls and rivals blame each other.",
-   "grade": 2.3
+   "text": "Countries drill more at home. Supplies feel safer and prices ease over time, but emissions rise.",
+   "grade": 4.1
   },
   "events/exportban.yaml#kindLabel": {
    "text": "One government acts alone",
@@ -2498,6 +3206,14 @@
    "text": "Stocks run out before new suppliers are ready.",
    "grade": 5.2
   },
+  "events/exportban.yaml#options.a.backers": {
+   "text": "allied governments",
+   "grade": 14.7
+  },
+  "events/exportban.yaml#options.a.case": {
+   "text": "A shared stockpile and new suppliers break the hold of one producer.",
+   "grade": 5.6
+  },
   "events/exportban.yaml#options.b.label": {
    "text": "Fund recycling and new mines",
    "grade": 2.9
@@ -2514,13 +3230,33 @@
    "text": "Funding falls short.",
    "grade": 0.9
   },
+  "events/exportban.yaml#options.b.backers": {
+   "text": "recycling firms and mining states",
+   "grade": 5.2
+  },
+  "events/exportban.yaml#options.b.case": {
+   "text": "New sources take time but end the dependence for good.",
+   "grade": 3.7
+  },
   "events/exportban.yaml#options.c.label": {
-   "text": "Do nothing and hope",
-   "grade": 1.3
+   "text": "Strike a deal with the producer to keep supplies flowing",
+   "grade": 4.8
+  },
+  "events/exportban.yaml#options.c.price": {
+   "text": "We rely even more on one supplier.",
+   "grade": 6
+  },
+  "events/exportban.yaml#options.c.backers": {
+   "text": "manufacturers that need the parts now",
+   "grade": 6.8
+  },
+  "events/exportban.yaml#options.c.case": {
+   "text": "Keeping the factories open matters more than a win.",
+   "grade": 6.8
   },
   "events/exportban.yaml#options.c.result": {
-   "text": "Buyers scramble for what is left and blame each other. Tension rises and trade falls.",
-   "grade": 2.7
+   "text": "A deal reopens supplies on the producer's terms. Factories restart fast, but we rely on that supplier even more.",
+   "grade": 7
   },
   "events/flareup.yaml#kindLabel": {
    "text": "Surprise",
@@ -2554,6 +3290,14 @@
    "text": "The summit fails and each side digs in.",
    "grade": 0.5
   },
+  "events/flareup.yaml#options.a.backers": {
+   "text": "neutral states and mediators",
+   "grade": 9.6
+  },
+  "events/flareup.yaml#options.a.case": {
+   "text": "Leaders talking face to face can stop an accident becoming a war.",
+   "grade": 6.8
+  },
   "events/flareup.yaml#options.b.label": {
    "text": "Quiet diplomacy, and reassure allies",
    "grade": 12.3
@@ -2570,13 +3314,41 @@
    "text": "Allies read it as weakness.",
    "grade": 2.9
   },
-  "events/flareup.yaml#options.c.label": {
-   "text": "Escalate to show strength",
+  "events/flareup.yaml#options.b.backers": {
+   "text": "seasoned diplomats",
+   "grade": 14.7
+  },
+  "events/flareup.yaml#options.b.case": {
+   "text": "Quiet talks let both sides step back without losing face.",
    "grade": 3.7
   },
-  "events/flareup.yaml#options.c.result": {
-   "text": "Both sides send more ships. Tension rises and the risk of war grows.",
+  "events/flareup.yaml#options.c.label": {
+   "text": "Show strength to deter the next move",
+   "grade": 0.1
+  },
+  "events/flareup.yaml#options.c.price": {
+   "text": "Tension rises, and one mistake could start a war.",
+   "grade": 3.3
+  },
+  "events/flareup.yaml#options.c.backers": {
+   "text": "defence planners and allies near the sea",
+   "grade": 3.7
+  },
+  "events/flareup.yaml#options.c.case": {
+   "text": "Backing down invites more pushing, and a firm answer deters it.",
+   "grade": 6.4
+  },
+  "events/flareup.yaml#options.c.success": {
+   "text": "The show of strength works. The rival pulls back, and neighbours feel safer.",
    "grade": 1.1
+  },
+  "events/flareup.yaml#options.c.partial": {
+   "text": "Both sides hold their ground. The standoff cools slowly.",
+   "grade": 0.3
+  },
+  "events/flareup.yaml#options.c.failure": {
+   "text": "The rival answers in kind. Ships crowd the sea and the risk of war grows.",
+   "grade": 0.3
   },
   "events/leak.yaml#kindLabel": {
    "text": "Surprise",
@@ -2610,6 +3382,14 @@
    "text": "Defenders of secrecy win the argument and the anger fades.",
    "grade": 8.4
   },
+  "events/leak.yaml#options.a.backers": {
+   "text": "anti-corruption campaigners",
+   "grade": 32.4
+  },
+  "events/leak.yaml#options.a.case": {
+   "text": "Public anger is the best chance to pass rules that stick.",
+   "grade": 2.9
+  },
   "events/leak.yaml#options.b.label": {
    "text": "Order investigations and promise reform",
    "grade": 14.7
@@ -2626,13 +3406,33 @@
    "text": "The inquiry fizzles out.",
    "grade": 7.2
   },
+  "events/leak.yaml#options.b.backers": {
+   "text": "prosecutors and tax officials",
+   "grade": 13.1
+  },
+  "events/leak.yaml#options.b.case": {
+   "text": "Police and courts can punish wrongdoing without rushed new laws.",
+   "grade": 4.8
+  },
   "events/leak.yaml#options.c.label": {
-   "text": "Let the story fade",
-   "grade": 1.3
+   "text": "Protect privacy and leave it to the courts",
+   "grade": 4.1
+  },
+  "events/leak.yaml#options.c.price": {
+   "text": "Voters see little change and trust falls.",
+   "grade": 2.5
+  },
+  "events/leak.yaml#options.c.backers": {
+   "text": "privacy and legal groups",
+   "grade": 7.2
+  },
+  "events/leak.yaml#options.c.case": {
+   "text": "Leaked data can be wrong or unfair, so cases belong in court, not the press.",
+   "grade": 5.6
   },
   "events/leak.yaml#options.c.result": {
-   "text": "Nothing changes. Hidden wealth stays hidden and trust falls.",
-   "grade": 4.4
+   "text": "The courts take over, slowly and quietly. The law is respected, but voters see little change.",
+   "grade": 5.2
   },
   "events/mediapurchase.yaml#kindLabel": {
    "text": "One government acts alone",
@@ -2666,6 +3466,14 @@
    "text": "Courts and lobbyists block the rules.",
    "grade": 0.9
   },
+  "events/mediapurchase.yaml#options.a.backers": {
+   "text": "media unions and allied governments",
+   "grade": 14.7
+  },
+  "events/mediapurchase.yaml#options.a.case": {
+   "text": "Shared rules on ownership stop one person shaping what millions read.",
+   "grade": 6.4
+  },
   "events/mediapurchase.yaml#options.b.label": {
    "text": "Require editorial transparency",
    "grade": 29.2
@@ -2682,13 +3490,33 @@
    "text": "The network ignores the rules.",
    "grade": 2.9
   },
+  "events/mediapurchase.yaml#options.b.backers": {
+   "text": "journalists' groups",
+   "grade": 8.8
+  },
+  "events/mediapurchase.yaml#options.b.case": {
+   "text": "Showing who decides what runs lets readers judge for themselves.",
+   "grade": 4.8
+  },
   "events/mediapurchase.yaml#options.c.label": {
-   "text": "Say nothing",
-   "grade": 2.9
+   "text": "Leave ownership to the market and the courts",
+   "grade": 4.1
+  },
+  "events/mediapurchase.yaml#options.c.price": {
+   "text": "One owner gains a lot of sway over the news.",
+   "grade": 2.5
+  },
+  "events/mediapurchase.yaml#options.c.backers": {
+   "text": "free press groups wary of state control, and investors",
+   "grade": 4.4
+  },
+  "events/mediapurchase.yaml#options.c.case": {
+   "text": "Letting governments pick who owns the news is a bigger danger than one owner.",
+   "grade": 6.4
   },
   "events/mediapurchase.yaml#options.c.result": {
-   "text": "The purchase goes ahead. Power over information concentrates and trust falls.",
-   "grade": 7.8
+   "text": "The purchase goes ahead under the usual laws. Governments stay out of the news, but one owner gains wide sway.",
+   "grade": 4.8
   },
   "events/pandemic.yaml#kindLabel": {
    "text": "Surprise",
@@ -2722,6 +3550,14 @@
    "text": "Countries hoard supplies. The outbreak runs on and trust takes another hit.",
    "grade": 3.3
   },
+  "events/pandemic.yaml#options.a.backers": {
+   "text": "health agencies and scientists",
+   "grade": 7.2
+  },
+  "events/pandemic.yaml#options.a.case": {
+   "text": "Germs do not stop at borders, so sharing data and doses works best.",
+   "grade": 4.8
+  },
   "events/pandemic.yaml#options.b.label": {
    "text": "Help the hardest-hit places",
    "grade": 7.2
@@ -2738,12 +3574,32 @@
    "text": "Aid is too thin to matter.",
    "grade": 0.9
   },
+  "events/pandemic.yaml#options.b.backers": {
+   "text": "aid groups",
+   "grade": -3.1
+  },
+  "events/pandemic.yaml#options.b.case": {
+   "text": "Help where the outbreak is worst slows it for everyone.",
+   "grade": 3.7
+  },
   "events/pandemic.yaml#options.c.label": {
-   "text": "Look after your own",
-   "grade": 1.3
+   "text": "Secure supplies for our own people first",
+   "grade": 3.7
+  },
+  "events/pandemic.yaml#options.c.price": {
+   "text": "Others wait for help, and trust between countries falls.",
+   "grade": 3.3
+  },
+  "events/pandemic.yaml#options.c.backers": {
+   "text": "governments under pressure at home",
+   "grade": 7.6
+  },
+  "events/pandemic.yaml#options.c.case": {
+   "text": "Leaders must protect their own people first, then send help abroad.",
+   "grade": 5.2
   },
   "events/pandemic.yaml#options.c.result": {
-   "text": "Borders close and each country fends for itself. Trust and cooperation both drop.",
+   "text": "Countries keep their own doses and gear. People at home are protected sooner, but others wait and trust falls.",
    "grade": 4.6
   },
   "events/reformwave.yaml#kindLabel": {
@@ -2778,6 +3634,14 @@
    "text": "The wave fades before any laws pass.",
    "grade": 2.5
   },
+  "events/reformwave.yaml#options.a.backers": {
+   "text": "reform campaigners",
+   "grade": 14.7
+  },
+  "events/reformwave.yaml#options.a.case": {
+   "text": "Public demand like this is rare, so use it for lasting change.",
+   "grade": 4.4
+  },
   "events/reformwave.yaml#options.b.label": {
    "text": "Back a few visible reforms",
    "grade": 5.2
@@ -2794,13 +3658,33 @@
    "text": "Nothing passes.",
    "grade": 2.9
   },
+  "events/reformwave.yaml#options.b.backers": {
+   "text": "the main parties",
+   "grade": 0.9
+  },
+  "events/reformwave.yaml#options.b.case": {
+   "text": "A few visible wins show change is possible without chaos.",
+   "grade": 6
+  },
   "events/reformwave.yaml#options.c.label": {
-   "text": "Wait for it to pass",
-   "grade": -1.9
+   "text": "Keep things steady and avoid rushed laws",
+   "grade": 2.5
+  },
+  "events/reformwave.yaml#options.c.price": {
+   "text": "Voters lose faith in change.",
+   "grade": 0.5
+  },
+  "events/reformwave.yaml#options.c.backers": {
+   "text": "senior officials and cautious voters",
+   "grade": 14.7
+  },
+  "events/reformwave.yaml#options.c.case": {
+   "text": "Laws written in anger are often badly made and hard to undo.",
+   "grade": 5.6
   },
   "events/reformwave.yaml#options.c.result": {
-   "text": "The wave fades. Voters grow more cynical.",
-   "grade": 2.3
+   "text": "Leaders promise a careful review and pass nothing fast. Things stay steady, but voters lose faith in change.",
+   "grade": 4.4
   },
   "events/rejoin.yaml#kindLabel": {
    "text": "One government acts alone",
@@ -2834,6 +3718,14 @@
    "text": "Talks fail and the power wavers.",
    "grade": 2.1
   },
+  "events/rejoin.yaml#options.a.backers": {
+   "text": "the body's leaders and smaller members",
+   "grade": 6.8
+  },
+  "events/rejoin.yaml#options.a.case": {
+   "text": "Fixing the body with the returning power on board makes it stronger.",
+   "grade": 6.8
+  },
   "events/rejoin.yaml#options.b.label": {
    "text": "Welcome it back quietly",
    "grade": 7.2
@@ -2850,13 +3742,33 @@
    "text": "The power stays away.",
    "grade": 3.7
   },
+  "events/rejoin.yaml#options.b.backers": {
+   "text": "most members",
+   "grade": 2.9
+  },
+  "events/rejoin.yaml#options.b.case": {
+   "text": "A quiet welcome avoids stirring up old fights.",
+   "grade": 5.2
+  },
   "events/rejoin.yaml#options.c.label": {
-   "text": "Treat it with suspicion",
-   "grade": 3.7
+   "text": "Set terms before it comes back",
+   "grade": 0.9
+  },
+  "events/rejoin.yaml#options.c.price": {
+   "text": "The return is slower and relations cool.",
+   "grade": 6
+  },
+  "events/rejoin.yaml#options.c.backers": {
+   "text": "members who stayed and paid their share",
+   "grade": 0.1
+  },
+  "events/rejoin.yaml#options.c.case": {
+   "text": "A power that left once should commit to its share before it gets a full say.",
+   "grade": 4.8
   },
   "events/rejoin.yaml#options.c.result": {
-   "text": "The cold welcome sours relations and the return loses its value.",
-   "grade": 6.4
+   "text": "The power agrees to pay its share before it returns. The body is on firmer ground, but relations cool.",
+   "grade": 4.6
   },
   "events/tariffs.yaml#kindLabel": {
    "text": "One government acts alone",
@@ -2890,6 +3802,14 @@
    "text": "Partners cannot agree, and each cuts its own deal.",
    "grade": 3.3
   },
+  "events/tariffs.yaml#options.a.backers": {
+   "text": "trading nations and exporters",
+   "grade": 9.6
+  },
+  "events/tariffs.yaml#options.a.case": {
+   "text": "Standing together gives partners the weight to make it change.",
+   "grade": 4.8
+  },
   "events/tariffs.yaml#options.b.label": {
    "text": "Negotiate quietly and seek exemptions",
    "grade": 12.3
@@ -2906,13 +3826,33 @@
    "text": "The talks go nowhere.",
    "grade": 1.3
   },
+  "events/tariffs.yaml#options.b.backers": {
+   "text": "exporters with a lot to lose",
+   "grade": 2.1
+  },
+  "events/tariffs.yaml#options.b.case": {
+   "text": "Quiet talks can win relief without a trade war.",
+   "grade": 3.3
+  },
   "events/tariffs.yaml#options.c.label": {
    "text": "Retaliate with tariffs of your own",
    "grade": 6.8
   },
-  "events/tariffs.yaml#options.c.result": {
-   "text": "Tit-for-tat tariffs spread. Trade between blocs shrinks and tension rises.",
+  "events/tariffs.yaml#options.c.price": {
+   "text": "Prices rise and trade between blocs shrinks.",
+   "grade": 2.5
+  },
+  "events/tariffs.yaml#options.c.backers": {
+   "text": "industries hit by the tariffs, and their workers",
    "grade": 5.2
+  },
+  "events/tariffs.yaml#options.c.case": {
+   "text": "Matching tariffs show the policy has a cost and protect jobs at home.",
+   "grade": 6
+  },
+  "events/tariffs.yaml#options.c.result": {
+   "text": "Tariffs are matched. Industries at home are shielded, but prices rise and trade between blocs shrinks.",
+   "grade": 4.1
   },
   "events/thaw.yaml#kindLabel": {
    "text": "A stroke of luck",
@@ -2946,6 +3886,14 @@
    "text": "The talks collapse over details.",
    "grade": 7.6
   },
+  "events/thaw.yaml#options.a.backers": {
+   "text": "peace groups and trading partners",
+   "grade": 2.9
+  },
+  "events/thaw.yaml#options.a.case": {
+   "text": "A deal that can be checked turns a moment into lasting calm.",
+   "grade": 4.4
+  },
   "events/thaw.yaml#options.b.label": {
    "text": "Welcome it and build slowly",
    "grade": 2.9
@@ -2962,13 +3910,33 @@
    "text": "The thaw ends.",
    "grade": -2.7
   },
+  "events/thaw.yaml#options.b.backers": {
+   "text": "diplomats",
+   "grade": 20.2
+  },
+  "events/thaw.yaml#options.b.case": {
+   "text": "Small steps build trust without big risks.",
+   "grade": 0.1
+  },
   "events/thaw.yaml#options.c.label": {
    "text": "Stay on guard",
    "grade": -2.7
   },
+  "events/thaw.yaml#options.c.price": {
+   "text": "The chance for calm may pass.",
+   "grade": -1.5
+  },
+  "events/thaw.yaml#options.c.backers": {
+   "text": "intelligence agencies and allies near the rival",
+   "grade": 10.7
+  },
+  "events/thaw.yaml#options.c.case": {
+   "text": "Rivals have used talks before to buy time, so trust must be earned.",
+   "grade": 3.6
+  },
   "events/thaw.yaml#options.c.result": {
-   "text": "The thaw cools. The chance to build trust passes.",
-   "grade": -2.1
+   "text": "Talks go ahead, but defences stay up. Nothing is risked, and the chance for calm passes.",
+   "grade": 2.9
   },
   "futures.yaml#futures.Steered.name": {
    "text": "Steered Transition",
@@ -3070,12 +4038,20 @@
    "text": "An illustrated world that changes with your choices",
    "grade": 6.4
   },
+  "story.yaml#panels.0.text": {
+   "text": "It is January 2027. You have a seat at the table where the world makes its biggest choices. Six big trends are shaping what comes next.",
+   "grade": 2
+  },
+  "story.yaml#panels.7.text": {
+   "text": "Fifteen years of choices start now.",
+   "grade": 2.1
+  },
   "trends.yaml#heading": {
-   "text": "Eight forces are reshaping the world",
+   "text": "Six forces are reshaping the world",
    "grade": 4.5
   },
   "trends.yaml#intro.0": {
-   "text": "Every debate in this game grows out of one of these eight trends.",
+   "text": "Every debate in this game grows out of one of these six trends.",
    "grade": 3.6
   },
   "trends.yaml#trends.0.title": {
@@ -3091,56 +4067,40 @@
    "grade": 7.2
   },
   "trends.yaml#trends.1.text": {
-   "text": "The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules.",
-   "grade": 8.8
+   "text": "The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules. Export bans on key metals have become another tool of power.",
+   "grade": 7.6
   },
   "trends.yaml#trends.2.title": {
-   "text": "Critical metals",
-   "grade": 14.7
-  },
-  "trends.yaml#trends.2.text": {
-   "text": "Phones, electric cars and AI chips depend on a few metals that a few countries control. Export bans have become a tool of power.",
-   "grade": 5.6
-  },
-  "trends.yaml#trends.3.title": {
    "text": "Climate and adaptation",
    "grade": 12.7
   },
-  "trends.yaml#trends.3.text": {
-   "text": "Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause.",
-   "grade": 4.4
+  "trends.yaml#trends.2.text": {
+   "text": "Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause. AI data centres are adding to the demand for power.",
+   "grade": 5.3
   },
-  "trends.yaml#trends.4.title": {
-   "text": "Hunger for power",
-   "grade": 5.6
-  },
-  "trends.yaml#trends.4.text": {
-   "text": "AI data centres use huge amounts of electricity, while hundreds of millions of people still have no reliable power at all.",
-   "grade": 12.7
-  },
-  "trends.yaml#trends.5.title": {
+  "trends.yaml#trends.3.title": {
    "text": "AI, work and wealth",
    "grade": -2.3
   },
-  "trends.yaml#trends.5.text": {
+  "trends.yaml#trends.3.text": {
    "text": "AI may create vast wealth, but the gains are flowing to a few firms and a few people. Wealth at the very top has been growing fast.",
    "grade": 3.8
   },
-  "trends.yaml#trends.6.title": {
+  "trends.yaml#trends.4.title": {
    "text": "Truth online",
    "grade": 2.9
   },
-  "trends.yaml#trends.6.text": {
+  "trends.yaml#trends.4.text": {
    "text": "Fake content is cheap to make and fast to spread. Trust in news is low, and elections are targets for money and influence from abroad.",
    "grade": 4.6
   },
-  "trends.yaml#trends.7.title": {
-   "text": "Shocks and resilience",
-   "grade": 9.2
+  "trends.yaml#trends.5.title": {
+   "text": "Shocks that compound",
+   "grade": 0.9
   },
-  "trends.yaml#trends.7.text": {
-   "text": "Pandemics, crashes and supply cuts keep arriving. Countries and companies keep stockpiles thin, and international bodies are short of money.",
-   "grade": 10.7
+  "trends.yaml#trends.5.text": {
+   "text": "Shocks rarely come alone. A war, a crash, a pandemic or a flood each leaves the world weaker for the next. Thin stocks and short-funded global bodies make every hit worse.",
+   "grade": 3.8
   },
   "ui.yaml#title": {
    "text": "2042 - A Seat at the Table",
@@ -3243,8 +4203,8 @@
    "grade": 8.4
   },
   "ui.yaml#labels.noRoll": {
-   "text": "No roll",
-   "grade": -3.1
+   "text": "Certain",
+   "grade": 8.4
   },
   "ui.yaml#labels.inTheNews": {
    "text": "In the news",
@@ -3287,8 +4247,8 @@
    "grade": -3.1
   },
   "ui.yaml#labels.heldBack": {
-   "text": "You held back",
-   "grade": -2.7
+   "text": "Decision made",
+   "grade": 8.8
   },
   "ui.yaml#labels.whatChanged": {
    "text": "What changed",
@@ -3401,6 +4361,62 @@
   "ui.yaml#labels.copied": {
    "text": "Copied",
    "grade": 8.4
+  },
+  "ui.yaml#labels.howCloseToEach": {
+   "text": "How close to each future",
+   "grade": 0.5
+  },
+  "ui.yaml#labels.skipStory": {
+   "text": "Skip the story",
+   "grade": 0.9
+  },
+  "ui.yaml#labels.newGame": {
+   "text": "Start a new game",
+   "grade": -2.3
+  },
+  "ui.yaml#labels.restartConfirm": {
+   "text": "Start a new game? Your saved game will be lost.",
+   "grade": -1.9
+  },
+  "ui.yaml#labels.restartYes": {
+   "text": "Start again",
+   "grade": 2.9
+  },
+  "ui.yaml#labels.restartNo": {
+   "text": "Keep my game",
+   "grade": -2.7
+  },
+  "ui.yaml#labels.saveCleared": {
+   "text": "Your saved game came from an older version, so it was cleared.",
+   "grade": 3.3
+  },
+  "ui.yaml#labels.backedBy": {
+   "text": "Backed by {backers}",
+   "grade": 0.9
+  },
+  "ui.yaml#labels.missingOne": {
+   "text": "One trend never reached your table: {list}. Another game may bring it.",
+   "grade": 2.1
+  },
+  "ui.yaml#labels.missingMany": {
+   "text": "{n} trends never reached your table: {list}. Another game may bring them.",
+   "grade": 2.1
+  },
+  "ui.yaml#labels.listAnd": {
+   "text": "and",
+   "grade": -3.5
+  },
+  "ui.yaml#hints.firstAnswer": {
+   "text": "Bold deals can fail. The word beside each answer shows how likely it is to work. Some answers are certain.",
+   "grade": 2.4
+  },
+  "ui.yaml#hints.firstRoll": {
+   "text": "The marker lands at random. Where it stops decides how your choice turns out.",
+   "grade": 1.3
+  },
+  "ui.yaml#hints.firstCapital": {
+   "text": "Political capital is how much room you have to take risks. If it runs out, you lose your seat.",
+   "grade": 3.5
   }
  }
 }

@@ -6,6 +6,8 @@
 edits:
   - { path: trends.T8.title, file: trends.yaml, at: trends.5.title, old: "Shocks and resilience", new: "Shocks that compound", note: "Session 1 (owner's wording for T8)." }
   - { path: trends.T8.text, file: trends.yaml, at: trends.5.text, old: "Pandemics, crashes and supply cuts keep arriving. Countries and companies keep stockpiles thin, and international bodies are short of money.", new: "Shocks rarely come alone. A war, a crash, a pandemic or a flood each leaves the world weaker for the next. Thin stocks and short-funded global bodies make every hit worse.", note: "Session 1 (option C, a grade 3.8 version of the owner's T8 wording)." }
+  - { path: trends.T2.text, file: trends.yaml, at: trends.1.text, old: "The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules.", new: "The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules. Export bans on key metals have become another tool of power.", note: "Session 3: owner's sentence, T2 now carries critical metals (grade 7.6, approved by the owner)." }
+  - { path: trends.T4.text, file: trends.yaml, at: trends.2.text, old: "Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause.", new: "Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause. AI data centres are adding to the demand for power.", note: "Session 3: owner's sentence, T4 now carries hunger for power (grade 5.3)." }
   - { path: intro.trends.heading, file: trends.yaml, at: heading, old: "Eight forces are reshaping the world", new: "Six forces are reshaping the world", note: "Session 3: six trends approved; the count follows." }
   - { path: intro.trends.body.0, file: trends.yaml, at: intro.0, old: "Every debate in this game grows out of one of these eight trends.", new: "Every debate in this game grows out of one of these six trends.", note: "Session 3: six trends approved; the count follows." }
 
@@ -28,7 +30,7 @@ added:
   - { file: ui.yaml, path: labels.heldBack, text: "Decision made" }
   - { file: ui.yaml, path: labels.noRoll, text: "Certain" }
   - { file: ui.yaml, path: labels.backedBy, text: "Backed by {backers}" }
-  # Session 3, approved with the six-trend design ("trends that never reached your table").
+  # Session 3, approved with the six-trend design ("trends that never reached your table"), confirmed by the owner.
   - { file: ui.yaml, path: labels.missingOne, text: "One trend never reached your table: {list}. Another game may bring it." }
   - { file: ui.yaml, path: labels.missingMany, text: "{n} trends never reached your table: {list}. Another game may bring them." }
   - { file: ui.yaml, path: labels.listAnd, text: "and" }

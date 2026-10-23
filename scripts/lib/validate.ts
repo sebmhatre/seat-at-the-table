@@ -10,8 +10,9 @@ export interface Report { errors: string[]; warnings: string[] }
 const REQUIRED_FILES = ['ui.yaml', 'story.yaml', 'trends.yaml', 'eras.yaml', 'clusters.yaml', 'dials.yaml',
   'capital.yaml', 'futures.yaml', 'ending.yaml', 'images.yaml'];
 const OUTCOME_KEYS = ['success', 'partial', 'failure', 'result'];
-// Short phrases that Flesch-Kincaid cannot score fairly. The owner exempted "backers" in session 3.
-const GRADE_EXEMPT = new Set(['backers']);
+// Flesch-Kincaid cannot score short lines fairly, so lines under this many words never fail or warn
+// on grade (owner, session 3).
+export const GRADE_MIN_WORDS = 12;
 const MAX_OUTCOME_WORDS = 36;
 // Text in these files is only shown at the ending. Everything else is shown before it.
 const ENDING_FILES = new Set(['futures.yaml', 'ending.yaml']);
@@ -144,7 +145,7 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
         errors.push(`${where(line)} uses a future's description ("${t}"). Futures can only be described at the ending.`);
     }
     // reading grade
-    if (GRADE_EXEMPT.has(line.key)) continue;
+    if (words(line.text) < GRADE_MIN_WORDS) continue;
     const g = grade(line.text), key = `${line.file}#${line.path}`;
     // Unchanged wording is found by its text, so moving a line (for example, removing a trend) is not an edit.
     const same = baseline ? (baseline.lines[key]?.text === line.text ? baseline.lines[key] : byText.get(`${line.file}#${line.text}`)) : undefined;
@@ -152,8 +153,10 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     if (same) {
       if (g > same.grade + 0.05) errors.push(`${where(line)} now reads at grade ${g}, worse than its baseline of ${same.grade}.`);
       else if (g > LIMIT) warnings.push(`grade ${g.toFixed(1)}: ${where(line)} (existing wording)`);
-    } else if (lineApproved(approvals, files, line.file, line.path, line.text) || !base) {
-      // Approved new wording counts as a new line: it only has to meet the grade limit.
+    } else if (lineApproved(approvals, files, line.file, line.path, line.text)) {
+      // Wording the owner approved is never blocked; above the limit it is a warning.
+      if (g > LIMIT) warnings.push(`grade ${g.toFixed(1)}: ${where(line)} (approved by the owner)`);
+    } else if (!base) {
       if (g > LIMIT) errors.push(`${where(line)} is new and reads at grade ${g}. New lines must be grade ${LIMIT} or below. Text: "${line.text}"`);
     } else {
       if (g > LIMIT) errors.push(`${where(line)} was edited and reads at grade ${g}. Edited lines must be grade ${LIMIT} or below. Text: "${line.text}"`);

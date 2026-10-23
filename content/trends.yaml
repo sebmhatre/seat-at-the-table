@@ -13,7 +13,7 @@ trends:
       - I3
   - id: T2
     title: Rivalry and nuclear arms
-    text: The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules.
+    text: The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules. Export bans on key metals have become another tool of power.
     debates:
       - N1
       - R3
@@ -21,7 +21,7 @@ trends:
       - N2S
   - id: T4
     title: Climate and adaptation
-    text: Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause.
+    text: Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause. AI data centres are adding to the demand for power.
     debates:
       - N3O
       - C3
