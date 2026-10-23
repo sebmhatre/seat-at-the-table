@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { ROOT } from './lib/content.ts';
 
-const EXEMPT = ['src/smoke.ts', 'src/types/'];
+const EXEMPT = ['src/smoke.ts', 'src/types/', 'src/dev/']; // developer-only pages
 
 const files: string[] = [];
 const walk = (d: string) => {

@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         smoke: resolve(import.meta.dirname, 'smoke.html'),
+        styleTiles: resolve(import.meta.dirname, 'dev/style-tiles/index.html'),
       },
     },
   },
