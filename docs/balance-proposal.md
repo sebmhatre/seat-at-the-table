@@ -275,6 +275,28 @@ These need per-debate changes to options a or b (prices or effects), which I hav
 | energyspike | c, 90% | Drilling at home lifts energy access, a double-weighted dial | Lower c's energy gain to +0.2 |
 | rejoin | a, 81% | Reform with the returning power has no price | Add a price (slow talks: institutions gain smaller) |
 
+### Session 5: what was applied
+
+Tested on the live engine, most of the fixes above no longer worked: with all of them, 7 no-brainers remained and the expert's Steered rate fell from 42% to 30%. A search for the smallest change that works (`scripts/analysis/nb-fixes.ts`) gave the set below, approved and applied in session 5. None of it changes any wording; prices and outcome text still read true.
+
+| Item | Change | Best a / b / c, before -> after |
+|---|---|---|
+| I1 | a's odds 0.30 -> 0.45 (still "Unlikely") | 1/99/0 -> 26/74/0 |
+| N2O | a's gains x0.9, b's gains x1.2 | 100/0/0 -> 72/28/0 |
+| C2 | b's gains x1.2 | 81/18/0 -> 72/28/0 |
+| N3S | b's emissions gain +0.3 -> 0 | 9/86/4 -> 26/40/34 |
+| C4 | a's gains x0.8, b's gains x1.3 | 95/4/1 -> 47/44/8 |
+| N5S | a's gains x0.8, b's gains x1.2 | 94/6/0 -> 59/41/0 |
+| aiincident | b's gains x1.2 | 85/15/0 -> 74/26/0 |
+| energyspike | c's energy gain +0.3 -> +0.2 | 10/0/90 -> 18/26/56 |
+| rejoin | a's gains x0.8 | 81/16/3 -> 62/35/3 |
+
+No-brainers: 3 of 37 (from 12). Calibration moved little (expert 41.8 -> 38.4% nearest Steered, thoughtful 70% 23.6 -> 22.8%, always bold lost seats 61.8 -> 59.3%); `reference/calibration.md` has the new targets.
+
+Still open, left for later by the owner:
+- **N1** is always the first decision, so every game meets it in the same world and one option is always best. A change only flips which one (a's odds 0.50 makes a best every time). The fix is to make a and b close, or accept it as a fixed opening.
+- **N3O and N4O:** option a lifts so many dials that even tripling b's gains does not help. Both need option a redesigned (split its effects or give it a real cost), which probably means new price wording.
+
 ## What changes in the game if this is approved (Part B)
 
 - `model/cards.json` and `model/events.json`: new option c effects; `rolls` for C1 and `flareup`.

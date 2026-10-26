@@ -12,15 +12,19 @@ new Function('module', readFileSync(join(REF, 'engine.js'), 'utf8'))(mod);
 const ref = mod.exports;
 const model6 = JSON.parse(readFileSync(join(REF, 'model6.json'), 'utf8'));
 
-// The current model with the prototype's option c effects and the parameters before session 3.
+// The current model with the prototype's option effects and odds (option c from session 3, a and b from the
+// session 5 no-brainer fixes) and the parameters before session 3.
 const legacy = structuredClone(model) as typeof model;
-for (const [id, c] of Object.entries<any>(model6.cards)) {
-  const o = legacy.cards[id].options.find((x) => x.label === 'c')!;
-  o.effects = c.options.find((x: any) => x.label === 'c').effects; delete o.rollBase;
-}
-for (const [id, ev] of Object.entries<any>(model6.events)) {
-  const o = legacy.events[id].options.find((x) => x.label === 'c')!;
-  o.effects = ev.options.find((x: any) => x.label === 'c').effects; delete o.rollBase;
+for (const [kind, items] of [['cards', model6.cards], ['events', model6.events]] as const) {
+  for (const [id, it] of Object.entries<any>(items)) {
+    const cur = (legacy as any)[kind][id];
+    if ('base' in it) cur.base = it.base;
+    for (const o of cur.options) {
+      const old = it.options.find((x: any) => x.label === o.label);
+      o.effects = old.effects; delete o.rollBase;
+      if ('base' in old) o.base = old.base;
+    }
+  }
 }
 Object.assign(legacy.params, {
   ...model6.params, oddsMood: 0.10, boldWin: 1, failBack: 0, luckScale: 1, eventAScale: 1,

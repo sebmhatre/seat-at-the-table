@@ -52,6 +52,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Browser support:** the oldest browsers supported are from about 2022 (Safari 16, Chrome and Edge 107, Firefox 104). Where `color-mix()` is missing, the world scene mixes its colours in code; a screenshot test checks it looks the same.
 - **Performance:** with the CPU slowed six times, a world redraw takes about 3 ms (worst 6 ms), well inside one 16 ms frame. No change was needed.
 - **Polish:** a favicon and home-screen icon (a round table with one gold seat free), and a browser theme colour for light and dark.
+- **Fewer no-brainers:** nine option effects were adjusted (no wording changed), cutting debates and events where one option is always best from 12 to 3. Calibration targets were updated (`reference/calibration.md`).
 - **Cross-browser tests:** iPhone Safari and Firefox are set up (`npm run test:e2e:all`); they cannot start in my sandbox, so they need a run on your Mac.
 
 ### The state of the project
@@ -59,7 +60,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Pictures:** 55 picture slots, all drawn, all with approved alt text.
 - **Tests:** 65 unit tests (engine, parity with the prototype, calibration for ten players, replay, content rules, components) and 19 browser tests (full runs, lost seat, resume, the futures never shown early, odds words, backers, storage, copy, screenshots, accessibility in light and dark, a keyboard-only game, older browsers).
 - **Checks:** `check:content`, `check:wording`, `check:strings` and `check:size` all pass. The build is 503 KB, against a 1.5 MB limit.
-- **History:** 15 commits.
+- **History:** 16 commits.
 
 ## What is left
 
@@ -67,7 +68,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Play it on a real phone.** Nobody has played a full game as a person yet; every check so far is automated or by screenshot.
 - **Run the browser tests on your Mac:** `npx playwright install webkit firefox`, then `npm run test:e2e:all` (Chromium, iPhone Safari and Firefox). The screenshot baselines were made in the sandbox's Chromium and may need regenerating on your machine (`--update-snapshots`).
 - **An error screen:** if something goes wrong, the game shows a blank page today. A friendly screen ("Something went wrong" and a button to start again) needs two or three new lines of wording, for your approval.
-- **Bold play may be too harsh:** always-bold players lose their seat 62% of the time. A one-parameter change if playtesting agrees.
+- **Bold play may be too harsh:** always-bold players lose their seat 59% of the time. A one-parameter change if playtesting agrees.
 - **Pictures still weakest:** the flare-up ships (small at phone size), the story panels for T6 and T7 (clear but plain), and the ending scenes, which reuse the world scene so Steered and Hollow look alike. Each can be replaced with commissioned art by changing one line.
 
 ### Session 6: content review and release
@@ -81,8 +82,8 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Hosting:** a free static host. The build already runs from any folder.
 
 ### Decisions waiting for you
-1. **The 12 remaining no-brainers.** `docs/balance-proposal.md` suggests a content fix for each. They change option effects, so they need your approval and a new calibration.
-2. **Bold play:** keep the 62% lost-seat rate, or soften it.
+1. **The 3 remaining no-brainers (N1, N3O, N4O).** N1 can only be made a close call; N3O and N4O need option a redesigned, probably with new price wording (`docs/balance-proposal.md`, session 5).
+2. **Bold play:** keep the 59% lost-seat rate, or soften it.
 3. **Commissioned art:** whether to commission or generate images for the most visible slots (story panels and ending scenes), and in what style.
 4. **The welcome text:** keep or remove it.
 5. **Hosting:** which static host, and whether the game needs its own address.
