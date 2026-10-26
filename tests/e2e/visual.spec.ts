@@ -18,3 +18,14 @@ for (const [name, width] of [['phone', 360], ['desktop', 1280]] as const) {
     }
   });
 }
+
+// Older browsers without CSS color-mix(): the world scene mixes its colours itself and must look the same.
+test('scene profiles look the same without color-mix (older browsers)', async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = CSS.supports.bind(CSS);
+    CSS.supports = ((a: string, b?: string) => (String(b ?? a).includes('color-mix') ? false : b === undefined ? real(a) : real(a, b))) as typeof CSS.supports;
+  });
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto('/dev/scenes/');
+  await expect(page.locator('[data-block="profiles"]')).toHaveScreenshot('scenes-phone.png', { maxDiffPixelRatio: 0.01, animations: 'disabled' });
+});

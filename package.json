@@ -9,14 +9,15 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=phone-360",
     "check:content": "node scripts/check-content.ts",
     "check:wording": "node scripts/check-wording.ts",
     "baseline:readability": "node scripts/readability-baseline.ts",
     "check:strings": "node scripts/check-strings.ts",
     "test:e2e:sandbox": "sh scripts/e2e-sandbox.sh",
     "wording:accept": "node scripts/wording-accept.ts",
-    "check:size": "node scripts/check-size.ts"
+    "check:size": "node scripts/check-size.ts",
+    "test:e2e:all": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
@@ -25,6 +26,7 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@playwright/test": "1.64.1",
     "@preact/preset-vite": "2.10.6",
     "@types/node": "24.19.2",

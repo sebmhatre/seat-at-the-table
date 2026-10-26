@@ -198,3 +198,7 @@ textarea.copybox { width: 100%; font: 16px/1.4 var(--f-body); background: var(--
   .world-layer.old { animation: fade-out .4s ease forwards !important; }
   .world-layer.new { animation: fade-in .4s ease both !important; }
 }
+/* Headings receive focus when a screen changes; that focus is for screen readers, not a visible ring. */
+#stage [tabindex="-1"]:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.card h2.h3 { font-size: 18px; letter-spacing: 0; }

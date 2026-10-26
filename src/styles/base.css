@@ -1,7 +1,7 @@
 /* Design tokens. Colours and fonts from the prototype (reference/template.html). Screens come in session 2. */
 :root {
   --bg: #E4EAF0; --surface: #F7F9FB; --surface2: #EBF0F5; --ink: #13202D; --ink2: #475A6D; --line: #C3CEDA;
-  --accent: #2347E0; --accent-ink: #FFFFFF; --good: #1C7F55; --warn: #A8650F; --bad: #BE3535; --gold: #D4961A;
+  --accent: #2347E0; --accent-ink: #FFFFFF; --good: #16704A; --warn: #8F540A; --bad: #A82E2E; --gold: #D4961A; /* AA contrast on every tint */
   --good-bg: #DDF1E7; --warn-bg: #F8EBD2; --bad-bg: #F8DEDE;
   --shadow: 0 1px 2px rgba(19,32,45,.08), 0 8px 24px rgba(19,32,45,.08);
   --f-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;

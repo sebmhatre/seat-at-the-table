@@ -13,6 +13,7 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 - `npm run dev -- --host` (development, text edits show within a second) and `npm run preview -- --host` (after `npm run build`)
 - `npm test` (Vitest: engine, parity with the prototype, calibration, replay, capital settings, content rules, components)
 - `npm run test:e2e` (Playwright on a 360-pixel phone screen; first run `npx playwright install chromium`)
+- `npm run test:e2e:all`: the same tests in Chromium, iPhone Safari (WebKit) and Firefox; first run `npx playwright install webkit firefox`. Screenshot, accessibility and art-review specs run in Chromium only; the keyboard spec skips the iPhone. WebKit and Firefox cannot start in Claude's sandbox, so the owner runs this on the Mac.
 - `npm run test:e2e:sandbox`: the same tests where local ports are blocked (Claude's sandbox). It serves `dist/` by request interception (`E2E_NO_SERVER=1`) and runs each test in its own Playwright run, because Chromium only starts there in single-process mode. Set `PLAYWRIGHT_BROWSERS_PATH` to a writable folder first.
 - `npm run check:content`, `npm run check:strings`, `npm run build`, `npm run check:size` (the build must stay under 1.5 MB)
 - Screenshot tests: `tests/e2e/visual.spec.ts` compares the gallery and scene profiles with stored baselines; update them on purpose with `--update-snapshots`. `ART_REVIEW=1 npx playwright test tests/e2e/art-review.spec.ts` saves review screenshots to `docs/art-review/`.
@@ -72,7 +73,7 @@ The story (`content/story.yaml`) is an opening panel, the eight trends, then a h
    Session 3 (done): six trends, a real option c, backers and case, balance Set 2, the wording workflow, and the picture system (paper cut).
 3. Look and feel: style tiles, illustration system, text transitions, upgraded world scene.
 4. Illustration set (done: dark-mode fix, six pictures redrawn, seasonal era cards). See `docs/progress.md` for where things stand.
-5. Polish and hardening.
+5. Polish and hardening (done except the phone playtest, the Safari and Firefox runs, and an error screen, which needs wording).
 6. Content review and release.
 
 Changes from the prototype: all text in YAML under `content/`; mechanics in `model/`; no "How a game works" screen (three one-time hints instead: first answer, first roll, first capital change); an illustrated story intro of about ten panels with line-by-line text transitions; no futures named or described until the ending, and no mid-game futures gauge. Hosting: local first (dev and preview with `--host`), then a free static host; the build is a static folder with a relative base path.
@@ -81,3 +82,11 @@ Changes from the prototype: all text in YAML under `content/`; mechanics in `mod
 - Story panels and era briefs reveal text line by line (tap to show it all); trend pictures get worse as their panel opens; the T8 panel shows the other five trends linked and worsening. Speeds and styles are in `content/ui.yaml` under `settings` (reveal, story, world).
 - After a decision the world scene moves to its new state with a small camera push; era recaps play a time-lapse. Under reduced motion everything is a plain crossfade or instant.
 - Option cards show the topic picture; the outcome keeps it with a treatment: success warm, half a win muted, failure grey; a certain option c adds a fence (going it alone).
+
+## Accessibility and browsers (session 5)
+- `tests/e2e/a11y.spec.ts` audits every kind of screen with axe-core (WCAG 2.1 A and AA, and best practice) in light and dark; it must stay at zero findings. The light status colours (`--good`, `--warn`, `--bad` in `base.css`) were darkened for contrast on every tint; check contrast before changing any colour token.
+- `tests/e2e/keyboard.spec.ts` plays a whole game with Tab, Space and Enter only, with a visible focus ring.
+- Focus: on every new screen `App.tsx` moves focus to its heading (in `useLayoutEffect`, before paint, so a key press never races it), unless focus is already somewhere outside the stage. The page has one `h1` (hidden from view on game screens, inside the header landmark) and headings in order.
+- Oldest browsers supported: about 2022 on (`build.target` in `vite.config.ts`: Chrome and Edge 107, Firefox 104, Safari 16). `world.tsx` falls back to mixing colours in code where `color-mix()` is missing; `visual.spec.ts` checks that it looks the same.
+- Performance: a world redraw takes about 1 ms of work on a laptop and about 3 ms (worst 6 ms) with the CPU slowed six times, well inside a 16 ms frame.
+- `public/favicon.svg` and `public/apple-touch-icon.png` (a round table with one gold seat free); the theme colour follows light and dark (`index.html`).

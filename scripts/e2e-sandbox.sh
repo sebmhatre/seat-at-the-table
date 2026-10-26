@@ -7,10 +7,10 @@ cd "$(dirname "$0")/.."
 npm run build >/dev/null
 export E2E_NO_SERVER=1
 fail=0
-npx playwright test --list 2>/dev/null | grep ' › ' | sed -E 's/^ *\[[^]]*\] › ([^:]+):[0-9]+:[0-9]+ › (.*)$/\1|\2/' > "${TMPDIR:-/tmp}/e2e-tests.txt"
+npx playwright test --list --project=phone-360 2>/dev/null | grep ' › ' | sed -E 's/^ *\[[^]]*\] › ([^:]+):[0-9]+:[0-9]+ › (.*)$/\1|\2/' > "${TMPDIR:-/tmp}/e2e-tests.txt"
 while IFS='|' read -r file title; do
   pattern=$(printf '%s' "$title" | sed -e 's/[][\.*^$()+?{}|]/\\&/g')
-  if out=$(npx playwright test "tests/e2e/$file" -g "^.*$pattern\$" --workers=1 --reporter=list 2>&1); then :; else fail=1; fi
+  if out=$(npx playwright test "tests/e2e/$file" -g "^.*$pattern\$" --project=phone-360 --workers=1 --reporter=list 2>&1); then :; else fail=1; fi
   printf '%s\n' "$out" | grep -E '✓|✘|-  |Error:|Expected|Received' | grep -vE 'SCDynamic|CVDisplay|browserContext|INFO:CONSOLE' || true
 done < "${TMPDIR:-/tmp}/e2e-tests.txt"
 exit $fail

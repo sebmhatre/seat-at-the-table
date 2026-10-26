@@ -303,7 +303,7 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
       <p class="why">{f.text}</p>
       <ul class="feel">{f.feel.map((x: string) => <li key={x}>{x}</li>)}</ul>
       <div class="matches" aria-label={label('howCloseEach')}>
-        <h3>{label('howCloseEach')}</h3>
+        <h2 class="h3">{label('howCloseEach')}</h2>
         {en.order.map((n, i) => (
           <div class={`m-row ${i === 0 ? 'top' : ''}`} key={n}>
             <div class="m-head"><span>{F[n].name}</span><span class="pct">{pctMatch(ds[n])}%</span></div>

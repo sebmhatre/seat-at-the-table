@@ -1,6 +1,6 @@
-# Where we are (after session 4)
+# Where we are (after session 5)
 
-The plan (`reference/PLAN.md`) has six sessions. Four are done. The game is playable from title to ending on a phone, with the real content, the balanced engine and a full set of drawn pictures. What is left is polish, hardening, a content review and release.
+The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is done except for the parts that need you: a playtest on a real phone, the Safari and Firefox test runs on your Mac, and the wording for an error screen. What is left after that is the content review and release.
 
 | Session | Plan | Status |
 |---|---|---|
@@ -8,7 +8,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done. The game is play
 | 2 | Playable without art | Done |
 | 3 | Look and feel | Done, plus the design work it uncovered (trends, option c, balance) |
 | 4 | Illustration set | Done |
-| 5 | Polish and hardening | Next |
+| 5 | Polish and hardening | Done, except the parts that need you |
 | 6 | Content review and release | After that |
 
 ## What has been achieved
@@ -46,21 +46,27 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done. The game is play
 - **Era cards:** each era now has its own season and light: a snowy dawn, spring, a summer midday, autumn and dusk.
 - **Review:** the full gallery was checked at phone and desktop width, in light and dark. Screenshots and notes are in `docs/art-review/`.
 
+### Session 5: polish and hardening
+- **Accessibility:** an automated audit (axe-core, WCAG 2.1 AA and best practice) of every kind of screen, in light and dark, finds nothing. The light green, amber and red were darkened slightly to pass contrast on every tint.
+- **Keyboard and screen reader:** a whole game can be played with Tab, Space and Enter. On every new screen, focus moves to its heading, so a screen reader reads the new screen from the top. The page has one main heading and headings in order.
+- **Browser support:** the oldest browsers supported are from about 2022 (Safari 16, Chrome and Edge 107, Firefox 104). Where `color-mix()` is missing, the world scene mixes its colours in code; a screenshot test checks it looks the same.
+- **Performance:** with the CPU slowed six times, a world redraw takes about 3 ms (worst 6 ms), well inside one 16 ms frame. No change was needed.
+- **Polish:** a favicon and home-screen icon (a round table with one gold seat free), and a browser theme colour for light and dark.
+- **Cross-browser tests:** iPhone Safari and Firefox are set up (`npm run test:e2e:all`); they cannot start in my sandbox, so they need a run on your Mac.
+
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
 - **Pictures:** 55 picture slots, all drawn, all with approved alt text.
-- **Tests:** 65 unit tests (engine, parity with the prototype, calibration for ten players, replay, content rules, components) and 15 browser tests (full runs, lost seat, resume, the futures never shown early, odds words, backers, storage, copy, screenshots).
-- **Checks:** `check:content`, `check:wording`, `check:strings` and `check:size` all pass. The build is 497 KB, against a 1.5 MB limit.
-- **History:** 14 commits.
+- **Tests:** 65 unit tests (engine, parity with the prototype, calibration for ten players, replay, content rules, components) and 19 browser tests (full runs, lost seat, resume, the futures never shown early, odds words, backers, storage, copy, screenshots, accessibility in light and dark, a keyboard-only game, older browsers).
+- **Checks:** `check:content`, `check:wording`, `check:strings` and `check:size` all pass. The build is 503 KB, against a 1.5 MB limit.
+- **History:** 15 commits.
 
 ## What is left
 
-### Session 5: polish and hardening
-- **Play it on a real phone.** Nobody has played a full game as a person yet; every check so far is automated or by screenshot. This should come first.
-- **Run the browser tests on your Mac:** `npx playwright install chromium`, then `npm run test:e2e`. All my runs used a sandbox workaround. The screenshot baselines were made in the sandbox's Chromium and may need regenerating on your machine (`--update-snapshots`).
-- **Accessibility audit:** screen-reader labels and reading order, keyboard focus through a whole game, colour contrast in both themes, and the text reveal with a screen reader.
-- **Performance on a slow phone:** the world scene redraws every frame during its 1.5-second animation. On older phones it may need simplifying.
-- **Browser support:** the pictures use `color-mix()` (Safari 16.2+, Chrome 111+). Older browsers need a fallback, or a stated minimum.
+### Still to do from session 5 (needs you)
+- **Play it on a real phone.** Nobody has played a full game as a person yet; every check so far is automated or by screenshot.
+- **Run the browser tests on your Mac:** `npx playwright install webkit firefox`, then `npm run test:e2e:all` (Chromium, iPhone Safari and Firefox). The screenshot baselines were made in the sandbox's Chromium and may need regenerating on your machine (`--update-snapshots`).
+- **An error screen:** if something goes wrong, the game shows a blank page today. A friendly screen ("Something went wrong" and a button to start again) needs two or three new lines of wording, for your approval.
 - **Bold play may be too harsh:** always-bold players lose their seat 62% of the time. A one-parameter change if playtesting agrees.
 - **Pictures still weakest:** the flare-up ships (small at phone size), the story panels for T6 and T7 (clear but plain), and the ending scenes, which reuse the world scene so Steered and Hollow look alike. Each can be replaced with commissioned art by changing one line.
 
@@ -80,3 +86,4 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done. The game is play
 3. **Commissioned art:** whether to commission or generate images for the most visible slots (story panels and ending scenes), and in what style.
 4. **The welcome text:** keep or remove it.
 5. **Hosting:** which static host, and whether the game needs its own address.
+6. **Error screen wording:** approve the few lines it needs.

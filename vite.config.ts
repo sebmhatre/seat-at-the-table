@@ -8,6 +8,8 @@ export default defineConfig({
   base: './',
   plugins: [preact()],
   build: {
+    // The oldest browsers the game supports (also stated in CLAUDE.md): roughly 2022 and later.
+    target: ['chrome107', 'edge107', 'firefox104', 'safari16'],
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),

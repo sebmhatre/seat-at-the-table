@@ -6,8 +6,20 @@ import { C, Fire, Smoke } from './motifs.tsx';
 
 // Dial value 1..5 to 0..1.
 const n = (D: number[], k: number) => clip((D[k - 1] - 1) / 4, 0, 1);
-// Mix two CSS colours by t (0 = a, 1 = b).
-const mix = (a: string, b: string, t: number) => `color-mix(in srgb, ${b} ${Math.round(clip(t, 0, 1) * 100)}%, ${a})`;
+// Mix two CSS colours by t (0 = a, 1 = b). Uses CSS color-mix() where the browser has it (Safari 16.2+,
+// Chrome 111+, Firefox 113+); elsewhere it reads the theme's colours and mixes them here.
+const HAS_COLOR_MIX = typeof CSS === 'undefined' || CSS.supports('color', 'color-mix(in srgb, red 50%, blue)');
+function resolve(c: string): number[] {
+  const v = c.startsWith('var(') ? getComputedStyle(document.documentElement).getPropertyValue(c.slice(4, -1)).trim() : c;
+  const h = v.startsWith('#') && v.length === 4 ? `#${v[1]}${v[1]}${v[2]}${v[2]}${v[3]}${v[3]}` : v;
+  return /^#[0-9a-f]{6}$/i.test(h) ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) : [128, 128, 128];
+}
+const mix = (a: string, b: string, t: number) => {
+  const k = clip(t, 0, 1);
+  if (HAS_COLOR_MIX) return `color-mix(in srgb, ${b} ${Math.round(k * 100)}%, ${a})`;
+  const x = resolve(a), y = resolve(b);
+  return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(',')})`;
+};
 
 const BLDS: [number, number, number][] = [[150, 24, 46], [178, 20, 34], [222, 26, 52], [252, 22, 40], [278, 28, 58], [310, 20, 36]];
 

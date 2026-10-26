@@ -1,5 +1,5 @@
 // Game flow: title, story, then the engine's steps (brief, debate, event, roll, outcome, recap), lost seat, ending.
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { content } from '../content/index.ts';
 import { model, type ChoiceResult, type Label } from '../engine/index.ts';
 import { checkSave, clearSave, newSeed, resume, seedFromHash, Session } from '../game/session.ts';
@@ -25,9 +25,18 @@ export function App() {
   const [, setTick] = useState(0);
   const rerender = () => setTick((t) => t + 1);
 
-  useEffect(() => {
+  // A new screen: scroll to the top and move keyboard and screen-reader focus to its heading, so the next
+  // Tab lands in the new content. Focus stays put if the player is using the status strip.
+  const first = useRef(true);
+  // Before paint, so a key pressed on the new screen never races the focus move.
+  useLayoutEffect(() => {
     try { window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }); } catch { window.scrollTo(0, 0); }
-  }, [phase, session?.engine.st.si, session?.engine.st.era]);
+    if (first.current) { first.current = false; return; }
+    const active = document.activeElement;
+    if (active && active !== document.body && !document.getElementById('stage')?.contains(active) && document.contains(active)) return;
+    const h = document.querySelector<HTMLElement>('#stage h1, #stage h2, #stage .out-head');
+    if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }, [phase, session?.engine.st.si, session?.engine.st.era, session?.engine.st.hist.length]);
 
   const canContinue = saved.kind === 'ok' && !session;
 
@@ -86,13 +95,14 @@ export function App() {
 
   return (
     <div id="layout" data-phase={phase}>
-      <div id="left">
+      <header id="left">
+        {phase !== 'title' && <h1 class="sr-only">{content.ui.title}</h1>}
         {showHud && <Hud engine={eng!} />}
         {/* The story and the ending have their own pictures, so the world scene steps aside there. */}
         {phase !== 'story' && phase !== 'end' && <WorldView D={D} replayFrom={replayFrom} alt={content.images['world-scene'].alt} />}
         {showHud && <StatusStrip D={D} refD={eng!.st.eraStartD.length ? eng!.st.eraStartD : D} era={eng!.st.era} />}
-      </div>
-      <main id="stage" aria-live="polite" data-key={`${phase}:${eng?.st.era ?? 0}:${eng?.st.si ?? 0}:${eng?.st.hist.length ?? 0}`}>{screen}</main>
+      </header>
+      <main id="stage" data-key={`${phase}:${eng?.st.era ?? 0}:${eng?.st.si ?? 0}:${eng?.st.hist.length ?? 0}`}>{screen}</main>
     </div>
   );
 }
