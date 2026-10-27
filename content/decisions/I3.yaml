@@ -88,7 +88,7 @@ options:
     price: Power gathers in a few giant firms.
     backers: industry ministries and the largest tech firms
     case: Only giant firms can pay for the chips and research needed to keep up with rivals.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -101,4 +101,24 @@ options:
           Trust: -0.15
           Reliable information: -0.108
           Shock resistance: +0.22
+          Power not concentrated: -0.432
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Speed AI spreads: +0.22
+          Who shares the gains: -0.162
+          Trust: -0.15
+          Reliable information: -0.108
+          Shock resistance: +0.11
+          Power not concentrated: -0.432
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Who shares the gains: -0.162
+          Trust: -0.15
+          Reliable information: -0.108
           Power not concentrated: -0.432

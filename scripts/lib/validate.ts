@@ -92,21 +92,21 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
       if (!o.label?.trim?.()) errors.push(`${at}, has no label.`);
       if (!o.backers?.trim?.()) errors.push(`${at}, has no "backers" (who supports it).`);
       if (!o.case?.trim?.()) errors.push(`${at}, has no "case" (their best argument).`);
-      if (typeof o.chance !== 'number' || !(o.chance > 0 && o.chance <= 1)) errors.push(`${at}, needs a "chance" between 0 and 1 (1 means certain).`);
+      // Nothing is certain (session 6): every option rolls, with a chance above 5% and below 95%.
+      if (typeof o.chance !== 'number' || !(o.chance > 0.05 && o.chance < 0.95)) errors.push(`${at}, needs a "chance" above 0.05 and below 0.95. Every option rolls; none is certain.`);
       if (o.partial_share !== undefined && (typeof o.partial_share !== 'number' || o.partial_share < 0 || o.partial_share > 1)) errors.push(`${at}, has a "partial_share" that is not between 0 and 1.`);
       if (o.condition !== undefined && dialOk(`${at}, condition,`, o.condition)) {
         const k = dialNames.indexOf(o.condition) + 1;
         if (!P.conditions?.[k]) errors.push(`${at}, has the condition "${o.condition}", but model/params.json has no rule for it under "conditions".`);
       }
-      // An option that rolls needs success, partial and failure; a certain one (chance 1) only success.
-      const rolls = o.chance < 1;
+      // Every option needs success, partial and failure.
       const outs = o.outcomes ?? {};
-      for (const out of rolls ? ['success', 'partial', 'failure'] : ['success']) if (!outs[out]) errors.push(`${at}, has no "${out}" outcome.`);
-      if (!rolls) for (const out of ['partial', 'failure']) if (outs[out]) errors.push(`${at}, has a "${out}" outcome, but its chance is 1 (certain), so only "success" is used.`);
+      for (const out of ['success', 'partial', 'failure']) if (!outs[out]) errors.push(`${at}, has no "${out}" outcome.`);
       for (const k of Object.keys(outs)) if (!['success', 'partial', 'failure'].includes(k)) errors.push(`${at}, has an unknown outcome "${k}". Outcomes are success, partial and failure.`);
       for (const [out, t] of Object.entries<any>(outs)) {
         const w = `${at}, ${out}`;
-        if (!t?.story?.trim?.()) errors.push(`${w}, has no story.`);
+        // Stories for the outcomes added in session 6 are written in Stage C; until then a missing one is a warning.
+        if (!t?.story?.trim?.()) warnings.push(`${w}, has no story yet.`);
         for (const n of Object.keys(t?.effects ?? {})) {
           if (!dialOk(`${w}, effects,`, n)) continue;
           const v = t.effects[n];

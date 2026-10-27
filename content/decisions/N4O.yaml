@@ -77,7 +77,7 @@ options:
     price: Global bodies lose reach, and shared problems get less shared help.
     backers: governments that put sovereignty first, and taxpayers' groups
     case: Bodies closer to home cost less, act faster and answer to their own voters.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -89,3 +89,19 @@ options:
           Trust: +0.33
           Institutions able to act: -0.432
           Shock resistance: +0.22
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Trust: +0.165
+          Institutions able to act: -0.432
+          Shock resistance: +0.11
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Institutions able to act: -0.432

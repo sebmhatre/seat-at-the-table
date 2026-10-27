@@ -1,4 +1,4 @@
-# Where we are (session 6, Stage A done)
+# Where we are (session 6, Stage B done)
 
 The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is done except for the parts that need you: a playtest on a real phone, the Safari and Firefox test runs on your Mac, and the wording for an error screen. What is left after that is the content review and release.
 
@@ -30,7 +30,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 ### Session 3: decisions, then look and feel
 - **Six trends:** critical metals merged into rivalry, and hunger for power into climate (`docs/trend-necessity.md`). Events are tagged to trends, and the ending names trends that never reached your table.
 - **A real option c:** all 37 debates and events have a principled third option. Every option has "backers" and a "case" (`docs/option-c-proposal.yaml`).
-- **Balance Set 2** (`docs/balance-proposal.md`):
+- **Balance Set 2** (`docs/archive/balance-proposal-session3.md`):
   - It rewards reading the situation: bold odds follow the mood, and failures backfire.
   - It cut the no-brainers from 35 to 12. Calibration covers ten player types (`reference/calibration.md`).
 - **Wording workflow:** your hand edits are never blocked; `npm run wording:accept` records them. A 12-word minimum applies to the reading-grade rule, and options are approved whole by fingerprint.
@@ -59,6 +59,12 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **One file per decision:** each of the 21 debates and 16 events now keeps its words and its mechanics together in `content/decisions/<id>.yaml`, with dial names instead of numbers. Every option has a chance, a half-win share, and explicit success, partial and failure effects. Each outcome has room for a headline, a story, a legacy line, story flags and extra lines (`docs/how-to-edit.md`).
 - **The game plays exactly as before:** 5,100 games recorded before the change replay with the same rolls, outcomes, endings and dials. The wording check output is unchanged.
 - **Review tools:** `npm run review:sheet` (a page of every decision, with chances in three worlds and warnings), `npm run sheet:export` and `npm run sheet:import` (edit in a spreadsheet; a dry run lists the changes in plain English), and the `/dev/outcomes/` page.
+
+### Session 6, Stage B: nothing is certain
+- **Every option rolls:** the 35 options that were certain (all but two options c) now roll. Their old result is the success; half a win keeps half the gain and the full cost; failure keeps the cost. Their stories for half a win and failure come in Stage C.
+- **Capital:** a failed or half-won option c now costs capital. On its own that raises typical players' seat losses from 28% to 40%.
+- **Balance sets:** three sets in `docs/balance-proposal.md` all meet the targets; Set 1 is recommended. The current data uses no set yet, and the calibration targets are provisional.
+- **Wording to approve:** the first-answer hint and the low-capital warning, which mentioned certain answers and bold choices.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.

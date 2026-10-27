@@ -77,7 +77,7 @@ options:
     price: Shortages last for years while training catches up.
     backers: voters wary of migration and some unions
     case: Training our own people and using new tools fills jobs, so fewer workers must move here.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -88,4 +88,20 @@ options:
           Open trade and travel: -0.108
           Speed AI spreads: +0.33
           Who shares the gains: +0.22
+          Ageing and migration: -0.27
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Open trade and travel: -0.108
+          Speed AI spreads: +0.165
+          Who shares the gains: +0.11
+          Ageing and migration: -0.27
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Open trade and travel: -0.108
           Ageing and migration: -0.27

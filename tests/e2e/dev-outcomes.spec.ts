@@ -14,9 +14,10 @@ test('the outcomes page shows any outcome as a player sees it', async ({ page })
     await expect(page.locator('#stage .lede').first()).toHaveText(decision(id).options[lab].outcomes[out].story);
     await expect(page.locator('[data-slot="world-scene"]')).toBeVisible();
   }
-  // Changing the selection changes the screen; a certain option shows no outcome word.
+  // Changing the selection changes the screen.
   await page.selectOption('[data-sel="decision"]', 'N1');
   await page.selectOption('[data-sel="option"]', 'c');
-  await expect(page.locator('[data-outcome="none"]')).toBeVisible();
+  await page.selectOption('[data-sel="outcome"]', 'success');
+  await expect(page.locator('[data-outcome="success"]')).toBeVisible();
   await expect(page.locator('#stage .lede').first()).toHaveText(decision('N1').options.c.outcomes.success.story);
 });

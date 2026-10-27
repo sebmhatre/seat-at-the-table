@@ -52,12 +52,12 @@ Find the option (`a`, `b` or `c`), then the outcome (`success`, `partial` or `fa
 
 ## Change a chance
 
-Change `chance:`, a number above 0 and up to 1. For example, 0.4 means a 40% chance of full success in a neutral world. The game then moves it with the world, using the rules in `model/params.json` under `odds`:
+Change `chance:`, a number between 0.05 and 0.95. For example, 0.4 means a 40% chance of full success in a neutral world. The game then moves it with the world, using the rules in `model/params.json` under `odds`:
 
 - **Option a:** better when the mood is calm and when institutions are strong. It always stays between 8% and 90%.
 - **Options b and c:** a little better in a calm mood. Option b stays between 60% and 95%; option c between 30% and 95%.
 
-A chance of 1 means certain: there is no roll, and only `success` is used. Today most options c are certain. Stage B will change that.
+Nothing is certain: every option rolls, and the check fails for a chance at or above 0.95 or at or below 0.05.
 
 `partial_share` splits the rest. With a chance of 0.4 and a share of 0.4, there is a 40% chance of success, 24% of half a win (0.4 × 0.6) and 36% of failure.
 

@@ -16,7 +16,10 @@ export function legacyPairs(d: any, withNew = false): [string, string][] {
     const o = d?.options?.[lab];
     if (!o) continue;
     for (const k of ['label', 'price', 'backers', 'case']) if (k in o) pairs.push([`options.${lab}.${k}`, `options.${lab}.${k}`]);
-    if ((o.chance ?? 1) >= 1) pairs.push([`options.${lab}.result`, `options.${lab}.outcomes.success.story`]);
+    // An option with one story (certain until session 6, or rolling whose half-win and failure stories are not
+    // written yet) has the old shape: one "result". Its wording is unchanged, so its approval still holds.
+    const one = (o.chance ?? 1) >= 1 || (['partial', 'failure'] as const).every((x) => !o.outcomes?.[x]?.story?.trim?.());
+    if (one) pairs.push([`options.${lab}.result`, `options.${lab}.outcomes.success.story`]);
     else for (const out of OUTS) pairs.push([`options.${lab}.${out}`, `options.${lab}.outcomes.${out}.story`]);
     if (withNew) for (const out of OUTS) {
       const t = o.outcomes?.[out];

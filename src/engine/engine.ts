@@ -166,13 +166,14 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     st.steps = steps; st.si = 0;
   }
 
-  // Political capital (setting D): failure -2, partial -1, bold success +1 (up to the cap). Lost at 0.
-  function capCharge(out: Outcome, bold: boolean): number {
+  // Political capital (setting D): failure -2, partial -1, a success +1 (up to the cap) for the options in
+  // winFor (default: option a). Lost at 0.
+  function capCharge(out: Outcome, lab: Label): number {
     if (st.lost) return 0;
     let d = 0;
     if (out === 'failure') d = 0 - CAP.fail;
     else if (out === 'partial') d = 0 - CAP.partial; // 0 - x avoids -0 when partial costs nothing
-    else if (out === 'success' && bold) d = Math.min(CAP.start, st.cap + CAP.win) - st.cap;
+    else if (out === 'success' && (CAP.winFor ?? ['a']).includes(lab)) d = Math.min(CAP.start, st.cap + CAP.win) - st.cap;
     st.cap += d;
     if (st.cap <= 0) { st.cap = 0; st.lost = true; st.lostNow = true; }
     return d;
@@ -229,7 +230,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     st.D = applyEffects(st.D, o.outcomes[out]!, o.cond, lab, out);
     if (cur.t === 'card') { if (priorIds.has(cur.id)) st.prior[cur.id] = lab; st.nDec++; }
     const capBefore = st.cap;
-    const capDelta = auto ? 0 : capCharge(out, lab === 'a');
+    const capDelta = auto ? 0 : capCharge(out, lab);
     const res: ChoiceResult = {
       kind: cur.t, id: cur.id, lab, out, p: o.p, ps: o.ps, u, before: D0, after: st.D.slice(),
       capDelta, capBefore, capAfter: st.cap, lostNow: st.lostNow, auto,

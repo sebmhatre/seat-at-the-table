@@ -83,7 +83,7 @@ options:
     price: Officials gain power over AI, and no one else can check.
     backers: security agencies
     case: Only trusted officials should check the strongest AI.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -94,4 +94,20 @@ options:
           Rules for AI: +0.33
           Trust: -0.054
           Institutions able to act: +0.11
+          Power not concentrated: -0.108
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Rules for AI: +0.165
+          Trust: -0.054
+          Institutions able to act: +0.055
+          Power not concentrated: -0.108
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Trust: -0.054
           Power not concentrated: -0.108

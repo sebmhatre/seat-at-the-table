@@ -34,7 +34,8 @@ export interface CardModel {
 }
 
 export type CapitalSettingId = 'C' | 'D';
-export interface CapitalSetting { start: number; fail: number; partial: number; win: number; era: number }
+// winFor: the options whose full success earns `win` back (default: option a only).
+export interface CapitalSetting { start: number; fail: number; partial: number; win: number; era: number; winFor?: Label[] }
 
 export type WeightTerm =
   | { dial: number; coef: number; from: number; dir: 'down' | 'up' }

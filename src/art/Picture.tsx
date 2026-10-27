@@ -19,7 +19,8 @@ export function draw(id: string, p: SceneProps & { done?: number | null }): JSX.
   return null;
 }
 
-export function Picture({ slot, outcome = null, D, w, class: cls = '' }: { slot: string; outcome?: Treatment; D?: number[]; w?: number; class?: string }) {
+// alone: option c, a choice a country makes alone, shown with a low fence across the front (any outcome).
+export function Picture({ slot, outcome = null, alone = false, D, w, class: cls = '' }: { slot: string; outcome?: Treatment; alone?: boolean; D?: number[]; w?: number; class?: string }) {
   const s = content.images[slot];
   if (!s) return null;
   const done = outcome === 'success' ? 1 : outcome === 'partial' ? 0.5 : outcome === 'failure' ? 0 : null;
@@ -27,8 +28,8 @@ export function Picture({ slot, outcome = null, D, w, class: cls = '' }: { slot:
   return (
     <figure class={`picture ${tr} ${cls}`} role="img" aria-label={s.alt} data-slot={slot}>
       {s.file ? <img src={fileUrl(s.file)} alt="" /> : draw(s.draw, { D, w, done })}
-      {/* A certain option c: a country going its own way. A low fence runs across the front. */}
-      {outcome === 'decided' && (
+      {/* Option c: a country going its own way. A low fence runs across the front. */}
+      {(alone || outcome === 'decided') && (
         <svg class="decided-overlay" viewBox="0 0 240 150" aria-hidden="true" focusable="false" preserveAspectRatio="none">
           <rect x="0" y="128" width="240" height="4" fill="var(--art-ink)" />
           <rect x="0" y="138" width="240" height="4" fill="var(--art-ink)" />

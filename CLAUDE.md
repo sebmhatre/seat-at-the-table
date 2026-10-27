@@ -37,8 +37,8 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 - Five eras (2027-29, 2030-32, 2033-35, 2036-38, 2039-41) and 17 decisions (3, 3, 3, 4, 4).
 - The first event is held until after the first decision. Later eras open with an event; a second event (25% chance) comes before the third debate.
 - Six trends (T1, T2, T4, T6, T7, T8; T3 merged into T2 and T5 into T4 in session 3). Every debate and event names its trend (`trend:` in its decision file).
-- Three options per debate and event: a ambitious, b step by step, c a principled alternative. Every option has `backers` and `case`, a `chance` and a `partial_share`. A chance of 1 is certain (no roll; only `success`); today most options c are certain, and option c rolls in C1 and `flareup`.
-- Balance (session 3, Set 2, `docs/balance-proposal.md`; session 5 adjusted nine options to cut no-brainers; N1, N3O and N4O remain). Since session 6 the per-outcome scaling (half wins, boldWin, eventAScale, option c's gain and cost scales, price scaling, the fall-back of a failed bold option, and the trust cost of cuts to fairness or information) is multiplied out into each outcome's explicit effects.
+- Three options per debate and event: a ambitious, b step by step, c a principled alternative. Every option has `backers` and `case`, a `chance` and a `partial_share`, and success, partial and failure outcomes. Nothing is certain (session 6, Stage B): every option rolls, and `check:content` fails for a written chance at or above 0.95 or at or below 0.05. The 35 options c that were certain now have their old result as success, half the gain and the full cost as half a win, and the cost alone as failure; their chance (0.8) is provisional until the owner picks a balance set (`docs/balance-proposal.md`).
+- Balance (session 3, Set 2, and session 5, `docs/archive/balance-proposal-session3.md`; session 5 adjusted nine options to cut no-brainers; N1, N3O and N4O remain). Since session 6 the per-outcome scaling (half wins, boldWin, eventAScale, option c's gain and cost scales, price scaling, the fall-back of a failed bold option, and the trust cost of cuts to fairness or information) is multiplied out into each outcome's explicit effects.
 
 ## Rules on the explicit effects (model/params.json; `src/engine/engine.ts`)
 These act on the numbers in the decision files, in this order. Everything else an outcome does is written in its effects.
@@ -50,9 +50,9 @@ These act on the numbers in the decision files, in this order. Everything else a
 - **Failed option a:** trust falls by `fail_trust`. It stays a rule, so second looks never scale it.
 - **Low trust:** at trust 2 or less, AI rules and shock resistance cannot go above 3.5 (`lowTrust`); also at era end.
 - Events: shocks (`shock_effects`, scaled by `shock_scale`, resilience and `luckScale`), likelihood and draw order (`eventPool`) are unchanged.
-- Political capital, setting D: start 8; failure -2; partial -1; bold success +1; +1 per era; capped at 8. The game is lost at 0, and the rest plays on autopilot with modest choices, with no further capital charges. Loss is checked after every roll, events included.
+- Political capital, setting D: start 8; failure -2; partial -1 (any option, option c included); a success of the options in `winFor` +1 (default option a); +1 per era; capped at 8. The game is lost at 0, and the rest plays on autopilot with modest choices, with no further capital charges. Loss is checked after every roll, events included.
 - `capitalSetting` in `model/params.json` picks the rules (D is the default and the only one the screens use). Setting C (easy: partial costs 0) works in the engine and is tested, and must not appear anywhere on screen.
-- `tests/unit/parity-data.test.ts` replays 5,100 games recorded before session 6 (`tests/fixtures/parity-traces.json`): the decision files must give the same rolls, outcomes, ending and dials as the old model. `tests/unit/parity.test.ts` checks that the engine, given the prototype's option effects and odds (converted by `scripts/lib/legacy.ts`) and old parameters, plays the same games as `reference/engine.js`. Both compare values to six decimals. `tests/unit/calibration.test.ts` checks 2,000 seeded runs for each of ten players (random, typical, always bold, always modest, reads the odds, thoughtful 50% and 70%, expert, Fortress and Hollow seekers) against `reference/calibration.md` within 3 points: ending mix, clearly Steered and lost seats.
+- Stage A's parity test (5,100 recorded games, identical rolls, outcomes, endings and dials) passed at commits 547f569 and f751019, and was retired in Stage B, when play changed on purpose. `tests/unit/parity.test.ts` checks that the engine, given the prototype's option effects and odds (converted by `scripts/lib/legacy.ts`) and old parameters, plays the same games as `reference/engine.js`. Both compare values to six decimals. `tests/unit/calibration.test.ts` checks 2,000 seeded runs for each of ten players (random, typical, always bold, always modest, reads the odds, thoughtful 50% and 70%, expert, Fortress and Hollow seekers) against `reference/calibration.md` within 3 points: ending mix, clearly Steered and lost seats.
 - The four futures are never named or described before the ending. `content/ui.yaml` keeps `showFuturesGauge: false`; the gauge is built, so turning it on works.
 
 ## Saving, seeds and hints
@@ -63,7 +63,7 @@ These act on the numbers in the decision files, in this order. Everything else a
 ## Content check (`npm run check:content`)
 Stops with a plain-English message for: a missing or misspelled id or trend; a debate that is not scheduled, or an event not in `eventPool`; a debate or event without options a, b and c; a chance outside 0 to 1; a missing outcome or story; an unknown dial name (with a suggestion); a bad flag or "when" rule; a story over 36 words, a headline over 8 or a legacy line over 20; a trend with no debate; a picture slot with no file or no alt text; a futures name or tagline in any text shown before the ending (anything outside `futures.yaml` and `ending.yaml`). Then it builds the model as the game does.
 
-Every option needs `backers` and `case`. An option that rolls needs `success`, `partial` and `failure`; a certain one (chance 1) only `success`. Headlines and legacy lines may be empty for now (the review page lists them).
+Every option needs `backers` and `case`, and `success`, `partial` and `failure` outcomes. Headlines, legacy lines and the stories of the outcomes added in Stage B may be empty until Stage C (warnings; the review page lists them).
 
 Reading grade uses the published package **text-readability 1.1.1** (Flesch-Kincaid grade; syllables from the `syllable` package). The baseline is in `docs/readability-baseline.md` and `.json`. Lines under 12 words never fail or warn on grade (Flesch-Kincaid cannot score short lines fairly). For longer lines: unchanged wording above grade 7 is a warning (found by its text, so moving a line is not an edit); wording the owner approved above grade 7 is a warning; any other new or edited line above grade 7 fails, and so does an unapproved edit that reads worse than its baseline.
 
@@ -88,14 +88,14 @@ The story (`content/story.yaml`) is an opening panel, the eight trends, then a h
 5. Polish and hardening (done except the phone playtest, the Safari and Firefox runs, and an error screen, which needs wording).
 6. Content review and release.
 
-Session 6 (owner's brief, four stages, stopping after each): A, one file per decision and review tools (done); B, nothing certain, every option rolls, rebalance; C, story outcomes in batches; D, new outcome screen and story ending.
+Session 6 (owner's brief, four stages, stopping after each): A, one file per decision and review tools (done); B, nothing certain, every option rolls, balance sets proposed (done, waiting for the owner's choice); C, story outcomes in batches; D, new outcome screen and story ending.
 
 Changes from the prototype: all text in YAML under `content/`; mechanics in `model/`; no "How a game works" screen (three one-time hints instead: first answer, first roll, first capital change); an illustrated story intro of about ten panels with line-by-line text transitions; no futures named or described until the ending, and no mid-game futures gauge. Hosting: local first (dev and preview with `--host`), then a free static host; the build is a static folder with a relative base path.
 
 ## Motion and text (session 3)
 - Story panels and era briefs reveal text line by line (tap to show it all); trend pictures get worse as their panel opens; the T8 panel shows the other five trends linked and worsening. Speeds and styles are in `content/ui.yaml` under `settings` (reveal, story, world).
 - After a decision the world scene moves to its new state with a small camera push; era recaps play a time-lapse. Under reduced motion everything is a plain crossfade or instant.
-- Option cards show the topic picture; the outcome keeps it with a treatment: success warm, half a win muted, failure grey; a certain option c adds a fence (going it alone).
+- Option cards show the topic picture; the outcome keeps it with a treatment: success warm, half a win muted, failure grey; option c adds a fence on every outcome (going it alone).
 - Story continuity (session 6): an outcome can set flags (`sets:`) and carry `extra` lines, each with a `when` rule (mood, a dial band, a flag, or an earlier choice); the outcome screen shows the first that holds, at most one (`src/game/story.ts`). None are written yet.
 
 ## Accessibility and browsers (session 5)

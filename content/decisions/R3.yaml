@@ -90,7 +90,7 @@ options:
     price: Calm and trust between the powers fall.
     backers: defence planners in several powers
     case: Old treaties cannot keep up with new weapons, so strong defences keep the peace.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -102,3 +102,19 @@ options:
           Wars contained: +0.22
           Trust: -0.162
           Shock resistance: +0.33
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.378
+          Wars contained: +0.11
+          Trust: -0.162
+          Shock resistance: +0.165
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.378
+          Trust: -0.162

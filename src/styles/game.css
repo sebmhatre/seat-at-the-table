@@ -102,7 +102,7 @@ h1, h2, h3, p { margin: 0; }
 .opt-label { font-family: var(--f-display); font-weight: 600; font-size: 17px; line-height: 1.25; min-width: 0; }
 .opt-price { font-size: 15px; color: var(--ink2); line-height: 1.35; }
 .odds { font-family: var(--f-display); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; flex: none; }
-.odds.hi { background: var(--good-bg); color: var(--good); } .odds.mid { background: var(--warn-bg); color: var(--warn); } .odds.lo { background: var(--bad-bg); color: var(--bad); } .odds.sure { background: var(--surface2); color: var(--ink2); border: 1px solid var(--line); }
+.odds.hi { background: var(--good-bg); color: var(--good); } .odds.mid { background: var(--warn-bg); color: var(--warn); } .odds.lo { background: var(--bad-bg); color: var(--bad); }
 
 /* sticky bottom bar: clears the phone's home bar */
 .dock { position: sticky; bottom: 0; margin: 0 -18px; padding: 12px 18px max(12px, env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--surface) 75%, transparent); display: grid; z-index: 5; border-radius: 0 0 18px 18px; }
@@ -121,7 +121,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* outcome */
 .out-head { font-family: var(--f-display); font-weight: 800; font-size: 34px; letter-spacing: -.02em; line-height: 1; }
-.out-success { color: var(--good); } .out-partial { color: var(--warn); } .out-failure { color: var(--bad); } .out-none { color: var(--ink); }
+.out-success { color: var(--good); } .out-partial { color: var(--warn); } .out-failure { color: var(--bad); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .dchip { font-family: var(--f-display); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--surface2); }
 .dchip.up { color: var(--good); } .dchip.down { color: var(--bad); }

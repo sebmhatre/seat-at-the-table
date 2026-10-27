@@ -81,7 +81,7 @@ options:
     price: The return is slower and relations cool.
     backers: members who stayed and paid their share
     case: A power that left once should commit to its share before it gets a full say.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -92,3 +92,18 @@ options:
           Calm between big powers: -0.108
           Trust: -0.054
           Institutions able to act: +0.33
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.108
+          Trust: -0.054
+          Institutions able to act: +0.165
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.108
+          Trust: -0.054

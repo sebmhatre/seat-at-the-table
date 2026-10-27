@@ -117,7 +117,7 @@ function Options({ step, data, onDecide }: { step: CardStep | EventStep; data: a
             <button type="button" class="opt" key={l} data-lab={l} aria-pressed={sel === l} onClick={() => setSel(l)}>
               <div class="opt-top">
                 <span class="opt-label">{d.label}</span>
-                {o.rolls ? <span class={`odds ${oddsClass(o.p)}`} data-odds>{oddsWord(o.p)}</span> : <span class="odds sure">{label('noRoll')}</span>}
+                <span class={`odds ${oddsClass(o.p)}`} data-odds>{oddsWord(o.p)}</span>
               </div>
               <span class="opt-backed" data-backers>{label('backedBy', { backers: d.backers })}</span>
               {d.price && <span class="opt-price">{d.price}</span>}
@@ -205,7 +205,6 @@ export function Outcome({ res, engine, onNext }: { res: ChoiceResult; engine: En
   const data = C.decisions[res.id];
   const o = data.options[res.lab], told = o.outcomes[res.out];
   const extra = extraLine(told, res.before, engine.st.hist.slice(0, -1));
-  const none = res.u === null; // a certain option: no roll, no outcome word
   const changes: [number, number][] = [];
   for (let k = 1; k <= 16; k++) { const d = res.after[k - 1] - res.before[k - 1]; if (Math.abs(d) >= 0.15) changes.push([k, d]); }
   changes.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
@@ -213,14 +212,14 @@ export function Outcome({ res, engine, onNext }: { res: ChoiceResult; engine: En
   const capTxt = res.capDelta <= -CAP.fail ? K.lose_fail : res.capDelta < 0 ? K.lose_partial : res.capDelta > 0 ? K.gain_win : '';
   const lowWarn = !res.lostNow && engine.st.cap <= CAP.fail && engine.st.cap > 0;
   return (
-    <section class="card" data-outcome={none ? 'none' : res.out}>
-      <Picture slot={`${res.kind === 'card' ? 'debate' : 'event'}-${res.id}`} outcome={none ? 'decided' : res.out} />
+    <section class="card" data-outcome={res.out}>
+      <Picture slot={`${res.kind === 'card' ? 'debate' : 'event'}-${res.id}`} outcome={res.out} alone={res.lab === 'c'} />
       <div class="meta">
         <span class="tag">{res.kind === 'card' ? (trendTitleOf[res.id] ?? label('debateTag')) : data.kindLabel}</span>
         <span>{o.label}</span>
       </div>
-      <div class={`out-head out-${none ? 'none' : res.out}`} role="status">{none ? label('heldBack') : C.ui.outcomeHeads[res.out]}</div>
-      <p class="lede">{told.story}</p>
+      <div class={`out-head out-${res.out}`} role="status">{C.ui.outcomeHeads[res.out]}</div>
+      {told.story && <p class="lede">{told.story}</p>}
       {extra && <p class="lede extra">{extra}</p>}
       {changes.length > 0 && (
         <div class="chips" aria-label={label('whatChanged')}>

@@ -87,7 +87,7 @@ options:
     price: One owner gains a lot of sway over the news.
     backers: free press groups wary of state control, and investors
     case: Letting governments pick who owns the news is a bigger danger than one owner.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -96,6 +96,23 @@ options:
         legacy: ""
         effects:
           Open trade and travel: +0.22
+          Trust: -0.06
+          Reliable information: -0.108
+          Power not concentrated: -0.162
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Open trade and travel: +0.11
+          Trust: -0.06
+          Reliable information: -0.108
+          Power not concentrated: -0.162
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
           Trust: -0.06
           Reliable information: -0.108
           Power not concentrated: -0.162

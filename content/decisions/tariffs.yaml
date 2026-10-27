@@ -81,7 +81,7 @@ options:
     price: Prices rise and trade between blocs shrinks.
     backers: industries hit by the tariffs, and their workers
     case: Matching tariffs show the policy has a cost and protect jobs at home.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -93,3 +93,19 @@ options:
           Open trade and travel: -0.216
           Who shares the gains: +0.11
           Shock resistance: +0.22
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Open trade and travel: -0.216
+          Who shares the gains: +0.055
+          Shock resistance: +0.11
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Open trade and travel: -0.216

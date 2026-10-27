@@ -85,7 +85,7 @@ options:
     price: The poorest cannot afford cover and are left behind.
     backers: insurers and investors
     case: Insurance spreads the risk and gets money to rebuild fast.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -95,5 +95,21 @@ options:
         effects:
           Open trade and travel: +0.11
           Coping with climate harm: +0.33
+          Who shares the gains: -0.216
+          Trust: -0.174
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Open trade and travel: +0.055
+          Coping with climate harm: +0.165
+          Who shares the gains: -0.216
+          Trust: -0.174
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
           Who shares the gains: -0.216
           Trust: -0.174

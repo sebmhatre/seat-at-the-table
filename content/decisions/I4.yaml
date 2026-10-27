@@ -82,7 +82,7 @@ options:
     price: Big money keeps its sway over politics.
     backers: civil liberties groups and many donors
     case: Giving to a cause is a form of speech, and limits help those already in power.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -93,3 +93,18 @@ options:
           Trust: -0.216
           Institutions able to act: -0.108
           Power not concentrated: +0.22
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Trust: -0.216
+          Institutions able to act: -0.108
+          Power not concentrated: +0.11
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Trust: -0.216
+          Institutions able to act: -0.108

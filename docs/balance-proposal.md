@@ -1,306 +1,252 @@
-# Balance proposal (session 3, A3)
+# Balance proposal: nothing is certain (session 6, Stage B)
 
-Analysis only: nothing in the game was changed. Built on the option c design in `docs/option-c-proposal.yaml` (A2), because making option c a real choice moves the ending mix.
+The session 3 proposal (parameter Set 2, and the session 5 no-brainer fixes) is in `docs/archive/balance-proposal-session3.md`.
 
-## How this was measured
+## What changed in the data (B1 and B3)
 
-- 2,000 seeded games per player. Code: `scripts/analysis/` (`sim.ts` players and runner, `engine-variant.ts` a copy of the engine with balance knobs, `a3-balance.ts` the reports, `a3-search.ts` and `a3-climb.ts` the parameter search). The variant is checked against `src/engine/engine.ts` before every run: with no knobs it plays exactly the same games.
-- Players: random; typical (30% a, 50% b, 20% c); always bold; always modest; **reads the odds** (bold when its odds word is Likely or Very likely, that is above 60%, otherwise modest); **thoughtful 50% and 70%** (the expert's choice that share of the time, otherwise random); **expert** (always the option with the best expected distance to Steered, as in `reference/sim6.py`); and two goal seekers (thoughtful 70% aiming at Fortress or at Hollow).
-- **No-brainer:** a debate or event where one option has the best expected distance to Steered in 80% or more of the world states where it appears (states taken from 2,000 random games).
-- **Choice spread:** the share of a, b and c each player picks in each item. Two caveats: the expert is greedy and deterministic, so it always picks one option per state, and the reads-the-odds player can never pick c by definition. The no-brainer count is the better measure of whether a choice is real.
+Every option now rolls for success, half a win or failure. The 35 options that were certain (every option c except C1 and flareup) have a chance and three outcomes:
 
-## What is wrong today
+- **Success** is the old result: the gain and the cost, exactly as before.
+- **Half a win** keeps half the gain and the full cost.
+- **Failure** keeps only the cost.
 
-| | Today |
-|---|---|
-| Expert ends nearest Steered | 60% (46% clearly inside it). Target about 45% (25-30% clearly) |
-| Thoughtful 70% | 42% (21% clearly). Target about 25% (10%) |
-| Always bold | 47%. Target 30% or less |
-| No-brainers | **35 of 37**, almost all option a |
+This is the rule options a and b already follow, so option c stays a real alternative with a real gain and a real cost. I also tested a literal reading of "the gain becomes the success case, the cost the failure case": success with no cost, half a win at half of each. It makes option c too strong. Option c became the best choice in up to ten debates and events (pandemic, crash, tariffs, energyspike, C5, R5), and Hollow seekers reached Hollow only about half the time. So I recommend the rule above.
 
-Two causes. Bold options mostly have no price and lose little when they fail (some trust), so a 30% chance is still worth taking. And option c is almost always the worst choice, so the real decision is only a against b.
+The data now in the files uses a chance of 0.8 for these options. Like every option c, the game moves it a little with the mood (±0.05 per point of the mood gauge, between 30% and 95%). The stories for their new "half a win" and "failure" outcomes are empty until Stage C; the content check lists them as warnings.
 
-## The knobs
+The content check now fails for any written chance at or above 0.95 or at or below 0.05. Option b's fixed formula is now its editable `chance` in each file (0.85 everywhere). The global modifiers stay named in `model/params.json` under `odds`: the mood and institutions for each option.
 
-All are in the analysis engine only. Plain meaning, then whether it is a new mechanic.
+The options proposed for B3, with what they gain and cost:
 
-| Knob | What it does | Today | New mechanic? |
+| Decision | Option c | Gain (on success; half on half a win) | Cost (on every outcome) |
 |---|---|---|---|
-| `boldWin` | Scales the gains of a bold option that succeeds (or half-succeeds) | 1 | yes (a multiplier) |
-| `failTrust` | Trust lost when a bold option fails (`params.fail_trust`) | 0.4 | no |
-| `failBack` | When a bold option fails, the dials it aimed to raise fall back by this share ("talks collapse and trust drops") | 0 | **yes** |
-| `oddsMood` | How much the world's mood moves a bold option's odds | 0.10 | no (a constant in the engine) |
-| `fbUp` / `fbDn` | Era-end feedback in a calm / tense world (`params.fb_up`, `fb_dn`) | 0.4 / 0.2 | no |
-| `coopDecay` | Calm and trust lost each era (how long cooperation lasts) | 0 | yes |
-| `luckScale` | How much helpful events push | 1 | yes (a multiplier) |
-| `eventAScale` | Gains of option a on events | 1 | yes (a multiplier) |
-| `cGain` / `cCost` | Scale option c's gains and costs (can be folded into the effects) | 1 / 1 | no |
-| `cFlat` | Option c's gains do not depend on the world's mood: a country acting alone does not need partners | off | **yes** |
+| I1 | Cut taxes to bring in investment | Open trade and travel +0.44, Speed AI spreads +0.22 | Who shares the gains -0.22, Trust -0.12, Power not concentrated -0.27 |
+| N1 | Build up deterrence | Wars contained +0.44, Shock resistance +0.33 | Calm between big powers -0.43, Trust -0.16 |
+| C2 | Lend only with strict reform conditions | Open trade and travel +0.33, Institutions able to act +0.22 | Who shares the gains -0.32, Ageing and migration -0.05, Trust -0.34 |
+| I2 | Keep owners' names private | Open trade and travel +0.44 | Trust -0.11, Power not concentrated -0.22 |
+| N2O | Let firms move fast under national rules | Open trade and travel +0.44, Speed AI spreads +0.33, Access to energy +0.55 | Rules for AI -0.54, Who shares the gains -0.27, Trust -0.26, Power not concentrated -0.27 |
+| N2S | Build our own mines and refineries | Who shares the gains +0.22, Shock resistance +0.66 | Calm between big powers -0.16, Open trade and travel -0.43 |
+| C3 | Pay for clean industry at home instead of taxing imports | Cutting emissions +0.55, Who shares the gains +0.22 | Calm between big powers -0.16, Open trade and travel -0.27 |
+| N3O | Keep fuel cheap and save energy jobs | Access to energy +0.55, Who shares the gains +0.22 | Cutting emissions -0.32, Coping with climate harm -0.11 |
+| N3S | Let private investors build what pays, gas included | Access to energy +0.66 | Cutting emissions -0.32, Who shares the gains -0.11, Trust -0.06, Power not concentrated -0.11 |
+| R3 | Rely on strong forces and new defences | Wars contained +0.22, Shock resistance +0.33 | Calm between big powers -0.38, Trust -0.16 |
+| C4 | Protect patents to pay for research | Open trade and travel +0.22, Shock resistance +0.22 | Who shares the gains -0.16, Trust -0.25 |
+| I3 | Back our own giant firms | Speed AI spreads +0.44, Shock resistance +0.22 | Who shares the gains -0.16, Trust -0.15, Reliable information -0.11, Power not concentrated -0.43 |
+| N4O | Move money to bodies closer to home | Trust +0.33, Shock resistance +0.22 | Calm between big powers -0.16, Institutions able to act -0.43 |
+| N4S | Let each country set its own media rules | Trust +0.22 | Open trade and travel -0.11, Trust -0.12, Reliable information -0.22 |
+| R4 | Ease the rules to keep the lead in AI | Open trade and travel +0.22, Speed AI spreads +0.44 | Rules for AI -0.43, Who shares the gains -0.16, Trust -0.09 |
+| C5 | Share AI only with trusted partners | Rules for AI +0.22 | Open trade and travel -0.16, Who shares the gains -0.27, Trust -0.26, Power not concentrated -0.11 |
+| I4 | Protect giving to politics as free speech | Power not concentrated +0.22 | Trust -0.22, Institutions able to act -0.11 |
+| N5O | Tax AI at home and spend it at home | Who shares the gains +0.33, Trust +0.22 | Open trade and travel -0.16, Power not concentrated -0.11 |
+| N5S | Train our own workers and use machines in care | Speed AI spreads +0.33, Who shares the gains +0.22 | Open trade and travel -0.11, Ageing and migration -0.27 |
+| R5 | Keep bills low and slow the timetable | Access to energy +0.33, Trust +0.22 | Cutting emissions -0.32, Coping with climate harm -0.11 |
+| aiincident | Treat it as a crime, not an AI problem | Speed AI spreads +0.33, Institutions able to act +0.11 | Rules for AI -0.11, Trust -0.05 |
+| ailawdelay | Match the delay to stay competitive | Open trade and travel +0.11, Speed AI spreads +0.33 | Rules for AI -0.16, Power not concentrated -0.11 |
+| audittools | Keep audits in government hands | Rules for AI +0.33, Institutions able to act +0.11 | Trust -0.05, Power not concentrated -0.11 |
+| cleanbreakthrough | Keep the patents to reward the inventors | Access to energy +0.22, Cutting emissions +0.22 | Who shares the gains -0.16, Trust -0.09, Power not concentrated -0.16 |
+| climatedisaster | Let insurance pay to rebuild | Open trade and travel +0.11, Coping with climate harm +0.33 | Who shares the gains -0.22, Trust -0.17 |
+| crash | Austerity: cut spending to restore confidence | Shock resistance +0.33 | Who shares the gains -0.22, Trust -0.23 |
+| energyspike | Drill more at home | Access to energy +0.22, Shock resistance +0.11 | Cutting emissions -0.27, Trust -0.05 |
+| exportban | Strike a deal with the producer to keep supplies flowing | Calm between big powers +0.11, Open trade and travel +0.33 | Shock resistance -0.22 |
+| leak | Protect privacy and leave it to the courts | Institutions able to act +0.22 | Trust -0.16, Power not concentrated -0.11 |
+| mediapurchase | Leave ownership to the market and the courts | Open trade and travel +0.22 | Trust -0.06, Reliable information -0.11, Power not concentrated -0.16 |
+| pandemic | Secure supplies for our own people first | Shock resistance +0.33 | Open trade and travel -0.16, Trust -0.11 |
+| reformwave | Keep things steady and avoid rushed laws | Institutions able to act +0.22 | Trust -0.11, Power not concentrated -0.05 |
+| rejoin | Set terms before it comes back | Institutions able to act +0.33 | Calm between big powers -0.11, Trust -0.05 |
+| tariffs | Retaliate with tariffs of your own | Who shares the gains +0.11, Shock resistance +0.22 | Calm between big powers -0.16, Open trade and travel -0.22 |
+| thaw | Stay on guard | Shock resistance +0.22 | Calm between big powers -0.11 |
 
-No odds were lowered across the board. `oddsMood` raises bold odds in a calm world as much as it lowers them in a tense one.
+## What it does to seat losses (B2)
 
-## Three candidate sets
+A failed option c now costs 2 political capital and half a win costs 1, like any other option. With the chance at 0.8 and nothing else changed, seat losses rise sharply:
 
-All three use the option c proposal. Tables are nearest future (%), clearly inside Steered (%), and lost seat (%).
+| Player | Lost seat before | Lost seat now | Lost on an option c roll | Lost before era 3, before | Lost before era 3, now |
+|---|---|---|---|---|---|
+| random | 27.1 | 49.6 | 11.2 | 2.6 | 6.0 |
+| typical | 28.2 | 40.3 | 5.6 | 2.5 | 4.3 |
+| always bold | 59.3 | 59.3 | 0 | 23.5 | 23.5 |
+| always modest | 5.8 | 5.8 | 0 | 0.4 | 0.4 |
+| thoughtful 70% | 26.5 | 35.3 | 3.6 | 1.7 | 3.0 |
+| expert | 25.6 | 28.1 | 0.8 | 0.9 | 1.3 |
 
-### Today (current options and parameters)
+Most of the rise comes from option c failures that drain capital earlier, rather than from the last roll itself. Typical players now lose their seat 40% of the time, above the 15% to 30% target. That is what the balance sets below fix.
 
-| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat |
-|---|---|---|---|---|---|---|
-| random | 5.4 | 20.5 | 9.8 | 64.4 | 0.4 | 23.6 |
-| typical | 11.7 | 36.2 | 9.9 | 42.3 | 0.6 | 23.9 |
-| bold | 47.2 | 35.6 | 0.9 | 16.5 | 4.7 | 44.8 |
-| modest | 9.2 | 89.9 | 0.1 | 0.9 | 0 | 5.6 |
-| readsOdds | 46.8 | 52.3 | 0.1 | 0.9 | 0.4 | 6.5 |
-| thoughtful50 | 29.1 | 39.8 | 4.5 | 26.7 | 8.6 | 37.5 |
-| thoughtful70 | 42.3 | 37.9 | 2.9 | 17 | 21.4 | 36.8 |
-| expert | 59.8 | 32.7 | 0.8 | 6.8 | 46.1 | 33.4 |
-| fortressSeeker70 | 0.5 | 64.5 | 0.4 | 34.7 | 0.1 | 38.7 |
-| hollowSeeker70 | 0.1 | 1 | 67.1 | 31.9 | 0 | 6.4 |
+## The balance sets (B4)
 
-No-brainers: 35 of 37.
+2,000 seeded games for each of the ten player types (the reads-the-odds player is one of them). All sets keep the rule above. They change two or three numbers, none of which needs new wording:
 
-### Option c proposal only, current parameters
+- **Option b's chance** (in every decision file). Raising it from 0.85 to 0.9 lifts the expert and thoughtful players to their targets.
+- **Option c's chance** (the 35 options above).
+- **Which successes earn capital back** (`winFor` in `model/params.json`, a new setting). Today only option a does. "You earned 1 political capital back" names no option, so letting option c earn it too needs no new wording.
 
-| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat |
-|---|---|---|---|---|---|---|
-| random | 10.2 | 40.2 | 10.3 | 39.4 | 0.7 | 23.4 |
-| typical | 17.1 | 49.9 | 8 | 25.2 | 0.6 | 23.2 |
-| bold | 47.2 | 35.6 | 0.9 | 16.5 | 4.7 | 44.8 |
-| modest | 9.2 | 89.9 | 0.1 | 0.9 | 0 | 5.6 |
-| readsOdds | 46.8 | 52.3 | 0.1 | 0.9 | 0.4 | 6.5 |
-| thoughtful50 | 36.3 | 44.2 | 3.5 | 16.1 | 12.2 | 35.4 |
-| thoughtful70 | 47.3 | 39 | 2.3 | 11.6 | 25.4 | 35.2 |
-| expert | 59.9 | 32.6 | 0.8 | 6.8 | 48 | 33.4 |
-| fortressSeeker70 | 3.4 | 78 | 0.4 | 18.3 | 0.4 | 32 |
-| hollowSeeker70 | 2.1 | 5.6 | 77.2 | 15.2 | 0 | 6.2 |
+I could not use the capital amounts themselves (lose 2, lose 1, earn 1, one per era, eight in all): they are written in the wording.
 
-No-brainers: 34 of 37.
+### Now (Stage B data, no set): option b 0.85, former certain options c 0.8, only option a earns capital back
 
-### Set 1, gentle
+| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat | Lost before era 3 |
+|---|---|---|---|---|---|---|---|
+| random | 5.1 | 29.8 | 9 | 56.2 | 0.3 | 49.6 | 6 |
+| typical | 9.4 | 37.2 | 7 | 46.5 | 0.5 | 40.3 | 4.3 |
+| bold | 24.9 | 26 | 1.9 | 47.3 | 5 | 59.3 | 23.5 |
+| modest | 4.8 | 92.9 | 0.1 | 2.3 | 0 | 5.8 | 0.4 |
+| readsOdds | 36.3 | 60.4 | 1 | 2.4 | 0.4 | 7.1 | 0.4 |
+| thoughtful50 | 15.7 | 45.6 | 6.4 | 32.4 | 4.2 | 39.4 | 4.4 |
+| thoughtful70 | 22.1 | 49.8 | 6.1 | 22.1 | 8.3 | 35.3 | 3 |
+| expert | 38.8 | 48.9 | 6.3 | 6.1 | 23.2 | 28.1 | 1.3 |
+| fortressSeeker70 | 0.8 | 67.3 | 0.2 | 31.7 | 0.2 | 36.5 | 3.4 |
+| hollowSeeker70 | 0.9 | 5.5 | 55.5 | 38.2 | 0 | 34.9 | 3.6 |
 
-Smallest change: option c gains independent of mood, a little backfire on failure, softer helpful events, era-end feedback evened out. `cFlat`, `fbUp 0.3`, `fbDn 0.3`, `luckScale 0.6`, `failTrust 0.7`, `failBack 0.15`, `eventAScale 0.85`.
+Seat lost, by era, typical player: 0.1 / 4.3 / 7.5 / 14.3 / 14.2 (%). Seat lost on an option c roll: typical 5.6%, random 11.2%.
 
-**With the option c proposal:**
+No-brainers (one option best for a steered world in 80% or more of the world states met): 7 of 37: N1 (0/100/0), N2S (0/93/7), N3O (100/0/0), C3 (2/97/1), N4O (98/2/0), R4 (80/20/0), C5 (80/4/16).
 
-| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat |
-|---|---|---|---|---|---|---|
-| random | 5.2 | 35.1 | 9.5 | 50.3 | 0.4 | 26.8 |
-| typical | 9.5 | 38.8 | 8.2 | 43.6 | 0.5 | 27.9 |
-| bold | 29 | 28.5 | 2 | 40.6 | 3.9 | 56 |
-| modest | 1.6 | 95.8 | 0.1 | 2.6 | 0 | 5.9 |
-| readsOdds | 35.7 | 61 | 0.8 | 2.6 | 0.1 | 7.2 |
-| thoughtful50 | 19.1 | 45.7 | 5.3 | 30 | 5.5 | 33 |
-| thoughtful70 | 25.5 | 47.3 | 4.6 | 22.7 | 11.7 | 35.3 |
-| expert | 38.4 | 41.8 | 3.1 | 16.9 | 25.3 | 37.1 |
-| fortressSeeker70 | 1 | 72.6 | 0.5 | 26 | 0.1 | 24.6 |
-| hollowSeeker70 | 0.8 | 4.2 | 64.8 | 30.3 | 0 | 6.2 |
+Options chosen less than 15% of the time: expert 41 of 111, thoughtful 70% 26 of 111.
 
-No-brainers: 17 of 37 (N1, I1, N2O, N2S, C2, N3O, C3, N4O, N4S, C4, R4, N5S, C5, aiincident, leak, rejoin, cleanbreakthrough).
+### Set 1: option b 0.9, option c 0.8, a success of option a or c earns 1 capital back
 
-**Same parameters with the current options** (for comparison):
+| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat | Lost before era 3 |
+|---|---|---|---|---|---|---|---|
+| random | 5.4 | 31.3 | 9.2 | 54.2 | 0.4 | 24.3 | 3.2 |
+| typical | 10.6 | 38.8 | 6.3 | 44.4 | 0.6 | 21.2 | 2.7 |
+| bold | 24.9 | 26.5 | 1.8 | 46.9 | 5 | 59.3 | 23.5 |
+| modest | 7.6 | 90.9 | 0 | 1.6 | 0 | 1.4 | 0.1 |
+| readsOdds | 42.2 | 55.5 | 0.9 | 1.6 | 0.6 | 2.3 | 0.1 |
+| thoughtful50 | 17.3 | 46.3 | 7.1 | 29.4 | 3.9 | 23.1 | 2.7 |
+| thoughtful70 | 24.3 | 52.3 | 5.8 | 17.7 | 9.5 | 22.7 | 1.8 |
+| expert | 44 | 46 | 6.5 | 3.6 | 26.1 | 21.9 | 0.8 |
+| fortressSeeker70 | 0.6 | 63.3 | 0.1 | 36.1 | 0.1 | 21.7 | 1.5 |
+| hollowSeeker70 | 1.1 | 4.7 | 58 | 36.4 | 0 | 9.4 | 1.7 |
 
-| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat |
-|---|---|---|---|---|---|---|
-| random | 2.5 | 11.3 | 7.9 | 78.4 | 0.2 | 26 |
-| typical | 6.3 | 22.3 | 8.6 | 62.9 | 0.3 | 28.6 |
-| bold | 29 | 28.5 | 2 | 40.6 | 3.9 | 56 |
-| modest | 1.6 | 95.8 | 0.1 | 2.6 | 0 | 5.9 |
-| readsOdds | 35.7 | 61 | 0.8 | 2.6 | 0.1 | 7.2 |
-| thoughtful50 | 12 | 31 | 5.9 | 51.1 | 3 | 40.9 |
-| thoughtful70 | 20.9 | 37.3 | 5.2 | 36.7 | 8.8 | 40.3 |
-| expert | 38.3 | 40.5 | 3.3 | 18 | 23.3 | 38.5 |
-| fortressSeeker70 | 0.1 | 36.2 | 0.3 | 63.5 | 0 | 38.7 |
-| hollowSeeker70 | 0 | 0.5 | 47.6 | 51.9 | 0 | 7.5 |
+Seat lost, by era, typical player: 0.1 / 2.7 / 3.6 / 7.4 / 7.5 (%). Seat lost on an option c roll: typical 3.1%, random 5.7%.
 
-### Set 2, read the room (recommended)
+No-brainers (one option best for a steered world in 80% or more of the world states met): 6 of 37: N1 (0/100/0), N2S (0/94/6), N3O (100/0/0), C3 (1/98/0), N4O (99/1/0), C5 (82/4/15).
 
-Rewards reading the world: bold odds follow the mood a little more, failures backfire, cooperation still pays at era end but less, helpful events push less. `boldWin 0.95`, `failTrust 0.8`, `failBack 0.2`, `oddsMood 0.11`, `fbUp 0.35`, `fbDn 0.3`, `luckScale 0.7`, `eventAScale 0.85`, `cGain 1.1`, `cCost 0.9`, `cFlat`.
+Options chosen less than 15% of the time: expert 42 of 111, thoughtful 70% 26 of 111.
 
-**With the option c proposal:**
-
-| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat |
-|---|---|---|---|---|---|---|
-| random | 5.5 | 36.7 | 10.5 | 47.4 | 0.4 | 28.1 |
-| typical | 9.6 | 37.2 | 9 | 44.3 | 0.4 | 29.2 |
-| bold | 23.2 | 25.6 | 2.5 | 48.7 | 4 | 61.8 |
-| modest | 4.1 | 93.4 | 0.1 | 2.5 | 0 | 5.8 |
-| readsOdds | 36.1 | 60.3 | 1 | 2.6 | 0.4 | 7 |
-| thoughtful50 | 16.9 | 52.5 | 6.7 | 24 | 3.9 | 27.8 |
-| thoughtful70 | 23.6 | 53 | 7.4 | 16.1 | 10 | 28.3 |
-| expert | 41.8 | 45.8 | 6.6 | 5.9 | 24.9 | 27.2 |
-| fortressSeeker70 | 0.8 | 77.6 | 0.6 | 21 | 0.1 | 20.8 |
-| hollowSeeker70 | 1.2 | 5.1 | 66.1 | 27.7 | 0 | 6.8 |
-
-No-brainers: 12 of 37 (N1, I1, N2O, C2, N3O, N3S, N4O, C4, N5S, aiincident, energyspike, rejoin).
-
-**Same parameters with the current options** (for comparison):
-
-| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat |
-|---|---|---|---|---|---|---|
-| random | 2.6 | 10.5 | 7.8 | 79.3 | 0.2 | 27.1 |
-| typical | 6.4 | 20.9 | 8.9 | 63.9 | 0.3 | 29.7 |
-| bold | 23.2 | 25.6 | 2.5 | 48.7 | 4 | 61.8 |
-| modest | 4.1 | 93.4 | 0.1 | 2.5 | 0 | 5.8 |
-| readsOdds | 36.1 | 60.3 | 1 | 2.6 | 0.4 | 7 |
-| thoughtful50 | 10.7 | 31.9 | 6.6 | 50.9 | 2.1 | 36.9 |
-| thoughtful70 | 19.6 | 40.4 | 7 | 33.1 | 7 | 35.2 |
-| expert | 41.4 | 46 | 5.7 | 7 | 21.6 | 29.7 |
-| fortressSeeker70 | 0.1 | 33.2 | 0.4 | 66.4 | 0.1 | 33.4 |
-| hollowSeeker70 | 0 | 0.8 | 43.9 | 55.4 | 0 | 7.3 |
-
-### Set 3, hard on boldness
-
-Punishes boldness hardest: smaller bold gains, bigger backfire, odds that swing more with mood. `boldWin 0.85`, `failPrice 1.2`, `failTrust 0.8`, `failBack 0.35`, `oddsMood 0.16`, `fbUp 0.4`, `fbDn 0.3`, `luckScale 0.7`, `eventAScale 0.85`, `cGain 1.1`, `cCost 0.9`, `cFlat`.
-
-**With the option c proposal:**
-
-| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat |
-|---|---|---|---|---|---|---|
-| random | 3.4 | 25 | 9.4 | 62.3 | 0.4 | 37.7 |
-| typical | 7.2 | 29.1 | 8.9 | 54.8 | 0.4 | 36.7 |
-| bold | 13.3 | 14.6 | 3 | 69.2 | 3.2 | 76.5 |
-| modest | 5.9 | 91.6 | 0.1 | 2.5 | 0 | 5.8 |
-| readsOdds | 35.4 | 60.1 | 1.9 | 2.7 | 0.3 | 6.8 |
-| thoughtful50 | 12.3 | 47.4 | 9.4 | 31 | 2.2 | 19.9 |
-| thoughtful70 | 19.9 | 52.4 | 9.4 | 18.4 | 6.4 | 16.7 |
-| expert | 36.7 | 49.4 | 10.1 | 3.9 | 19.1 | 16.3 |
-| fortressSeeker70 | 0.5 | 74.2 | 0.7 | 24.6 | 0 | 14.3 |
-| hollowSeeker70 | 0.8 | 3.3 | 61.5 | 34.5 | 0 | 10.1 |
-
-No-brainers: 22 of 37 (N1, C1, I1, I2, N3O, N3S, N4O, N4S, R4, I3, N5S, R5, I4, aiincident, energyspike, leak, exportban, ailawdelay, mediapurchase, audittools, reformwave, thaw).
-
-**Same parameters with the current options** (for comparison):
-
-| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat |
-|---|---|---|---|---|---|---|
-| random | 1.4 | 7.7 | 6.6 | 84.3 | 0.1 | 36 |
-| typical | 4.5 | 16.3 | 8.4 | 70.9 | 0.3 | 38.1 |
-| bold | 13.3 | 14.6 | 3 | 69.2 | 3.2 | 76.5 |
-| modest | 5.9 | 91.6 | 0.1 | 2.5 | 0 | 5.8 |
-| readsOdds | 35.4 | 60.1 | 1.9 | 2.7 | 0.3 | 6.8 |
-| thoughtful50 | 8.4 | 24.7 | 8.5 | 58.5 | 1.4 | 28.8 |
-| thoughtful70 | 16.9 | 34.1 | 9.6 | 39.5 | 4.3 | 25.2 |
-| expert | 37.4 | 48.6 | 8.8 | 5.3 | 16.2 | 19.8 |
-| fortressSeeker70 | 0 | 23.4 | 0.6 | 76 | 0 | 22.9 |
-| hollowSeeker70 | 0 | 0.3 | 37 | 62.8 | 0 | 8.9 |
-
-## Choice spread and no-brainers for Set 2 (with the option c proposal)
-
-| Item | best a / b / c (share of states) | expert a / b / c | reads-the-odds a / b / c |
+| Item | best a / b / c (share of world states) | expert a / b / c | thoughtful 70% a / b / c |
 |---|---|---|---|
-| N1 (no-brainer) | 0 / 100 / 0 | **0** / 100 / **0** | **0** / 100 / **0** |
-| C1 | 35 / 65 / 0 | **9** / 91 / **0** | **0** / 100 / **0** |
-| I1 (no-brainer) | 1 / 99 / 0 | **1** / 99 / **0** | **0** / 100 / **0** |
-| N2O (no-brainer) | 100 / 0 / 0 | 100 / **0** / **0** | **0** / 100 / **0** |
-| N2S | 0 / 40 / 60 | **0** / 97 / **3** | **0** / 100 / **0** |
-| C2 (no-brainer) | 81 / 18 / 0 | 96 / **4** / **0** | **1** / 99 / **0** |
-| I2 | 35 / 65 / 0 | 74 / 26 / **0** | **0** / 100 / **0** |
-| N3O (no-brainer) | 100 / 0 / 0 | 100 / **0** / **0** | **1** / 99 / **0** |
-| N3S (no-brainer) | 9 / 86 / 4 | 26 / 74 / **0** | **0** / 100 / **0** |
-| C3 | 1 / 71 / 27 | **7** / 92 / **1** | **1** / 99 / **0** |
-| R3 | 64 / 4 / 31 | 93 / **2** / **5** | 70 / 30 / **0** |
-| N4O (no-brainer) | 99 / 1 / 0 | 88 / **12** / **1** | 33 / 67 / **0** |
-| N4S | 78 / 22 / 0 | 83 / 17 / **0** | **0** / 100 / **0** |
-| C4 (no-brainer) | 95 / 4 / 1 | 71 / **13** / 15 | 39 / 61 / **0** |
-| R4 | 79 / 21 / 0 | 87 / **13** / **0** | 29 / 71 / **0** |
-| I3 | 41 / 59 / 0 | 49 / 50 / **1** | 24 / 76 / **0** |
-| N5O | 62 / 14 / 24 | 42 / **5** / 53 | 54 / 46 / **0** |
-| N5S (no-brainer) | 94 / 6 / 0 | 79 / 21 / **0** | **0** / 100 / **0** |
-| C5 | 78 / 3 / 19 | 27 / **7** / 66 | 45 / 55 / **0** |
-| R5 | 26 / 2 / 72 | 41 / **14** / 45 | 82 / 18 / **0** |
-| I4 | 56 / 42 / 2 | 33 / 35 / 32 | 39 / 61 / **0** |
-| pandemic | 9 / 35 / 56 | 25 / 63 / **11** | **13** / 87 / **0** |
-| crash | 8 / 44 / 47 | 22 / 66 / **13** | **14** / 86 / **0** |
-| aiincident (no-brainer) | 85 / 15 / 0 | 91 / **9** / **0** | 16 / 84 / **0** |
-| climatedisaster | 65 / 28 / 7 | 52 / 39 / **9** | 22 / 78 / **0** |
-| energyspike (no-brainer) | 10 / 0 / 90 | 25 / **2** / 73 | 16 / 84 / **0** |
-| flareup | 18 / 37 / 46 | 19 / 76 / **5** | **4** / 96 / **0** |
-| leak | 69 / 31 / 1 | 52 / 44 / **3** | 21 / 79 / **0** |
-| tariffs | 23 / 34 / 43 | 27 / 67 / **6** | **14** / 86 / **0** |
-| exportban | 25 / 61 / 14 | **12** / 65 / 23 | **10** / 90 / **0** |
-| ailawdelay | 46 / 54 / 0 | 37 / 63 / **0** | 20 / 80 / **0** |
-| mediapurchase | 34 / 66 / 0 | 32 / 68 / **1** | 15 / 85 / **0** |
-| rejoin (no-brainer) | 81 / 16 / 3 | 74 / **9** / 18 | 24 / 76 / **0** |
-| cleanbreakthrough | 64 / 27 / 8 | 49 / 43 / **8** | 20 / 80 / **0** |
-| audittools | 30 / 1 / 69 | 65 / **2** / 33 | 20 / 80 / **0** |
-| reformwave | 27 / 72 / 1 | 49 / 46 / **5** | 21 / 79 / **0** |
-| thaw | 53 / 42 / 5 | 42 / 34 / 24 | 23 / 77 / **0** |
+| N1 (no-brainer) | 0 / 100 / 0 | 0 / 100 / 0 | 9 / 81 / 10 |
+| C1 | 30 / 70 / 0 | 6 / 94 / 0 | 19 / 71 / 11 |
+| I1 | 23 / 77 / 0 | 10 / 90 / 0 | 19 / 71 / 9 |
+| N2O | 45 / 55 / 0 | 31 / 69 / 0 | 42 / 51 / 7 |
+| N2S (no-brainer) | 0 / 94 / 6 | 0 / 100 / 0 | 10 / 78 / 12 |
+| C2 | 70 / 30 / 0 | 85 / 15 / 0 | 62 / 28 / 10 |
+| I2 | 29 / 71 / 0 | 68 / 32 / 0 | 44 / 46 / 9 |
+| N3O (no-brainer) | 100 / 0 / 0 | 100 / 0 / 0 | 80 / 11 / 9 |
+| N3S | 22 / 78 / 0 | 71 / 29 / 0 | 42 / 48 / 10 |
+| C3 (no-brainer) | 1 / 98 / 0 | 6 / 93 / 1 | 14 / 75 / 11 |
+| R3 | 65 / 10 / 25 | 94 / 2 / 4 | 70 / 13 / 17 |
+| N4O (no-brainer) | 99 / 1 / 0 | 88 / 11 / 0 | 77 / 16 / 8 |
+| N4S | 74 / 26 / 0 | 80 / 20 / 0 | 59 / 32 / 8 |
+| C4 | 49 / 49 / 2 | 58 / 25 / 18 | 49 / 35 / 16 |
+| R4 | 79 / 21 / 0 | 86 / 14 / 0 | 61 / 28 / 11 |
+| I3 | 36 / 63 / 1 | 44 / 56 / 1 | 38 / 52 / 10 |
+| N5O | 69 / 14 / 18 | 43 / 3 / 54 | 42 / 16 / 42 |
+| N5S | 42 / 58 / 0 | 40 / 60 / 0 | 35 / 55 / 11 |
+| C5 (no-brainer) | 82 / 4 / 15 | 30 / 7 / 63 | 48 / 16 / 36 |
+| R5 | 38 / 2 / 60 | 48 / 16 / 36 | 38 / 16 / 46 |
+| I4 | 49 / 48 / 3 | 29 / 40 / 31 | 34 / 46 / 21 |
+| pandemic | 20 / 42 / 38 | 26 / 71 / 3 | 27 / 55 / 18 |
+| crash | 16 / 44 / 39 | 22 / 69 / 8 | 22 / 56 / 22 |
+| aiincident | 72 / 28 / 0 | 58 / 42 / 0 | 51 / 40 / 10 |
+| climatedisaster | 67 / 27 / 5 | 48 / 44 / 8 | 45 / 39 / 16 |
+| energyspike | 57 / 43 / 0 | 38 / 60 / 2 | 41 / 50 / 9 |
+| flareup | 15 / 41 / 43 | 16 / 81 / 3 | 23 / 56 / 21 |
+| leak | 65 / 35 / 1 | 50 / 47 / 4 | 45 / 42 / 13 |
+| tariffs | 30 / 36 / 34 | 26 / 69 / 5 | 31 / 50 / 20 |
+| exportban | 16 / 72 / 12 | 14 / 76 / 10 | 19 / 61 / 20 |
+| ailawdelay | 37 / 63 / 0 | 33 / 67 / 0 | 34 / 58 / 8 |
+| mediapurchase | 27 / 73 / 0 | 27 / 73 / 1 | 25 / 64 / 11 |
+| rejoin | 61 / 35 / 4 | 46 / 37 / 17 | 49 / 36 / 15 |
+| cleanbreakthrough | 71 / 27 / 2 | 53 / 39 / 8 | 45 / 39 / 16 |
+| audittools | 61 / 19 / 21 | 67 / 31 / 2 | 54 / 28 / 18 |
+| reformwave | 26 / 73 / 1 | 46 / 48 / 6 | 38 / 49 / 13 |
+| thaw | 45 / 50 / 5 | 33 / 42 / 25 | 36 / 44 / 19 |
 
-Bold numbers are options chosen less than 15% of the time. The reads-the-odds player never picks c by design. The "best" column is the fairer test of whether a choice is real: in 25 of 37 items, which option is best depends on the state of the world.
+### Set 2: option b 0.9, option c 0.9, only option a earns capital back
 
-## Set 2 against the targets
+| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat | Lost before era 3 |
+|---|---|---|---|---|---|---|---|
+| random | 5.7 | 33.7 | 9.3 | 51.4 | 0.5 | 36.1 | 3.9 |
+| typical | 10.8 | 39.6 | 6.5 | 43.2 | 0.6 | 28.5 | 2.9 |
+| bold | 24.9 | 26.5 | 1.8 | 46.9 | 5 | 59.3 | 23.5 |
+| modest | 7.6 | 90.9 | 0 | 1.6 | 0 | 1.4 | 0.1 |
+| readsOdds | 42.2 | 55.5 | 0.9 | 1.6 | 0.6 | 2.3 | 0.1 |
+| thoughtful50 | 17.8 | 48.1 | 7 | 27.2 | 4.2 | 27.9 | 2.7 |
+| thoughtful70 | 24.8 | 53.4 | 5.7 | 16.3 | 9.6 | 25.5 | 2 |
+| expert | 44.2 | 45.7 | 6.5 | 3.7 | 26.4 | 22.2 | 0.8 |
+| fortressSeeker70 | 0.7 | 69.3 | 0.1 | 30 | 0.1 | 29.6 | 2 |
+| hollowSeeker70 | 1.1 | 4.9 | 61 | 33.2 | 0 | 18.4 | 1.6 |
 
-| Target | Set 2 | Met? |
-|---|---|---|
-| Random: about 5% nearest Steered, about 0% clearly | 5.5%, 0.4% | yes |
-| Typical: about 8% nearest, about 0% clearly | 9.6%, 0.4% | close (1.6 points high) |
-| Always bold: 30% or less nearest | 23.2% | yes |
-| Thoughtful 70%: about 25% nearest, about 10% clearly | 23.6%, 10.0% | yes |
-| Expert: about 45% nearest, 25-30% clearly | 41.8%, 24.9% | close (3 points low, at the bottom of the band) |
-| Crisis the most likely ending for random and typical | random 47% Crisis vs 37% Fortress; typical 44% vs 37% | yes |
-| Fortress seeker reaches Fortress most of the time | 77.6% | yes |
-| Hollow seeker reaches Hollow most of the time | 66.1% | yes |
-| Typical lost seat between 15% and 30% | 29.2% | yes, near the top |
-| No-brainers | 12 of 37 (from 35) | much better, not solved |
+Seat lost, by era, typical player: 0.1 / 2.8 / 4.8 / 9.5 / 11.4 (%). Seat lost on an option c roll: typical 2.6%, random 6.9%.
 
-## Recommendation: Set 2
+No-brainers (one option best for a steered world in 80% or more of the world states met): 6 of 37: N1 (0/100/0), N2S (0/91/9), N3O (100/0/0), C3 (1/97/1), N4O (99/1/0), C5 (81/4/15).
 
-It meets or nearly meets every target, and cuts the no-brainers the most: from 35 today to 12 (Set 1 leaves 17, Set 3 leaves 22). It works by making boldness depend on the world (odds follow the mood, failures backfire) rather than by making everything harder. Set 3 overshoots: bold play collapses (13% Steered, 77% seats lost) and typical players lose their seat 37% of the time, outside the 15-30% band. Set 1 is the safe fallback if you want fewer new mechanics: thoughtful and expert players land on target, but 17 no-brainers remain and Crisis leads Fortress by only 5 points for typical players.
+Options chosen less than 15% of the time: expert 42 of 111, thoughtful 70% 26 of 111.
 
-Set 2 changes `params.fail_trust` (0.4 to 0.8), `fb_up` (0.4 to 0.35) and `fb_dn` (0.2 to 0.3), turns two engine constants into parameters (the mood weight on bold odds, 0.10 to 0.11; and a new bold-gain scale, 0.95), and adds three small mechanics: option c's gains ignore mood, failed bold options backfire (20% of their gains), and helpful events and event option a push 70% and 85% as hard. The calibration test and the parity test against `reference/engine.js` would both need new targets, since the engine would no longer match the prototype.
+### Set 3: option b 0.9, option c 0.7, a success of option a or c earns 1 capital back
+
+| Player | Steered | Fortress | Hollow | Crisis | Clearly Steered | Lost seat | Lost before era 3 |
+|---|---|---|---|---|---|---|---|
+| random | 5.2 | 28.6 | 8.9 | 57.3 | 0.4 | 32.4 | 4.8 |
+| typical | 10.3 | 37.9 | 6 | 45.9 | 0.5 | 25.9 | 3.4 |
+| bold | 24.9 | 26.5 | 1.8 | 46.9 | 5 | 59.3 | 23.5 |
+| modest | 7.6 | 90.9 | 0 | 1.6 | 0 | 1.4 | 0.1 |
+| readsOdds | 42.2 | 55.5 | 0.9 | 1.6 | 0.6 | 2.3 | 0.1 |
+| thoughtful50 | 17 | 44.7 | 6.7 | 31.7 | 3.8 | 28.6 | 3.2 |
+| thoughtful70 | 24.3 | 51 | 5.8 | 18.9 | 9.4 | 26.5 | 2 |
+| expert | 44.1 | 45.9 | 6.3 | 3.8 | 25.9 | 22.4 | 0.8 |
+| fortressSeeker70 | 0.8 | 69.7 | 0.3 | 29.3 | 0.2 | 23.6 | 2.4 |
+| hollowSeeker70 | 1 | 4.6 | 55.6 | 38.9 | 0 | 19.3 | 3 |
+
+Seat lost, by era, typical player: 0.1 / 3.3 / 5 / 8.4 / 9.2 (%). Seat lost on an option c roll: typical 4.9%, random 9.3%.
+
+No-brainers (one option best for a steered world in 80% or more of the world states met): 7 of 37: N1 (0/100/0), N2S (0/100/0), N3O (100/0/0), C3 (1/98/0), N4O (99/1/0), R4 (80/20/0), C5 (83/4/14).
+
+Options chosen less than 15% of the time: expert 41 of 111, thoughtful 70% 29 of 111.
+
+
+## The sets against the targets
+
+| Target | Now (no set) | Set 1 | Set 2 | Set 3 |
+|---|---|---|---|---|
+| Crisis the most likely ending for random and typical players | yes | yes | yes | yes |
+| Always bold: 30% or less nearest Steered | 24.9 | 24.9 | 24.9 | 24.9 |
+| Thoughtful 70%: about 25% nearest, about 10% clearly | 22.1, 8.3 | 24.3, 9.5 | 24.8, 9.6 | 24.3, 9.4 |
+| Expert: about 45% nearest, 25 to 30% clearly | 38.8, 23.2 | 44.0, 26.1 | 44.2, 26.4 | 44.1, 25.9 |
+| Fortress seeker reaches Fortress most of the time | 67.3 | 63.3 | 69.3 | 69.7 |
+| Hollow seeker reaches Hollow most of the time | 55.5 | 58.0 | 61.0 | 55.6 |
+| Typical seat loss between 15% and 30% | 40.3 (no) | 21.2 | 28.5 | 25.9 |
+| Almost no seat loss before era 3 (typical) | 4.3 | 2.7 | 2.9 | 3.4 |
+| No-brainers | 7 | 6 | 6 | 7 |
+
+Seat losses before era 3 all happen in era 2 (era 1: 0.1%). No set brings them below about 2.5% without changing the capital amounts, and those are in the wording.
+
+## Recommendation: Set 1
+
+- **Option b's chance 0.9, option c's chance 0.8, and a success of option a or option c earns 1 capital back.**
+- It meets every target, with the lowest seat losses: 21% for typical players and 2.7% before era 3.
+- Rewarding a successful option c fits the design: a country going its own way and making it work gains standing, just as a bold deal does.
+- Set 2 is the simpler choice (no new capital rule), but it puts typical seat losses near the top of the band (28.5%).
+- Set 3 makes option c riskier and more often the cause of a lost seat.
 
 ## Costs to know about
 
-- **Always-bold players lose their seat 62% of the time** under Set 2 (45% today). There is no target for this, but it is the price of making boldness risky. A player who goes bold every time is punished hard.
-- **The expert lands slightly low** (42% nearest Steered, 25% clearly). If you want it nearer 45%, the next lever is `boldWin` 1.0 (I tested nearby values; it costs a few points on thoughtful 70%).
-- **Modest play still lands in Fortress Blocs 93% of the time.** That is the design (steady small steps in a rivalrous world), but it means modest-only players see one ending.
+- **Always-bold players** still lose their seat 59% of the time. No set touches option a.
+- **No-brainers rise from 3 to 6:** N1, N3O and N4O as before, plus N2S, C3 and C5.
+  - In N2S and C3, option c was the best choice in about a quarter of world states while it was certain. Once it can fail and keep its cost, option b wins. Raising option c's chance alone does not help (tested up to 0.94).
+  - C5 is borderline (option a in 82% of world states).
+  - These need content fixes to their effects, best done with the Stage C outcomes, when each failure gets its own story and consequences.
+- **The "Clearly Steered" share for random and typical players** stays near 0.5%, as before.
 
-## The 12 remaining no-brainers, and a content fix for each
+## New wording to approve (B1)
 
-These need per-debate changes to options a or b (prices or effects), which I have not proposed in A2. They are suggestions for Part B, if you want them:
+- The hint at the first answer ended "Some answers are certain." Proposed: "Bold deals can fail. The word beside each answer shows how likely it is to work. No answer is certain." Only the last sentence changes; it reads at grade 2.4, the same as before. (`content/ui.yaml`, hints.firstAnswer)
+- The low-capital warning said "A failed bold choice could cost you your seat". Now any choice can fail. Proposed: "Your political capital is running low. A failed choice could cost you your seat." (`content/capital.yaml`, low; grade 3.7, was 3.9)
+- The labels "Certain" (`noRoll`) and "Decision made" (`heldBack`) are removed from `content/ui.yaml`: no option is certain, so nothing shows them. Option c's picture keeps its fence (a country going its own way) on every outcome, with the usual success, half-win or failure treatment.
 
-| Item | Best option, share of states | Why | Suggested fix |
-|---|---|---|---|
-| N1 | b, 100% | With backfire, the treaty is too risky at its 40% base odds, and hotlines have no price | Give b a small price (arsenals keep growing: calm -0.2 later), or raise a's base to 0.45 |
-| I1 | b, 99% | The wealth tax rarely passes (30% base) and backfires | Give b a price (rich move money: trade -0.1) |
-| N2O | a, 100% | The AI treaty's gains (rules +2.5) dwarf everything | Cut a's rules gain to +2.0, or add a price to a (AI spreads slower already; add trade -0.3) |
-| C2 | a, 81% | Debt relief helps many dials at 50% odds | Add a price to a (lenders' costs: trade -0.3) |
-| N3O | a, 100% | Phase-out plus tripled aid lifts six dials | Add a real price to a (oil states' income: calm -0.3) |
-| N3S | b, 86% | The donor club is cheap and safe | Give b a price (patchy: emissions +0 rather than +0.3) |
-| N4O | a, 99% | Deep reform lifts institutions, trust and shock resistance | Add a price to a (funders pay: trade -0.2) |
-| C4 | a, 95% | Sharing samples and profits lifts four dials | Add a price to a (research slows: speed AI -0.2) |
-| N5S | a, 94% | Work visas lift ageing balance and fairness, no price | Add a price to a (backlash: trust -0.3), as its own price text already says |
-| aiincident | a, 85% | Emergency audits have no price | Add a price (AI spreads slower: speed AI -0.2) |
-| energyspike | c, 90% | Drilling at home lifts energy access, a double-weighted dial | Lower c's energy gain to +0.2 |
-| rejoin | a, 81% | Reform with the returning power has no price | Add a price (slow talks: institutions gain smaller) |
+## What applying a set changes (Stage C1)
 
-### Session 5: what was applied
-
-Tested on the live engine, most of the fixes above no longer worked: with all of them, 7 no-brainers remained and the expert's Steered rate fell from 42% to 30%. A search for the smallest change that works (`scripts/analysis/nb-fixes.ts`) gave the set below, approved and applied in session 5. None of it changes any wording; prices and outcome text still read true.
-
-| Item | Change | Best a / b / c, before -> after |
-|---|---|---|
-| I1 | a's odds 0.30 -> 0.45 (still "Unlikely") | 1/99/0 -> 26/74/0 |
-| N2O | a's gains x0.9, b's gains x1.2 | 100/0/0 -> 72/28/0 |
-| C2 | b's gains x1.2 | 81/18/0 -> 72/28/0 |
-| N3S | b's emissions gain +0.3 -> 0 | 9/86/4 -> 26/40/34 |
-| C4 | a's gains x0.8, b's gains x1.3 | 95/4/1 -> 47/44/8 |
-| N5S | a's gains x0.8, b's gains x1.2 | 94/6/0 -> 59/41/0 |
-| aiincident | b's gains x1.2 | 85/15/0 -> 74/26/0 |
-| energyspike | c's energy gain +0.3 -> +0.2 | 10/0/90 -> 18/26/56 |
-| rejoin | a's gains x0.8 | 81/16/3 -> 62/35/3 |
-
-No-brainers: 3 of 37 (from 12). Calibration moved little (expert 41.8 -> 38.4% nearest Steered, thoughtful 70% 23.6 -> 22.8%, always bold lost seats 61.8 -> 59.3%); `reference/calibration.md` has the new targets.
-
-Still open, left for later by the owner:
-- **N1** is always the first decision, so every game meets it in the same world and one option is always best. A change only flips which one (a's odds 0.50 makes a best every time). The fix is to make a and b close, or accept it as a fixed opening.
-- **N3O and N4O:** option a lifts so many dials that even tripling b's gains does not help. Both need option a redesigned (split its effects or give it a real cost), which probably means new price wording.
-
-## What changes in the game if this is approved (Part B)
-
-- `model/cards.json` and `model/events.json`: new option c effects; `rolls` for C1 and `flareup`.
-- `model/params.json`: Set 2 values, plus the new parameters.
-- `src/engine/engine.ts`: the three new mechanics, and option c rolling where a model says so.
-- `reference/calibration.md` and the calibration test: the Set 2 table, and the new players.
-- The parity test against `reference/engine.js` would be retired or kept for the old model only.
+- Option b's and option c's `chance` in the decision files.
+- `winFor` in `model/params.json` (Set 1 and Set 3).
+- The calibration targets in `reference/calibration.md`, which are provisional until then.

@@ -72,10 +72,8 @@ async function playToEnd(page: Page, seed: number, pick: (n: number) => Label, o
           const step = engineAt(seed, choices);
           expect(step.t === 'card' || step.t === 'event').toBe(true);
           if (step.t === 'card' || step.t === 'event') {
-            for (const o of step.options) {
-              if (o.rolls) await expect(page.locator(`.opt[data-lab="${o.lab}"] [data-odds]`)).toHaveText(oddsWordFor(o.p));
-              else await expect(page.locator(`.opt[data-lab="${o.lab}"] .odds`)).toHaveText(ui.labels.noRoll);
-            }
+            // Every option rolls (session 6): each shows the odds word the engine gives it.
+            for (const o of step.options) await expect(page.locator(`.opt[data-lab="${o.lab}"] [data-odds]`)).toHaveText(oddsWordFor(o.p));
           }
         }
         const lab = pick(choices.length);

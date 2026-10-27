@@ -88,7 +88,7 @@ options:
     price: A slow recovery, with the poorest hit hardest.
     backers: finance ministries and bond investors
     case: Lower debt calms lenders and keeps borrowing costs down.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -99,3 +99,18 @@ options:
           Who shares the gains: -0.216
           Trust: -0.228
           Shock resistance: +0.33
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Who shares the gains: -0.216
+          Trust: -0.228
+          Shock resistance: +0.165
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Who shares the gains: -0.216
+          Trust: -0.228

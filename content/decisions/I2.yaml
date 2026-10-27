@@ -85,7 +85,7 @@ options:
     price: Hidden wealth stays hidden, and suspicion of the rich grows.
     backers: privacy groups and financial centres
     case: Naming owners in public can put them at risk, and courts have sided with them.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -94,5 +94,20 @@ options:
         legacy: ""
         effects:
           Open trade and travel: +0.44
+          Trust: -0.108
+          Power not concentrated: -0.216
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Open trade and travel: +0.22
+          Trust: -0.108
+          Power not concentrated: -0.216
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
           Trust: -0.108
           Power not concentrated: -0.216

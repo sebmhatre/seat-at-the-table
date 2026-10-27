@@ -89,33 +89,32 @@ describe('second look (R3 after N1)', () => {
   });
 });
 
-describe('certain and rolling options', () => {
-  it('is certain where the chance is 1, and rolls otherwise (option c rolls in C1 and flareup)', () => {
-    const items = [...Object.entries(model.cards), ...Object.entries(model.events)];
-    const rolling = new Set(items.filter(([, x]) => x.options[2].chance < 1).map(([id]) => id));
-    expect([...rolling].sort()).toEqual(['C1', 'flareup']);
-    let certain = 0, rolled = 0;
+describe('every option rolls (session 6)', () => {
+  it('rolls every option, option c included, and charges capital for it', () => {
+    for (const x of [...Object.values(model.cards), ...Object.values(model.events)]) for (const o of x.options) expect(o.chance).toBeLessThan(0.95);
+    let c = 0, cFailed = 0;
     for (let seed = 1; seed <= 200; seed++) {
       const e = makeEngine(model, seed); e.startEra(1);
       for (let g = 0; g < 400; g++) {
-        const c = e.current();
-        if (c.t === 'end') break;
-        if (c.t === 'card' || c.t === 'event') {
-          const o = c.options.find((x) => x.lab === 'c')!;
-          expect(o.rolls).toBe(rolling.has(c.id));
-          const r = e.choose('c');
-          if (rolling.has(c.id)) { expect(r.u).not.toBeNull(); rolled++; } else { expect(r.u).toBeNull(); expect(r.out).toBe('success'); certain++; }
+        const st = e.current();
+        if (st.t === 'end') break;
+        if (st.t === 'card' || st.t === 'event') {
+          expect(st.options.every((o) => o.rolls)).toBe(true);
+          const r = e.choose('c'); c++;
+          expect(r.u).not.toBeNull();
+          if (r.out === 'failure' && r.capBefore > 0) { cFailed++; expect(r.capDelta).toBe(-2); }
           e.advance(); if (r.lostNow) { e.autoFinish(); break; }
         } else e.advance();
       }
     }
-    expect(rolled).toBeGreaterThan(100);
-    expect(certain).toBeGreaterThan(1000);
+    expect(c).toBeGreaterThan(1000);
+    expect(cFailed).toBeGreaterThan(50);
   });
-  it('gives every option c success at least one gain and one cost', () => {
+  it('gives every option c success at least one gain and one cost, and keeps the cost when it fails', () => {
     for (const x of [...Object.values(model.cards), ...Object.values(model.events)]) {
-      const v = x.options[2].outcomes.success!.map(([, n]) => n);
+      const o = x.options[2], v = o.outcomes.success!.map(([, n]) => n);
       expect(v.some((n) => n > 0) && v.some((n) => n < 0)).toBe(true);
+      expect(o.outcomes.failure!.filter(([, n]) => n < 0).length).toBeGreaterThan(0);
     }
   });
 });

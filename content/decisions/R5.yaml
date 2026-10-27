@@ -90,7 +90,7 @@ options:
     price: Emissions cuts slow, and climate harm grows.
     backers: governments facing high bills, and some industries
     case: People only back climate action they can pay for, so a slower pace keeps support.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -102,3 +102,19 @@ options:
           Cutting emissions: -0.324
           Coping with climate harm: -0.108
           Trust: +0.22
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Access to energy: +0.165
+          Cutting emissions: -0.324
+          Coping with climate harm: -0.108
+          Trust: +0.11
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Cutting emissions: -0.324
+          Coping with climate harm: -0.108

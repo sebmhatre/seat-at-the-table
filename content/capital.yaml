@@ -5,6 +5,6 @@ capital:
   lose_partial: You lost 1 political capital.
   gain_win: You earned 1 political capital back.
   gain_era: A new era brings 1 political capital back.
-  low: Your political capital is running low. A failed bold choice could cost you your seat.
+  low: Your political capital is running low. A failed choice could cost you your seat.
   lost_title: You have lost your seat
   lost_text: Your political capital has run out. Others take over and play it safe for the rest of the game. Here is where the world ended up.

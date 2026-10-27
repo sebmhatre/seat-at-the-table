@@ -88,7 +88,7 @@ options:
     price: Higher costs, less open trade and more tension with rivals.
     backers: industry unions and national security officials
     case: Making our own supplies keeps jobs at home and stops rivals using them against us.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -100,3 +100,19 @@ options:
           Open trade and travel: -0.432
           Who shares the gains: +0.22
           Shock resistance: +0.66
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Open trade and travel: -0.432
+          Who shares the gains: +0.11
+          Shock resistance: +0.33
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Open trade and travel: -0.432

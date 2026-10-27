@@ -85,7 +85,7 @@ options:
     price: Voters lose faith in change.
     backers: senior officials and cautious voters
     case: Laws written in anger are often badly made and hard to undo.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -95,4 +95,19 @@ options:
         effects:
           Trust: -0.108
           Institutions able to act: +0.22
+          Power not concentrated: -0.054
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Trust: -0.108
+          Institutions able to act: +0.11
+          Power not concentrated: -0.054
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Trust: -0.108
           Power not concentrated: -0.054

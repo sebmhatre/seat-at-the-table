@@ -48,16 +48,15 @@ describe('check:content rules', () => {
     expect(e).toMatch(/Event thaw, option c, has no "case"/);
     expect(e).toMatch(/Decision leak has no trend/);
   });
-  it('needs three outcomes for an option that rolls and only success for a certain one', () => {
-    const f = fresh(); D(f, 'C1').options.c.chance = 1; D(f, 'N1').options.c.chance = 0.5;
-    const e = errorsFor(f).join('\n');
-    expect(e).toMatch(/Debate C1, option c, has a "partial" outcome, but its chance is 1/);
-    expect(e).toMatch(/Debate N1, option c, has no "partial" outcome/);
+  it('needs success, partial and failure for every option', () => {
+    const f = fresh(); delete D(f, 'N1').options.c.outcomes.partial;
+    expect(errorsFor(f).join('\n')).toMatch(/Debate N1, option c, has no "partial" outcome/);
   });
-  it('catches a chance outside 0 to 1, and a story over 36 words', () => {
-    const f = fresh(); D(f, 'N1').options.a.chance = 1.2; D(f, 'C2').options.b.outcomes.success.story = Array(37).fill('word').join(' ') + '.';
+  it('fails a chance at or above 0.95 or at or below 0.05 (nothing is certain), and a story over 36 words', () => {
+    const f = fresh(); D(f, 'N1').options.a.chance = 1; D(f, 'N1').options.b.chance = 0.95; D(f, 'N1').options.c.chance = 0.05;
+    D(f, 'C2').options.b.outcomes.success.story = Array(37).fill('word').join(' ') + '.';
     const e = errorsFor(f).join('\n');
-    expect(e).toMatch(/Debate N1, option a, needs a "chance" between 0 and 1/);
+    for (const l of ['a', 'b', 'c']) expect(e).toMatch(new RegExp(`Debate N1, option ${l}, needs a "chance" above 0.05 and below 0.95`));
     expect(e).toMatch(/37 words long/);
   });
   it('catches an unknown dial name, with a suggestion', () => {

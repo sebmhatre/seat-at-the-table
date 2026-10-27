@@ -88,7 +88,7 @@ options:
     price: More emissions, and new wells take years to pay off.
     backers: energy producers and households worried about bills
     case: More fuel from home cuts prices and dependence on others.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -100,3 +100,19 @@ options:
           Cutting emissions: -0.27
           Trust: -0.054
           Shock resistance: +0.11
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Access to energy: +0.11
+          Cutting emissions: -0.27
+          Trust: -0.054
+          Shock resistance: +0.055
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Cutting emissions: -0.27
+          Trust: -0.054

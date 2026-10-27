@@ -84,7 +84,7 @@ options:
     price: Prices fall slowly and the gains gather in a few firms.
     backers: the inventing firms and their investors
     case: Patents pay for the next breakthrough, and free licences would slow it.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -94,6 +94,24 @@ options:
         effects:
           Access to energy: +0.22
           Cutting emissions: +0.22
+          Who shares the gains: -0.162
+          Trust: -0.09
+          Power not concentrated: -0.162
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Access to energy: +0.11
+          Cutting emissions: +0.11
+          Who shares the gains: -0.162
+          Trust: -0.09
+          Power not concentrated: -0.162
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
           Who shares the gains: -0.162
           Trust: -0.09
           Power not concentrated: -0.162

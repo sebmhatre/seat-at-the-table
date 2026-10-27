@@ -85,7 +85,7 @@ options:
     price: Voters see little change and trust falls.
     backers: privacy and legal groups
     case: Leaked data can be wrong or unfair, so cases belong in court, not the press.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -95,4 +95,19 @@ options:
         effects:
           Trust: -0.162
           Institutions able to act: +0.22
+          Power not concentrated: -0.108
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Trust: -0.162
+          Institutions able to act: +0.11
+          Power not concentrated: -0.108
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Trust: -0.162
           Power not concentrated: -0.108

@@ -89,7 +89,7 @@ options:
     price: Less money for public services, and wealth gathers at the top.
     backers: low-tax countries and business groups
     case: Low taxes bring investment and jobs, and the rich pay more when they stay.
-    chance: 1
+    chance: 0.8
     partial_share: 0.4
     outcomes:
       success:
@@ -99,6 +99,24 @@ options:
         effects:
           Open trade and travel: +0.44
           Speed AI spreads: +0.22
+          Who shares the gains: -0.216
+          Trust: -0.12
+          Power not concentrated: -0.27
+      partial:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
+          Open trade and travel: +0.22
+          Speed AI spreads: +0.11
+          Who shares the gains: -0.216
+          Trust: -0.12
+          Power not concentrated: -0.27
+      failure:
+        headline: ""
+        story: ""
+        legacy: ""
+        effects:
           Who shares the gains: -0.216
           Trust: -0.12
           Power not concentrated: -0.27
