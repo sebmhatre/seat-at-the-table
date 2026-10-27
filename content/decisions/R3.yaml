@@ -64,7 +64,7 @@ options:
     price: The agreement falls behind new technology.
     backers: the nuclear powers' diplomats
     case: Keeping what works is safer than starting all over.
-    chance: 0.85
+    chance: 0.9
     partial_share: 0.4
     outcomes:
       success:

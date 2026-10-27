@@ -72,8 +72,8 @@ export function compareWording() {
   const ref = { ...content6, intro: byId(content6.intro), trends: byId(content6.trends) };
   rebuilt.intro = byId(rebuilt.intro);
   rebuilt.trends = byId(rebuilt.trends);
-  // Lists of ids (which debates a trend feeds, an event's trend) are not wording; check:content checks them.
-  const notWording = (p: string) => /\.debates\.\d+$/.test(p) || /^events\.[^.]+\.trend$/.test(p);
+  // Lists of ids (which debates a trend feeds, an event's trend, which options earn capital back) are not wording.
+  const notWording = (p: string) => /\.debates\.\d+$/.test(p) || /^events\.[^.]+\.trend$/.test(p) || /^capital\.winFor\./.test(p);
   // A whole debate or event option approved by fingerprint (docs/approved-wording.yaml, options).
   const optionOf = (p: string) => { const m = p.match(/^(debates|events)\.([^.]+)\.options\.([abc])\./); return m ? `${m[2]}.${m[3]}` : undefined; };
   // Where a line of text lives in content/ (found by its text; used to record approvals).

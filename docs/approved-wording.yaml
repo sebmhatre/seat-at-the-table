@@ -10,6 +10,12 @@ edits:
   - { path: trends.T4.text, file: trends.yaml, at: trends.2.text, old: "Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause.", new: "Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause. AI data centres are adding to the demand for power.", note: "Session 3: owner's sentence, T4 now carries hunger for power (grade 5.3)." }
   - { path: intro.trends.heading, file: trends.yaml, at: heading, old: "Eight forces are reshaping the world", new: "Six forces are reshaping the world", note: "Session 3: six trends approved; the count follows." }
   - { path: intro.trends.body.0, file: trends.yaml, at: intro.0, old: "Every debate in this game grows out of one of these eight trends.", new: "Every debate in this game grows out of one of these six trends.", note: "Session 3: six trends approved; the count follows." }
+  - path: capital.low
+    file: capital.yaml
+    at: capital.low
+    old: Your political capital is running low. A failed bold choice could cost you your seat.
+    new: Your political capital is running low. A failed choice could cost you your seat.
+    note: Accepted by the owner (npm run wording:accept, 2026-10-27).
 
 # added: new lines that are not in the prototype. file is under content/, path as the checks print it.
 added:
@@ -25,8 +31,9 @@ added:
   - { file: ui.yaml, path: labels.restartYes, text: "Start again" }
   - { file: ui.yaml, path: labels.restartNo, text: "Keep my game" }
   - { file: ui.yaml, path: labels.saveCleared, text: "Your saved game came from an older version, so it was cleared." }
-  # Session 3, approved with the option c proposal (its list of interface changes).
-  - { file: ui.yaml, path: hints.firstAnswer, text: "Bold deals can fail. The word beside each answer shows how likely it is to work. Some answers are certain." }
+  - file: ui.yaml
+    path: hints.firstAnswer
+    text: Bold deals can fail. The word beside each answer shows how likely it is to work. No answer is certain.
   - { file: ui.yaml, path: labels.heldBack, text: "Decision made" }
   - { file: ui.yaml, path: labels.noRoll, text: "Certain" }
   - { file: ui.yaml, path: labels.backedBy, text: "Backed by {backers}" }

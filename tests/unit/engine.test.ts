@@ -195,20 +195,21 @@ describe('political capital (setting D)', () => {
     return out;
   };
   it('starts at 8', () => expect(makeEngine(model, 1).st.cap).toBe(8));
-  it('charges -2 for failure, -1 for partial, +1 for a bold success, and never goes above 8', () => {
+  it('charges -2 for failure, -1 for partial, +1 for a success of option a or c, and never goes above 8', () => {
     for (const { log } of games('random', 300))
       for (const r of log.filter((x) => 'lab' in x)) {
         expect(r.capAfter).toBeLessThanOrEqual(8);
         if (r.capBefore <= 0) continue;
-        const want = r.out === 'failure' ? -2 : r.out === 'partial' ? -1 : r.lab === 'a' ? Math.min(8, r.capBefore + 1) - r.capBefore : 0;
+        const want = r.out === 'failure' ? -2 : r.out === 'partial' ? -1 : r.lab !== 'b' ? Math.min(8, r.capBefore + 1) - r.capBefore : 0;
         expect(r.capDelta).toBe(want);
         expect(r.capAfter).toBe(Math.max(r.capBefore + want, 0));
       }
   });
   it('gives 1 back each era, up to 8, while the seat is held', () => {
     const e = makeEngine(model, 3); e.startEra(1);
+    // Stop just before the recap step is shown (showing it applies the refill).
+    while (e.st.steps[e.st.si].t !== 'recap') { const c = e.current(); if (c.t === 'card' || c.t === 'event') e.choose('b'); e.advance(); }
     e.st.cap = 5;
-    while (e.current().t !== 'recap') { const c = e.current(); if (c.t === 'card' || c.t === 'event') e.choose('c'); e.advance(); }
     e.current(); // the recap step applies the era refill
     expect(e.st.cap).toBe(6);
     e.st.cap = 8;

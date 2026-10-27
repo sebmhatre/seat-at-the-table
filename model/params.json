@@ -20,7 +20,11 @@
       "fail": 2,
       "partial": 1,
       "win": 1,
-      "era": 1
+      "era": 1,
+      "winFor": [
+        "a",
+        "c"
+      ]
     },
     "C": {
       "start": 8,

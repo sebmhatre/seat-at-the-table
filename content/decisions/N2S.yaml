@@ -51,7 +51,7 @@ options:
     price: Higher costs for buyers. Tense relations weaken it.
     backers: the EU, Japan and many producer countries
     case: A wide deal shares supply and avoids splitting the world into camps.
-    chance: 0.85
+    chance: 0.9
     partial_share: 0.4
     condition: Calm between big powers
     outcomes:

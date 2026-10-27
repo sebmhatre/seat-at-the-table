@@ -55,7 +55,7 @@ options:
     label: Negotiate quietly and seek exemptions
     backers: exporters with a lot to lose
     case: Quiet talks can win relief without a trade war.
-    chance: 0.85
+    chance: 0.9
     partial_share: 0.4
     outcomes:
       success:

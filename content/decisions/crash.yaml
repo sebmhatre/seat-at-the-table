@@ -60,7 +60,7 @@ options:
     label: Support the banks and workers who need it most
     backers: unions and small business groups
     case: Help aimed at those hit hardest costs less and works faster.
-    chance: 0.85
+    chance: 0.9
     partial_share: 0.4
     outcomes:
       success:

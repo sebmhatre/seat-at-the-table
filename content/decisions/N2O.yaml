@@ -64,7 +64,7 @@ options:
     price: Weaker rules, but little slowdown.
     backers: big tech firms and standards bodies
     case: Shared standards can move fast and keep firms on board.
-    chance: 0.85
+    chance: 0.9
     partial_share: 0.4
     outcomes:
       success:

@@ -60,7 +60,7 @@ options:
     price: A modest gain.
     backers: most rich countries
     case: Building on rules we already have is quicker and avoids double tax.
-    chance: 0.85
+    chance: 0.9
     partial_share: 0.4
     outcomes:
       success:

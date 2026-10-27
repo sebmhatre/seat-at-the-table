@@ -56,7 +56,7 @@ options:
     label: Quiet diplomacy, and reassure allies
     backers: seasoned diplomats
     case: Quiet talks let both sides step back without losing face.
-    chance: 0.85
+    chance: 0.9
     partial_share: 0.4
     outcomes:
       success:

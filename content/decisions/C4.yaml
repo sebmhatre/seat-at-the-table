@@ -57,7 +57,7 @@ options:
     price: A small gain.
     backers: several rich countries with vaccine makers
     case: Deals between countries can move faster than a treaty.
-    chance: 0.85
+    chance: 0.9
     partial_share: 0.4
     outcomes:
       success:

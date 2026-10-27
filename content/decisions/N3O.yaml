@@ -63,7 +63,7 @@ options:
     price: Modest gains.
     backers: a coalition of willing countries
     case: Willing countries can start now and not wait for everyone.
-    chance: 0.85
+    chance: 0.9
     partial_share: 0.4
     outcomes:
       success:
