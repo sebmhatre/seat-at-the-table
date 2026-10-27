@@ -1,0 +1,100 @@
+# Debate C2: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: C2
+type: debate
+trend: T8
+era: 2
+ask: Should poor countries get faster debt relief?
+why: Speed helps borrowers now and may raise their borrowing costs later. Lenders say they must be repaid to keep lending.
+news:
+  text: A group of lenders and borrowers is trying to speed up the G20's debt-relief process. The US wants Senegal's case finished within a year, and wider eligibility will be discussed next year.
+  source: Polity, 15 October 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: Fast, standard relief with payment pauses
+    price: Higher borrowing costs and less open capital flow.
+    backers: indebted countries and aid groups
+    case: Quick, standard relief frees money for schools and clinics.
+    chance: 0.5
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Indebted countries get clear rules and a pause. Debt crises end sooner, and more money goes to schools and clinics.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Who shares the gains: +0.57
+          Trust: +0.19
+          Institutions able to act: +0.285
+          Shock resistance: +0.57
+      partial:
+        headline: ""
+        story: Relief is faster for some countries, but private lenders hold out.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Who shares the gains: +0.285
+          Trust: +0.095
+          Institutions able to act: +0.1425
+          Shock resistance: +0.285
+      failure:
+        headline: ""
+        story: Lenders refuse the standard rules and the pauses are short-lived.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Who shares the gains: -0.12
+          Trust: -0.04
+          Institutions able to act: -0.06
+          Shock resistance: -0.12
+
+  b:
+    label: Case by case, a bit quicker
+    price: Small gains.
+    backers: the IMF and most lending governments
+    case: Talks on each case keep lenders willing to lend again.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Restructurings still happen one by one, a little faster.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.24
+          Shock resistance: +0.24
+      partial:
+        headline: ""
+        story: One or two cases speed up. The rest drag on.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.12
+          Shock resistance: +0.12
+      failure:
+        headline: ""
+        story: The new process stalls and the old delays continue.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Lend only with strict reform conditions
+    price: Deep cuts in poor countries, and anger at lenders.
+    backers: big lenders and some finance ministries
+    case: Clear terms protect the lenders' money and push borrowers to spend it well.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Loans come with strict conditions. Lenders keep lending, but poor countries cut schools and clinics to pay.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.33
+          Who shares the gains: -0.324
+          Ageing and migration: -0.054
+          Trust: -0.342
+          Institutions able to act: +0.22

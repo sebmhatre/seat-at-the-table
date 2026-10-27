@@ -1,0 +1,97 @@
+# Event thaw: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: thaw
+type: event
+trend: T2
+kind: luck
+kindLabel: A stroke of luck
+title: An unexpected thaw between rivals
+setup: Two rival powers unexpectedly agree to talk. Leaders hint at a new start.
+shock: Tension eases and talks open.
+shock_effects:
+  Calm between big powers: +0.4
+  Trust: +0.2
+resilience_dial: Shock resistance
+likelihood:
+  base: 0.6
+  terms:
+    - { dial: Calm between big powers, coef: 0.15, from: 2, dir: up }
+
+options:
+  a:
+    label: Seize it with a deal that can be checked
+    backers: peace groups and trading partners
+    case: A deal that can be checked turns a moment into lasting calm.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: A verifiable deal is struck. Calm and trust rise, and wars are easier to contain.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.646
+          Wars contained: +0.323
+          Trust: +0.323
+          Institutions able to act: +0.1615
+      partial:
+        headline: ""
+        story: A weaker deal is struck.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.323
+          Wars contained: +0.1615
+          Trust: +0.1615
+          Institutions able to act: +0.08075
+      failure:
+        headline: ""
+        story: The talks collapse over details.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.16
+          Wars contained: -0.08
+          Trust: -0.08
+          Institutions able to act: -0.04
+
+  b:
+    label: Welcome it and build slowly
+    backers: diplomats
+    case: Small steps build trust without big risks.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Talks build step by step.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.3
+          Trust: +0.1
+      partial:
+        headline: ""
+        story: Talks continue without results.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.15
+          Trust: +0.05
+      failure:
+        headline: ""
+        story: The thaw ends.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Stay on guard
+    price: The chance for calm may pass.
+    backers: intelligence agencies and allies near the rival
+    case: Rivals have used talks before to buy time, so trust must be earned.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Talks go ahead, but defences stay up. Nothing is risked, and the chance for calm passes.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.108
+          Shock resistance: +0.22

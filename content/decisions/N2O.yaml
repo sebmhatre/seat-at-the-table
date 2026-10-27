@@ -1,0 +1,112 @@
+# Debate N2O: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N2O
+type: debate
+trend: T1
+era: 2
+ask: Should advanced AI be governed by international law?
+why: Binding rules may lock in the wrong ones and slow useful progress. No rules leave the race to whoever moves fastest.
+news:
+  text: The UN held the first session of its Global Dialogue on AI Governance in Geneva on 6-7 July 2026, with the next in May 2027. It cannot make binding rules, so a treaty goes beyond what is on the table.
+  source: UN Independent International Scientific Panel on AI
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A binding treaty with red lines and audits
+    price: AI spreads more slowly and openness dips slightly. Weak institutions weaken it.
+    backers: safety researchers and many smaller countries
+    case: Red lines and audits catch dangers before they spread.
+    chance: 0.4
+    partial_share: 0.4
+    condition: Institutions able to act
+    outcomes:
+      success:
+        headline: ""
+        story: A treaty sets red lines and independent audits for the biggest AI labs. AI spreads more slowly, but more safely.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Rules for AI: +2.1375
+          Speed AI spreads: -0.3
+          Trust: +0.2565
+          Reliable information: +0.4275
+          Institutions able to act: +0.4275
+          Power not concentrated: +0.2565
+      partial:
+        headline: ""
+        story: A treaty is signed by fewer countries than hoped. Audits cover only some of the biggest labs.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Rules for AI: +1.06875
+          Speed AI spreads: -0.3
+          Trust: +0.12825
+          Reliable information: +0.21375
+          Institutions able to act: +0.21375
+          Power not concentrated: +0.12825
+      failure:
+        headline: ""
+        story: The treaty is vetoed in the last round. Labs read it as a green light to keep racing.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Rules for AI: -0.45
+          Speed AI spreads: -0.3
+          Trust: -0.054
+          Reliable information: -0.09
+          Institutions able to act: -0.09
+          Power not concentrated: -0.054
+
+  b:
+    label: Shared standards that firms follow voluntarily
+    price: Weaker rules, but little slowdown.
+    backers: big tech firms and standards bodies
+    case: Shared standards can move fast and keep firms on board.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Companies adopt common safety standards, but no one can make them.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.36
+          Rules for AI: +1.44
+          Speed AI spreads: -0.06
+      partial:
+        headline: ""
+        story: Some firms adopt the standards; others ignore them.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.18
+          Rules for AI: +0.72
+          Speed AI spreads: -0.06
+      failure:
+        headline: ""
+        story: The standards group splits, and each bloc writes its own.
+        legacy: ""
+        effects:
+          Speed AI spreads: -0.06
+
+  c:
+    label: Let firms move fast under national rules
+    price: Weak rules for AI, and the gains gather in a few firms.
+    backers: AI firms, investors and some national governments
+    case: Fast progress brings cures and growth, and rules can follow once the risks are clear.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Each country writes its own light rules. AI spreads fast and brings cheap services, while a few firms gain most.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.44
+          Rules for AI: -0.54
+          Speed AI spreads: +0.33
+          Access to energy: +0.55
+          Who shares the gains: -0.27
+          Trust: -0.258
+          Power not concentrated: -0.27

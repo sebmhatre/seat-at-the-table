@@ -1,0 +1,93 @@
+# Debate N1: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N1
+type: debate
+trend: T2
+era: 1
+ask: Should the nuclear powers agree new limits on their weapons?
+why: Limits need inspections that rivals will not accept. Without limits, nothing stops a new arms race.
+news:
+  text: The last US-Russia treaty, New START, expired on 5 February 2026. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen on 18-19 November 2026.
+  source: Arms Control Association
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A full three-way treaty with limits and inspections
+    price: Needs China at the table; a failed round sours trust.
+    backers: arms control groups and most countries without nuclear weapons
+    case: Only limits that can be checked stop a costly and dangerous race.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The treaty is signed. Inspectors return, missile numbers are capped, and the risk of a nuclear miscalculation falls.
+        legacy: ""
+        effects:
+          Calm between big powers: +1.425
+          Wars contained: +0.475
+          Trust: +0.285
+      partial:
+        headline: ""
+        story: A thinner deal is signed. Some limits and some inspections return, but the big powers keep arguing over the rest.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.7125
+          Wars contained: +0.2375
+          Trust: +0.1425
+      failure:
+        headline: ""
+        story: Talks collapse over inspections. Each side blames the other, and trust drops.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.3
+          Wars contained: -0.1
+          Trust: -0.06
+
+  b:
+    label: Only hotlines and risk-reduction steps
+    price: Weapons stay uncapped.
+    backers: military planners and career diplomats
+    case: Hotlines cut the risk of a mistake now, with no wait for a treaty.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Hotlines and test notices are agreed. Accidents become less likely, but arsenals keep growing.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.7
+          Wars contained: +0.2
+      partial:
+        headline: ""
+        story: A few hotlines are set up. They help at the margins, and little else changes.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.35
+          Wars contained: +0.1
+      failure:
+        headline: ""
+        story: Even the small steps stall. Talks lapse without a deal.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Build up deterrence
+    price: A new arms race, with more tension and spending.
+    backers: defence ministries in several nuclear powers
+    case: Strong forces make attack too risky, and a deal no one can check invites cheating.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Each power builds up its forces. Open attack looks too risky to try, but tension and spending climb.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.432
+          Wars contained: +0.44
+          Trust: -0.162
+          Shock resistance: +0.33

@@ -1,6 +1,6 @@
 // Phone-sized runs of the real game. See playwright.config.ts for how to run.
 import type { Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { makeEngine } from '../../src/engine/engine.ts';
@@ -193,7 +193,8 @@ test('copy result falls back to selectable text when there is no clipboard', asy
 });
 
 test('every debate card shows who backs each of its three options, and the case when one is picked', async ({ page }) => {
-  const debates = JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', 'model', 'cards.json'), 'utf8'));
+  const dir = join(import.meta.dirname, '..', '..', 'content', 'decisions');
+  const debates = Object.fromEntries(readdirSync(dir).map((f) => readFileSync(join(dir, f), 'utf8')).filter((t) => /^type: debate$/m.test(t)).map((t) => [t.match(/^id: (\S+)$/m)![1], true]));
   const seen = new Set<string>();
   const onCard = async (p: Page) => {
     if (!(await p.locator('[data-debate]').count())) return; // an event card

@@ -1,0 +1,98 @@
+# Event leak: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: leak
+type: event
+trend: T6
+kind: surprise
+kindLabel: Surprise
+title: A leak exposes the offshore wealth of the powerful
+setup: A leak reveals how the powerful hide their wealth abroad. Voters are furious.
+shock: Trust in leaders drops and anger spreads.
+shock_effects:
+  Trust: -0.2
+  Reliable information: -0.1
+resilience_dial: Institutions able to act
+likelihood:
+  base: 0.8
+  terms:
+    - { dial: Power not concentrated, below: 2.5, add: 0.2 }
+
+options:
+  a:
+    label: Use the moment to push for open registers
+    backers: anti-corruption campaigners
+    case: Public anger is the best chance to pass rules that stick.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Anger turns into reform. Governments agree tougher rules on hidden wealth, and trust in institutions recovers.
+        legacy: ""
+        effects:
+          Trust: +0.323
+          Reliable information: +0.1615
+          Institutions able to act: +0.1615
+          Power not concentrated: +0.646
+      partial:
+        headline: ""
+        story: Some reform passes, and some is watered down.
+        legacy: ""
+        effects:
+          Trust: +0.1615
+          Reliable information: +0.08075
+          Institutions able to act: +0.08075
+          Power not concentrated: +0.323
+      failure:
+        headline: ""
+        story: Defenders of secrecy win the argument and the anger fades.
+        legacy: ""
+        effects:
+          Trust: -0.08
+          Reliable information: -0.04
+          Institutions able to act: -0.04
+          Power not concentrated: -0.16
+
+  b:
+    label: Order investigations and promise reform
+    backers: prosecutors and tax officials
+    case: Police and courts can punish wrongdoing without rushed new laws.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Investigations expose some wrongdoing.
+        legacy: ""
+        effects:
+          Trust: +0.1
+          Power not concentrated: +0.3
+      partial:
+        headline: ""
+        story: A few cases go to court.
+        legacy: ""
+        effects:
+          Trust: +0.05
+          Power not concentrated: +0.15
+      failure:
+        headline: ""
+        story: The inquiry fizzles out.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Protect privacy and leave it to the courts
+    price: Voters see little change and trust falls.
+    backers: privacy and legal groups
+    case: Leaked data can be wrong or unfair, so cases belong in court, not the press.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The courts take over, slowly and quietly. The law is respected, but voters see little change.
+        legacy: ""
+        effects:
+          Trust: -0.162
+          Institutions able to act: +0.22
+          Power not concentrated: -0.108

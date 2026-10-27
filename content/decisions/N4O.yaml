@@ -1,0 +1,91 @@
+# Debate N4O: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N4O
+type: debate
+trend: T8
+era: 4
+ask: Should the UN and other global bodies be reformed, or left to shrink?
+why: Reform needs the biggest funders to pay while trust is low. Budget cuts need no decision at all.
+news:
+  text: The UN80 plan proposes cutting the UN Secretariat's 3.7 billion dollar budget by 20% and has more than fifty merger ideas. The Secretary-General's term ends in December 2026.
+  source: CFR, The UN80 Initiative
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: Deep reform of the UN, IMF and trade bodies, properly funded
+    price: Needs a high-trust world to pass.
+    backers: reformers and many developing countries
+    case: Global problems need global bodies with the money to act.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Agencies are merged and properly funded. International bodies can act faster.
+        legacy: ""
+        effects:
+          Trust: +0.475
+          Institutions able to act: +1.425
+          Shock resistance: +0.95
+      partial:
+        headline: ""
+        story: Some agencies merge and funding rises, but the biggest reforms are delayed.
+        legacy: ""
+        effects:
+          Trust: +0.2375
+          Institutions able to act: +0.7125
+          Shock resistance: +0.475
+      failure:
+        headline: ""
+        story: Reform collapses over who gets what, and agencies are left weaker than before.
+        legacy: ""
+        effects:
+          Trust: -0.1
+          Institutions able to act: -0.3
+          Shock resistance: -0.2
+
+  b:
+    label: Trim and merge agencies
+    price: A small gain.
+    backers: the main funders of the UN
+    case: Trimming waste wins back funders without a long fight.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Some agencies merge and costs fall, but the system stays as it is.
+        legacy: ""
+        effects:
+          Institutions able to act: +0.4
+      partial:
+        headline: ""
+        story: A couple of mergers go through.
+        legacy: ""
+        effects:
+          Institutions able to act: +0.2
+      failure:
+        headline: ""
+        story: The merger plans stall.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Move money to bodies closer to home
+    price: Global bodies lose reach, and shared problems get less shared help.
+    backers: governments that put sovereignty first, and taxpayers' groups
+    case: Bodies closer to home cost less, act faster and answer to their own voters.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Money moves to regional and national bodies. They act faster close to home, but global bodies shrink.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Trust: +0.33
+          Institutions able to act: -0.432
+          Shock resistance: +0.22

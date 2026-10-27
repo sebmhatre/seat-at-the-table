@@ -1,8 +1,9 @@
-// The model files from model/, typed for the engine.
+// The engine's model: the decision files in content/decisions/ (mechanics and words together) plus
+// model/dials.json and model/params.json, typed for the engine.
 import dials from '../../model/dials.json';
-import cards from '../../model/cards.json';
-import events from '../../model/events.json';
 import params from '../../model/params.json';
-import type { Model } from './types.ts';
+import { content } from '../content/index.ts';
+import { buildModel } from './decisions.ts';
+import type { DialsModel, Model, Params } from './types.ts';
 
-export const model = { dials, cards, events, params } as unknown as Model;
+export const model: Model = buildModel(content.decisions, content.dials, dials as unknown as DialsModel, params as unknown as Params);

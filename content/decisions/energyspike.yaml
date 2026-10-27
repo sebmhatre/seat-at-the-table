@@ -1,0 +1,102 @@
+# Event energyspike: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: energyspike
+type: event
+trend: T4
+kind: surprise
+kindLabel: Surprise
+title: An energy price spike
+setup: Oil and gas prices double after a supply cut. Bills soar and factories close.
+shock: Power gets less affordable, living costs rise and tempers fray.
+shock_effects:
+  Open trade and travel: -0.1
+  Access to energy: -0.3
+  Who shares the gains: -0.3
+  Trust: -0.2
+resilience_dial: Shock resistance
+likelihood:
+  base: 1
+  terms:
+    - { dial: Access to energy, coef: 0.25, from: 3, dir: down }
+    - { dial: Cutting emissions, coef: 0.2, from: 3, dir: down }
+
+options:
+  a:
+    label: Release stockpiles together and speed up clean power
+    backers: climate groups and energy agencies
+    case: Shared stocks calm prices now, and clean power ends the next spike.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Joint stockpile releases calm prices, and a push for clean power starts to pay off.
+        legacy: ""
+        effects:
+          Access to energy: +0.323
+          Cutting emissions: +0.323
+          Trust: +0.1615
+          Shock resistance: +0.24225
+      partial:
+        headline: ""
+        story: The stockpiles help for a few months.
+        legacy: ""
+        effects:
+          Access to energy: +0.1615
+          Cutting emissions: +0.1615
+          Trust: +0.08075
+          Shock resistance: +0.121125
+      failure:
+        headline: ""
+        story: Countries release stockpiles at different times and prices stay high.
+        legacy: ""
+        effects:
+          Access to energy: -0.08
+          Cutting emissions: -0.08
+          Trust: -0.04
+          Shock resistance: -0.06
+
+  b:
+    label: Subsidise bills for households
+    backers: consumer groups
+    case: Help with bills protects households while prices settle.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Subsidies ease the pain for households.
+        legacy: ""
+        effects:
+          Access to energy: +0.2
+          Who shares the gains: +0.1
+      partial:
+        headline: ""
+        story: Subsidies reach only some.
+        legacy: ""
+        effects:
+          Access to energy: +0.1
+          Who shares the gains: +0.05
+      failure:
+        headline: ""
+        story: Subsidies add to debt without easing prices.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Drill more at home
+    price: More emissions, and new wells take years to pay off.
+    backers: energy producers and households worried about bills
+    case: More fuel from home cuts prices and dependence on others.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Countries drill more at home. Supplies feel safer and prices ease over time, but emissions rise.
+        legacy: ""
+        effects:
+          Access to energy: +0.22
+          Cutting emissions: -0.27
+          Trust: -0.054
+          Shock resistance: +0.11

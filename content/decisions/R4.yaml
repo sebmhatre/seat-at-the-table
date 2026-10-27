@@ -1,0 +1,107 @@
+# Debate R4: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: R4
+type: debate
+trend: T1
+era: 4
+ask: "AI rules: tighten, hold or relax?"
+why: Rules written years ago may be too weak after a serious accident, or too heavy for a field that keeps moving. Each country fears falling behind.
+news:
+  text: The UN's Global Dialogue on AI meets again in May 2027, and the EU has pushed its high-risk AI obligations back to December 2027 under a provisional agreement from 7 May 2026.
+  source: UN Independent International Scientific Panel on AI; JD Supra
+  asOf: late 2026
+  thin: false
+context:
+  a: Four years ago a binding treaty set red lines. Audits and regulators already exist, so tightening is easier.
+  b: Four years ago shared standards were agreed. There is a base to build on, but it depends on goodwill.
+  c: Four years ago every country went its own way. Tightening now means starting from nothing.
+  none: AI rules never came up before. Tightening now means starting from nothing.
+second_look:
+  after: N2O
+  earlier_choice:
+    a: { option_a_gains: 1.2, option_c_costs: 1.3, option_a_chance: +0.15 }
+    b: { option_a_gains: 1, option_c_costs: 1, option_a_chance: +0 }
+    c: { option_a_gains: 0.7, option_c_costs: 0.8, option_a_chance: -0.15 }
+    none: { option_a_gains: 0.7, option_c_costs: 0.8, option_a_chance: -0.15 }
+
+options:
+  a:
+    label: Tighten after a serious incident
+    price: AI spreads more slowly and openness dips slightly.
+    backers: safety researchers and groups for the people harmed
+    case: A serious incident shows the old rules were too weak.
+    chance: 0.5
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Rules gain audits, compute limits and incident reporting. Safety improves and trust recovers a little.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Rules for AI: +1.14
+          Speed AI spreads: -0.18
+          Reliable information: +0.19
+      partial:
+        headline: ""
+        story: Some tougher rules pass, but only in some regions.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Rules for AI: +0.57
+          Speed AI spreads: -0.18
+          Reliable information: +0.095
+      failure:
+        headline: ""
+        story: Rival labs lobby the changes down. The rules stay weak and the incident is forgotten.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Rules for AI: -0.24
+          Speed AI spreads: -0.18
+          Reliable information: -0.04
+
+  b:
+    label: Hold the line
+    price: Little gain.
+    backers: regulators and many firms
+    case: Steady rules let firms plan and give the rules time to work.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Rules stay as they are.
+        legacy: ""
+        effects:
+          Rules for AI: +0.2
+      partial:
+        headline: ""
+        story: Rules stay, but enforcement thins.
+        legacy: ""
+        effects:
+          Rules for AI: +0.1
+      failure:
+        headline: ""
+        story: Rules drift as countries stop enforcing them.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Ease the rules to keep the lead in AI
+    price: Weaker rules, and the gains gather in a few firms.
+    backers: AI firms and security officials worried about rivals
+    case: If careful countries slow down, less careful rivals will set the pace.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Rules are eased and AI spreads faster. The lead is kept for now, while a few firms gain most.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.22
+          Rules for AI: -0.432
+          Speed AI spreads: +0.44
+          Who shares the gains: -0.162
+          Trust: -0.09

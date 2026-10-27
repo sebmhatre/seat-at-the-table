@@ -1,0 +1,94 @@
+# Event rejoin: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: rejoin
+type: event
+trend: T8
+kind: unilateral
+kindLabel: One government acts alone
+title: A major power rejoins an international body
+setup: A major power that left an international body announces it will rejoin.
+shock: Institutions regain strength and trust ticks up.
+shock_effects:
+  Calm between big powers: +0.2
+  Trust: +0.3
+  Institutions able to act: +0.4
+resilience_dial: Institutions able to act
+likelihood:
+  base: 0.7
+  terms:
+    - { dial: Calm between big powers, coef: 0.1, from: 2, dir: up }
+
+options:
+  a:
+    label: Welcome it back and reform the body together
+    backers: the body's leaders and smaller members
+    case: Fixing the body with the returning power on board makes it stronger.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The body is reformed with the returning power on board. It works better and trust grows.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.1938
+          Trust: +0.2584
+          Institutions able to act: +0.3876
+      partial:
+        headline: ""
+        story: The power returns, but the reforms stall.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.0969
+          Trust: +0.1292
+          Institutions able to act: +0.1938
+      failure:
+        headline: ""
+        story: Talks fail and the power wavers.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.048
+          Trust: -0.064
+          Institutions able to act: -0.096
+
+  b:
+    label: Welcome it back quietly
+    backers: most members
+    case: A quiet welcome avoids stirring up old fights.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The power takes its seat again.
+        legacy: ""
+        effects:
+          Institutions able to act: +0.2
+      partial:
+        headline: ""
+        story: The power returns half-heartedly.
+        legacy: ""
+        effects:
+          Institutions able to act: +0.1
+      failure:
+        headline: ""
+        story: The power stays away.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Set terms before it comes back
+    price: The return is slower and relations cool.
+    backers: members who stayed and paid their share
+    case: A power that left once should commit to its share before it gets a full say.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The power agrees to pay its share before it returns. The body is on firmer ground, but relations cool.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.108
+          Trust: -0.054
+          Institutions able to act: +0.33

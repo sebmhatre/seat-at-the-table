@@ -1,0 +1,95 @@
+# Debate I4: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: I4
+type: debate
+trend: T7
+era: 5
+ask: "Money in politics: cap it, expose it or leave it?"
+why: Limits on donations and lobbying stop rich donors and foreign states buying influence. Critics say limits restrict free speech and favour those already in power.
+news:
+  text: In July 2026 the UK government accepted a 100,000 pound annual cap on donations from overseas electors, banned donations in cryptoassets from 25 March 2026 and promised know-your-donor checks on gifts over 11,180 pounds. Researchers at RUSI count state-backed interference in at least 21 of the elections held in 2024.
+  source: UK Government, Rycroft Review response, July 2026; RUSI
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: "Global norms: spending caps, lobbying disclosure and protection from foreign money"
+    price: Takes political courage and may be hard to enforce.
+    backers: clean-politics campaigners and many voters
+    case: Caps and open records stop big donors and foreign states buying sway.
+    chance: 0.35
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Countries adopt common limits on political money and publish lobbying records. Elections get cleaner and trust recovers.
+        legacy: ""
+        effects:
+          Trust: +0.57
+          Reliable information: +0.285
+          Institutions able to act: +0.38
+          Power not concentrated: +1.14
+      partial:
+        headline: ""
+        story: A group of democracies adopt the rules. Enforcement is uneven.
+        legacy: ""
+        effects:
+          Trust: +0.285
+          Reliable information: +0.1425
+          Institutions able to act: +0.19
+          Power not concentrated: +0.57
+      failure:
+        headline: ""
+        story: Parties that benefit from the current system block the rules.
+        legacy: ""
+        effects:
+          Trust: -0.12
+          Reliable information: -0.06
+          Institutions able to act: -0.08
+          Power not concentrated: -0.24
+
+  b:
+    label: "Transparency only: publish donors and ads"
+    price: A smaller gain.
+    backers: transparency groups and election watchdogs
+    case: Sunlight lets voters judge for themselves, with no limits on speech.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Donations and political ads must be published. Sunlight helps, but money still flows.
+        legacy: ""
+        effects:
+          Trust: +0.2
+          Power not concentrated: +0.5
+      partial:
+        headline: ""
+        story: Publishing rules apply in some places.
+        legacy: ""
+        effects:
+          Trust: +0.1
+          Power not concentrated: +0.25
+      failure:
+        headline: ""
+        story: The rules are written with loopholes.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Protect giving to politics as free speech
+    price: Big money keeps its sway over politics.
+    backers: civil liberties groups and many donors
+    case: Giving to a cause is a form of speech, and limits help those already in power.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Political giving stays open. New challengers can raise money too, but big donors keep the most sway.
+        legacy: ""
+        effects:
+          Trust: -0.216
+          Institutions able to act: -0.108
+          Power not concentrated: +0.22

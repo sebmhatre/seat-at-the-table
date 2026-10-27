@@ -1,7 +1,7 @@
 // The rules behind npm run check:content. Returns plain-English problems (errors stop the check).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Files, ROOT, closest, debatesOf, eventsOf, textLines, where } from './content.ts';
+import { type Files, ROOT, closest, debatesOf, decisionsOf, eventsOf, textLines, where } from './content.ts';
 import { LIMIT, grade, type Baseline } from './readability.ts';
 import { lineApproved, loadApprovals, type Approvals } from './approvals.ts';
 import { DRAW_IDS } from '../../src/art/registry.ts';
@@ -10,85 +10,123 @@ export interface Report { errors: string[]; warnings: string[] }
 
 const REQUIRED_FILES = ['ui.yaml', 'story.yaml', 'trends.yaml', 'eras.yaml', 'clusters.yaml', 'dials.yaml',
   'capital.yaml', 'futures.yaml', 'ending.yaml', 'images.yaml'];
-const OUTCOME_KEYS = ['success', 'partial', 'failure', 'result'];
+// Word limits by key: outcome stories, and (session 6) headlines and legacy lines.
+const MAX_WORDS: Record<string, number> = { story: 36, headline: 8, legacy: 20 };
 // Flesch-Kincaid cannot score short lines fairly, so lines under this many words never fail or warn
 // on grade (owner, session 3).
 export const GRADE_MIN_WORDS = 12;
-const MAX_OUTCOME_WORDS = 36;
 // Text in these files is only shown at the ending. Everything else is shown before it.
 const ENDING_FILES = new Set(['futures.yaml', 'ending.yaml']);
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const hint = (id: string, ids: string[]) => { const c = closest(id, ids); return c ? ` Did you mean "${c}"?` : ''; };
 
+// model: model/dials.json and model/params.json ({ dials, params }); the decisions come from files.
 export function validate(files: Files, model: any, baseline: Baseline | null, assetsDir = join(ROOT, 'assets'), approvals: Approvals = loadApprovals()): Report {
   const errors: string[] = [], warnings: string[] = [];
   for (const f of REQUIRED_FILES) if (!files[f]) errors.push(`content/${f} is missing.`);
   if (errors.length) return { errors, warnings };
 
-  const debates = debatesOf(files), events = eventsOf(files);
-  const debateIds = Object.keys(debates), eventIds = Object.keys(events);
-  const cardIds = Object.keys(model.cards), modelEventIds = Object.keys(model.events);
+  const decisions = decisionsOf(files), debates = debatesOf(files), events = eventsOf(files);
+  const debateIds = Object.keys(debates), eventIds = Object.keys(events), allIds = Object.keys(decisions);
+  const P = model.params;
+  const dialNames = Object.values<any>(files['dials.yaml'].dials ?? {}).map((d) => d?.name);
+  const dialOk = (where: string, name: unknown) => {
+    if (dialNames.includes(name)) return true;
+    errors.push(`${where} names a dial "${name}", which is not in content/dials.yaml.${hint(String(name), dialNames)}`);
+    return false;
+  };
+  const trendIds: string[] = (files['trends.yaml'].trends ?? []).map((t: any) => t.id);
 
-  // ---- ids: files, model and content must agree
-  for (const [id, d] of Object.entries<any>(debates)) {
-    if (d?.id !== id) errors.push(`content/debates/${id}.yaml says its id is "${d?.id}". The id must match the file name, ${id}.`);
-    if (!model.cards[id]) errors.push(`content/debates/${id}.yaml has no matching debate in model/cards.json.${hint(id, cardIds)}`);
-    else if (d.era !== model.cards[id].era) errors.push(`Debate ${id} is in era ${d.era} in content/ but era ${model.cards[id].era} in model/cards.json.`);
+  // ---- ids, types and the schedule
+  for (const [id, d] of Object.entries<any>(decisions)) {
+    if (d?.id !== id) errors.push(`content/decisions/${id}.yaml says its id is "${d?.id}". The id must match the file name, ${id}.`);
+    if (d?.type !== 'debate' && d?.type !== 'event') errors.push(`content/decisions/${id}.yaml needs "type: debate" or "type: event".`);
+    if (!d?.trend) errors.push(`Decision ${id} has no trend. Add "trend:" with one of ${trendIds.join(', ')}.`);
+    else if (!trendIds.includes(d.trend)) errors.push(`Decision ${id} is tagged to trend "${d.trend}", which is not in content/trends.yaml.${hint(d.trend, trendIds)}`);
   }
-  for (const id of cardIds) if (!debates[id]) errors.push(`model/cards.json has a debate ${id}, but there is no content/debates/${id}.yaml.${hint(id, debateIds)}`);
-  for (const [id, e] of Object.entries<any>(events)) {
-    if (e?.id !== id) errors.push(`content/events/${id}.yaml says its id is "${e?.id}". The id must match the file name, ${id}.`);
-    if (!model.events[id]) errors.push(`content/events/${id}.yaml has no matching event in model/events.json.${hint(id, modelEventIds)}`);
-    else if (e.kind !== model.events[id].kind) errors.push(`Event ${id} is a "${e.kind}" in content/ but a "${model.events[id].kind}" in model/events.json.`);
-  }
-  for (const id of modelEventIds) if (!events[id]) errors.push(`model/events.json has an event ${id}, but there is no content/events/${id}.yaml.${hint(id, eventIds)}`);
-  for (const [era, list] of Object.entries<string[]>(model.params.schedule))
+  const scheduled = new Set<string>();
+  for (const [era, list] of Object.entries<string[]>(P.schedule))
     for (const slot of list)
-      for (const id of slot.includes('*') ? [slot.replace('*', 'O'), slot.replace('*', 'S')] : [slot])
-        if (!model.cards[id]) errors.push(`model/params.json schedules debate ${id} in era ${era}, but no such debate exists.${hint(id, cardIds)}`);
+      for (const id of slot.includes('*') ? [slot.replace('*', 'O'), slot.replace('*', 'S')] : [slot]) {
+        scheduled.add(id);
+        if (!debates[id]) errors.push(`model/params.json schedules debate ${id} in era ${era}, but there is no debate with that id in content/decisions/.${hint(id, debateIds)}`);
+        else if (debates[id].era !== Number(era)) errors.push(`Debate ${id} says era ${debates[id].era}, but model/params.json schedules it in era ${era}.`);
+      }
+  for (const id of debateIds) if (!scheduled.has(id)) errors.push(`Debate ${id} is never scheduled. Add it to "schedule" in model/params.json.`);
+  for (const id of P.eventPool ?? []) if (!events[id]) errors.push(`model/params.json lists event ${id} in "eventPool", but there is no event with that id in content/decisions/.${hint(id, eventIds)}`);
+  for (const id of eventIds) if (!(P.eventPool ?? []).includes(id)) errors.push(`Event ${id} is not in "eventPool" in model/params.json, so it can never happen.`);
 
-  // ---- trends
-  const trends: any[] = files['trends.yaml'].trends ?? [];
-  const fed = new Set<string>(trends.flatMap((t) => t.debates ?? []));
-  // Suggest debates that no trend lists yet first: a typo usually means one of those.
-  const suggestions = [...debateIds.filter((id) => !fed.has(id)), ...debateIds.filter((id) => fed.has(id))];
-  for (const t of trends) {
-    const list: string[] = t.debates ?? [];
-    if (!list.length) errors.push(`Trend ${t.id} (${t.title}) feeds no debate. Every trend needs at least one debate in content/trends.yaml.`);
-    for (const id of list) if (!debates[id]) errors.push(`Trend ${t.id} lists a debate "${id}", but there is no debate with that id.${hint(id, suggestions)}`);
+  // ---- trends: every trend reaches the table through at least one debate
+  for (const t of files['trends.yaml'].trends ?? [])
+    if (!debateIds.some((id) => debates[id].trend === t.id)) errors.push(`Trend ${t.id} (${t.title}) feeds no debate. At least one debate in content/decisions/ needs "trend: ${t.id}".`);
+
+  // ---- events
+  for (const [id, e] of Object.entries<any>(events)) {
+    if (!['surprise', 'unilateral', 'luck'].includes(e.kind)) errors.push(`Event ${id} has kind "${e.kind}". It must be surprise, unilateral or luck.`);
+    for (const k of ['kindLabel', 'title', 'setup', 'shock']) if (!e[k]?.trim?.()) errors.push(`Event ${id} has no "${k}" text.`);
+    for (const n of Object.keys(e.shock_effects ?? {})) dialOk(`Event ${id}, shock_effects,`, n);
+    dialOk(`Event ${id}, resilience_dial,`, e.resilience_dial);
+    for (const t of e.likelihood?.terms ?? []) dialOk(`Event ${id}, likelihood,`, t.dial);
   }
-  for (const id of debateIds) if (!fed.has(id)) errors.push(`Debate ${id} is not listed under any trend in content/trends.yaml.`);
 
-  // ---- options and outcome text
-  const checkOptions = (kind: string, id: string, item: any, m: any) => {
-    const opts = item?.options ?? {};
+  // ---- options and outcomes
+  const FLAG = /^[a-z][a-z0-9_]*$/;
+  const whenOk = (where: string, w: any) => {
+    if (!w || typeof w !== 'object') return errors.push(`${where} has an extra line with no "when" rule.`);
+    if (w.mood) { if (!['tense', 'cooperative'].includes(w.mood)) errors.push(`${where}: "mood" must be tense or cooperative.`); }
+    else if (w.dial) { dialOk(where, w.dial); if (typeof w.below !== 'number' && typeof w.above !== 'number') errors.push(`${where}: a dial rule needs "below" or "above" with a number.`); }
+    else if (w.flag) { if (!FLAG.test(w.flag)) errors.push(`${where}: the flag "${w.flag}" must be lowercase words joined by _.`); }
+    else if (w.earlier) {
+      if (!decisions[w.earlier]) errors.push(`${where}: "earlier: ${w.earlier}" names no decision.${hint(w.earlier, allIds)}`);
+      if (w.option && !['a', 'b', 'c'].includes(w.option)) errors.push(`${where}: "option" must be a, b or c.`);
+      if (w.outcome && !['success', 'partial', 'failure'].includes(w.outcome)) errors.push(`${where}: "outcome" must be success, partial or failure.`);
+    } else errors.push(`${where} has a "when" rule it does not understand. Use mood, dial, flag or earlier (docs/how-to-edit.md).`);
+  };
+  for (const [id, d] of Object.entries<any>(decisions)) {
+    const kind = d?.type === 'event' ? 'Event' : 'Debate';
+    const opts = d?.options ?? {};
     for (const lab of ['a', 'b', 'c']) {
-      const o = opts[lab];
+      const o = opts[lab], at = `${kind} ${id}, option ${lab}`;
       if (!o) { errors.push(`${kind} ${id} has no option "${lab}". Every ${kind.toLowerCase()} needs options a, b and c.`); continue; }
-      if (!o.label?.trim()) errors.push(`${kind} ${id}, option ${lab}, has no label.`);
-      if (!o.backers?.trim?.()) errors.push(`${kind} ${id}, option ${lab}, has no "backers" (who supports it).`);
-      if (!o.case?.trim?.()) errors.push(`${kind} ${id}, option ${lab}, has no "case" (their best argument).`);
-      // Options a and b always roll. Option c rolls only if the model gives it a rollBase.
-      const rolls = lab !== 'c' || m?.options?.find((x: any) => x.label === 'c')?.rollBase !== undefined;
-      const need = rolls ? ['success', 'partial', 'failure'] : ['result'];
-      for (const k of need) if (!o[k]?.trim?.()) errors.push(`${kind} ${id}, option ${lab}, has no "${k}" outcome text.`);
-      const extra = rolls ? ['result'] : ['success', 'partial', 'failure'];
-      for (const k of extra) if (o[k]) errors.push(`${kind} ${id}, option ${lab}, has "${k}" text, but it ${rolls ? 'rolls, so it needs success, partial and failure instead' : 'is certain, so it needs only "result"'}.`);
+      if (!o.label?.trim?.()) errors.push(`${at}, has no label.`);
+      if (!o.backers?.trim?.()) errors.push(`${at}, has no "backers" (who supports it).`);
+      if (!o.case?.trim?.()) errors.push(`${at}, has no "case" (their best argument).`);
+      if (typeof o.chance !== 'number' || !(o.chance > 0 && o.chance <= 1)) errors.push(`${at}, needs a "chance" between 0 and 1 (1 means certain).`);
+      if (o.partial_share !== undefined && (typeof o.partial_share !== 'number' || o.partial_share < 0 || o.partial_share > 1)) errors.push(`${at}, has a "partial_share" that is not between 0 and 1.`);
+      if (o.condition !== undefined && dialOk(`${at}, condition,`, o.condition)) {
+        const k = dialNames.indexOf(o.condition) + 1;
+        if (!P.conditions?.[k]) errors.push(`${at}, has the condition "${o.condition}", but model/params.json has no rule for it under "conditions".`);
+      }
+      // An option that rolls needs success, partial and failure; a certain one (chance 1) only success.
+      const rolls = o.chance < 1;
+      const outs = o.outcomes ?? {};
+      for (const out of rolls ? ['success', 'partial', 'failure'] : ['success']) if (!outs[out]) errors.push(`${at}, has no "${out}" outcome.`);
+      if (!rolls) for (const out of ['partial', 'failure']) if (outs[out]) errors.push(`${at}, has a "${out}" outcome, but its chance is 1 (certain), so only "success" is used.`);
+      for (const k of Object.keys(outs)) if (!['success', 'partial', 'failure'].includes(k)) errors.push(`${at}, has an unknown outcome "${k}". Outcomes are success, partial and failure.`);
+      for (const [out, t] of Object.entries<any>(outs)) {
+        const w = `${at}, ${out}`;
+        if (!t?.story?.trim?.()) errors.push(`${w}, has no story.`);
+        for (const n of Object.keys(t?.effects ?? {})) {
+          if (!dialOk(`${w}, effects,`, n)) continue;
+          const v = t.effects[n];
+          if (!(Array.isArray(v) ? v : [v]).every((x: unknown) => typeof x === 'number' && Number.isFinite(x))) errors.push(`${w}, effects: the change for "${n}" must be a number.`);
+        }
+        for (const f of t?.sets ?? []) if (!FLAG.test(f)) errors.push(`${w}, sets a flag "${f}". Flags are lowercase words joined by _.`);
+        for (const x of t?.extra ?? []) { whenOk(`${w}`, x?.when); if (!x?.text?.trim?.()) errors.push(`${w}, has an extra line with no text.`); }
+      }
     }
     for (const lab of Object.keys(opts)) if (!['a', 'b', 'c'].includes(lab)) errors.push(`${kind} ${id} has an unknown option "${lab}". Options must be a, b and c.`);
-  };
-  for (const [id, d] of Object.entries<any>(debates)) checkOptions('Debate', id, d, model.cards[id]);
-  for (const [id, e] of Object.entries<any>(events)) checkOptions('Event', id, e, model.events[id]);
-  // Events are tagged to a trend, so a trend can reach the table through an event too.
-  const trendIdsAll = (files['trends.yaml'].trends ?? []).map((t: any) => t.id);
-  for (const [id, e] of Object.entries<any>(events)) {
-    if (!e?.trend) errors.push(`Event ${id} has no trend. Add "trend:" with one of ${trendIdsAll.join(', ')}.`);
-    else if (!trendIdsAll.includes(e.trend)) errors.push(`Event ${id} is tagged to trend "${e.trend}", which is not in content/trends.yaml.${hint(e.trend, trendIdsAll)}`);
   }
-  for (const id of ['R3', 'R4', 'R5']) {
-    const look = model.cards[id]?.secondLook;
-    if (look) for (const k of Object.keys(look.mod)) if (!debates[id]?.context?.[k]) errors.push(`Debate ${id} has no context text for an earlier choice of "${k}".`);
+  // Second looks: the earlier debate exists, and there is context text for each earlier choice.
+  for (const [id, d] of Object.entries<any>(debates)) {
+    const look = d.second_look;
+    if (!look) continue;
+    if (!debates[look.after]) errors.push(`Debate ${id} takes a second look after "${look.after}", which is not a debate.${hint(String(look.after), debateIds)}`);
+    for (const k of Object.keys(look.earlier_choice ?? {})) {
+      if (!['a', 'b', 'c', 'none'].includes(k)) errors.push(`Debate ${id}, second_look: "${k}" must be a, b, c or none.`);
+      if (!d.context?.[k]) errors.push(`Debate ${id} has no context text for an earlier choice of "${k}".`);
+    }
   }
 
   // ---- clusters, dials, futures
@@ -121,7 +159,6 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   for (const id of need) if (!slots[id]) errors.push(`content/images.yaml has no picture slot "${id}".${hint(id, Object.keys(slots))}`);
   const panelIds = new Set<string>();
   const panels: any[] = files['story.yaml'].panels ?? [];
-  const trendIds = trends.map((t) => t.id);
   for (const p of panels) {
     if (panelIds.has(p.id)) errors.push(`Story panel id "${p.id}" is used twice in content/story.yaml.`);
     panelIds.add(p.id);
@@ -147,8 +184,8 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   const names: string[] = [], taglines: string[] = [];
   for (const f of Object.values<any>(futures)) { if (f?.name) names.push(f.name); if (f?.tagline) taglines.push(f.tagline); }
   for (const line of textLines(files)) {
-    if (OUTCOME_KEYS.includes(line.key) && words(line.text) > MAX_OUTCOME_WORDS)
-      errors.push(`${where(line)} is ${words(line.text)} words long. Outcome lines can be at most ${MAX_OUTCOME_WORDS} words.`);
+    const max = line.file.startsWith('decisions/') ? MAX_WORDS[line.key] : undefined;
+    if (max && words(line.text) > max) errors.push(`${where(line)} is ${words(line.text)} words long. A ${line.key} can be at most ${max} words.`);
     if (!ENDING_FILES.has(line.file)) {
       for (const n of names) if (line.text.toLowerCase().includes(n.toLowerCase()))
         errors.push(`${where(line)} names the future "${n}". Futures can only be named at the ending.`);

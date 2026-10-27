@@ -1,0 +1,104 @@
+# Debate R3: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: R3
+type: debate
+trend: T2
+era: 3
+ask: "Arms control, round two: widen it, renew it or let it lapse?"
+why: Three years on, the rules for nuclear weapons, or the lack of them, shape what is possible. New technology, such as AI-enabled weapons, space and cyber, is outrunning old treaties.
+news:
+  text: New START expired on 5 February 2026 with no replacement. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen in November 2026.
+  source: Arms Control Association
+  asOf: late 2026
+  thin: false
+context:
+  a: Three years ago the big powers signed a treaty. Inspectors and trust are already in place, so widening it is easier.
+  b: Three years ago you settled for hotlines. There is something to build on, but not much.
+  c: Three years ago there were no talks. With no treaty to extend, rivals are wary of starting from nothing.
+second_look:
+  after: N1
+  earlier_choice:
+    a: { option_a_gains: 1.3, option_c_costs: 1.4, option_a_chance: +0.15 }
+    b: { option_a_gains: 1, option_c_costs: 1, option_a_chance: +0 }
+    c: { option_a_gains: 0.6, option_c_costs: 0.8, option_a_chance: -0.15 }
+
+options:
+  a:
+    label: Widen it to cover AI-enabled weapons, space and cyber
+    price: Needs rivals to accept new inspections.
+    backers: arms control groups and states without nuclear weapons
+    case: New weapons need new rules before they cause a crisis.
+    chance: 0.55
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Arms control expands to the new weapons that worry military planners, and the chance of a surprise attack falls.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.76
+          Wars contained: +0.285
+          Rules for AI: +0.285
+          Trust: +0.19
+      partial:
+        headline: ""
+        story: The new rules cover space and cyber but not AI weapons.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.38
+          Wars contained: +0.1425
+          Rules for AI: +0.1425
+          Trust: +0.095
+      failure:
+        headline: ""
+        story: Rivals refuse new inspections. The talks stall and tensions rise.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.16
+          Wars contained: -0.06
+          Rules for AI: -0.06
+          Trust: -0.04
+
+  b:
+    label: Renew the existing deal as it stands
+    price: The agreement falls behind new technology.
+    backers: the nuclear powers' diplomats
+    case: Keeping what works is safer than starting all over.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The limits continue. Nothing new is added.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.3
+      partial:
+        headline: ""
+        story: The deal is renewed for a shorter period.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.15
+      failure:
+        headline: ""
+        story: Renewal talks drag on and the deal expires.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Rely on strong forces and new defences
+    price: Calm and trust between the powers fall.
+    backers: defence planners in several powers
+    case: Old treaties cannot keep up with new weapons, so strong defences keep the peace.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The old limits lapse and each power builds new defences. Attack stays too risky, but the powers grow warier of each other.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.378
+          Wars contained: +0.22
+          Trust: -0.162
+          Shock resistance: +0.33

@@ -1,0 +1,95 @@
+# Event exportban: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: exportban
+type: event
+trend: T2
+kind: unilateral
+kindLabel: One government acts alone
+title: A producer bans exports of metals or chips
+setup: A leading producer suddenly bans exports of metals and chips. Factories around the world slow down.
+shock: Supply chains seize up and prices spike.
+shock_effects:
+  Calm between big powers: -0.1
+  Open trade and travel: -0.3
+  Shock resistance: -0.4
+resilience_dial: Shock resistance
+likelihood:
+  base: 0.9
+  terms:
+    - { dial: Calm between big powers, coef: 0.3, from: 3, dir: down }
+    - { dial: Shock resistance, coef: 0.2, from: 3, dir: down }
+
+options:
+  a:
+    label: Release the shared stockpile and line up other suppliers
+    backers: allied governments
+    case: A shared stockpile and new suppliers break the hold of one producer.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: A shared stockpile and new suppliers keep factories running. Dependence on one producer falls.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.1615
+          Open trade and travel: +0.24225
+          Shock resistance: +0.4845
+      partial:
+        headline: ""
+        story: The stockpile covers some needs.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.08075
+          Open trade and travel: +0.121125
+          Shock resistance: +0.24225
+      failure:
+        headline: ""
+        story: Stocks run out before new suppliers are ready.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.04
+          Open trade and travel: -0.06
+          Shock resistance: -0.12
+
+  b:
+    label: Fund recycling and new mines
+    backers: recycling firms and mining states
+    case: New sources take time but end the dependence for good.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: New sources come on stream over time.
+        legacy: ""
+        effects:
+          Shock resistance: +0.3
+      partial:
+        headline: ""
+        story: Projects start slowly.
+        legacy: ""
+        effects:
+          Shock resistance: +0.15
+      failure:
+        headline: ""
+        story: Funding falls short.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Strike a deal with the producer to keep supplies flowing
+    price: We rely even more on one supplier.
+    backers: manufacturers that need the parts now
+    case: Keeping the factories open matters more than a win.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: A deal reopens supplies on the producer's terms. Factories restart fast, but we rely on that supplier even more.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.11
+          Open trade and travel: +0.33
+          Shock resistance: -0.216

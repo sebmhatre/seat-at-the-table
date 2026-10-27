@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { ROOT } from './content.ts';
+import { legacyView } from './decision-text.ts';
 
 export interface Approvals {
   edits: { path: string; old: string; new: string; file?: string; at?: string }[];
@@ -16,8 +17,11 @@ export interface Approvals {
 export const OPTION_TEXT = ['label', 'price', 'backers', 'case', 'success', 'partial', 'failure', 'result'];
 
 // A short, stable fingerprint of an option's text fields.
+// Text added in session 6 (headline, legacy and extra lines, under "+" keys; see scripts/lib/decision-text.ts)
+// counts only when present, so options approved before it keep their fingerprints.
 export function fingerprint(option: Record<string, unknown>): string {
-  const text = OPTION_TEXT.map((k) => `${k}=${typeof option?.[k] === 'string' ? option[k] : ''}`).join('\n');
+  const extra = Object.keys(option ?? {}).filter((k) => k.startsWith('+')).sort().map((k) => `${k}=${option[k]}`);
+  const text = [...OPTION_TEXT.map((k) => `${k}=${typeof option?.[k] === 'string' ? option[k] : ''}`), ...extra].join('\n');
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
   return (h >>> 0).toString(16).padStart(8, '0');
@@ -37,8 +41,8 @@ export function optionApproved(A: Approvals, key: string, option: Record<string,
 export function lineApproved(A: Approvals, files: Record<string, any>, file: string, path: string, text: string): boolean {
   if ((A.added ?? []).some((a) => a.file === file && a.path === path && a.text === text)) return true;
   if (A.edits.some((e) => e.file === file && e.at === path && e.new === text)) return true;
-  const m = (file.match(/^(debates|events)\/(.+)\.yaml$/) ?? []) as string[];
+  const m = (file.match(/^decisions\/(.+)\.yaml$/) ?? []) as string[];
   const o = path.match(/^options\.([abc])\./);
-  if (m[2] && o) return optionApproved(A, `${m[2]}.${o[1]}`, files[file]?.options?.[o[1]]);
+  if (m[1] && o) return optionApproved(A, `${m[1]}.${o[1]}`, legacyView(files[file])?.options?.[o[1]]);
   return false;
 }

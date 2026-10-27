@@ -1,0 +1,96 @@
+# Event pandemic: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: pandemic
+type: event
+trend: T8
+kind: surprise
+kindLabel: Surprise
+title: A new pandemic spreads
+setup: A new virus spreads across several continents. Hospitals fill and borders close.
+shock: Health systems strain, trade slows and people lose trust in officials.
+shock_effects:
+  Open trade and travel: -0.2
+  Who shares the gains: -0.3
+  Trust: -0.2
+  Shock resistance: -0.5
+resilience_dial: Shock resistance
+likelihood:
+  base: 1
+  terms:
+    - { dial: Shock resistance, coef: 0.35, from: 3, dir: down }
+    - { dial: Trust, coef: 0.2, from: 3, dir: down }
+
+options:
+  a:
+    label: "Coordinate: share data, vaccines and funding"
+    backers: health agencies and scientists
+    case: Germs do not stop at borders, so sharing data and doses works best.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Countries share data and doses. The outbreak is contained faster than expected, and cooperation grows stronger.
+        legacy: ""
+        effects:
+          Trust: +0.24225
+          Institutions able to act: +0.1615
+          Shock resistance: +0.4845
+      partial:
+        headline: ""
+        story: Sharing starts late. The outbreak is contained, at a cost.
+        legacy: ""
+        effects:
+          Trust: +0.121125
+          Institutions able to act: +0.08075
+          Shock resistance: +0.24225
+      failure:
+        headline: ""
+        story: Countries hoard supplies. The outbreak runs on and trust takes another hit.
+        legacy: ""
+        effects:
+          Trust: -0.06
+          Institutions able to act: -0.04
+          Shock resistance: -0.12
+
+  b:
+    label: Help the hardest-hit places
+    backers: aid groups
+    case: Help where the outbreak is worst slows it for everyone.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Targeted help slows the spread where it is worst.
+        legacy: ""
+        effects:
+          Shock resistance: +0.3
+      partial:
+        headline: ""
+        story: Aid arrives late but helps.
+        legacy: ""
+        effects:
+          Shock resistance: +0.15
+      failure:
+        headline: ""
+        story: Aid is too thin to matter.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Secure supplies for our own people first
+    price: Others wait for help, and trust between countries falls.
+    backers: governments under pressure at home
+    case: Leaders must protect their own people first, then send help abroad.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Countries keep their own doses and gear. People at home are protected sooner, but others wait and trust falls.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.162
+          Trust: -0.108
+          Shock resistance: +0.33

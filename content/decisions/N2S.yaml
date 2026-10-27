@@ -1,0 +1,102 @@
+# Debate N2S: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N2S
+type: debate
+trend: T2
+era: 2
+ask: Should countries team up to secure the metals in phones and electric cars, or compete?
+why: A club protects its members and raises costs for everyone else. A wide deal helps everyone, but needs rivals to trust each other.
+news:
+  text: A US-led price-floor club and a wider G7 plan are competing. China paused its rare-earth export controls until 10 November 2026.
+  source: MiningMX; Yahoo Finance
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A US-led club that guarantees minimum prices
+    price: Less open trade and more tension.
+    backers: the US and its closest allies
+    case: A club of friends guarantees supply and fair prices for its members.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Friendly countries get guaranteed supply. Outsiders pay more, and some retaliate.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.24
+          Open trade and travel: -0.42
+          Shock resistance: +0.665
+      partial:
+        headline: ""
+        story: The club forms with few members. Supply improves a little.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.24
+          Open trade and travel: -0.42
+          Shock resistance: +0.3325
+      failure:
+        headline: ""
+        story: Members cannot agree on prices and the club falls apart, leaving suppliers wary.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.24
+          Open trade and travel: -0.42
+          Shock resistance: -0.14
+
+  b:
+    label: A wide G7-plus deal with a price index and shared stockpile
+    price: Higher costs for buyers. Tense relations weaken it.
+    backers: the EU, Japan and many producer countries
+    case: A wide deal shares supply and avoids splitting the world into camps.
+    chance: 0.85
+    partial_share: 0.4
+    condition: Calm between big powers
+    outcomes:
+      success:
+        headline: ""
+        story: Supplies and a stockpile are shared. Shortages become less likely, and trade flows more freely.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.5
+          Open trade and travel: +0.6
+          Who shares the gains: -0.12
+          Trust: [ 0.2, -0.06 ]
+          Shock resistance: +1
+      partial:
+        headline: ""
+        story: The stockpile is built but small. Prices are steadier than before.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.25
+          Open trade and travel: +0.3
+          Who shares the gains: -0.12
+          Trust: [ 0.1, -0.06 ]
+          Shock resistance: +0.5
+      failure:
+        headline: ""
+        story: Rival camps cannot agree on the index and the talks end.
+        legacy: ""
+        effects:
+          Who shares the gains: -0.12
+          Trust: -0.06
+
+  c:
+    label: Build our own mines and refineries
+    price: Higher costs, less open trade and more tension with rivals.
+    backers: industry unions and national security officials
+    case: Making our own supplies keeps jobs at home and stops rivals using them against us.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Countries build their own mines and plants. Supplies are safer at home, but costs rise and trade between camps shrinks.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Open trade and travel: -0.432
+          Who shares the gains: +0.22
+          Shock resistance: +0.66

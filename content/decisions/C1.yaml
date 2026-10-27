@@ -1,0 +1,115 @@
+# Debate C1: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: C1
+type: debate
+trend: T2
+era: 1
+ask: Should the wars end in a settlement, or be frozen where they are?
+why: A settlement needs countries willing to enforce it for years. A freeze stops the killing but leaves the hardest questions open.
+news:
+  text: In February 2026 there was no ceasefire in Ukraine. A US 20-point plan is on the table, and 35 countries signed the Paris Declaration on 6 January 2026 on monitoring a ceasefire and sending multinational forces.
+  source: ORF, February 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A deal with binding guarantees and a rebuilding fund
+    price: A long commitment for the guarantors, and a precedent for land taken by force.
+    backers: mediators and the countries that would guarantee a deal
+    case: Binding guarantees and money to rebuild give peace the best chance to last.
+    chance: 0.35
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The fighting stops under a deal. Peacekeepers and rebuilding money move in, and neighbours feel safer.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.475
+          Wars contained: +1.235
+          Trust: +0.095
+          Shock resistance: +0.285
+      partial:
+        headline: ""
+        story: A ceasefire holds along most of the front. Peacekeepers deploy slowly and the rebuilding fund is smaller than promised.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.2375
+          Wars contained: +0.6175
+          Trust: +0.0475
+          Shock resistance: +0.1425
+      failure:
+        headline: ""
+        story: The deal falls through at the last signature. Fighting resumes, and the guarantors lose face.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.1
+          Wars contained: -0.26
+          Trust: -0.02
+          Shock resistance: -0.06
+
+  b:
+    label: A ceasefire freeze, guarantees later
+    price: A frozen conflict that drains resources.
+    backers: neighbouring states and aid groups
+    case: Stop the killing now. The hard questions can wait.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The guns fall silent, but the borders stay disputed and troops stay on alert.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.2
+          Wars contained: +0.6
+          Shock resistance: -0.12
+      partial:
+        headline: ""
+        story: The ceasefire holds in places and breaks in others.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.1
+          Wars contained: +0.3
+          Shock resistance: -0.12
+      failure:
+        headline: ""
+        story: The freeze collapses within months and the fighting returns.
+        legacy: ""
+        effects:
+          Shock resistance: -0.12
+
+  c:
+    label: Arm the defender to push the invader back
+    price: More fighting, and a longer, costlier war.
+    backers: the defender's closest allies
+    case: A deal that rewards land taken by force invites the next war.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The defender wins back ground. Others think twice before they invade, and allies stand closer.
+        legacy: ""
+        effects:
+          Wars contained: -0.216
+          Trust: +0.44
+          Institutions able to act: +0.33
+          Shock resistance: -0.162
+      partial:
+        headline: ""
+        story: The front moves a little. The war goes on, but the defender holds.
+        legacy: ""
+        effects:
+          Wars contained: -0.216
+          Trust: +0.22
+          Institutions able to act: +0.165
+          Shock resistance: -0.162
+      failure:
+        headline: ""
+        story: The push stalls. Losses mount on both sides, and the war drags on.
+        legacy: ""
+        effects:
+          Wars contained: -0.216
+          Shock resistance: -0.162

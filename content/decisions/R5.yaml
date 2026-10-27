@@ -1,0 +1,104 @@
+# Debate R5: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: R5
+type: debate
+trend: T4
+era: 5
+ask: "Climate: raise the bar, hold the line or water it down?"
+why: Targets set years ago may be too weak or too costly. Raising them needs trust, and a club that already shares a carbon price can raise them together.
+news:
+  text: The EU's carbon border tax certificates go on sale from February 2027, and the UN climate summit COP31 meets in Antalya on 9-20 November 2026.
+  source: S&P Global; UNU
+  asOf: late 2026
+  thin: false
+context:
+  a: Six years ago a linked club shared a carbon price. Raising targets together is easier.
+  b: Six years ago border taxes spread with exemptions. Raising targets is possible, but contested.
+  c: Six years ago blocs fought over carbon taxes. Raising targets now risks more retaliation.
+second_look:
+  after: C3
+  earlier_choice:
+    a: { option_a_gains: 1.3, option_c_costs: 1.3, option_a_chance: +0.15 }
+    b: { option_a_gains: 1, option_c_costs: 1, option_a_chance: +0 }
+    c: { option_a_gains: 0.6, option_c_costs: 0.8, option_a_chance: -0.15 }
+
+options:
+  a:
+    label: Raise targets and widen the carbon-pricing club
+    price: A small loss of open trade.
+    backers: climate groups and the carbon-pricing club
+    case: Faster cuts now cost less than the damage later.
+    chance: 0.55
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Targets rise and more countries join the pricing club. Emissions fall faster and trust grows.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Cutting emissions: +0.855
+          Coping with climate harm: +0.285
+          Trust: +0.19
+      partial:
+        headline: ""
+        story: Targets rise in some countries. The club grows a little.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Cutting emissions: +0.4275
+          Coping with climate harm: +0.1425
+          Trust: +0.095
+      failure:
+        headline: ""
+        story: Countries refuse to raise targets and blame each other.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Cutting emissions: -0.18
+          Coping with climate harm: -0.06
+          Trust: -0.04
+
+  b:
+    label: Hold targets where they are
+    price: Little gain.
+    backers: many governments and businesses
+    case: Steady targets let firms plan, and people can trust the promises.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Targets stay put. Progress continues at the same pace.
+        legacy: ""
+        effects:
+          Cutting emissions: +0.1
+      partial:
+        headline: ""
+        story: Targets stay, but compliance weakens.
+        legacy: ""
+        effects:
+          Cutting emissions: +0.05
+      failure:
+        headline: ""
+        story: Targets slip as countries miss them.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Keep bills low and slow the timetable
+    price: Emissions cuts slow, and climate harm grows.
+    backers: governments facing high bills, and some industries
+    case: People only back climate action they can pay for, so a slower pace keeps support.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Deadlines move back to keep bills down. Public support holds, but emissions cuts slow and the damage grows.
+        legacy: ""
+        effects:
+          Access to energy: +0.33
+          Cutting emissions: -0.324
+          Coping with climate harm: -0.108
+          Trust: +0.22

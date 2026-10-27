@@ -6,11 +6,12 @@ import { loadContent, loadModel } from '../../scripts/lib/content.ts';
 import { validate } from '../../scripts/lib/validate.ts';
 
 describe('browser content loader', () => {
-  it('loads every file and matches debate and event ids with the model', () => {
+  it('loads every file and builds the model from the decision files', () => {
     expect(content.ui.title).toBe('2042 - A Seat at the Table');
     expect(content.ui.settings.showFuturesGauge).toBe(false);
-    expect(Object.keys(content.debates).sort()).toEqual(Object.keys(model.cards).sort());
-    expect(Object.keys(content.events).sort()).toEqual(Object.keys(model.events).sort());
+    expect(Object.keys(content.decisions).sort()).toEqual([...Object.keys(model.cards), ...Object.keys(model.events)].sort());
+    expect(Object.keys(model.cards)).toHaveLength(21);
+    expect(Object.keys(model.events)).toHaveLength(16);
     expect(content.story.panels).toHaveLength(8); // opening, six trends, handoff
   });
   it('can name the ending of a played game (what the smoke page prints)', () => {
@@ -23,40 +24,58 @@ describe('browser content loader', () => {
 describe('check:content rules', () => {
   const fresh = () => structuredClone(loadContent().files);
   const m = loadModel();
+  const D = (f: any, id: string) => f[`decisions/${id}.yaml`];
   const errorsFor = (files: any) => validate(files, m, null).errors.filter((e) => !e.includes('reads at grade'));
 
   it('passes the converted content apart from reading grade', () => expect(errorsFor(fresh())).toEqual([]));
-  it('catches a misspelled id, with a suggestion', () => {
-    const f = fresh(); f['trends.yaml'].trends.find((t: any) => t.id === 'T2').debates = ['N1', 'R3', 'C1', 'N2X'];
+  it('catches a misspelled trend or schedule id, with a suggestion', () => {
+    const f = fresh(); D(f, 'N1').trend = 'T22';
     const e = errorsFor(f).join('\n');
-    expect(e).toMatch(/lists a debate "N2X".*Did you mean "N2S"/);
-    expect(e).toMatch(/Debate N2S is not listed under any trend/);
+    expect(e).toMatch(/Decision N1 is tagged to trend "T22".*Did you mean "T2"/);
+    const m2 = structuredClone(m); m2.params.schedule['2'][0] = 'N2X*';
+    expect(validate(fresh(), m2, null).errors.join('\n')).toMatch(/schedules debate N2XO in era 2, but there is no debate/);
   });
-  it('catches a missing option and missing outcome text', () => {
-    const f = fresh(); delete f['debates/N1.yaml'].options.c; delete f['events/crash.yaml'].options.a.partial;
+  it('catches a missing option and a missing outcome', () => {
+    const f = fresh(); delete D(f, 'N1').options.c; delete D(f, 'crash').options.a.outcomes.partial;
     const e = errorsFor(f).join('\n');
     expect(e).toMatch(/Debate N1 has no option "c"/);
-    expect(e).toMatch(/Event crash, option a, has no "partial" outcome text/);
+    expect(e).toMatch(/Event crash, option a, has no "partial" outcome/);
   });
-  it('catches an option without backers or case, and an event without a trend', () => {
-    const f = fresh(); delete f['debates/N1.yaml'].options.b.backers; f['events/thaw.yaml'].options.c.case = ''; delete f['events/leak.yaml'].trend;
+  it('catches an option without backers or case, and a decision without a trend', () => {
+    const f = fresh(); delete D(f, 'N1').options.b.backers; D(f, 'thaw').options.c.case = ''; delete D(f, 'leak').trend;
     const e = errorsFor(f).join('\n');
     expect(e).toMatch(/Debate N1, option b, has no "backers"/);
     expect(e).toMatch(/Event thaw, option c, has no "case"/);
-    expect(e).toMatch(/Event leak has no trend/);
+    expect(e).toMatch(/Decision leak has no trend/);
   });
-  it('needs three outcomes for a rolling option c and one result for a certain one', () => {
-    const f = fresh(); f['debates/C1.yaml'].options.c.result = 'x'; delete f['debates/N1.yaml'].options.c.result;
+  it('needs three outcomes for an option that rolls and only success for a certain one', () => {
+    const f = fresh(); D(f, 'C1').options.c.chance = 1; D(f, 'N1').options.c.chance = 0.5;
     const e = errorsFor(f).join('\n');
-    expect(e).toMatch(/Debate C1, option c, has "result" text, but it rolls/);
-    expect(e).toMatch(/Debate N1, option c, has no "result" outcome text/);
+    expect(e).toMatch(/Debate C1, option c, has a "partial" outcome, but its chance is 1/);
+    expect(e).toMatch(/Debate N1, option c, has no "partial" outcome/);
   });
-  it('catches an outcome line over 36 words', () => {
-    const f = fresh(); f['debates/C2.yaml'].options.b.success = Array(37).fill('word').join(' ') + '.';
-    expect(errorsFor(f).join('\n')).toMatch(/37 words long/);
+  it('catches a chance outside 0 to 1, and a story over 36 words', () => {
+    const f = fresh(); D(f, 'N1').options.a.chance = 1.2; D(f, 'C2').options.b.outcomes.success.story = Array(37).fill('word').join(' ') + '.';
+    const e = errorsFor(f).join('\n');
+    expect(e).toMatch(/Debate N1, option a, needs a "chance" between 0 and 1/);
+    expect(e).toMatch(/37 words long/);
+  });
+  it('catches an unknown dial name, with a suggestion', () => {
+    const f = fresh(); D(f, 'N1').options.a.outcomes.success.effects = { 'Calm between big power': 1 };
+    expect(errorsFor(f).join('\n')).toMatch(/names a dial "Calm between big power".*Did you mean "Calm between big powers"/);
+  });
+  it('catches an extra line with a rule it does not understand', () => {
+    const f = fresh(); D(f, 'N1').options.a.outcomes.success.extra = [{ when: { mood: 'angry' }, text: 'x' }, { when: { weather: 'rain' }, text: 'y' }];
+    const e = errorsFor(f).join('\n');
+    expect(e).toMatch(/"mood" must be tense or cooperative/);
+    expect(e).toMatch(/a "when" rule it does not understand/);
+  });
+  it('catches an event that can never happen', () => {
+    const m2 = structuredClone(m); m2.params.eventPool = m2.params.eventPool.filter((x) => x !== 'thaw');
+    expect(validate(fresh(), m2, null).errors.join('\n')).toMatch(/Event thaw is not in "eventPool"/);
   });
   it('catches a trend with no debate', () => {
-    const f = fresh(); f['trends.yaml'].trends.find((t: any) => t.id === 'T7').debates = [];
+    const f = fresh(); for (const id of ['N4S', 'I4']) D(f, id).trend = 'T1';
     expect(errorsFor(f).join('\n')).toMatch(/Trend T7 .* feeds no debate/);
   });
   it('catches a picture slot with no file or no alt text', () => {

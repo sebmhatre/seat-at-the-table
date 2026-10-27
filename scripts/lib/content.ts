@@ -2,6 +2,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
+import { buildModel } from '../../src/engine/decisions.ts';
+import type { Model } from '../../src/engine/types.ts';
 
 export const ROOT = join(import.meta.dirname, '..', '..');
 
@@ -28,22 +30,26 @@ export function loadContent(dir = join(ROOT, 'content')): { files: Files; errors
   return { files, errors };
 }
 
-export function loadModel(dir = join(ROOT, 'model')) {
+// The decision files (content/decisions/<id>.yaml), keyed by file name.
+export const decisionsOf = (files: Files): Record<string, any> =>
+  Object.fromEntries(Object.entries(files).filter(([k]) => k.startsWith('decisions/')).map(([k, v]) => [k.slice(10, -5), v]));
+export const debatesOf = (files: Files) => Object.fromEntries(Object.entries(decisionsOf(files)).filter(([, d]) => d?.type !== 'event'));
+export const eventsOf = (files: Files) => Object.fromEntries(Object.entries(decisionsOf(files)).filter(([, d]) => d?.type === 'event'));
+
+// The engine's model, built from the decision files and model/ as the game builds it. Throws a plain-English
+// error if a decision names a dial that does not exist.
+export function loadModel(files: Files = loadContent().files, dir = join(ROOT, 'model')): Model {
   const read = (f: string) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
-  return { dials: read('dials.json'), cards: read('cards.json'), events: read('events.json'), params: read('params.json') };
+  return buildModel(decisionsOf(files), files['dials.yaml']?.dials ?? {}, read('dials.json'), read('params.json'));
 }
 
-export const debatesOf = (files: Files) =>
-  Object.fromEntries(Object.entries(files).filter(([k]) => k.startsWith('debates/')).map(([k, v]) => [k.slice(8, -5), v]));
-export const eventsOf = (files: Files) =>
-  Object.fromEntries(Object.entries(files).filter(([k]) => k.startsWith('events/')).map(([k, v]) => [k.slice(7, -5), v]));
-
 // Keys whose string values are ids, settings or file names, not text shown to players.
-const NOT_TEXT = new Set(['id', 'kind', 'file', 'transition', 'image', 'debates', 'trend', 'draw', 'style', 'settings']);
+const NOT_TEXT = new Set(['id', 'kind', 'file', 'transition', 'image', 'debates', 'trend', 'draw', 'style', 'settings',
+  'type', 'condition', 'second_look', 'resilience_dial', 'likelihood', 'sets', 'when']);
 
 export interface TextLine {
-  file: string; // e.g. debates/N1.yaml
-  path: string; // e.g. options.a.success
+  file: string; // e.g. decisions/N1.yaml
+  path: string; // e.g. options.a.outcomes.success.story
   text: string;
   key: string; // the last key, e.g. success
 }

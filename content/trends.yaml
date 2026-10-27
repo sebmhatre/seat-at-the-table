@@ -1,5 +1,5 @@
-# The six trends, with the debates each feeds. Ids never change: T3 (critical metals) is merged
-# into T2 and T5 (hunger for power) into T4, approved in session 3.
+# The six trends. Each debate and event names its trend (trend: in content/decisions/).
+# Ids never change: T3 (critical metals) is merged into T2 and T5 (hunger for power) into T4, approved in session 3.
 heading: Six forces are reshaping the world
 intro:
   - Every debate in this game grows out of one of these six trends.
@@ -7,45 +7,18 @@ trends:
   - id: T1
     title: Frontier AI
     text: A handful of firms are building AI systems that grow more capable every year. No binding international rules cover them yet.
-    debates:
-      - N2O
-      - R4
-      - I3
   - id: T2
     title: Rivalry and nuclear arms
     text: The last treaty limiting US and Russian nuclear weapons has expired. China's arsenal is growing, and new technology is blurring old rules. Export bans on key metals have become another tool of power.
-    debates:
-      - N1
-      - R3
-      - C1
-      - N2S
   - id: T4
     title: Climate and adaptation
     text: Emissions are still rising, and floods, heat and drought are getting worse. Poor countries face the biggest bills for damage they did not cause. AI data centres are adding to the demand for power.
-    debates:
-      - N3O
-      - C3
-      - R5
-      - N3S
   - id: T6
     title: AI, work and wealth
     text: AI may create vast wealth, but the gains are flowing to a few firms and a few people. Wealth at the very top has been growing fast.
-    debates:
-      - I1
-      - I2
-      - N5O
-      - C5
   - id: T7
     title: Truth online
     text: Fake content is cheap to make and fast to spread. Trust in news is low, and elections are targets for money and influence from abroad.
-    debates:
-      - N4S
-      - I4
   - id: T8
     title: Shocks that compound
     text: Shocks rarely come alone. A war, a crash, a pandemic or a flood each leaves the world weaker for the next. Thin stocks and short-funded global bodies make every hit worse.
-    debates:
-      - N4O
-      - C4
-      - C2
-      - N5S

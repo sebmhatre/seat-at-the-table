@@ -1,0 +1,104 @@
+# Debate C3: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: C3
+type: debate
+trend: T4
+era: 3
+ask: Should countries tax imports by their carbon footprint?
+why: Such a tax pushes cleaner production and shields green firms from cheap imports. Exporters call it a trade barrier in disguise.
+news:
+  text: The EU's carbon border tax became definitive on 1 January 2026, covering six sectors, with certificates on sale from February 2027. China says it damages trust.
+  source: S&P Global, January 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A linked club with a common carbon price
+    price: Poorer exporters carry the cost.
+    backers: the EU and many climate economists
+    case: One shared carbon price rewards clean firms in every country.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Club members share a carbon price and recognise each other's rules. Trade inside the club flows freely and emissions fall.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.285
+          Open trade and travel: +0.19
+          Cutting emissions: +0.95
+          Who shares the gains: -0.12
+          Trust: [ 0.285, -0.06 ]
+      partial:
+        headline: ""
+        story: A smaller club forms. Trade rules are patchy at the edges.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.1425
+          Open trade and travel: +0.095
+          Cutting emissions: +0.475
+          Who shares the gains: -0.12
+          Trust: [ 0.1425, -0.06 ]
+      failure:
+        headline: ""
+        story: The club collapses over whose carbon price counts.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.06
+          Open trade and travel: -0.04
+          Cutting emissions: -0.2
+          Who shares the gains: -0.12
+          Trust: [ -0.06, -0.06 ]
+
+  b:
+    label: Border taxes with exemptions and aid for poorer exporters
+    price: A moderate gain, with friction among trading partners.
+    backers: poorer exporting countries and trade officials
+    case: Help and a few breaks keep poor exporters from being shut out.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Carbon border taxes spread with exemptions, and poorer exporters get help.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Cutting emissions: +0.6
+          Who shares the gains: +0.4
+          Trust: +0.2
+      partial:
+        headline: ""
+        story: Taxes spread, but the aid is thin.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Cutting emissions: +0.3
+          Who shares the gains: +0.2
+          Trust: +0.1
+      failure:
+        headline: ""
+        story: Exemptions become a loophole and the taxes lose their bite.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+
+  c:
+    label: Pay for clean industry at home instead of taxing imports
+    price: Big public bills, less open trade and friction with partners.
+    backers: industrial states and manufacturing unions
+    case: Paying for clean plants at home cuts emissions and makes jobs, with no tax on trade.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Governments pay firms to build clean factories at home. Emissions fall and jobs grow, but partners complain of unfair help.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Open trade and travel: -0.27
+          Cutting emissions: +0.55
+          Who shares the gains: +0.22

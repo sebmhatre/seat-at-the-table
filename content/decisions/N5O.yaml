@@ -1,0 +1,100 @@
+# Debate N5O: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N5O
+type: debate
+trend: T6
+era: 5
+ask: Should the companies making money from AI pay a global tax?
+why: A global levy shares the gains and risks double taxation. Local taxes let firms shop for the lowest bill.
+news:
+  text: The UN tax convention talks finished their fifth session on 13 August 2026 with full draft texts. One draft covers taxing digital services, and developing countries want AI services named. The US withdrew in February 2025 and says it will oppose the outcome. The sixth session opens in Nairobi on 30 November 2026.
+  source: PwC, August 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A global levy on AI profits, with public stakes, paid out as a dividend
+    price: Double-taxation risk and a small loss of open trade.
+    backers: developing countries and tax justice groups
+    case: A global levy shares AI's gains with every country, not only the hosts.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: A levy on AI and digital profits pays a dividend, and the public holds stakes in the biggest AI firms. The gains reach more people.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Who shares the gains: +1.33
+          Ageing and migration: +0.285
+          Trust: +0.285
+          Institutions able to act: +0.285
+          Power not concentrated: +0.38
+      partial:
+        headline: ""
+        story: A levy is agreed, but at a low rate and with many exemptions.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Who shares the gains: +0.665
+          Ageing and migration: +0.1425
+          Trust: +0.1425
+          Institutions able to act: +0.1425
+          Power not concentrated: +0.19
+      failure:
+        headline: ""
+        story: Opposition led by the US sinks the levy, and firms shift profits further.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Who shares the gains: -0.28
+          Ageing and migration: -0.06
+          Trust: -0.06
+          Institutions able to act: -0.06
+          Power not concentrated: -0.08
+
+  b:
+    label: Extend the existing minimum tax only
+    price: A modest gain.
+    backers: most rich countries
+    case: Building on rules we already have is quicker and avoids double tax.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Minimum-tax rules are extended, and firms still shift some profits.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.8
+      partial:
+        headline: ""
+        story: The minimum tax is extended in a few countries.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.4
+      failure:
+        headline: ""
+        story: Countries cannot agree on the extension.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Tax AI at home and spend it at home
+    price: Firms move profits around, and poorer countries get little.
+    backers: national governments wary of global tax deals
+    case: Each country should set its own taxes and spend the money on its own people.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Countries tax AI firms in their own way. Rich countries collect more, but poorer countries see little of the gains.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.162
+          Who shares the gains: +0.33
+          Trust: +0.22
+          Power not concentrated: -0.108

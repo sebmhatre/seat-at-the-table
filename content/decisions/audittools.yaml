@@ -1,0 +1,97 @@
+# Event audittools: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: audittools
+type: event
+trend: T1
+kind: luck
+kindLabel: A stroke of luck
+title: Cheap, trusted tools to audit AI systems appear
+setup: Cheap, trusted tools appear that let anyone audit the safety of AI systems.
+shock: Checking AI gets easier, and trust in oversight grows.
+shock_effects:
+  Rules for AI: +0.4
+  Reliable information: +0.2
+  Institutions able to act: +0.2
+resilience_dial: Institutions able to act
+likelihood:
+  base: 0.9
+  terms: []
+
+options:
+  a:
+    label: Write audits into law everywhere
+    backers: safety researchers and regulators
+    case: Cheap audits make it possible to check every big system.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Audits become routine worldwide. Rules are enforced and trust grows.
+        legacy: ""
+        effects:
+          Rules for AI: +0.646
+          Trust: +0.24225
+          Institutions able to act: +0.24225
+          Power not concentrated: +0.1615
+      partial:
+        headline: ""
+        story: Audits are written into law in some places.
+        legacy: ""
+        effects:
+          Rules for AI: +0.323
+          Trust: +0.121125
+          Institutions able to act: +0.121125
+          Power not concentrated: +0.08075
+      failure:
+        headline: ""
+        story: Firms lobby the mandate away.
+        legacy: ""
+        effects:
+          Rules for AI: -0.16
+          Trust: -0.06
+          Institutions able to act: -0.06
+          Power not concentrated: -0.04
+
+  b:
+    label: Encourage voluntary audits
+    backers: AI labs and standards groups
+    case: Labs adopt good tools fast when the choice is theirs.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Many labs adopt the audit tools.
+        legacy: ""
+        effects:
+          Rules for AI: +0.3
+      partial:
+        headline: ""
+        story: A few labs adopt them.
+        legacy: ""
+        effects:
+          Rules for AI: +0.15
+      failure:
+        headline: ""
+        story: Almost no one uses them.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Keep audits in government hands
+    price: Officials gain power over AI, and no one else can check.
+    backers: security agencies
+    case: Only trusted officials should check the strongest AI.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Officials run the audits. Checks are strict, but no one else sees the results.
+        legacy: ""
+        effects:
+          Rules for AI: +0.33
+          Trust: -0.054
+          Institutions able to act: +0.11
+          Power not concentrated: -0.108

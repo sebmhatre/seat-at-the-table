@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadContent, loadModel, debatesOf, eventsOf, textLines } from './content.ts';
+import { legacyPairs, legacyView, setPath } from './decision-text.ts';
 import { loadApprovals, optionApproved } from './approvals.ts';
 
 // kind: changed (a prototype line now reads differently), missing (a prototype line is gone),
@@ -19,7 +20,7 @@ export function compareWording() {
 
   const { files, errors } = loadContent();
   if (errors.length) throw new Error(errors.join('\n'));
-  const model = loadModel();
+  const model = loadModel(files);
 
   // ---- rebuild the prototype's shape from content/, recording which content lines were used
   const used = new Set<string>();
@@ -35,7 +36,16 @@ export function compareWording() {
     return v;
   };
 
-  const debates = debatesOf(files), events = eventsOf(files);
+  // Debates and events in the shape of the prototype (and of the files before session 6).
+  const shape = (id: string, d: any) => {
+    const out: any = {};
+    for (const [old, now] of legacyPairs(d, true)) setPath(out, old, take(`decisions/${id}.yaml`, now));
+    if (d.type !== 'event' && !d.context) out.context = null;
+    return out;
+  };
+  const debateFiles = debatesOf(files), eventFiles = eventsOf(files);
+  const debates = Object.fromEntries(Object.entries(debateFiles).map(([id, d]) => [id, legacyView(d)]));
+  const events = Object.fromEntries(Object.entries(eventFiles).map(([id, d]) => [id, legacyView(d)]));
   const rebuilt: any = {
     title: take('ui.yaml', 'title'),
     subtitle: take('ui.yaml', 'subtitle'),
@@ -54,8 +64,8 @@ export function compareWording() {
     oddsWords: take('ui.yaml', 'oddsWords'),
     capital: { ...take('capital.yaml', 'capital'), ...model.params.capitalSettings[model.params.capitalSetting] },
     ending: take('ending.yaml', 'ending'),
-    debates: Object.fromEntries(Object.keys(debates).map((id) => [id, take(`debates/${id}.yaml`, '')])),
-    events: Object.fromEntries(Object.keys(events).map((id) => [id, take(`events/${id}.yaml`, '')])),
+    debates: Object.fromEntries(Object.entries(debateFiles).map(([id, d]) => [id, shape(id, d)])),
+    events: Object.fromEntries(Object.entries(eventFiles).map(([id, d]) => [id, shape(id, d)])),
   };
   // The prototype keyed intro screens and trends by position; match them by id instead.
   const byId = (list: any[]) => Object.fromEntries((list ?? []).map((x: any) => [x.id, x]));

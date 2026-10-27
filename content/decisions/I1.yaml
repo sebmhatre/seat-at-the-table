@@ -1,0 +1,104 @@
+# Debate I1: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: I1
+type: debate
+trend: T6
+era: 1
+ask: Should the super-rich pay a global minimum tax?
+why: Supporters say billionaires pay a smaller share of their wealth than ordinary workers, and a floor would fix that. Critics say the rich can move money and homes abroad, and that taxing wealth could hurt jobs and investment.
+news:
+  text: In October 2025 France's National Assembly voted 228 to 172 against a minimum 2% tax on wealth above 100 million euros, and a softer 3% version on assets above 10 million also failed. Supporters estimate a global version could raise about 250 billion dollars a year from roughly 3,000 billionaires.
+  source: The Local France; CleanTechnica (an advocacy estimate)
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A global 2% minimum tax on the richest, with an exit tax
+    price: The rich may move, and it needs big powers to cooperate.
+    backers: tax justice campaigners and many voters
+    case: A floor stops the richest paying a smaller share of their wealth than workers do.
+    chance: 0.45
+    partial_share: 0.4
+    condition: Calm between big powers
+    outcomes:
+      success:
+        headline: ""
+        story: The G20 backs a minimum tax. Billionaires pay at least 2% of their wealth, and the money funds public services.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.12
+          Open trade and travel: -0.18
+          Who shares the gains: +0.76
+          Trust: +0.285
+          Institutions able to act: +0.285
+          Power not concentrated: +1.14
+      partial:
+        headline: ""
+        story: A smaller club of countries adopts the tax, with loopholes. Some wealth moves, but revenue still flows.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.12
+          Open trade and travel: -0.18
+          Who shares the gains: +0.38
+          Trust: +0.1425
+          Institutions able to act: +0.1425
+          Power not concentrated: +0.57
+      failure:
+        headline: ""
+        story: The plan is watered down in talks and then dropped. Anger grows, and wealthy donors fight harder.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.12
+          Open trade and travel: -0.18
+          Who shares the gains: -0.16
+          Trust: -0.06
+          Institutions able to act: -0.06
+          Power not concentrated: -0.24
+
+  b:
+    label: Tighten the existing minimum tax and share tax data
+    price: It leaves personal wealth mostly untouched.
+    backers: tax officials in most rich countries
+    case: Closing gaps in the rules raises money with no new global fight.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Countries share data and close a few loopholes. The very rich pay a bit more.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.3
+          Power not concentrated: +0.4
+      partial:
+        headline: ""
+        story: Data sharing starts, but it has gaps.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.15
+          Power not concentrated: +0.2
+      failure:
+        headline: ""
+        story: Countries cannot agree even on sharing data.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Cut taxes to bring in investment
+    price: Less money for public services, and wealth gathers at the top.
+    backers: low-tax countries and business groups
+    case: Low taxes bring investment and jobs, and the rich pay more when they stay.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Taxes fall and investors arrive. Growth picks up, but the gap between the richest and everyone else widens.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.44
+          Speed AI spreads: +0.22
+          Who shares the gains: -0.216
+          Trust: -0.12
+          Power not concentrated: -0.27

@@ -18,5 +18,5 @@
     "types": ["vite/client", "node"]
   },
   "include": ["src", "scripts", "tests", "vite.config.ts", "playwright.config.ts"],
-  "exclude": ["scripts/analysis"]
+  "exclude": ["scripts/analysis", "scripts/archive"]
 }

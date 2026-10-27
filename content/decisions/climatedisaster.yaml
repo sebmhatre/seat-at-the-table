@@ -1,0 +1,99 @@
+# Event climatedisaster: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: climatedisaster
+type: event
+trend: T4
+kind: surprise
+kindLabel: Surprise
+title: A climate disaster hits several countries
+setup: Floods, heat and drought hit several countries at once. Millions lose homes and crops.
+shock: Harm from the climate grows, and poorer countries are hit hardest.
+shock_effects:
+  Access to energy: -0.2
+  Coping with climate harm: -0.3
+  Who shares the gains: -0.2
+  Trust: -0.1
+resilience_dial: Coping with climate harm
+likelihood:
+  base: 1.2
+  terms:
+    - { dial: Climate stability, coef: 0.3, from: 3, dir: down }
+
+options:
+  a:
+    label: Agree an emergency loss-and-damage fund
+    backers: poorer countries and aid groups
+    case: Those who did least to cause the harm should not pay alone.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: An emergency fund pays for rescue and rebuilding. Countries see the value of working together and push on with climate action.
+        legacy: ""
+        effects:
+          Cutting emissions: +0.1615
+          Coping with climate harm: +0.4845
+          Who shares the gains: +0.24225
+          Trust: +0.24225
+      partial:
+        headline: ""
+        story: The fund opens but is small.
+        legacy: ""
+        effects:
+          Cutting emissions: +0.08075
+          Coping with climate harm: +0.24225
+          Who shares the gains: +0.121125
+          Trust: +0.121125
+      failure:
+        headline: ""
+        story: Donors argue and the money does not arrive.
+        legacy: ""
+        effects:
+          Cutting emissions: -0.04
+          Coping with climate harm: -0.12
+          Who shares the gains: -0.06
+          Trust: -0.06
+
+  b:
+    label: Each country handles its own relief
+    backers: most national governments
+    case: Each country knows its own needs and acts fastest at home.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: National relief eases the worst of it.
+        legacy: ""
+        effects:
+          Coping with climate harm: +0.3
+      partial:
+        headline: ""
+        story: Relief is patchy.
+        legacy: ""
+        effects:
+          Coping with climate harm: +0.15
+      failure:
+        headline: ""
+        story: Relief does not arrive in time.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Let insurance pay to rebuild
+    price: The poorest cannot afford cover and are left behind.
+    backers: insurers and investors
+    case: Insurance spreads the risk and gets money to rebuild fast.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Insurers pay to rebuild where people have cover. Those places recover fast, but the poorest are left behind.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.11
+          Coping with climate harm: +0.33
+          Who shares the gains: -0.216
+          Trust: -0.174

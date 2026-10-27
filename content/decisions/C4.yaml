@@ -1,0 +1,97 @@
+# Debate C4: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: C4
+type: debate
+trend: T8
+era: 4
+ask: Should countries share virus samples and vaccine profits?
+why: Open sharing speeds vaccines for all. Profit-sharing asks drug firms to give up revenue, and they say that slows research.
+news:
+  text: On 1 May 2026 WHO members extended talks on the pathogen-sharing rules. The deadline is the World Health Assembly in May 2027, or a special session in 2026.
+  source: WHO, 1 May 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: "Binding: share samples and profits"
+    price: Industry resistance slows open trade.
+    backers: poorer countries and global health groups
+    case: Sharing samples and doses fast keeps us all safe.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Countries share virus samples quickly and drug makers share some output, so the next pandemic is met sooner.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Who shares the gains: +0.228
+          Trust: +0.228
+          Institutions able to act: +0.38
+          Shock resistance: +0.912
+      partial:
+        headline: ""
+        story: Sharing is agreed, but drug makers keep most of the output.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Who shares the gains: +0.114
+          Trust: +0.114
+          Institutions able to act: +0.19
+          Shock resistance: +0.456
+      failure:
+        headline: ""
+        story: Drug firms and their governments block the deal.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.06
+          Who shares the gains: -0.048
+          Trust: -0.048
+          Institutions able to act: -0.08
+          Shock resistance: -0.192
+
+  b:
+    label: Voluntary, bilateral deals
+    price: A small gain.
+    backers: several rich countries with vaccine makers
+    case: Deals between countries can move faster than a treaty.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Some deals are signed between countries, but sharing stays slow and uneven.
+        legacy: ""
+        effects:
+          Shock resistance: +0.52
+      partial:
+        headline: ""
+        story: A few deals are signed.
+        legacy: ""
+        effects:
+          Shock resistance: +0.26
+      failure:
+        headline: ""
+        story: Countries sign nothing and rely on goodwill.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Protect patents to pay for research
+    price: Poorer countries wait longer for vaccines.
+    backers: drug makers and the countries that host them
+    case: Profits pay for the next vaccine, so giving them away could slow research.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Patents stay in place and research money keeps flowing. New vaccines come, but poorer countries get them last.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.22
+          Who shares the gains: -0.162
+          Trust: -0.252
+          Shock resistance: +0.22

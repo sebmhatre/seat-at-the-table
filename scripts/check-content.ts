@@ -1,5 +1,6 @@
 // npm run check:content
-// Checks content/ and model/ and reports problems in plain English. Stops (exit 1) on any error.
+// Checks content/ (including the decision files in content/decisions/) and model/, and reports problems in
+// plain English. Stops (exit 1) on any error.
 // Add --quiet to hide the list of warnings and show only their count.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,11 +9,14 @@ import { BASELINE_FILE } from './lib/readability.ts';
 import { validate } from './lib/validate.ts';
 
 const { files, errors: loadErrors } = loadContent();
-const model = loadModel();
+const read = (f: string) => JSON.parse(readFileSync(join(ROOT, 'model', f), 'utf8'));
+const model = { dials: read('dials.json'), params: read('params.json') };
 const baselinePath = join(ROOT, BASELINE_FILE);
 const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null;
 
 const { errors, warnings } = loadErrors.length ? { errors: loadErrors, warnings: [] } : validate(files, model, baseline);
+// The game builds its model from the same files; anything it cannot read is a problem too.
+if (!errors.length) try { loadModel(files); } catch (e) { errors.push((e as Error).message); }
 
 // Ending pictures (slots named ending-...) may only be drawn on the ending screen: in src/ui they may
 // appear only inside the Ending component.

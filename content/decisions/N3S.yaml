@@ -1,0 +1,98 @@
+# Debate N3S: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N3S
+type: debate
+trend: T4
+era: 3
+ask: Who should pay to get power to people who have none?
+why: Public money reaches places investors avoid, but adds to poor countries' debts. Private money moves faster but goes where profits are.
+news:
+  text: Mission 300, from the World Bank and African Development Bank, has connected 64 million people toward a goal of 300 million by 2030. Nearly 600 million Africans still lack electricity.
+  source: GNA, 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A big development-bank scale-up
+    price: More debt for poor borrowers, which leaves them less resilient.
+    backers: African governments and development banks
+    case: Public banks reach the places that private money skips.
+    chance: 0.5
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Development banks lend at scale, and tens of millions more households get power.
+        legacy: ""
+        effects:
+          Access to energy: +1.425
+          Cutting emissions: +0.475
+          Who shares the gains: +0.285
+          Institutions able to act: +0.285
+          Shock resistance: -0.12
+      partial:
+        headline: ""
+        story: Banks lend more, but projects are slow and some stall.
+        legacy: ""
+        effects:
+          Access to energy: +0.7125
+          Cutting emissions: +0.2375
+          Who shares the gains: +0.1425
+          Institutions able to act: +0.1425
+          Shock resistance: -0.12
+      failure:
+        headline: ""
+        story: Banks cannot raise the capital. Grid plans are shelved.
+        legacy: ""
+        effects:
+          Access to energy: -0.3
+          Cutting emissions: -0.1
+          Who shares the gains: -0.06
+          Institutions able to act: -0.06
+          Shock resistance: -0.12
+
+  b:
+    label: A club of willing donors for clean power
+    price: A smaller gain.
+    backers: donor countries and clean energy groups
+    case: A club of willing donors can move without waiting for a big deal.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Donors fund grids and solar. Progress is real but patchy.
+        legacy: ""
+        effects:
+          Access to energy: +0.8
+      partial:
+        headline: ""
+        story: Pledges are made, but only some are paid.
+        legacy: ""
+        effects:
+          Access to energy: +0.4
+      failure:
+        headline: ""
+        story: The donor club never reaches its target.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Let private investors build what pays, gas included
+    price: More emissions, and the poorest places wait longest.
+    backers: energy firms and some fast-growing economies
+    case: Gas and private money bring power fastest to people who need it now.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Investors build gas plants and grids where they pay. Power spreads quickly, but emissions rise and remote places wait.
+        legacy: ""
+        effects:
+          Access to energy: +0.66
+          Cutting emissions: -0.324
+          Who shares the gains: -0.108
+          Trust: -0.06
+          Power not concentrated: -0.108

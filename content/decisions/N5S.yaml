@@ -1,0 +1,91 @@
+# Debate N5S: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N5S
+type: debate
+trend: T8
+era: 5
+ask: Should countries open up to foreign workers as populations age?
+why: Work-visa agreements ease shortages and keep services running, but they need public consent that is often missing.
+news:
+  text: The evidence here is thin. The UN's migration review forum took place in 2026, but I did not read its outcome and found no live global negotiation.
+  source: Not confirmed
+  asOf: late 2026
+  thin: true
+
+options:
+  a:
+    label: Large-scale work-visa agreements
+    price: Political backlash, which this game does not capture.
+    backers: care providers, employers and migrants' groups
+    case: Workers moving where they are needed keep hospitals and care homes open.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Workers move to where they are needed, and ageing countries keep hospitals and care homes running.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.38
+          Ageing and migration: +1.14
+          Trust: +0.228
+      partial:
+        headline: ""
+        story: Agreements are signed, but quotas are small.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.19
+          Ageing and migration: +0.57
+          Trust: +0.114
+      failure:
+        headline: ""
+        story: A backlash at home kills the agreements.
+        legacy: ""
+        effects:
+          Who shares the gains: -0.08
+          Ageing and migration: -0.24
+          Trust: -0.048
+
+  b:
+    label: Regional deals only
+    price: A smaller gain.
+    backers: neighbouring countries with close ties
+    case: Regional deals are easier to win support for at home.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Regional deals fill some gaps while others stay short-staffed.
+        legacy: ""
+        effects:
+          Ageing and migration: +0.84
+      partial:
+        headline: ""
+        story: A single regional deal is signed.
+        legacy: ""
+        effects:
+          Ageing and migration: +0.42
+      failure:
+        headline: ""
+        story: Even regional deals stall.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Train our own workers and use machines in care
+    price: Shortages last for years while training catches up.
+    backers: voters wary of migration and some unions
+    case: Training our own people and using new tools fills jobs, so fewer workers must move here.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Countries train their own workers and bring in care robots. Wages rise at home, but shortages last for years.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.108
+          Speed AI spreads: +0.33
+          Who shares the gains: +0.22
+          Ageing and migration: -0.27

@@ -2,7 +2,7 @@
 // Port of reference/sim6.py and sim7.py (political capital setting D), following reference/engine.js.
 import { mulberry32 } from './rng.ts';
 import type {
-  CapitalSettingId, ChoiceResult, Effects, Ending, EventModel, FutureId, HistoryEntry, Label, Model, Mood, Option, Outcome, Step,
+  CapitalSettingId, ChoiceResult, Ending, EventModel, FutureId, HistoryEntry, Label, Line, Model, Mood, Option, OptionModel, Outcome, Step,
 } from './types.ts';
 
 export const FUTURES: FutureId[] = ['Steered', 'Fortress', 'Hollow', 'Crisis'];
@@ -10,6 +10,7 @@ export const clip = (x: number, lo: number, hi: number) => Math.max(lo, Math.min
 
 // Mood gauge: average of calm between big powers (dial 1) and trust (dial 12).
 export const gauge = (D: number[]) => (D[0] + D[11]) / 2;
+export const OUTCOMES: Outcome[] = ['success', 'partial', 'failure'];
 
 type PlanStep = { t: 'brief' | 'card' | 'event' | 'recap'; i?: number; slot?: string; data?: Step };
 
@@ -50,34 +51,37 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     era: 0, steps: [], si: 0, eraCards: [], eraStartD: [], nDec: 0, outcome: null,
   };
 
-  // Chance that an option fully succeeds. Option c is certain unless the model gives it a rollBase.
-  function oddsFor(D: number[], base: number, label: Label, shift = 0, rollBase?: number): number {
-    if (label === 'c') return rollBase === undefined ? 1 : clip(rollBase + 0.05 * (gauge(D) - 2.5), 0.3, 0.95);
-    if (label === 'b') return clip(0.85 + 0.05 * (gauge(D) - 2.5), 0.6, 0.95);
-    return clip(base + P.oddsMood * (gauge(D) - 2.5) + 0.05 * (D[13] - 2.5) + shift + P.odds_shift, 0.08, 0.9);
+  // Chance that an option fully succeeds: its chance moved by the world (params.odds). A chance of 1 never rolls.
+  function oddsFor(D: number[], chance: number, label: Label, shift = 0): number {
+    if (chance >= 1) return 1;
+    const r = P.odds[label];
+    return clip(chance + r.mood * (gauge(D) - 2.5) + r.institutions * (D[13] - 2.5) + shift + r.bonus, r.min, r.max);
   }
 
-  // factor: 1 success, 0.5 partial, 0 failure. Gains scale with mood, conditions and factor; prices always apply.
-  // Option c is a choice a country can make alone, so its gains do not depend on the mood (optionC.moodFree).
-  function applyEffects(D0: number[], eff: Effects, cond: Option['cond'], label: Label, factor: number, isEvent = false): number[] {
+  // When trust is very low, AI rules and shock resistance cannot be high (params.lowTrust).
+  function lowTrustCap(D: number[]) {
+    if (D[11] <= P.lowTrust.atOrBelow + 1e-9) for (const k of P.lowTrust.caps) D[k - 1] = Math.min(D[k - 1], P.lowTrust.max);
+  }
+
+  // Applies an outcome's explicit effects. The rules that act on them (CLAUDE.md, "Rules on the explicit effects"):
+  // gains (positive numbers) scale with the mood (params.moodGain; not option c's when optionC.moodFree) and
+  // shrink under the option's condition (params.conditions); costs apply as written. Gains to fairness and
+  // information also raise trust (params.trustFeedback). A failed option a costs trust (params.fail_trust).
+  function applyEffects(D0: number[], lines: Line[], cond: number | null, label: Label, out: Outcome): number[] {
     const D = D0.slice();
-    const m = clip(0.35 * gauge(D), 0.5, 1.4) * P.effect_scale;
+    const G = P.moodGain;
+    const m = clip(G.perGauge * gauge(D), G.min, G.max) * P.effect_scale;
     let c = 1;
-    if (cond === 'cap' && D[13] < 2.5) c = 0.7;
-    if (cond === 'd1' && D[0] < 2.5) c = 0.6;
-    let kb = 1;
-    if (label === 'a' && factor > 0) kb = P.boldWin;
-    if (label === 'a' && isEvent) kb *= P.eventAScale;
-    if (label === 'c') kb *= P.optionC.gainScale;
-    const pos = (label === 'c' && P.optionC.moodFree ? 1 : m) * c * factor * kb;
-    const neg = P.neg_scale * (label === 'c' ? P.optionC.costScale : 1);
-    for (const k in eff) { const v = eff[k]; D[+k - 1] += v > 0 ? v * pos : v * neg; }
-    // A failed bold option backfires: the dials it aimed to raise fall back a little.
-    if (label === 'a' && factor === 0) for (const k in eff) if (eff[k] > 0) D[+k - 1] -= eff[k] * P.failBack;
-    const s = (eff[10] || 0) + (eff[13] || 0);
-    D[11] += 0.3 * s * (s > 0 ? pos : 1);
-    if (label === 'a' && factor === 0) D[11] -= P.fail_trust;
-    if (D[11] <= 2.0 + 1e-9) { D[3] = Math.min(D[3], 3.5); D[14] = Math.min(D[14], 3.5); }
+    if (cond !== null) { const r = P.conditions[cond]; if (D[cond - 1] < r.below) c = r.scale; }
+    const pos = (label === 'c' && P.optionC.moodFree ? 1 : m) * c;
+    let s = 0;
+    for (const [k, v] of lines) {
+      D[k - 1] += v > 0 ? v * pos : v;
+      if (v > 0 && P.trustFeedback.dials.includes(k)) s += v;
+    }
+    if (s > 0) D[11] += P.trustFeedback.share * s * pos;
+    if (label === 'a' && out === 'failure') D[11] -= P.fail_trust;
+    lowTrustCap(D);
     return D.map((x) => clip(x, 1, 5));
   }
 
@@ -86,7 +90,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     if (gg >= 3.0) for (const k of [1, 2, 3, 12, 14]) D[k - 1] += P.fb_up;
     else if (gg < 2.0) for (const k of [1, 2, 3, 12]) D[k - 1] -= P.fb_dn;
     for (const k in P.drift) D[+k - 1] += P.drift[k];
-    if (D[11] <= 2.0 + 1e-9) { D[3] = Math.min(D[3], 3.5); D[14] = Math.min(D[14], 3.5); }
+    lowTrustCap(D);
     return D.map((x) => clip(x, 1, 5));
   }
 
@@ -107,7 +111,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
   }
 
   function drawEvent(): string {
-    const ids = Object.keys(M.events).filter((i) => !st.used.has(i));
+    const ids = P.eventPool.filter((i) => !st.used.has(i));
     const w = ids.map((i) => Math.max(0.05, eventWeight(M.events[i], st.D) * (M.events[i].kind !== 'luck' ? P.neg_event_bias : 1)));
     const tot = w.reduce((a, b) => a + b, 0);
     let u = rng() * tot, k = 0;
@@ -116,7 +120,12 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     return ids[k];
   }
 
-  function cardOptions(cid: string): (Omit<Option, 'p'> & { rollBase?: number })[] {
+  const toOption = (o: OptionModel, outcomes: Option['outcomes'], shift: number): Omit<Option, 'p'> & { chance: number } =>
+    ({ lab: o.label, outcomes, cond: o.cond, shift, rolls: o.chance < 1, ps: o.partialShare ?? P.partialShare, chance: o.chance });
+
+  // Second look (R3-R5): after the earlier debate, option a's effects on the dials its success raises are
+  // multiplied by mod[0] and its chance moves by mod[2]; option c's costs are multiplied by mod[1].
+  function cardOptions(cid: string) {
     const card = M.cards[cid];
     let mod: [number, number, number] | undefined;
     if (card.secondLook) {
@@ -124,13 +133,14 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
       mod = card.secondLook.mod[card.secondLook.mod[key] ? key : 'none'];
     }
     return card.options.map((o) => {
-      const e: Effects = { ...o.effects };
-      let shift = 0;
-      if (mod) {
-        if (o.label === 'a') { for (const k in e) if (e[k] > 0) e[k] *= mod[0]; shift = mod[2]; }
-        if (o.label === 'c') { for (const k in e) if (e[k] < 0) e[k] *= mod[1]; }
+      if (!mod || o.label === 'b') return toOption(o, o.outcomes, 0);
+      const raised = new Set(o.outcomes.success!.filter(([, v]) => v > 0).map(([k]) => k));
+      const outs: Option['outcomes'] = {};
+      for (const out of OUTCOMES) {
+        const L = o.outcomes[out];
+        if (L) outs[out] = L.map(([k, v]): Line => (o.label === 'a' ? (raised.has(k) ? [k, v * mod[0]] : [k, v]) : (v < 0 ? [k, v * mod[1]] : [k, v])));
       }
-      return { lab: o.label, eff: e, cond: o.cond, shift, rolls: o.label !== 'c' || o.rollBase !== undefined, rollBase: o.rollBase };
+      return toOption(o, outs, o.label === 'a' ? mod[2] : 0);
     });
   }
 
@@ -177,18 +187,14 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
       d = { t: 'brief', era: st.era, mood, cards: st.eraCards.length };
     } else if (step.t === 'card') {
       const cid = st.eraCards[step.i!];
-      const base = M.cards[cid].base;
-      const options = cardOptions(cid).map(({ rollBase, ...o }) => ({ ...o, p: oddsFor(st.D, base, o.lab, o.shift, rollBase) }));
+      const options = cardOptions(cid).map(({ chance, ...o }) => ({ ...o, p: oddsFor(st.D, chance, o.lab, o.shift) }));
       const look = M.cards[cid].secondLook;
       const ctxKey = look ? st.prior[look.after] || 'none' : null;
-      d = { t: 'card', id: cid, era: st.era, n: st.nDec + 1, options, base, ctxKey };
+      d = { t: 'card', id: cid, era: st.era, n: st.nDec + 1, options, ctxKey };
     } else if (step.t === 'event') {
       const eid = drawEvent(); const ev = M.events[eid];
       const before = st.D.slice(); st.D = applyShock(st.D, ev);
-      const options: Option[] = ev.options.map((o) => ({
-        lab: o.label, eff: { ...o.effects }, cond: null, shift: 0,
-        rolls: o.label !== 'c' || o.rollBase !== undefined, p: oddsFor(st.D, 0.45, o.label, 0, o.rollBase),
-      }));
+      const options: Option[] = ev.options.map((o) => { const { chance, ...x } = toOption(o, o.outcomes, 0); return { ...x, p: oddsFor(st.D, chance, o.label) }; });
       d = { t: 'event', id: eid, kind: ev.kind, era: st.era, before, options };
     } else {
       const before = st.D.slice();
@@ -213,19 +219,19 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     if (cur.t !== 'card' && cur.t !== 'event') throw new Error(`Cannot choose on a ${cur.t} step`);
     const o = cur.options.find((x) => x.lab === lab)!;
     const D0 = st.D.slice();
-    let out: Outcome = 'success', f = 1, u: number | null = null;
+    let out: Outcome = 'success', u: number | null = null;
     if (o.rolls) {
       u = rng();
-      if (u < o.p) { out = 'success'; f = 1; }
-      else if (u < o.p + (1 - o.p) * P.partialShare) { out = 'partial'; f = 0.5; }
-      else { out = 'failure'; f = 0; }
+      if (u < o.p) out = 'success';
+      else if (u < o.p + (1 - o.p) * o.ps) out = 'partial';
+      else out = 'failure';
     }
-    st.D = applyEffects(st.D, o.eff, o.cond, lab, f, cur.t === 'event');
+    st.D = applyEffects(st.D, o.outcomes[out]!, o.cond, lab, out);
     if (cur.t === 'card') { if (priorIds.has(cur.id)) st.prior[cur.id] = lab; st.nDec++; }
     const capBefore = st.cap;
     const capDelta = auto ? 0 : capCharge(out, lab === 'a');
     const res: ChoiceResult = {
-      kind: cur.t, id: cur.id, lab, out, p: o.p, u, before: D0, after: st.D.slice(),
+      kind: cur.t, id: cur.id, lab, out, p: o.p, ps: o.ps, u, before: D0, after: st.D.slice(),
       capDelta, capBefore, capAfter: st.cap, lostNow: st.lostNow, auto,
     };
     st.hist.push({ kind: cur.t, id: cur.id, lab, out, p: o.p, rolled: o.rolls, auto, era: st.era });

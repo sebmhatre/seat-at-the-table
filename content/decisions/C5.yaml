@@ -1,0 +1,100 @@
+# Debate C5: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: C5
+type: debate
+trend: T6
+era: 5
+ask: Should rich countries share AI computing power and skills with poorer ones?
+why: Sharing spreads the gains and the risks. Keeping it close protects an edge and avoids helping rivals.
+news:
+  text: The UN Secretary-General has proposed a Global Fund for AI of about 3 billion dollars over two to four years. It is not yet set up, and the General Assembly's 81st session is to design it.
+  source: Policy Edge
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A UN fund for computing, data and skills
+    price: AI spreads faster than the rules do.
+    backers: poorer countries and UN agencies
+    case: A shared fund stops AI widening the gap between rich and poor.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Poorer countries get computing, data and training, so AI reaches them sooner and the gains are shared more widely.
+        legacy: ""
+        effects:
+          Rules for AI: -0.18
+          Speed AI spreads: +0.285
+          Who shares the gains: +0.76
+          Trust: +0.285
+      partial:
+        headline: ""
+        story: The fund opens with less money than planned. A few countries benefit.
+        legacy: ""
+        effects:
+          Rules for AI: -0.18
+          Speed AI spreads: +0.1425
+          Who shares the gains: +0.38
+          Trust: +0.1425
+      failure:
+        headline: ""
+        story: Donors do not pay in and the fund is never set up.
+        legacy: ""
+        effects:
+          Rules for AI: -0.18
+          Speed AI spreads: -0.06
+          Who shares the gains: -0.16
+          Trust: -0.06
+
+  b:
+    label: Open AI models and voluntary gifts
+    price: A smaller gain, and rules weaken.
+    backers: open-source developers and some firms
+    case: Open models spread the gains fast and cheaply.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: AI spreads through open models, without safeguards.
+        legacy: ""
+        effects:
+          Rules for AI: -0.24
+          Speed AI spreads: +0.3
+          Who shares the gains: +0.3
+      partial:
+        headline: ""
+        story: Some firms release open models and others do not.
+        legacy: ""
+        effects:
+          Rules for AI: -0.24
+          Speed AI spreads: +0.15
+          Who shares the gains: +0.15
+      failure:
+        headline: ""
+        story: The gifts dry up and nothing is shared.
+        legacy: ""
+        effects:
+          Rules for AI: -0.24
+
+  c:
+    label: Share AI only with trusted partners
+    price: Poor countries fall further behind.
+    backers: security officials and the leading AI countries
+    case: Sharing strong AI with everyone could put it in the wrong hands.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: AI is shared only with trusted partners. Safeguards hold, but poor countries fall further behind.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.162
+          Rules for AI: +0.22
+          Who shares the gains: -0.27
+          Trust: -0.258
+          Power not concentrated: -0.108

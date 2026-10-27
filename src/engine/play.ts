@@ -1,7 +1,7 @@
 // Plays whole games with a player strategy. Used by tests, calibration and the smoke page.
 import { makeEngine, type Engine, type EngineOptions } from './engine.ts';
 import { mulberry32, type Rng } from './rng.ts';
-import type { ChoiceResult, Ending, FutureId, HistoryEntry, Label, Model, Step } from './types.ts';
+import type { ChoiceResult, Ending, FutureId, HistoryEntry, Label, Model, Outcome, Step } from './types.ts';
 
 type ChoiceStep = Extract<Step, { t: 'card' | 'event' }>;
 // engine is needed only by players that look ahead (expert, thoughtful, seekers).
@@ -10,9 +10,9 @@ export type Player = (step: ChoiceStep, engine?: Engine) => Label;
 // Expected distance to a future after taking an option (as reference/sim6.py expected_dist).
 export function expectedDistance(e: Engine, model: Model, step: ChoiceStep, lab: Label, target: FutureId): number {
   const o = step.options.find((x) => x.lab === lab)!;
-  const outs: [number, number][] = o.rolls ? [[o.p, 1], [(1 - o.p) * model.params.partialShare, 0.5], [(1 - o.p) * (1 - model.params.partialShare), 0]] : [[1, 1]];
+  const outs: [Outcome, number][] = o.rolls ? [['success', o.p], ['partial', (1 - o.p) * o.ps], ['failure', (1 - o.p) * (1 - o.ps)]] : [['success', 1]];
   let tot = 0;
-  for (const [pr, f] of outs) if (pr > 0) tot += pr * e.dist(e.applyEffects(e.st.D, o.eff, o.cond, lab, f, step.t === 'event'), model.dials.scenarios[target]);
+  for (const [out, pr] of outs) if (pr > 0) tot += pr * e.dist(e.applyEffects(e.st.D, o.outcomes[out]!, o.cond, lab, out), model.dials.scenarios[target]);
   return tot;
 }
 export function bestFor(e: Engine, model: Model, step: ChoiceStep, target: FutureId): Label {

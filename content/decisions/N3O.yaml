@@ -1,0 +1,105 @@
+# Debate N3O: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N3O
+type: debate
+trend: T4
+era: 3
+ask: Should the world set a date to end fossil fuels, and who pays?
+why: A phase-out works only if poor countries and oil-producing countries are paid to join it. Governments worry about jobs, prices and who carries the cost.
+news:
+  text: The UN climate summit, COP31, meets in Antalya on 9-20 November 2026.
+  source: UNU
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A phase-out roadmap with tripled adaptation aid and energy finance
+    price: Oil-producing states lose income, which raises the risk of instability.
+    backers: island states and climate groups
+    case: A firm date and real money give every country a reason to move.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: A fossil-fuel end date is set. Money flows into clean power and into flood and drought defences.
+        legacy: ""
+        effects:
+          Wars contained: -0.12
+          Access to energy: +1.14
+          Cutting emissions: +1.14
+          Coping with climate harm: +1.425
+          Who shares the gains: +0.285
+          Trust: +0.285
+          Shock resistance: +0.57
+      partial:
+        headline: ""
+        story: A date is set, but the money falls short. Clean power grows and adaptation lags.
+        legacy: ""
+        effects:
+          Wars contained: -0.12
+          Access to energy: +0.57
+          Cutting emissions: +0.57
+          Coping with climate harm: +0.7125
+          Who shares the gains: +0.1425
+          Trust: +0.1425
+          Shock resistance: +0.285
+      failure:
+        headline: ""
+        story: Talks end without a date. Oil producers walk away, and trust falls.
+        legacy: ""
+        effects:
+          Wars contained: -0.12
+          Access to energy: -0.24
+          Cutting emissions: -0.24
+          Coping with climate harm: -0.3
+          Who shares the gains: -0.06
+          Trust: -0.06
+          Shock resistance: -0.12
+
+  b:
+    label: Only willing countries sign, aid stays flat
+    price: Modest gains.
+    backers: a coalition of willing countries
+    case: Willing countries can start now and not wait for everyone.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: A coalition starts the phase-out while others keep burning.
+        legacy: ""
+        effects:
+          Cutting emissions: +0.6
+          Coping with climate harm: +0.3
+      partial:
+        headline: ""
+        story: The coalition forms but is small.
+        legacy: ""
+        effects:
+          Cutting emissions: +0.3
+          Coping with climate harm: +0.15
+      failure:
+        headline: ""
+        story: Even the coalition cannot agree on a date.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Keep fuel cheap and save energy jobs
+    price: Emissions cuts slow, and climate harm grows.
+    backers: oil-producing states and energy workers' unions
+    case: Cheap, steady energy keeps bills down and jobs safe while clean power grows.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Fuel stays cheap and energy jobs are kept. Bills stay low, but emissions cuts fall behind.
+        legacy: ""
+        effects:
+          Access to energy: +0.55
+          Cutting emissions: -0.324
+          Coping with climate harm: -0.108
+          Who shares the gains: +0.22

@@ -1,0 +1,91 @@
+# Debate N4S: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N4S
+type: debate
+trend: T7
+era: 4
+ask: Should online lies and fake content be regulated across borders?
+why: Rules build trust in what people read and slow the free flow of content. Critics fear rules will be used to silence honest critics.
+news:
+  text: The evidence here is thin. The UN's Global Digital Compact has a review in 2027 and trust in news is 37% (Reuters Institute, 2026), but I found no live negotiation on binding rules.
+  source: Reuters Institute Digital News Report 2026
+  asOf: late 2026
+  thin: true
+
+options:
+  a:
+    label: Binding rules for big platforms
+    price: Less open content flow. Weak institutions weaken it.
+    backers: election officials and fact-checkers
+    case: Binding rules for big platforms cut fakes at the source.
+    chance: 0.45
+    partial_share: 0.4
+    condition: Institutions able to act
+    outcomes:
+      success:
+        headline: ""
+        story: Big platforms label AI-made content and remove proven falsehoods across borders. People trust what they read a little more.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Trust: +0.285
+          Reliable information: +1.425
+      partial:
+        headline: ""
+        story: Rules apply in some regions. Platforms comply unevenly.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Trust: +0.1425
+          Reliable information: +0.7125
+      failure:
+        headline: ""
+        story: Platforms resist and the rules are struck down in court. Trust in news falls further.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Trust: -0.06
+          Reliable information: -0.3
+
+  b:
+    label: A voluntary code with a hard deadline
+    price: A modest gain.
+    backers: big platforms and media groups
+    case: A firm deadline pushes action and leaves room to adjust.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Most big platforms comply with the code.
+        legacy: ""
+        effects:
+          Reliable information: +0.6
+      partial:
+        headline: ""
+        story: A few platforms sign up.
+        legacy: ""
+        effects:
+          Reliable information: +0.3
+      failure:
+        headline: ""
+        story: The code is ignored.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Let each country set its own media rules
+    price: Fakes cross borders freely, and rules differ from place to place.
+    backers: governments wary of rules made abroad
+    case: Each country knows its own media and voters best.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Each country sets its own rules. Voters trust local rules more, but fake content still crosses borders.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.108
+          Trust: [ 0.22, -0.12 ]
+          Reliable information: -0.216

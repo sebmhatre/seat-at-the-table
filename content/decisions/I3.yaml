@@ -1,0 +1,104 @@
+# Debate I3: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: I3
+type: debate
+trend: T1
+era: 4
+ask: "Big tech and AI giants: break them up, regulate them, or let them grow?"
+why: Giant firms bring cheap services and fast progress, but critics say they crush rivals and hold too much power over news, markets and politics. Defenders say breaking them up would slow innovation and hand the lead to rival countries.
+news:
+  text: On 16 September 2026 a US judge refused to force Google to sell its ad exchange and ordered six years of oversight instead of the 15 the government sought. The EU has fined Apple and Meta a total of 700 million euros under its Digital Markets Act.
+  source: PYMNTS, 16 September 2026; Concurrences, 21 May 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: Coordinated break-up powers and strict interoperability
+    price: AI spreads more slowly and trade friction rises.
+    backers: competition lawyers and small firms
+    case: Breaking up giants lets new rivals in and spreads power.
+    chance: 0.35
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Allied regulators can split dominant firms and force their services to work with rivals. New competitors appear and power spreads out.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Speed AI spreads: -0.18
+          Who shares the gains: +0.38
+          Trust: +0.19
+          Reliable information: +0.285
+          Power not concentrated: +1.235
+      partial:
+        headline: ""
+        story: The powers are agreed but used rarely. Rivals gain a little room.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Speed AI spreads: -0.18
+          Who shares the gains: +0.19
+          Trust: +0.095
+          Reliable information: +0.1425
+          Power not concentrated: +0.6175
+      failure:
+        headline: ""
+        story: Courts and lobbying block the plan, and the giants grow stronger.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Speed AI spreads: -0.18
+          Who shares the gains: -0.08
+          Trust: -0.04
+          Reliable information: -0.06
+          Power not concentrated: -0.26
+
+  b:
+    label: Strict conduct rules, no break-up
+    price: A smaller gain.
+    backers: regulators in the EU and elsewhere
+    case: Firm conduct rules curb abuse without slowing progress.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Rules ban self-preferencing and unfair deals. Firms comply, and small rivals breathe easier.
+        legacy: ""
+        effects:
+          Reliable information: +0.2
+          Power not concentrated: +0.6
+      partial:
+        headline: ""
+        story: The rules pass, but enforcement is slow.
+        legacy: ""
+        effects:
+          Reliable information: +0.1
+          Power not concentrated: +0.3
+      failure:
+        headline: ""
+        story: Firms find ways around the rules.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Back our own giant firms
+    price: Power gathers in a few giant firms.
+    backers: industry ministries and the largest tech firms
+    case: Only giant firms can pay for the chips and research needed to keep up with rivals.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Governments back their own giants. Research races ahead, but a few firms gain power over markets and news.
+        legacy: ""
+        effects:
+          Speed AI spreads: +0.44
+          Who shares the gains: -0.162
+          Trust: -0.15
+          Reliable information: -0.108
+          Shock resistance: +0.22
+          Power not concentrated: -0.432

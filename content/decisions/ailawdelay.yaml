@@ -1,0 +1,94 @@
+# Event ailawdelay: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: ailawdelay
+type: event
+trend: T1
+kind: unilateral
+kindLabel: One government acts alone
+title: A leading bloc delays and waters down its AI law
+setup: A leading bloc announces it will delay and water down its AI law, citing competition.
+shock: Rules for AI weaken in the biggest market.
+shock_effects:
+  Rules for AI: -0.4
+  Power not concentrated: -0.1
+resilience_dial: Institutions able to act
+likelihood:
+  base: 1
+  terms:
+    - { dial: Speed AI spreads, coef: 0.2, from: 3, dir: up }
+
+options:
+  a:
+    label: Press for common rules across blocs
+    backers: safety groups and other blocs
+    case: A common baseline stops a race to the weakest rules.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Other blocs press back and a common baseline is agreed. The weakening is limited.
+        legacy: ""
+        effects:
+          Rules for AI: +0.56525
+          Trust: +0.1615
+          Institutions able to act: +0.1615
+      partial:
+        headline: ""
+        story: A common baseline is agreed on paper only.
+        legacy: ""
+        effects:
+          Rules for AI: +0.282625
+          Trust: +0.08075
+          Institutions able to act: +0.08075
+      failure:
+        headline: ""
+        story: The bloc ignores the pressure.
+        legacy: ""
+        effects:
+          Rules for AI: -0.14
+          Trust: -0.04
+          Institutions able to act: -0.04
+
+  b:
+    label: Keep your own rules as they are
+    backers: regulators at home
+    case: Strong rules at home keep trust high whatever others do.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Your own rules hold. Companies keep to the stricter standard.
+        legacy: ""
+        effects:
+          Rules for AI: +0.3
+      partial:
+        headline: ""
+        story: Some firms follow and others relocate.
+        legacy: ""
+        effects:
+          Rules for AI: +0.15
+      failure:
+        headline: ""
+        story: Firms shift to the weaker bloc.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Match the delay to stay competitive
+    price: AI rules weaken in more places.
+    backers: AI firms and investors
+    case: Stricter rules than rivals only push firms and jobs elsewhere.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Others match the delay. Firms stay and invest, but AI rules weaken in more places.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.11
+          Rules for AI: -0.162
+          Speed AI spreads: +0.33
+          Power not concentrated: -0.108

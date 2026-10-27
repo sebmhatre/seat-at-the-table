@@ -1,10 +1,13 @@
-// Types for the model files in model/ and the engine's steps. Odds and effects only, no text.
+// Types for the engine's model and steps. The model is built from content/decisions/ and model/ JSON by
+// decisions.ts. Odds and effects only, no text.
 
 export type Label = 'a' | 'b' | 'c';
 export type Mood = 'O' | 'S';
 export type Outcome = 'success' | 'partial' | 'failure';
 export type FutureId = 'Steered' | 'Fortress' | 'Hollow' | 'Crisis';
 export type Effects = Record<number, number>; // dial number (1-16) -> change
+// One effect of an outcome: [dial number (1-16), change]. A dial can appear twice: a gain and a fixed cost.
+export type Line = [number, number];
 
 export interface DialsModel {
   count: number;
@@ -13,12 +16,20 @@ export interface DialsModel {
   scenarios: Record<FutureId, number[]>;
 }
 
+export interface OptionModel {
+  label: Label;
+  chance: number;        // base chance of full success; 1 means certain (no roll)
+  partialShare?: number; // share of the rest of the chance that is a half win (default params.partialShare)
+  cond: number | null;   // a dial whose low level weakens the gains (params.conditions)
+  // Explicit effects of each outcome. success always; partial and failure when the option rolls.
+  outcomes: Partial<Record<Outcome, Line[]>>;
+}
+
 export interface CardModel {
   era: number;
-  base: number;
-  // rollBase: option c rolls with this base chance (otherwise option c is certain).
-  options: { label: Label; effects: Effects; cond: 'cap' | 'd1' | null; rollBase?: number }[];
+  options: OptionModel[];
   // "Second look" debates: odds and effects depend on the choice made in an earlier debate.
+  // mod: [option a gains x, option c costs x, option a chance +]
   secondLook?: { after: string; mod: Record<string, [number, number, number]> };
 }
 
@@ -34,32 +45,40 @@ export interface EventModel {
   resilienceDial: number;
   shock: Effects;
   weight: { base: number; terms: WeightTerm[] };
-  options: { label: Label; effects: Effects; base: number; rollBase?: number }[];
+  options: OptionModel[];
 }
+
+// How an option's chance moves with the world: chance + mood x (gauge - 2.5) + institutions x (dial 14 - 2.5)
+// + bonus, kept between min and max.
+export interface OddsRule { mood: number; institutions: number; bonus: number; min: number; max: number }
 
 export interface Params {
   drift: Effects;
   fb_up: number;
   fb_dn: number;
-  odds_shift: number;
   effect_scale: number;
   shock_scale: number;
   event_extra: number;
   neg_event_bias: number;
-  fail_trust: number;
-  neg_scale: number;
-  oddsMood: number;     // how much the mood moves a bold option's odds
-  boldWin: number;      // scales the gains of a bold option that succeeds or half-succeeds
-  failBack: number;     // when a bold option fails, the dials it aimed to raise fall back by this share
+  fail_trust: number;   // trust lost when option a fails (a rule on top of the explicit failure effects)
   luckScale: number;    // scales the positive shocks of events
-  eventAScale: number;  // scales the gains of option a on events
-  optionC: { gainScale: number; costScale: number; moodFree: boolean }; // option c: a choice made alone
+  odds: Record<Label, OddsRule>;
+  // Gains (positive effects) are multiplied by perGauge x the mood gauge, kept between min and max.
+  moodGain: { perGauge: number; min: number; max: number };
+  optionC: { moodFree: boolean }; // option c's gains ignore the mood (a choice a country can make alone)
+  // Gains shrink to scale when the named dial is below `below` (an option's condition).
+  conditions: Record<string, { below: number; scale: number }>;
+  // Gains to these dials also raise trust by share x the gain (after scaling).
+  trustFeedback: { dials: number[]; share: number };
+  // When trust is at or below atOrBelow, these dials cannot go above max.
+  lowTrust: { atOrBelow: number; caps: number[]; max: number };
   // Political capital rules. capitalSetting picks one; D is the game's setting, C is an easier one.
   capitalSetting: CapitalSettingId;
   capitalSettings: Record<CapitalSettingId, CapitalSetting>;
   eventsAfterFirstDecision: boolean;
   totalDecisions: number;
   schedule: Record<string, string[]>;
+  eventPool: string[]; // every event, in draw order (the order changes which event a roll picks)
   moodThreshold: number;
   partialShare: number;
   endingRadius: Record<FutureId, number>;
@@ -76,18 +95,19 @@ export interface Model {
 
 export interface Option {
   lab: Label;
-  eff: Effects;
-  cond: 'cap' | 'd1' | null;
+  outcomes: Partial<Record<Outcome, Line[]>>;
+  cond: number | null;
   shift: number;
-  rolls: boolean; // false for a certain option c
-  p: number; // chance of full success (1 for an option that is not rolled)
+  rolls: boolean; // false for a certain option
+  p: number;      // chance of full success (1 for an option that is not rolled)
+  ps: number;     // share of the rest that is a half win
 }
 
 export type Step =
   | { t: 'idle' }
   | { t: 'end' }
   | { t: 'brief'; era: number; mood: Mood; cards: number }
-  | { t: 'card'; id: string; era: number; n: number; options: Option[]; base: number; ctxKey: string | null }
+  | { t: 'card'; id: string; era: number; n: number; options: Option[]; ctxKey: string | null }
   | { t: 'event'; id: string; kind: EventModel['kind']; era: number; before: number[]; options: Option[] }
   | { t: 'recap'; era: number; start: number[]; before: number[]; refill: number };
 
@@ -97,7 +117,8 @@ export interface ChoiceResult {
   lab: Label;
   out: Outcome;
   p: number;
-  u: number | null; // the roll, 0..1 (null for option c)
+  ps: number;
+  u: number | null; // the roll, 0..1 (null for a certain option)
   before: number[];
   after: number[];
   capDelta: number;

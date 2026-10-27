@@ -6,6 +6,7 @@ import {
   avg, clusterState, dialWord, distances, label, missingTrendsLine, oddsClass, oddsWord, pctMatch, reducedMotion, trendOf, trendTitleOf, yearsOf,
 } from '../game/format.ts';
 import { hintSeen } from '../game/storage.ts';
+import { extraLine } from '../game/story.ts';
 import { Btn, Dock, Hint, Pips } from './parts.tsx';
 import { PanelStage, Reveal, useProgress } from './visuals.tsx';
 import { Picture } from '../art/Picture.tsx';
@@ -131,7 +132,7 @@ function Options({ step, data, onDecide }: { step: CardStep | EventStep; data: a
 }
 
 export function Debate({ step, onDecide }: { step: CardStep; onDecide: (l: Label) => void }) {
-  const d = C.debates[step.id], hook = d.hook;
+  const d = C.decisions[step.id], hook = d.news;
   const ctx = d.context && step.ctxKey ? d.context[step.ctxKey] : null;
   return (
     <section class="card" data-debate={step.id}>
@@ -152,7 +153,7 @@ export function Debate({ step, onDecide }: { step: CardStep; onDecide: (l: Label
 }
 
 export function EventCard({ step, onDecide }: { step: EventStep; onDecide: (l: Label) => void }) {
-  const ev = C.events[step.id];
+  const ev = C.decisions[step.id];
   return (
     <section class="card" data-event={step.id}>
       <Picture slot={`event-${step.id}`} />
@@ -172,7 +173,7 @@ export function Roll({ res, data, onDone }: { res: ChoiceResult; data: any; onDo
   const marker = useRef<HTMLElement>(null);
   // While the first-roll hint shows, wait for a tap instead of moving on by itself.
   const [waitForTap] = useState(() => !hintSeen('firstRoll'));
-  const p = res.p, pp = (1 - p) * model.params.partialShare, pf = 1 - p - pp;
+  const p = res.p, pp = (1 - p) * res.ps, pf = 1 - p - pp;
   useEffect(() => {
     const m = marker.current;
     if (m) {
@@ -201,8 +202,9 @@ export function Roll({ res, data, onDone }: { res: ChoiceResult; data: any; onDo
 
 // ---------------------------------------------------------------- outcome
 export function Outcome({ res, engine, onNext }: { res: ChoiceResult; engine: Engine; onNext: () => void }) {
-  const data = res.kind === 'card' ? C.debates[res.id] : C.events[res.id];
-  const o = data.options[res.lab];
+  const data = C.decisions[res.id];
+  const o = data.options[res.lab], told = o.outcomes[res.out];
+  const extra = extraLine(told, res.before, engine.st.hist.slice(0, -1));
   const none = res.u === null; // a certain option: no roll, no outcome word
   const changes: [number, number][] = [];
   for (let k = 1; k <= 16; k++) { const d = res.after[k - 1] - res.before[k - 1]; if (Math.abs(d) >= 0.15) changes.push([k, d]); }
@@ -218,7 +220,8 @@ export function Outcome({ res, engine, onNext }: { res: ChoiceResult; engine: En
         <span>{o.label}</span>
       </div>
       <div class={`out-head out-${none ? 'none' : res.out}`} role="status">{none ? label('heldBack') : C.ui.outcomeHeads[res.out]}</div>
-      <p class="lede">{none ? o.result : o[res.out]}</p>
+      <p class="lede">{told.story}</p>
+      {extra && <p class="lede extra">{extra}</p>}
       {changes.length > 0 && (
         <div class="chips" aria-label={label('whatChanged')}>
           {changes.slice(0, 5).map(([k, d]) => <span key={k} class={`dchip ${d > 0 ? 'up' : 'down'}`}>{d > 0 ? '▲' : '▼'} {C.dials[k].name}</span>)}
@@ -318,7 +321,7 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
         <summary>{label('yourDecisions')}</summary>
         <div class="log">
           {engine.st.hist.map((h, i) => {
-            const d = h.kind === 'card' ? C.debates[h.id] : C.events[h.id];
+            const d = C.decisions[h.id];
             return (
               <div key={i}>
                 <i class={h.rolled ? h.out : ''} />

@@ -81,7 +81,7 @@ export function App() {
   let screen = null;
   if (phase === 'title') screen = <Title canContinue={canContinue} cleared={saved.kind === 'stale'} onContinue={doContinue} onNew={startNew} />;
   else if (phase === 'story') screen = <Story onDone={() => toPlay(session!)} />;
-  else if (phase === 'roll' && res) screen = <Roll key={eng!.st.hist.length} res={res} data={res.kind === 'card' ? content.debates[res.id] : content.events[res.id]} onDone={() => setPhase('outcome')} />;
+  else if (phase === 'roll' && res) screen = <Roll key={eng!.st.hist.length} res={res} data={content.decisions[res.id]} onDone={() => setPhase('outcome')} />;
   else if (phase === 'outcome' && res) screen = <Outcome key={eng!.st.hist.length} res={res} engine={eng!} onNext={afterOutcome} />;
   else if (phase === 'lost') screen = <Lost onSee={seeEnding} />;
   else if (phase === 'end' && eng) screen = <Ending engine={eng} seed={session!.seed} onAgain={again} />;

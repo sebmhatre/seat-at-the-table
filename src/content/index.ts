@@ -24,8 +24,8 @@ export const content = {
   futures: files['futures.yaml'].futures,
   ending: files['ending.yaml'].ending,
   images: files['images.yaml'].slots,
-  debates: byFolder('debates'),
-  events: byFolder('events'),
+  // Every debate and event: its words and its mechanics (content/decisions/<id>.yaml, docs/how-to-edit.md).
+  decisions: byFolder('decisions'),
 };
 
 export type Content = typeof content;

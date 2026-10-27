@@ -1,0 +1,102 @@
+# Event aiincident: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: aiincident
+type: event
+trend: T1
+kind: surprise
+kindLabel: Surprise
+title: A serious AI incident
+setup: A powerful AI system is used in a huge fraud and cyberattack. Banks and hospitals are hit.
+shock: Trust in technology and in officials drops, and the world feels less safe.
+shock_effects:
+  Trust: -0.3
+  Reliable information: -0.4
+  Shock resistance: -0.2
+resilience_dial: Rules for AI
+likelihood:
+  base: 0.8
+  terms:
+    - { dial: Speed AI spreads, coef: 0.3, from: 3, dir: up }
+    - { dial: Rules for AI, coef: 0.3, from: 3, dir: down }
+
+options:
+  a:
+    label: Set up emergency international audits
+    backers: safety researchers and regulators
+    case: Quick checks find the weak spot before the next attack.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: An emergency audit regime is agreed. Rules tighten, and trust in oversight recovers a little.
+        legacy: ""
+        effects:
+          Rules for AI: +0.8075
+          Speed AI spreads: -0.12
+          Trust: +0.24225
+          Reliable information: +0.1615
+          Institutions able to act: +0.1615
+      partial:
+        headline: ""
+        story: Audits start in some countries only.
+        legacy: ""
+        effects:
+          Rules for AI: +0.40375
+          Speed AI spreads: -0.12
+          Trust: +0.121125
+          Reliable information: +0.08075
+          Institutions able to act: +0.08075
+      failure:
+        headline: ""
+        story: Governments argue over who audits whom. The moment passes.
+        legacy: ""
+        effects:
+          Rules for AI: -0.2
+          Speed AI spreads: -0.12
+          Trust: -0.06
+          Reliable information: -0.04
+          Institutions able to act: -0.04
+
+  b:
+    label: Ask labs to follow voluntary safeguards
+    backers: the AI labs
+    case: Labs know their systems best and can act at once.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Labs agree new safeguards and publish incident reports.
+        legacy: ""
+        effects:
+          Rules for AI: +0.48
+      partial:
+        headline: ""
+        story: Some labs sign up.
+        legacy: ""
+        effects:
+          Rules for AI: +0.24
+      failure:
+        headline: ""
+        story: Few labs follow through.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Treat it as a crime, not an AI problem
+    price: The weakness may be used again.
+    backers: AI firms and some police and security agencies
+    case: Catch and punish the people behind it, since new rules would weigh on everyone else.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Police chase the attackers and AI rules stay as they are. Firms keep moving fast, but the weakness is not fixed.
+        legacy: ""
+        effects:
+          Rules for AI: -0.108
+          Speed AI spreads: +0.33
+          Trust: -0.054
+          Institutions able to act: +0.11

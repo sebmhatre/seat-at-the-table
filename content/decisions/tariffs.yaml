@@ -1,0 +1,95 @@
+# Event tariffs: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: tariffs
+type: event
+trend: T8
+kind: unilateral
+kindLabel: One government acts alone
+title: A big economy slaps on sweeping tariffs
+setup: One big economy imposes sweeping tariffs on its trading partners, without asking anyone.
+shock: Trade slows, prices rise and rivals bristle.
+shock_effects:
+  Calm between big powers: -0.2
+  Open trade and travel: -0.5
+  Who shares the gains: -0.1
+resilience_dial: Shock resistance
+likelihood:
+  base: 1
+  terms:
+    - { dial: Calm between big powers, coef: 0.3, from: 3, dir: down }
+
+options:
+  a:
+    label: Build a coalition to push back together
+    backers: trading nations and exporters
+    case: Standing together gives partners the weight to make it change.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Trading partners agree a joint response, and the tariffs are softened. Trade recovers.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.1615
+          Open trade and travel: +0.40375
+          Trust: +0.1615
+      partial:
+        headline: ""
+        story: A smaller coalition forms, and the tariffs stay.
+        legacy: ""
+        effects:
+          Calm between big powers: +0.08075
+          Open trade and travel: +0.201875
+          Trust: +0.08075
+      failure:
+        headline: ""
+        story: Partners cannot agree, and each cuts its own deal.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.04
+          Open trade and travel: -0.1
+          Trust: -0.04
+
+  b:
+    label: Negotiate quietly and seek exemptions
+    backers: exporters with a lot to lose
+    case: Quiet talks can win relief without a trade war.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Exemptions are won for some goods.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.2
+      partial:
+        headline: ""
+        story: A few exemptions are won.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.1
+      failure:
+        headline: ""
+        story: The talks go nowhere.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Retaliate with tariffs of your own
+    price: Prices rise and trade between blocs shrinks.
+    backers: industries hit by the tariffs, and their workers
+    case: Matching tariffs show the policy has a cost and protect jobs at home.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Tariffs are matched. Industries at home are shielded, but prices rise and trade between blocs shrinks.
+        legacy: ""
+        effects:
+          Calm between big powers: -0.162
+          Open trade and travel: -0.216
+          Who shares the gains: +0.11
+          Shock resistance: +0.22

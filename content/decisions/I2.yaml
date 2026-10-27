@@ -1,0 +1,98 @@
+# Debate I2: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: I2
+type: debate
+trend: T6
+era: 2
+ask: Who really owns what? Should the veil on offshore wealth be lifted?
+why: Open registers make it harder to hide stolen or untaxed money. Privacy advocates warn that publishing owners' names can expose people to harm.
+news:
+  text: In 2022 the EU's top court ruled that unrestricted public access to company-owner registers breaches privacy rights, and in September 2026 it applied the same reasoning to Latvian shareholder data. New EU anti-money-laundering rules start applying on 10 July 2027.
+  source: McCann FitzGerald, 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A public register of real owners, with sanctions on secrecy havens
+    price: Enforcement costs, and some havens walk away.
+    backers: anti-corruption groups and investigative journalists
+    case: Naming real owners makes stolen and untaxed money hard to hide.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: A global standard is agreed. Real owners must be named, and secrecy havens face penalties. Dirty money gets harder to hide.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Trust: +0.38
+          Reliable information: +0.38
+          Institutions able to act: +0.38
+          Power not concentrated: +0.95
+      partial:
+        headline: ""
+        story: A register is agreed, but access is limited to officials and journalists. Some havens sign up and others stay out.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Trust: +0.19
+          Reliable information: +0.19
+          Institutions able to act: +0.19
+          Power not concentrated: +0.475
+      failure:
+        headline: ""
+        story: Privacy challenges and haven resistance sink the plan. The secrecy rules stay as they were.
+        legacy: ""
+        effects:
+          Open trade and travel: -0.12
+          Trust: -0.08
+          Reliable information: -0.08
+          Institutions able to act: -0.08
+          Power not concentrated: -0.2
+
+  b:
+    label: Each country keeps a register, shared with tax authorities only
+    price: Limited public scrutiny.
+    backers: tax authorities and many EU states
+    case: Officials get the data they need, and private people stay safe.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Tax authorities share owner data. Evasion gets harder, but the public sees little.
+        legacy: ""
+        effects:
+          Trust: +0.1
+          Power not concentrated: +0.5
+      partial:
+        headline: ""
+        story: Sharing starts among a few countries.
+        legacy: ""
+        effects:
+          Trust: +0.05
+          Power not concentrated: +0.25
+      failure:
+        headline: ""
+        story: Countries cannot agree on what to share and the effort fades.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Keep owners' names private
+    price: Hidden wealth stays hidden, and suspicion of the rich grows.
+    backers: privacy groups and financial centres
+    case: Naming owners in public can put them at risk, and courts have sided with them.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Owners' names stay private. Money keeps flowing through financial centres, and many still suspect the rich.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.44
+          Trust: -0.108
+          Power not concentrated: -0.216

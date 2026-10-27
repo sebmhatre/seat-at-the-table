@@ -1,0 +1,101 @@
+# Event mediapurchase: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: mediapurchase
+type: event
+trend: T7
+kind: unilateral
+kindLabel: One government acts alone
+title: A tech billionaire buys a global media network
+setup: A tech billionaire buys a global news network and starts reshaping its coverage.
+shock: Power over information concentrates and trust in the news falls.
+shock_effects:
+  Trust: -0.1
+  Reliable information: -0.3
+  Power not concentrated: -0.4
+resilience_dial: Institutions able to act
+likelihood:
+  base: 0.8
+  terms:
+    - { dial: Power not concentrated, coef: 0.35, from: 3, dir: down }
+    - { dial: Speed AI spreads, coef: 0.2, from: 3, dir: up }
+
+options:
+  a:
+    label: Agree cross-border rules on media ownership
+    backers: media unions and allied governments
+    case: Shared rules on ownership stop one person shaping what millions read.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Allied governments set ownership and transparency rules. The network's influence is checked.
+        legacy: ""
+        effects:
+          Trust: +0.1615
+          Reliable information: +0.323
+          Institutions able to act: +0.1615
+          Power not concentrated: +0.56525
+      partial:
+        headline: ""
+        story: Rules pass in some countries only.
+        legacy: ""
+        effects:
+          Trust: +0.08075
+          Reliable information: +0.1615
+          Institutions able to act: +0.08075
+          Power not concentrated: +0.282625
+      failure:
+        headline: ""
+        story: Courts and lobbyists block the rules.
+        legacy: ""
+        effects:
+          Trust: -0.04
+          Reliable information: -0.08
+          Institutions able to act: -0.04
+          Power not concentrated: -0.14
+
+  b:
+    label: Require editorial transparency
+    backers: journalists' groups
+    case: Showing who decides what runs lets readers judge for themselves.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The network must publish who decides what runs.
+        legacy: ""
+        effects:
+          Reliable information: +0.2
+          Power not concentrated: +0.3
+      partial:
+        headline: ""
+        story: The rules apply to some outlets.
+        legacy: ""
+        effects:
+          Reliable information: +0.1
+          Power not concentrated: +0.15
+      failure:
+        headline: ""
+        story: The network ignores the rules.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Leave ownership to the market and the courts
+    price: One owner gains a lot of sway over the news.
+    backers: free press groups wary of state control, and investors
+    case: Letting governments pick who owns the news is a bigger danger than one owner.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: The purchase goes ahead under the usual laws. Governments stay out of the news, but one owner gains wide sway.
+        legacy: ""
+        effects:
+          Open trade and travel: +0.22
+          Trust: -0.06
+          Reliable information: -0.108
+          Power not concentrated: -0.162

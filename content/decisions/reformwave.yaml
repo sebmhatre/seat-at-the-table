@@ -1,0 +1,98 @@
+# Event reformwave: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: reformwave
+type: event
+trend: T7
+kind: luck
+kindLabel: A stroke of luck
+title: A wave of public demand for reform sweeps several democracies
+setup: A wave of public demand for cleaner, fairer politics sweeps several democracies.
+shock: Trust and the appetite for reform both rise.
+shock_effects:
+  Trust: +0.3
+  Institutions able to act: +0.2
+  Power not concentrated: +0.2
+resilience_dial: Institutions able to act
+likelihood:
+  base: 0.8
+  terms: []
+
+options:
+  a:
+    label: Channel it into lasting reforms
+    backers: reform campaigners
+    case: Public demand like this is rare, so use it for lasting change.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Reform bills pass on money in politics, ownership and fair taxes. Power spreads out and trust recovers.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.24225
+          Trust: +0.323
+          Institutions able to act: +0.323
+          Power not concentrated: +0.646
+      partial:
+        headline: ""
+        story: Some bills pass before the wave fades.
+        legacy: ""
+        effects:
+          Who shares the gains: +0.121125
+          Trust: +0.1615
+          Institutions able to act: +0.1615
+          Power not concentrated: +0.323
+      failure:
+        headline: ""
+        story: The wave fades before any laws pass.
+        legacy: ""
+        effects:
+          Who shares the gains: -0.06
+          Trust: -0.08
+          Institutions able to act: -0.08
+          Power not concentrated: -0.16
+
+  b:
+    label: Back a few visible reforms
+    backers: the main parties
+    case: A few visible wins show change is possible without chaos.
+    chance: 0.85
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: A few reforms pass.
+        legacy: ""
+        effects:
+          Trust: +0.2
+          Power not concentrated: +0.3
+      partial:
+        headline: ""
+        story: One reform passes.
+        legacy: ""
+        effects:
+          Trust: +0.1
+          Power not concentrated: +0.15
+      failure:
+        headline: ""
+        story: Nothing passes.
+        legacy: ""
+        effects: {}
+
+  c:
+    label: Keep things steady and avoid rushed laws
+    price: Voters lose faith in change.
+    backers: senior officials and cautious voters
+    case: Laws written in anger are often badly made and hard to undo.
+    chance: 1
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: ""
+        story: Leaders promise a careful review and pass nothing fast. Things stay steady, but voters lose faith in change.
+        legacy: ""
+        effects:
+          Trust: -0.108
+          Institutions able to act: +0.22
+          Power not concentrated: -0.054
