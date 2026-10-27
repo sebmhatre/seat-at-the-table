@@ -17,6 +17,7 @@ export default defineConfig({
         styleTiles: resolve(import.meta.dirname, 'dev/style-tiles/index.html'),
         scenes: resolve(import.meta.dirname, 'dev/scenes/index.html'),
         art: resolve(import.meta.dirname, 'dev/art/index.html'),
+        outcomes: resolve(import.meta.dirname, 'dev/outcomes/index.html'),
       },
     },
   },

@@ -4,11 +4,12 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { makeEngine } from '../../src/engine/engine.ts';
+import { loadModel } from '../../scripts/lib/content.ts';
 import type { Label, Model } from '../../src/engine/types.ts';
 import { expect, expectNoFutures, expectNoSideScroll, futures, test, ui } from './fixtures.ts';
 
-const M = Object.fromEntries(['dials', 'cards', 'events', 'params'].map((f) =>
-  [f, JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', 'model', `${f}.json`), 'utf8'))])) as unknown as Model;
+// The game's model, built from the decision files as the game builds it.
+const M: Model = loadModel();
 
 // The engine's view of the step the player is on, after the choices made so far.
 function engineAt(seed: number, choices: Label[]) {

@@ -1,4 +1,4 @@
-# Where we are (after session 5)
+# Where we are (session 6, Stage A done)
 
 The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is done except for the parts that need you: a playtest on a real phone, the Safari and Firefox test runs on your Mac, and the wording for an error screen. What is left after that is the content review and release.
 
@@ -54,6 +54,11 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Polish:** a favicon and home-screen icon (a round table with one gold seat free), and a browser theme colour for light and dark.
 - **Fewer no-brainers:** nine option effects were adjusted (no wording changed), cutting debates and events where one option is always best from 12 to 3. Calibration targets were updated (`reference/calibration.md`).
 - **Cross-browser tests:** iPhone Safari and Firefox are set up (`npm run test:e2e:all`); they cannot start in my sandbox, so they need a run on your Mac.
+
+### Session 6, Stage A: one file per decision, and review tools
+- **One file per decision:** each of the 21 debates and 16 events now keeps its words and its mechanics together in `content/decisions/<id>.yaml`, with dial names instead of numbers. Every option has a chance, a half-win share, and explicit success, partial and failure effects. Each outcome has room for a headline, a story, a legacy line, story flags and extra lines (`docs/how-to-edit.md`).
+- **The game plays exactly as before:** 5,100 games recorded before the change replay with the same rolls, outcomes, endings and dials. The wording check output is unchanged.
+- **Review tools:** `npm run review:sheet` (a page of every decision, with chances in three worlds and warnings), `npm run sheet:export` and `npm run sheet:import` (edit in a spreadsheet; a dry run lists the changes in plain English), and the `/dev/outcomes/` page.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.

@@ -1,0 +1,120 @@
+# How to edit a decision
+
+Every debate and event has one file in `content/decisions/`, named after its id: `N1.yaml`, `flareup.yaml` and so on. The file holds everything about it: its words, its chances and what each outcome does to the world. Edit it in any text editor. The game reloads within a second if `npm run dev` is running.
+
+After any edit, run:
+
+```bash
+npm run check:content
+```
+
+It tells you in plain English if something is wrong, such as a misspelled dial name or a missing story. If you changed any words, record them as approved with `npm run wording:accept`.
+
+## What a decision file looks like
+
+```yaml
+id: N1
+type: debate            # or event
+trend: T2               # which trend it belongs to (content/trends.yaml)
+era: 1                  # debates only
+ask: Should the nuclear powers agree new limits on their weapons?
+why: ...
+news: { text: ..., source: ..., asOf: late 2026, thin: false }
+
+options:
+  a:
+    label: A full three-way treaty with limits and inspections
+    price: ...
+    backers: ...
+    case: ...
+    chance: 0.4          # base chance of full success
+    partial_share: 0.4   # share of the rest that is half a win
+    outcomes:
+      success:
+        headline: ""     # up to 8 words (to be written)
+        story: The treaty is signed. ...
+        legacy: ""       # one past-tense line for the ending (to be written)
+        effects:
+          Calm between big powers: +1.425
+          Wars contained: +0.475
+          Trust: +0.285
+      partial: ...
+      failure: ...
+```
+
+Events also have a title, a setup, a shock line, and what the shock does (`shock_effects`, `resilience_dial`, `likelihood`).
+
+## Change a story
+
+Find the option (`a`, `b` or `c`), then the outcome (`success`, `partial` or `failure`), and change `story:`. A story can be at most 36 words. Long lines must read at grade 7 or below. Then run `npm run check:content` and `npm run wording:accept`.
+
+`headline` (up to 8 words) and `legacy` (up to 20 words, past tense, for the ending) are empty for now. They will be written in Stage C.
+
+## Change a chance
+
+Change `chance:`, a number above 0 and up to 1. For example, 0.4 means a 40% chance of full success in a neutral world. The game then moves it with the world, using the rules in `model/params.json` under `odds`:
+
+- **Option a:** better when the mood is calm and when institutions are strong. It always stays between 8% and 90%.
+- **Options b and c:** a little better in a calm mood. Option b stays between 60% and 95%; option c between 30% and 95%.
+
+A chance of 1 means certain: there is no roll, and only `success` is used. Today most options c are certain. Stage B will change that.
+
+`partial_share` splits the rest. With a chance of 0.4 and a share of 0.4, there is a 40% chance of success, 24% of half a win (0.4 × 0.6) and 36% of failure.
+
+## Change what an outcome does
+
+Under `effects:`, each line is a dial and a change. The dial names must match `content/dials.yaml` exactly. A plus sign raises the dial and a minus sign lowers it. Dials run from 1 to 5, so +1 is a big change and +0.1 a small one.
+
+The numbers are what the outcome does before a few rules that the game applies everywhere (in `model/params.json`):
+
+- **Gains (plus numbers) grow or shrink with the world's mood,** from ×0.5 in a very tense world to ×1.4 in a very calm one. Option c's gains do not depend on the mood, because a country can make that choice alone.
+- **Costs (minus numbers) apply as written.**
+- **A condition** (`condition: Institutions able to act`, on a few options) shrinks the gains when that dial is low.
+- **Gains to "Who shares the gains" or "Reliable information" also raise trust a little.**
+- **A failed option a also costs trust** (0.8, `fail_trust`).
+- **Second looks** (R3, R4 and R5): an earlier choice makes option a's effects bigger or smaller and moves its chance; it also changes option c's costs. The numbers are under `second_look:`.
+
+A dial can have two numbers, for example `Trust: [+0.19, -0.06]`: a gain (which grows with the mood) and a fixed cost. Most dials have one.
+
+## Story flags and extra lines
+
+An outcome can set flags that later stories can refer to:
+
+```yaml
+      success:
+        sets: [treaty_signed]
+```
+
+An outcome can also have extra lines. The first one whose rule holds is shown after the story; at most one is shown.
+
+```yaml
+        extra:
+          - when: { earlier: N1, option: a, outcome: success }
+            text: The treaty signed in 2028 makes this easier.
+          - when: { flag: treaty_signed }
+            text: ...
+          - when: { mood: tense }            # or cooperative
+            text: ...
+          - when: { dial: Trust, below: 2 }  # or above
+            text: ...
+```
+
+## Review everything at once
+
+```bash
+npm run review:sheet
+```
+
+This writes `review/decisions.html`. Open it in a browser. For each decision it shows each option's chance in a start, tense and cooperative world, the three stories, what each outcome does in plain words, and warnings: an option that is the best choice in nearly every world, a chance under 10% or over 90%, and missing lines.
+
+To see one outcome exactly as a player does, run `npm run dev -- --host` and open `/dev/outcomes/`. Pick a decision, an option, an outcome and a world. The world scene moves from before the choice to after it, beside the real outcome screen.
+
+## Edit in a spreadsheet
+
+1. Run `npm run sheet:export`. It writes `review/decisions.csv`, with one row per option and outcome and one column per dial.
+2. Open it in a spreadsheet, edit it, and save it as CSV (UTF-8). Keep the first row as it is. Leave a dial's cell empty for no change. Write two numbers as `0.19; -0.06`. The chance and half-win share must be the same on every row of an option.
+3. Run `npm run sheet:import review/decisions.csv`. It lists every change in plain English and changes nothing.
+4. If the list is right, run `npm run sheet:import review/decisions.csv -- --apply`. It writes the changes into the decision files, keeping their comments, and runs the content check.
+5. If you changed any words, run `npm run wording:accept`.
+
+The `review/` folder is not saved in git. Export a fresh sheet before each round of edits.
