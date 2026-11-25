@@ -380,16 +380,16 @@ removed:
 # and outcome lines). Session 3: every option's new backers and case, and option c's new wording, from
 # docs/option-c-proposal.yaml. Any later change to an option's text changes its fingerprint.
 options:
-  C1: { a: "a452a336", b: "8381396c", c: "0c217aa1" }
+  C1: { a: "4ac2cecd", b: "0528edbd", c: "133b01e5" }
   C2: { a: "4f72e9d6", b: "b6cb0adb", c: "f4c41f4e" }
   C3: { a: "c498c5d6", b: "ea3c1543", c: "769eb0fa" }
   C4: { a: "d6009540", b: "6d68f790", c: "7b13d9b7" }
   C5: { a: "2910f0b5", b: "e16b4982", c: "631a78f9" }
-  I1: { a: "4a15dd65", b: "f4143461", c: "0c2c8347" }
+  I1: { a: "f3e0a1ef", b: "668dd9e1", c: "6d23ac9e" }
   I2: { a: "083be4d0", b: "21f3581a", c: "d65f1082" }
   I3: { a: "5f572a3a", b: "9a3a41f6", c: "c2e2ad51" }
   I4: { a: "049cd65a", b: "c0e68d84", c: "47d0ca0f" }
-  N1: { a: "3f8c421a", b: "8b603011", c: "7bfade55" }
+  N1: { a: "413c4aac", b: "b86f99ef", c: "78e75ef3" }
   N2O: { a: "b6d6984e", b: "f61413d2", c: "cc2973f7" }
   N2S: { a: "0cc7f505", b: "5bdfa5a6", c: "4fe6fe45" }
   N3O: { a: "fb6322f8", b: "ce3c95d8", c: "64ca08ad" }
@@ -401,18 +401,18 @@ options:
   R3: { a: "4eb801d1", b: "6ee04831", c: "606530c9" }
   R4: { a: "74064240", b: "99b202ff", c: "72632c1a" }
   R5: { a: "8b7ef55c", b: "b8b4fc62", c: "749f1dfa" }
-  aiincident: { a: "bd098fea", b: "5b739cdf", c: "8e03b74f" }
+  aiincident: { a: "bb61b0a7", b: "14b286fc", c: "957445cd" }
   ailawdelay: { a: "1af3b4a0", b: "86daf255", c: "3191eef9" }
   audittools: { a: "78b1bf35", b: "b323000f", c: "b1966fe9" }
   cleanbreakthrough: { a: "7f02bc25", b: "99401143", c: "89fbfcd6" }
   climatedisaster: { a: "de3a6f22", b: "f05b2ba8", c: "000bf26f" }
   crash: { a: "3d9917d8", b: "27a97d8b", c: "6ee46844" }
-  energyspike: { a: "a8dde395", b: "29f182d3", c: "aefe5a2c" }
+  energyspike: { a: "41989cfd", b: "4e742b84", c: "6ed91340" }
   exportban: { a: "09177fe8", b: "28e81a35", c: "366e143e" }
   flareup: { a: "11ded4a5", b: "396ff3e0", c: "f5b27133" }
   leak: { a: "3e8b70ca", b: "1553d471", c: "bb8457e1" }
   mediapurchase: { a: "0c79b8cf", b: "50274060", c: "d70a23f8" }
-  pandemic: { a: "629ff8d2", b: "57574acd", c: "540812e6" }
+  pandemic: { a: "ad09d286", b: "0649dda3", c: "0fa1f99c" }
   reformwave: { a: "5a1fab25", b: "e3f487c2", c: "5342eb43" }
   rejoin: { a: "44603bfc", b: "09bf5e2d", c: "9cc7e350" }
   tariffs: { a: "cadec0ac", b: "449057e1", c: "fc388e8c" }
