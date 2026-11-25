@@ -12,9 +12,12 @@ news:
   asOf: late 2026
   thin: false
 context:
-  a: Six years ago a linked club shared a carbon price. Raising targets together is easier.
-  b: Six years ago border taxes spread with exemptions. Raising targets is possible, but contested.
-  c: Six years ago blocs fought over carbon taxes. Raising targets now risks more retaliation.
+  a_success: A club has shared a carbon price since 2034. Raising targets together is easier.
+  a_partial: A few states linked their carbon prices in 2034. Raising targets is possible, with gaps.
+  a_failure: The carbon club split in 2034. Raising targets now risks a new fight.
+  b: Border taxes with exemptions spread in 2034. Raising targets is possible, and contested.
+  b_failure: Exemptions drained the border taxes in 2034. Raising targets now starts from a weak base.
+  c: Countries paid for clean industry in 2034, and trade partners objected. Raising targets now risks more trade fights.
 second_look:
   after: C3
   earlier_choice:

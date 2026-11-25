@@ -5,16 +5,19 @@ type: debate
 trend: T2
 era: 3
 ask: "Arms control, round two: widen it, renew it or let it lapse?"
-why: Three years on, the rules for nuclear weapons, or the lack of them, shape what is possible. New technology, such as AI-enabled weapons, space and cyber, is outrunning old treaties.
+why: Years on, the rules for nuclear weapons, or the lack of them, shape what is possible. New technology, such as AI-enabled weapons, space and cyber, is outrunning old treaties.
 news:
   text: New START expired on 5 February 2026 with no replacement. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen in November 2026.
   source: Arms Control Association
   asOf: late 2026
   thin: false
 context:
-  a: Three years ago the big powers signed a treaty. Inspectors and trust are already in place, so widening it is easier.
-  b: Three years ago you settled for hotlines. There is something to build on, but not much.
-  c: Three years ago there were no talks. With no treaty to extend, rivals are wary of starting from nothing.
+  a_success: The big powers signed a treaty in 2028. Inspectors are already at work, so widening it is easier.
+  a_partial: Two big powers brought back limits in 2028, and China stayed out. There is something to build on.
+  a_failure: Treaty talks broke down in 2028. With no treaty to extend, rivals are wary of trying again.
+  b: Rivals took small steps in 2028. There is something to build on, though not much.
+  b_failure: Even small steps failed in 2028. Rivals must start from nothing.
+  c: The powers chose to build up in 2028. With no treaty to extend, rivals are wary of new talks.
 second_look:
   after: N1
   earlier_choice:
@@ -70,7 +73,7 @@ options:
             text: It is the second time that inspections have broken the talks.
 
   b:
-    label: Renew the existing deal as it stands
+    label: Keep the rules we have now
     price: The agreement falls behind new technology.
     backers: the nuclear powers' diplomats
     case: Keeping what works is safer than starting all over.

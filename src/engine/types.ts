@@ -82,6 +82,8 @@ export interface Params {
   eventPool: string[]; // every event, in draw order (the order changes which event a roll picks)
   moodThreshold: number;
   partialShare: number;
+  // Second looks read the earlier option alone, or the option and how it turned out (default: option).
+  secondLookBy?: 'option' | 'outcome';
   endingRadius: Record<FutureId, number>;
   betweenGap: number;
   luckMargin: number;

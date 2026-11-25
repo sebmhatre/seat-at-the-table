@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeEngine, model, playGame, playMany, PLAYERS, mulberry32 } from '../../src/engine/index.ts';
+import { lookKey, makeEngine, model, playGame, playMany, PLAYERS, mulberry32 } from '../../src/engine/index.ts';
 
 const flat = (v: number) => Array(16).fill(v) as number[];
 const eng = () => makeEngine(model, 1);
@@ -69,7 +69,7 @@ describe('rules on the explicit effects', () => {
 });
 
 describe('second look (R3 after N1)', () => {
-  const r3 = (n1: 'a' | 'c') => {
+  const r3 = (n1: string) => {
     const e = makeEngine(model, 1); e.startEra(3);
     e.st.prior.N1 = n1; e.st.eraCards = ['R3']; e.st.steps = [{ t: 'card', i: 0 }]; e.st.si = 0;
     return e.current() as Extract<ReturnType<typeof e.current>, { t: 'card' }>;
@@ -81,6 +81,20 @@ describe('second look (R3 after N1)', () => {
     expect(a.shift).toBe(mod.a[2]);
     expect(a.outcomes.success![0][1]).toBeCloseTo(base.success![0][1] * mod.a[0]);
     expect(a.outcomes.failure![0][1]).toBeCloseTo(base.failure![0][1] * (base.success!.some(([k, v]) => k === base.failure![0][0] && v > 0) ? mod.a[0] : 1));
+  });
+  it('depends on how the earlier choice turned out: a half win counts as option b, a failure as option c', () => {
+    const shift = (k: string) => r3(k).options[0].shift;
+    expect([shift('a_success'), shift('a_partial'), shift('a_failure')]).toEqual([mod.a[2], mod.b[2], mod.c[2]]);
+    expect([shift('b'), shift('b_failure'), shift('c')]).toEqual([mod.b[2], mod.c[2], mod.c[2]]);
+    expect([lookKey('a', 'failure'), lookKey('b', 'partial'), lookKey('b', 'failure'), lookKey('c', 'failure')]).toEqual(['a_failure', 'b', 'b_failure', 'c']);
+    expect(r3('a_failure').ctxKey).toBe('a_failure');
+  });
+  it('remembers the outcome when N1 is played', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const e = makeEngine(model, seed); e.startEra(1); e.current(); e.advance(); e.current();
+      const r = e.choose('a');
+      expect(e.st.prior.N1).toBe(`a_${r.out}`);
+    }
   });
   it('multiplies option c\'s costs only', () => {
     const base = model.cards.R3.options[2].outcomes.success!;

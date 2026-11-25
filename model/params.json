@@ -148,5 +148,6 @@
     "audittools",
     "reformwave",
     "rejoin"
-  ]
+  ],
+  "secondLookBy": "outcome"
 }

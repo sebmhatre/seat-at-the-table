@@ -22,6 +22,7 @@ const legacy = convertModel({
   events: Object.fromEntries(model.params.eventPool.map((id) => [id, { ...model.events[id], options: model6.events[id].options }])),
   params: {
     ...(model.params as any), ...model6.params, oddsMood: 0.10, boldWin: 1, failBack: 0, luckScale: 1, eventAScale: 1,
+    secondLookBy: 'option',
     capitalSettings: { ...model.params.capitalSettings, D: { ...model.params.capitalSettings.D, winFor: ['a'] } },
     optionC: { gainScale: 1, costScale: 1, moodFree: false },
   },

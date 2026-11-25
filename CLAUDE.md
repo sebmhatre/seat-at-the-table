@@ -43,7 +43,7 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 ## Rules on the explicit effects (model/params.json; `src/engine/engine.ts`)
 These act on the numbers in the decision files, in this order. Everything else an outcome does is written in its effects.
 - **Chance:** `odds.<a|b|c>`: chance + mood x (mood gauge - 2.5) + institutions x (dial 14 - 2.5) + bonus (+ a second look's shift), kept between min and max. A chance of 1 never rolls. Half wins are `partial_share` of the rest (default `partialShare`).
-- **Second look** (R3-R5, `second_look` in the decision file): after the earlier debate, option a's effects on the dials its success raises are multiplied (in every outcome), its chance moves, and option c's costs are multiplied.
+- **Second look** (R3-R5, `second_look` in the decision file; `secondLookBy: outcome`): the earlier choice and its result pick the row (a half win of option a uses row b, a failure of a or b uses row c) and the intro line (`context`: a_success, a_partial, a_failure, b, b_failure, c, none). After the earlier debate, option a's effects on the dials its success raises are multiplied (in every outcome), its chance moves, and option c's costs are multiplied.
 - **Mood:** gains (positive numbers) are multiplied by `moodGain` (0.35 x gauge, kept between 0.5 and 1.4) x `effect_scale`, except option c's when `optionC.moodFree`. Costs apply as written.
 - **Condition:** an option's `condition` (a dial) multiplies its gains by `conditions[dial].scale` when that dial is below `below`.
 - **Trust feedback:** gains to dials 10 and 13 (`trustFeedback`) also raise trust by 0.3 x the gain, after the mood and condition. (Costs to them already carry their trust cost in the data.)

@@ -40,7 +40,7 @@ function offer(id: string, world: number[], earlier: string) {
     return { e, before, options, era: 2 };
   }
   const look = model.cards[id].secondLook;
-  if (look && earlier !== 'none') e.st.prior[look.after] = earlier as Label;
+  if (look && earlier !== 'none') e.st.prior[look.after] = earlier;
   e.startEra(d.era);
   e.st.eraCards = [id]; e.st.steps = [{ t: 'card', i: 0 }]; e.st.si = 0;
   const step = e.current();
@@ -52,7 +52,7 @@ function Page() {
   const [lab, setLab] = useState<Label>((q.get('option') as Label) ?? 'a');
   const [out, setOut] = useState<Outcome>((q.get('outcome') as Outcome) ?? 'success');
   const [world, setWorld] = useState<WorldId>((q.get('world') as WorldId) ?? 'start');
-  const [earlier, setEarlier] = useState(q.get('earlier') ?? 'a');
+  const [earlier, setEarlier] = useState(q.get('earlier') ?? 'a_success');
   const [run, setRun] = useState(0);
   const d = D[id], o = d.options[lab];
   const outs = (['success', 'partial', 'failure'] as Outcome[]).filter((x) => o.outcomes[x]);
@@ -66,7 +66,7 @@ function Page() {
     const capDelta = outNow === 'failure' ? -CAP.fail : outNow === 'partial' ? -CAP.partial : lab === 'a' ? Math.min(CAP.start, CAP_BEFORE + CAP.win) - CAP_BEFORE : 0;
     const u = !opt.rolls ? null : outNow === 'success' ? opt.p / 2 : outNow === 'partial' ? opt.p + (1 - opt.p) * opt.ps / 2 : (1 + opt.p + (1 - opt.p) * opt.ps) / 2;
     e.st.era = era; e.st.steps = []; e.st.D = after; e.st.eraStartD = before; e.st.cap = CAP_BEFORE + capDelta;
-    if (look && earlier !== 'none') e.st.hist.push({ kind: 'card', id: look.after, lab: earlier as Label, out: 'success', p: 1, rolled: false, auto: false, era: 1 });
+    if (look && earlier !== 'none') e.st.hist.push({ kind: 'card', id: look.after, lab: earlier[0] as Label, out: (earlier.split('_')[1] ?? 'success') as Outcome, p: 1, rolled: false, auto: false, era: 1 });
     e.st.hist.push({ kind: d.type === 'event' ? 'event' : 'card', id, lab, out: outNow, p: opt.p, rolled: opt.rolls, auto: false, era });
     const res: ChoiceResult = {
       kind: d.type === 'event' ? 'event' : 'card', id, lab, out: outNow, p: opt.p, ps: opt.ps, u, before, after,
@@ -93,7 +93,7 @@ function Page() {
         {sel(lab, setLab, (['a', 'b', 'c'] as Label[]).map((l) => [l, `${l}: ${d.options[l].label}`]), 'Option')}
         {sel(outNow, setOut, outs.map((x) => [x, x]), 'Outcome')}
         {sel(world, setWorld, Object.entries(WORLD_NAMES), 'World')}
-        {look && sel(earlier, setEarlier, Object.keys(look.mod).map((k) => [k, `${look.after}: ${k === 'none' ? 'not met' : `option ${k}`}`]), 'Earlier choice')}
+        {look && sel(earlier, setEarlier, Object.keys(d.context).map((k) => [k, `${look.after}: ${k === 'none' ? 'not met' : `option ${k.replace('_', ', ')}`}`]), 'Earlier choice')}
         <button type="button" onClick={() => setRun(run + 1)}>Play the change again</button>
         {/* Written in Stage C; the game's own screens show these from Stage D. */}
         <span class="dev-note" data-dev-text>Headline: {o.outcomes[outNow].headline || 'none yet'} · Legacy: {o.outcomes[outNow].legacy || 'none yet'}{o.outcomes[outNow].sets?.length ? ` · Sets: ${o.outcomes[outNow].sets.join(', ')}` : ''}</span>

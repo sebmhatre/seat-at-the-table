@@ -1,4 +1,4 @@
-# Second-look intros: a proposed fix (not applied)
+# Second-look intros: the fix (approved by the owner and applied)
 
 R3, R4 and R5 look back at N1, N2O and C3. They use only the option chosen, so a failed treaty is described as signed and still makes a wider deal easier. In 2,000 typical games the earlier result did not match the intro after 23% of N1 choices, 19% of N2O choices and 20% of C3 choices (a half win or failure of option a, or a failure of option b).
 

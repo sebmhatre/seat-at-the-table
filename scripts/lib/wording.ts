@@ -105,8 +105,10 @@ export function compareWording() {
       diffs.push({ kind: 'missing', option: optionOf(p), path: p, old: o, new: '(not in content/)', status: r ? `allowed: ${r.reason}` : optionOk(p) ? 'allowed: approved option' : 'NOT ALLOWED: text is missing' });
     } else diffs.push({ kind: 'changed', option: optionOf(p), ...locate(n), path: p, old: o, new: n, status: approved(p, o, n) ? 'allowed: approved edit' : optionOk(p) ? 'allowed: approved option' : 'NOT ALLOWED: wording changed' });
   }
+  // New lines inside a debate or event (such as intro lines) are approved by place and text.
+  const newOk = (n: unknown) => lines.some((l) => l.text === n && addedOk(l.file, l.path, l.text));
   for (const [p, n] of B) if (!A.has(p) && n !== undefined && !notWording(p))
-    diffs.push({ kind: 'new', option: optionOf(p), ...locate(n), path: p, old: '(not in reference)', new: n, status: optionOk(p) ? 'allowed: approved option' : 'NOT ALLOWED: new text' });
+    diffs.push({ kind: 'new', option: optionOf(p), ...locate(n), path: p, old: '(not in reference)', new: n, status: optionOk(p) ? 'allowed: approved option' : newOk(n) ? 'allowed: approved new text' : 'NOT ALLOWED: new text' });
 
   // ---- interface labels and other text not in content6.json must be found in template.html
   // A label must appear whole in the template: as a quoted string or between tags (or, for a long line,

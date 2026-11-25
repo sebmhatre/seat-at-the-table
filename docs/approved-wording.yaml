@@ -16,6 +16,48 @@ edits:
     old: Your political capital is running low. A failed bold choice could cost you your seat.
     new: Your political capital is running low. A failed choice could cost you your seat.
     note: Accepted by the owner (npm run wording:accept, 2026-10-27).
+  - path: debates.R3.why
+    file: decisions/R3.yaml
+    at: why
+    old: Three years on, the rules for nuclear weapons, or the lack of them, shape what is possible. New technology, such as AI-enabled weapons, space and cyber, is outrunning old treaties.
+    new: Years on, the rules for nuclear weapons, or the lack of them, shape what is possible. New technology, such as AI-enabled weapons, space and cyber, is outrunning old treaties.
+    note: Accepted by the owner (npm run wording:accept, 2026-11-25).
+  - path: debates.R3.context.b
+    file: decisions/R3.yaml
+    at: context.b
+    old: Three years ago you settled for hotlines. There is something to build on, but not much.
+    new: Rivals took small steps in 2028. There is something to build on, though not much.
+    note: Accepted by the owner (npm run wording:accept, 2026-11-25).
+  - path: debates.R3.context.c
+    file: decisions/R3.yaml
+    at: context.c
+    old: Three years ago there were no talks. With no treaty to extend, rivals are wary of starting from nothing.
+    new: The powers chose to build up in 2028. With no treaty to extend, rivals are wary of new talks.
+    note: Accepted by the owner (npm run wording:accept, 2026-11-25).
+  - path: debates.R4.context.b
+    file: decisions/R4.yaml
+    at: context.b
+    old: Four years ago shared standards were agreed. There is a base to build on, but it depends on goodwill.
+    new: Firms agreed shared AI tests in 2030. There is a base to build on, and it rests on goodwill.
+    note: Accepted by the owner (npm run wording:accept, 2026-11-25).
+  - path: debates.R4.context.c
+    file: decisions/R4.yaml
+    at: context.c
+    old: Four years ago every country went its own way. Tightening now means starting from nothing.
+    new: Each country set its own AI rules in 2030. Tightening now means starting from nothing.
+    note: Accepted by the owner (npm run wording:accept, 2026-11-25).
+  - path: debates.R5.context.b
+    file: decisions/R5.yaml
+    at: context.b
+    old: Six years ago border taxes spread with exemptions. Raising targets is possible, but contested.
+    new: Border taxes with exemptions spread in 2034. Raising targets is possible, and contested.
+    note: Accepted by the owner (npm run wording:accept, 2026-11-25).
+  - path: debates.R5.context.c
+    file: decisions/R5.yaml
+    at: context.c
+    old: Six years ago blocs fought over carbon taxes. Raising targets now risks more retaliation.
+    new: Countries paid for clean industry in 2034, and trade partners objected. Raising targets now risks more trade fights.
+    note: Accepted by the owner (npm run wording:accept, 2026-11-25).
 
 # added: new lines that are not in the prototype. file is under content/, path as the checks print it.
 added:
@@ -368,6 +410,42 @@ added:
   - file: images.yaml
     path: slots.ending-Crisis.caption
     text: Your world in 2042
+  - file: decisions/R3.yaml
+    path: context.a_success
+    text: The big powers signed a treaty in 2028. Inspectors are already at work, so widening it is easier.
+  - file: decisions/R3.yaml
+    path: context.a_partial
+    text: Two big powers brought back limits in 2028, and China stayed out. There is something to build on.
+  - file: decisions/R3.yaml
+    path: context.a_failure
+    text: Treaty talks broke down in 2028. With no treaty to extend, rivals are wary of trying again.
+  - file: decisions/R3.yaml
+    path: context.b_failure
+    text: Even small steps failed in 2028. Rivals must start from nothing.
+  - file: decisions/R4.yaml
+    path: context.a_success
+    text: A treaty set red lines for AI in 2030. Audits are already in place, so tightening is easier.
+  - file: decisions/R4.yaml
+    path: context.a_partial
+    text: Some countries signed an AI treaty in 2030. There is a base to build on, with gaps.
+  - file: decisions/R4.yaml
+    path: context.a_failure
+    text: A veto sank the AI treaty in 2030. Tightening now means starting from nothing.
+  - file: decisions/R4.yaml
+    path: context.b_failure
+    text: Shared AI standards split apart in 2030. Tightening now means starting from nothing.
+  - file: decisions/R5.yaml
+    path: context.a_success
+    text: A club has shared a carbon price since 2034. Raising targets together is easier.
+  - file: decisions/R5.yaml
+    path: context.a_partial
+    text: A few states linked their carbon prices in 2034. Raising targets is possible, with gaps.
+  - file: decisions/R5.yaml
+    path: context.a_failure
+    text: The carbon club split in 2034. Raising targets now risks a new fight.
+  - file: decisions/R5.yaml
+    path: context.b_failure
+    text: Exemptions drained the border taxes in 2034. Raising targets now starts from a weak base.
 
 removed:
   - { path: intro.how, reason: '"How a game works" screen removed (PLAN.md)' }
@@ -375,6 +453,12 @@ removed:
   - { path: intro.today, reason: '"The world today" screen removed (it names the futures)' }
   - { path: trends.T3, reason: "Session 3: critical metals merged into T2 (docs/trend-necessity.md)" }
   - { path: trends.T5, reason: "Session 3: hunger for power merged into T4 (docs/trend-necessity.md)" }
+  - path: debates.R3.context.a
+    reason: Accepted by the owner (npm run wording:accept, 2026-11-25).
+  - path: debates.R4.context.a
+    reason: Accepted by the owner (npm run wording:accept, 2026-11-25).
+  - path: debates.R5.context.a
+    reason: Accepted by the owner (npm run wording:accept, 2026-11-25).
 
 # options: whole options approved by id, with a fingerprint of all their text (label, price, backers, case
 # and outcome lines). Session 3: every option's new backers and case, and option c's new wording, from
@@ -398,7 +482,7 @@ options:
   N4S: { a: "9e31b64c", b: "6592baca", c: "14f80f1d" }
   N5O: { a: "008132c0", b: "e2f8b587", c: "827f40f7" }
   N5S: { a: "adfb7247", b: "a6bb0f13", c: "300849b9" }
-  R3: { a: "8b19d92c", b: "ada800b7", c: "c73e6f26" }
+  R3: { a: "8b19d92c", b: "7de25d37", c: "c73e6f26" }
   R4: { a: "74064240", b: "99b202ff", c: "72632c1a" }
   R5: { a: "8b7ef55c", b: "b8b4fc62", c: "749f1dfa" }
   aiincident: { a: "bb61b0a7", b: "14b286fc", c: "957445cd" }

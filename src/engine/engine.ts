@@ -12,11 +12,17 @@ export const clip = (x: number, lo: number, hi: number) => Math.max(lo, Math.min
 export const gauge = (D: number[]) => (D[0] + D[11]) / 2;
 export const OUTCOMES: Outcome[] = ['success', 'partial', 'failure'];
 
+// How an earlier choice is remembered for a second look: option a by outcome, option b failed or not, option c.
+export type LookKey = 'a_success' | 'a_partial' | 'a_failure' | 'b' | 'b_failure' | 'c';
+export const lookKey = (lab: Label, out: Outcome): LookKey => (lab === 'a' ? `a_${out}` : lab === 'b' && out === 'failure' ? 'b_failure' : lab);
+// Which row of a second look's numbers each uses: a half win counts as option b, a failure as option c.
+const LOOK_ROW: Record<string, string> = { a_success: 'a', a_partial: 'b', a_failure: 'c', b_failure: 'c' };
+
 type PlanStep = { t: 'brief' | 'card' | 'event' | 'recap'; i?: number; slot?: string; data?: Step };
 
 export interface EngineState {
   D: number[];
-  prior: Record<string, Label>;
+  prior: Record<string, string>; // earlier debates that second looks use: the option, or its lookKey
   used: Set<string>;
   hist: HistoryEntry[];
   cap: number;
@@ -129,7 +135,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     const card = M.cards[cid];
     let mod: [number, number, number] | undefined;
     if (card.secondLook) {
-      const key = st.prior[card.secondLook.after] || 'none';
+      const was = st.prior[card.secondLook.after] || 'none', key = LOOK_ROW[was] ?? was;
       mod = card.secondLook.mod[card.secondLook.mod[key] ? key : 'none'];
     }
     return card.options.map((o) => {
@@ -228,7 +234,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
       else out = 'failure';
     }
     st.D = applyEffects(st.D, o.outcomes[out]!, o.cond, lab, out);
-    if (cur.t === 'card') { if (priorIds.has(cur.id)) st.prior[cur.id] = lab; st.nDec++; }
+    if (cur.t === 'card') { if (priorIds.has(cur.id)) st.prior[cur.id] = P.secondLookBy === 'outcome' ? lookKey(lab, out) : lab; st.nDec++; }
     const capBefore = st.cap;
     const capDelta = auto ? 0 : capCharge(out, lab);
     const res: ChoiceResult = {

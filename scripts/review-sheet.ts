@@ -109,7 +109,7 @@ for (const d of order) {
     <h2>${esc(isEvent ? d.title : d.ask)}</h2>
     <p>${esc(isEvent ? d.setup : d.why)}</p>
     ${isEvent ? `<p class="small">${esc(d.shock)}</p>` : `<p class="small">In the news: ${esc(d.news?.text)} (${esc(d.news?.source)}${d.news?.thin ? ', thin evidence' : ''})</p>`}
-    ${look ? `<p class="small">Second look after ${look.after}: ${Object.entries<any>(look.earlier_choice).map(([k, m]) => `earlier ${k}: option a effects ×${m.option_a_gains}, chance ${m.option_a_chance >= 0 ? '+' : ''}${m.option_a_chance}; option c costs ×${m.option_c_costs}`).join(' · ')}. Chances below are before this.</p>` : ''}
+    ${look ? `<p class="small">Second look after ${look.after} (a half win counts as b, a failure as c): ${Object.entries<any>(look.earlier_choice).map(([k, m]) => `earlier ${k}: option a effects ×${m.option_a_gains}, chance ${m.option_a_chance >= 0 ? '+' : ''}${m.option_a_chance}; option c costs ×${m.option_c_costs}`).join(' · ')}. Chances below are before this.</p>` : ''}
     ${uniq.length ? `<ul class="warn">${uniq.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
     ${opts}
   </section>`);

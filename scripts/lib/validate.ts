@@ -125,8 +125,10 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     if (!debates[look.after]) errors.push(`Debate ${id} takes a second look after "${look.after}", which is not a debate.${hint(String(look.after), debateIds)}`);
     for (const k of Object.keys(look.earlier_choice ?? {})) {
       if (!['a', 'b', 'c', 'none'].includes(k)) errors.push(`Debate ${id}, second_look: "${k}" must be a, b, c or none.`);
-      if (!d.context?.[k]) errors.push(`Debate ${id} has no context text for an earlier choice of "${k}".`);
     }
+    // One intro line for each way the earlier debate can turn out.
+    for (const k of ['a_success', 'a_partial', 'a_failure', 'b', 'b_failure', 'c', ...(look.earlier_choice?.none ? ['none'] : [])])
+      if (!d.context?.[k]) errors.push(`Debate ${id} has no context text for an earlier result of "${k}".`);
   }
 
   // ---- clusters, dials, futures

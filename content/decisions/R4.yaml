@@ -12,9 +12,12 @@ news:
   asOf: late 2026
   thin: false
 context:
-  a: Four years ago a binding treaty set red lines. Audits and regulators already exist, so tightening is easier.
-  b: Four years ago shared standards were agreed. There is a base to build on, but it depends on goodwill.
-  c: Four years ago every country went its own way. Tightening now means starting from nothing.
+  a_success: A treaty set red lines for AI in 2030. Audits are already in place, so tightening is easier.
+  a_partial: Some countries signed an AI treaty in 2030. There is a base to build on, with gaps.
+  a_failure: A veto sank the AI treaty in 2030. Tightening now means starting from nothing.
+  b: Firms agreed shared AI tests in 2030. There is a base to build on, and it rests on goodwill.
+  b_failure: Shared AI standards split apart in 2030. Tightening now means starting from nothing.
+  c: Each country set its own AI rules in 2030. Tightening now means starting from nothing.
   none: AI rules never came up before. Tightening now means starting from nothing.
 second_look:
   after: N2O

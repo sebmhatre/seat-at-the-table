@@ -72,7 +72,7 @@ The numbers are what the outcome does before a few rules that the game applies e
 - **A condition** (`condition: Institutions able to act`, on a few options) shrinks the gains when that dial is low.
 - **Gains to "Who shares the gains" or "Reliable information" also raise trust a little.**
 - **A failed option a also costs trust** (0.8, `fail_trust`).
-- **Second looks** (R3, R4 and R5): an earlier choice makes option a's effects bigger or smaller and moves its chance; it also changes option c's costs. The numbers are under `second_look:`.
+- **Second looks** (R3, R4 and R5): an earlier choice makes option a's effects bigger or smaller and moves its chance; it also changes option c's costs. The numbers are under `second_look:`. A half win of option a counts as option b, and a failure of a or b counts as option c. The intro lines are under `context:`, one for each result.
 
 A dial can have two numbers, for example `Trust: [+0.19, -0.06]`: a gain (which grows with the mood) and a fixed cost. Most dials have one.
 
