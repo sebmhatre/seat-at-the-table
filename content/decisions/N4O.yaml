@@ -22,25 +22,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Agencies are merged and properly funded. International bodies can act faster.
-        legacy: ""
+        headline: Global bodies gain funds and faster rules
+        story: Funders pay their share, and poorer states gain a stronger voice. Relief teams now act before a disaster spreads. A joint fund sends food and engineers within days of a flood.
+        legacy: In 2036 global bodies were reformed and properly funded.
         effects:
           Trust: +0.475
           Institutions able to act: +1.425
           Shock resistance: +0.95
       partial:
-        headline: ""
-        story: Some agencies merge and funding rises, but the biggest reforms are delayed.
-        legacy: ""
+        headline: Relief agencies merge, big votes wait
+        story: Relief agencies merge and share one supply store. Votes on funding and seats are put off. Aid moves faster, though the same few states still set the limits.
+        legacy: In 2036 relief agencies merged, and wider reform waited.
         effects:
           Trust: +0.2375
           Institutions able to act: +0.7125
           Shock resistance: +0.475
       failure:
-        headline: ""
-        story: Reform collapses over who gets what, and agencies are left weaker than before.
-        legacy: ""
+        headline: Reform fight leaves agencies short of staff
+        story: States fight over seats, and the reform falls. Agencies had cut staff to prepare for mergers that never come. Relief stores run low, and funders blame each other.
+        legacy: In 2036 a failed reform left global bodies weaker.
         effects:
           Trust: -0.1
           Institutions able to act: -0.3
@@ -55,21 +55,21 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Some agencies merge and costs fall, but the system stays as it is.
-        legacy: ""
+        headline: Merged offices cut the waiting time
+        story: Offices that did the same work merge, and funders pay on time. Field teams wait less for a decision. The rules on who holds power stay the same.
+        legacy: In 2036 merged offices made global bodies a little faster.
         effects:
           Institutions able to act: +0.4
       partial:
-        headline: ""
-        story: A couple of mergers go through.
-        legacy: ""
+        headline: Shared payroll saves a few posts
+        story: A few agencies share payroll and travel desks. The savings keep some field staff at work. Larger mergers are still being studied.
+        legacy: In 2036 a few global agencies shared their offices.
         effects:
           Institutions able to act: +0.2
       failure:
-        headline: ""
-        story: The merger plans stall.
-        legacy: ""
+        headline: Every agency defends its own desk
+        story: Each agency finds a reason to stay apart. The merger plans go back to a drawer. Field teams keep the same slow rules.
+        legacy: In 2036 plans to merge global agencies stalled.
         effects: {}
 
   c:
@@ -81,27 +81,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Money moves to regional and national bodies. They act faster close to home, but global bodies shrink.
-        legacy: ""
+        headline: Regional bodies answer the next flood
+        story: Money moves to regional bodies, and their crews reach a flooded coast first. Local voters see where the money goes. Global offices close, and rival regions lose a place to meet.
+        legacy: In 2036 regional bodies grew stronger as global ones shrank.
         effects:
           Calm between big powers: -0.162
           Trust: +0.33
           Institutions able to act: -0.432
           Shock resistance: +0.22
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Some regions build, others inherit debts
+        story: Some regions build good rescue teams with the money. Others inherit little more than debts. Global offices close, so fewer people are left to calm disputes between regions.
+        legacy: In 2036 power moved to the regions, with mixed results.
         effects:
           Calm between big powers: -0.162
           Trust: +0.165
           Institutions able to act: -0.432
           Shock resistance: +0.11
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Money leaves global bodies and gets lost
+        story: Global offices close before regional bodies are ready. Some of the money is spent at home, and aid requests pass from desk to desk. Rival regions blame each other.
+        legacy: In 2036 global bodies shrank before regions were ready.
         effects:
           Calm between big powers: -0.162
           Institutions able to act: -0.432

@@ -76,6 +76,8 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 
 - **Second looks by outcome (approved):** R3, R4 and R5 follow how the earlier debate turned out (`docs/second-look-proposal.md`); calibration re-measured.
 
+- **Era 4 (drafted, not yet approved):** 45 outcomes for N4O, N4S, C4, R4 and I3; three extra lines. Effects are unchanged.
+
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
 - **Pictures:** 55 picture slots, all drawn, all with approved alt text.

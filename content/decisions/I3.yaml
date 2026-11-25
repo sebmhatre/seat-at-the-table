@@ -22,9 +22,9 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Allied regulators can split dominant firms and force their services to work with rivals. New competitors appear and power spreads out.
-        legacy: ""
+        headline: Regulators split the biggest platforms
+        story: Allied regulators split dominant firms and make their services work together. New news apps and shops win users. Some AI projects slow while the parts are pulled apart, and trade rows grow.
+        legacy: In 2038 allied regulators split up dominant tech firms.
         effects:
           Open trade and travel: -0.12
           Speed AI spreads: -0.18
@@ -32,10 +32,16 @@ options:
           Trust: +0.19
           Reliable information: +0.285
           Power not concentrated: +1.235
+        extra:
+          - when:
+              earlier: I2
+              option: a
+              outcome: success
+            text: The public register shows who owned the hidden shares.
       partial:
-        headline: ""
-        story: The powers are agreed but used rarely. Rivals gain a little room.
-        legacy: ""
+        headline: Giants must open doors, few are split
+        story: Regulators split one firm and make others share basic services. A few new rivals gain users. Court cases slow AI projects and upset trade partners.
+        legacy: In 2038 tech giants had to let some rivals in.
         effects:
           Open trade and travel: -0.12
           Speed AI spreads: -0.18
@@ -44,9 +50,9 @@ options:
           Reliable information: +0.1425
           Power not concentrated: +0.6175
       failure:
-        headline: ""
-        story: Courts and lobbying block the plan, and the giants grow stronger.
-        legacy: ""
+        headline: Giants win in court and buy rivals
+        story: Courts block the break-ups, and giants buy the rivals they feared. Projects had paused during the case, and trade partners had hit back. News buyers lose another choice.
+        legacy: In 2038 courts blocked plans to break up tech giants.
         effects:
           Open trade and travel: -0.12
           Speed AI spreads: -0.18
@@ -64,23 +70,23 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Rules ban self-preferencing and unfair deals. Firms comply, and small rivals breathe easier.
-        legacy: ""
+        headline: Giants must treat rival apps fairly
+        story: Rules stop giant firms from placing their own apps first. Small shops and news sites win back users. The giants stay whole and adjust.
+        legacy: In 2038 conduct rules gave smaller tech firms fair access.
         effects:
           Reliable information: +0.2
           Power not concentrated: +0.6
       partial:
-        headline: ""
-        story: The rules pass, but enforcement is slow.
-        legacy: ""
+        headline: Fair access comes after long delays
+        story: The rules pass, and each complaint takes a long time. Some small firms win their cases. Others close before a decision comes.
+        legacy: In 2038 fair access rules helped some small tech firms.
         effects:
           Reliable information: +0.1
           Power not concentrated: +0.3
       failure:
-        headline: ""
-        story: Firms find ways around the rules.
-        legacy: ""
+        headline: Lawyers turn fair rules into paperwork
+        story: Giant firms change the names of their fees and file the forms. Regulators cannot prove a breach. Small firms see no change.
+        legacy: In 2038 tech giants found ways around the conduct rules.
         effects: {}
 
   c:
@@ -92,9 +98,9 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Governments back their own giants. Research races ahead, but a few firms gain power over markets and news.
-        legacy: ""
+        headline: Backed giants build vital chips
+        story: Governments back their giant firms, which build chip plants and speed up research. Supplies hold when a port closes. The same firms gain more power over news and markets.
+        legacy: In 2038 backed giants built chips and gained power.
         effects:
           Speed AI spreads: +0.44
           Who shares the gains: -0.162
@@ -103,9 +109,9 @@ options:
           Shock resistance: +0.22
           Power not concentrated: -0.432
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Backed giants build one plant of many
+        story: Public money finishes one chip plant, while other work is late. Research moves a little faster. The giants use their new weight to set terms for news sites.
+        legacy: In 2038 public money built some chips and bigger giants.
         effects:
           Speed AI spreads: +0.22
           Who shares the gains: -0.162
@@ -114,9 +120,9 @@ options:
           Shock resistance: +0.11
           Power not concentrated: -0.432
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Backed giants keep the money
+        story: Giant firms take public money and delay their chip plants. They buy smaller rivals and news sites. Voters ask why they paid for power they cannot check.
+        legacy: In 2038 backed giants grew, and their plants did not come.
         effects:
           Who shares the gains: -0.162
           Trust: -0.15
