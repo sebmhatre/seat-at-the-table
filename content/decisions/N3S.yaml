@@ -22,9 +22,9 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Development banks lend at scale, and tens of millions more households get power.
-        legacy: ""
+        headline: Public loans light up villages
+        story: Development banks fund power lines and solar plants across rural Africa. Clinics can keep vaccines cold, and students read at night. Debts grow, which leaves less for the next shock.
+        legacy: In 2033 public loans brought power to villages across Africa.
         effects:
           Access to energy: +1.425
           Cutting emissions: +0.475
@@ -32,9 +32,9 @@ options:
           Institutions able to act: +0.285
           Shock resistance: -0.12
       partial:
-        headline: ""
-        story: Banks lend more, but projects are slow and some stall.
-        legacy: ""
+        headline: Power lines stop outside some towns
+        story: New loans pay for main power lines, while work on the last stretch runs late. Some clinics and schools are linked. Borrowers must start to repay before every home has power.
+        legacy: In 2033 public loans extended the grid and left gaps.
         effects:
           Access to energy: +0.7125
           Cutting emissions: +0.2375
@@ -42,9 +42,9 @@ options:
           Institutions able to act: +0.1425
           Shock resistance: -0.12
       failure:
-        headline: ""
-        story: Banks cannot raise the capital. Grid plans are shelved.
-        legacy: ""
+        headline: Grid loans fall through half way
+        story: Banks fail to raise the money, and crews leave poles without wires. Power firms cut supply to pay for work already done. Borrowers keep the first debts, and officials lose standing.
+        legacy: In 2033 public power loans fell through, leaving debts behind.
         effects:
           Access to energy: -0.3
           Cutting emissions: -0.1
@@ -61,21 +61,21 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Donors fund grids and solar. Progress is real but patchy.
-        legacy: ""
+        headline: Donors build clean local grids
+        story: Willing donors build solar grids in villages far from the main lines. Local crews learn to repair them. Places without a donor still wait.
+        legacy: In 2033 donors built clean local grids in some villages.
         effects:
           Access to energy: +0.8
       partial:
-        headline: ""
-        story: Pledges are made, but only some are paid.
-        legacy: ""
+        headline: Clinics get solar, homes wait
+        story: Donors pay part of what they pledged, so clinics come first. Nurses work by steady light, and water pumps run. Most homes nearby stay off the grid.
+        legacy: In 2033 donors brought solar power to clinics before homes.
         effects:
           Access to energy: +0.4
       failure:
-        headline: ""
-        story: The donor club never reaches its target.
-        legacy: ""
+        headline: Donors change plans after the pledges
+        story: Donors pledge money and then spend it at home. Local crews trained for the work are sent away. The villages stay as they were.
+        legacy: In 2033 donors failed to pay for the power they pledged.
         effects: {}
 
   c:
@@ -87,9 +87,9 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Investors build gas plants and grids where they pay. Power spreads quickly, but emissions rise and remote places wait.
-        legacy: ""
+        headline: Private plants power fast-growing cities
+        story: Investors build gas plants and grids, and factories in growing cities get steady power. A few firms own most of the lines. Emissions rise, and remote places wait longest.
+        legacy: In 2033 private money powered cities, and remote places waited.
         effects:
           Access to energy: +0.66
           Cutting emissions: -0.324
@@ -97,9 +97,9 @@ options:
           Trust: -0.06
           Power not concentrated: -0.108
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Ports get power and villages see pipes
+        story: Investors link ports and mines, and nearby homes gain some supply. New gas pipes pass villages that remain unlit. A few firms set the prices.
+        legacy: In 2033 private money powered ports and passed villages by.
         effects:
           Access to energy: +0.33
           Cutting emissions: -0.324
@@ -107,9 +107,9 @@ options:
           Trust: -0.06
           Power not concentrated: -0.108
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Gas plants stand idle without buyers
+        story: New gas plants open, and people cannot afford their power. The firms run old units to meet contracts and charge the state. Emissions rise, and few homes gain supply.
+        legacy: In 2033 private gas plants raised emissions and lit few homes.
         effects:
           Cutting emissions: -0.324
           Who shares the gains: -0.108

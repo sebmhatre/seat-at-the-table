@@ -22,19 +22,20 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Club members share a carbon price and recognise each other's rules. Trade inside the club flows freely and emissions fall.
-        legacy: ""
+        headline: Carbon club opens a shared market
+        story: Members agree one carbon price and accept each other's checks. Cleaner steel crosses their borders with less paperwork, and rivals share a market. Poorer exporters outside pay more.
+        legacy: In 2034 a carbon club agreed one price and one market.
         effects:
           Calm between big powers: +0.285
           Open trade and travel: +0.19
           Cutting emissions: +0.95
           Who shares the gains: -0.12
           Trust: [ 0.285, -0.06 ]
+        sets: [ carbon_club ]
       partial:
-        headline: ""
-        story: A smaller club forms. Trade rules are patchy at the edges.
-        legacy: ""
+        headline: A few states link their carbon prices
+        story: A few states link their prices, with different rules for steel and cement. Some mills clean up to sell there. Poor exporters face long forms and new costs.
+        legacy: In 2034 a few states linked their carbon prices.
         effects:
           Calm between big powers: +0.1425
           Open trade and travel: +0.095
@@ -42,9 +43,9 @@ options:
           Who shares the gains: -0.12
           Trust: [ 0.1425, -0.06 ]
       failure:
-        headline: ""
-        story: The club collapses over whose carbon price counts.
-        legacy: ""
+        headline: Carbon club splits over its price
+        story: Members fight over whose carbon price counts, and the club splits. Mills delay plans for cleaner furnaces. Poor exporters have already paid for new checks, and blame the members.
+        legacy: In 2034 the carbon club split over its price.
         effects:
           Calm between big powers: -0.06
           Open trade and travel: -0.04
@@ -61,27 +62,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Carbon border taxes spread with exemptions, and poorer exporters get help.
-        legacy: ""
+        headline: Border tax funds cleaner exporters
+        story: Carbon border taxes spread, and part of the money helps poorer exporters. Their mills install cleaner furnaces and keep their buyers. Customs checks slow some goods.
+        legacy: In 2034 carbon border taxes spread, with help for poorer exporters.
         effects:
           Open trade and travel: -0.06
           Cutting emissions: +0.6
           Who shares the gains: +0.4
           Trust: +0.2
       partial:
-        headline: ""
-        story: Taxes spread, but the aid is thin.
-        legacy: ""
+        headline: Taxes come first and help comes late
+        story: Border taxes start on time, and help reaches only a few poorer exporters. Some mills clean up, while small firms lose orders. Customs queues grow.
+        legacy: In 2034 carbon border taxes spread before the help arrived.
         effects:
           Open trade and travel: -0.06
           Cutting emissions: +0.3
           Who shares the gains: +0.2
           Trust: +0.1
       failure:
-        headline: ""
-        story: Exemptions become a loophole and the taxes lose their bite.
-        legacy: ""
+        headline: Carbon taxes leak through exemptions
+        story: Firms route dirty goods through exempt states, and the taxes bring little change. The promised aid is dropped. Customs queues remain.
+        legacy: In 2034 carbon border taxes leaked through their exemptions.
         effects:
           Open trade and travel: -0.06
 
@@ -94,27 +95,28 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Governments pay firms to build clean factories at home. Emissions fall and jobs grow, but partners complain of unfair help.
-        legacy: ""
+        headline: Clean factories open in old steel towns
+        story: Public money builds clean mills, and workers return to old steel towns. Emissions fall at home. Trade partners call the support unfair and put up barriers.
+        legacy: In 2034 public money built clean mills, and trade partners objected.
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.27
           Cutting emissions: +0.55
           Who shares the gains: +0.22
+        sets: [ clean_industry ]
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: One clean mill runs as others wait
+        story: Public money finishes the first clean mill, while others wait for parts. Its town gains jobs and cleaner air. Trade partners answer with barriers.
+        legacy: In 2034 public money started cleaner industry, and trade tightened.
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.27
           Cutting emissions: +0.275
           Who shares the gains: +0.11
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Subsidy race leaves mills unfinished
+        story: Rivals raise their subsidies in turn, and builders move on to the next offer. Half-built mills bring no cuts. Trade barriers rise, and partners trade angry words.
+        legacy: In 2034 a subsidy race raised barriers and left mills unfinished.
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.27

@@ -32,32 +32,42 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Arms control expands to the new weapons that worry military planners, and the chance of a surprise attack falls.
-        legacy: ""
+        headline: Arms rules reach AI, space and cyber
+        story: The powers agree that a person must approve any AI attack. Satellites are off limits, and inspectors test the first systems. A lost satellite is explained before anyone sounds an alarm.
+        legacy: In 2035 arms rules grew to cover AI, space and cyber.
         effects:
           Calm between big powers: +0.76
           Wars contained: +0.285
           Rules for AI: +0.285
           Trust: +0.19
+        extra:
+          - when:
+              flag: treaty_signed
+            text: Inspectors trained under the 2028 treaty lead the first visits.
       partial:
-        headline: ""
-        story: The new rules cover space and cyber but not AI weapons.
-        legacy: ""
+        headline: Satellites are protected, AI arms are left out
+        story: The powers agree rules for satellites and cyberattacks. They promise to share test data on AI arms and put off limits. Space crews and power grids face less danger.
+        legacy: In 2035 arms rules covered space and cyber, with AI left out.
         effects:
           Calm between big powers: +0.38
           Wars contained: +0.1425
           Rules for AI: +0.1425
           Trust: +0.095
       failure:
-        headline: ""
-        story: Rivals refuse new inspections. The talks stall and tensions rise.
-        legacy: ""
+        headline: Rivals refuse to show their new weapons
+        story: Rivals refuse to let inspectors see their AI arms, and the talks stall. A warning exercise is mistaken for a threat. Each side leaves with less trust in the other.
+        legacy: In 2035 talks on new weapons stalled over inspections.
         effects:
           Calm between big powers: -0.16
           Wars contained: -0.06
           Rules for AI: -0.06
           Trust: -0.04
+        extra:
+          - when:
+              earlier: N1
+              option: a
+              outcome: failure
+            text: It is the second time that inspections have broken the talks.
 
   b:
     label: Renew the existing deal as it stands
@@ -68,21 +78,21 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: The limits continue. Nothing new is added.
-        legacy: ""
+        headline: Powers keep the rules they have
+        story: The powers renew the arms rules already in place, and officers stay in contact. Planned missile tests pass without alarm. The rules leave out newer weapons.
+        legacy: In 2035 the powers renewed the arms rules they had.
         effects:
           Calm between big powers: +0.3
       partial:
-        headline: ""
-        story: The deal is renewed for a shorter period.
-        legacy: ""
+        headline: A short extension buys time
+        story: The powers extend their old rules for a short while. Officers keep talking as the end date nears. Planners on each side prepare for both renewal and collapse.
+        legacy: In 2035 the powers extended their old arms rules for a while.
         effects:
           Calm between big powers: +0.15
       failure:
-        headline: ""
-        story: Renewal talks drag on and the deal expires.
-        legacy: ""
+        headline: The old arms rules run out
+        story: The powers miss the date for renewal. Officers still use private contacts, so daily life at the bases changes little. The formal rules are gone.
+        legacy: In 2035 the old arms rules ran out.
         effects: {}
 
   c:
@@ -94,27 +104,31 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: The old limits lapse and each power builds new defences. Attack stays too risky, but the powers grow warier of each other.
-        legacy: ""
+        headline: New defences make a strike harder
+        story: The powers build missile shields and spread out their bases. Planners no longer see an easy first strike. Each side fears what the other will build next.
+        legacy: In 2035 new defences made attack harder and rivals more wary.
         effects:
           Calm between big powers: -0.378
           Wars contained: +0.22
           Trust: -0.162
           Shock resistance: +0.33
+        extra:
+          - when:
+              flag: arms_build_up
+            text: The new shields add to the forces built up since 2028.
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Shields cover capitals and leave gaps
+        story: Missile shields cover some capitals and command posts. Other cities stay exposed, and rivals test ways around them. Crews spend more time on alert.
+        legacy: In 2035 new defences covered some places and raised fears.
         effects:
           Calm between big powers: -0.378
           Wars contained: +0.11
           Trust: -0.162
           Shock resistance: +0.165
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: New shields fail their tests
+        story: The shields miss their targets in tests. Rivals still build more missiles in case later models work. Old contacts between commanders go quiet.
+        legacy: In 2035 new defences failed, and rivals built more missiles.
         effects:
           Calm between big powers: -0.378
           Trust: -0.162
