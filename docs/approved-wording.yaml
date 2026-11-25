@@ -382,7 +382,7 @@ removed:
 options:
   C1: { a: "4ac2cecd", b: "0528edbd", c: "133b01e5" }
   C2: { a: "2efdb3ae", b: "3499e95a", c: "5542dcf6" }
-  C3: { a: "c498c5d6", b: "ea3c1543", c: "769eb0fa" }
+  C3: { a: "f2585147", b: "eb102c8f", c: "50e0de52" }
   C4: { a: "d6009540", b: "6d68f790", c: "7b13d9b7" }
   C5: { a: "2910f0b5", b: "e16b4982", c: "631a78f9" }
   I1: { a: "f3e0a1ef", b: "668dd9e1", c: "6d23ac9e" }
@@ -392,13 +392,13 @@ options:
   N1: { a: "413c4aac", b: "b86f99ef", c: "78e75ef3" }
   N2O: { a: "2e46a663", b: "478d9fcf", c: "7b451700" }
   N2S: { a: "81162381", b: "924bd8b6", c: "bbd62ca2" }
-  N3O: { a: "fb6322f8", b: "ce3c95d8", c: "64ca08ad" }
-  N3S: { a: "861c431e", b: "af674b74", c: "37c1b91a" }
+  N3O: { a: "78deeb6f", b: "fd1ef846", c: "67a0a3c1" }
+  N3S: { a: "ec5e7c22", b: "e8eeb7de", c: "a1ee98c4" }
   N4O: { a: "e06b1739", b: "20b21bb4", c: "9e769bbb" }
   N4S: { a: "9e31b64c", b: "6592baca", c: "14f80f1d" }
   N5O: { a: "008132c0", b: "e2f8b587", c: "827f40f7" }
   N5S: { a: "adfb7247", b: "a6bb0f13", c: "300849b9" }
-  R3: { a: "4eb801d1", b: "6ee04831", c: "606530c9" }
+  R3: { a: "8b19d92c", b: "ada800b7", c: "c73e6f26" }
   R4: { a: "74064240", b: "99b202ff", c: "72632c1a" }
   R5: { a: "8b7ef55c", b: "b8b4fc62", c: "749f1dfa" }
   aiincident: { a: "bb61b0a7", b: "14b286fc", c: "957445cd" }
