@@ -22,25 +22,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Friendly countries get guaranteed supply. Outsiders pay more, and some retaliate.
-        legacy: ""
+        headline: Allied club locks in metal supply
+        story: The US and its allies promise miners a fair price, and new mines open. Car and phone makers inside the club get steady supply. Outsiders pay more, and some answer with bans.
+        legacy: In 2030 an allied club secured its metals, and trade split.
         effects:
           Calm between big powers: -0.24
           Open trade and travel: -0.42
           Shock resistance: +0.665
       partial:
-        headline: ""
-        story: The club forms with few members. Supply improves a little.
-        legacy: ""
+        headline: A small metals club finds few mines
+        story: Only a few allies join, and their mines cover part of what they need. Factories keep running with small stocks. Other buyers face higher prices and talk of payback.
+        legacy: In 2030 a small metals club won some supply.
         effects:
           Calm between big powers: -0.24
           Open trade and travel: -0.42
           Shock resistance: +0.3325
       failure:
-        headline: ""
-        story: Members cannot agree on prices and the club falls apart, leaving suppliers wary.
-        legacy: ""
+        headline: Metals club breaks up over price
+        story: Members cannot agree who should pay above the market price. Mines planned for the club lose their funding. Outsiders had already put up trade barriers, and those stay.
+        legacy: In 2030 the metals club broke up over price.
         effects:
           Calm between big powers: -0.24
           Open trade and travel: -0.42
@@ -56,19 +56,20 @@ options:
     condition: Calm between big powers
     outcomes:
       success:
-        headline: ""
-        story: Supplies and a stockpile are shared. Shortages become less likely, and trade flows more freely.
-        legacy: ""
+        headline: Wide metals deal fills a shared store
+        story: The G7 and producer countries agree a price guide and fill a shared store. A mine closes for repairs, and factories keep working. Trade flows, though buyers pay a little more.
+        legacy: In 2030 a wide deal built a shared store of metals.
         effects:
           Calm between big powers: +0.5
           Open trade and travel: +0.6
           Who shares the gains: -0.12
           Trust: [ 0.2, -0.06 ]
           Shock resistance: +1
+        sets: [ metals_store ]
       partial:
-        headline: ""
-        story: The stockpile is built but small. Prices are steadier than before.
-        legacy: ""
+        headline: Metals store opens half empty
+        story: The shared store opens with only the metals that members had to spare. Prices swing less than before. Poorer buyers struggle with the new fees.
+        legacy: In 2030 countries opened a small shared store of metals.
         effects:
           Calm between big powers: +0.25
           Open trade and travel: +0.3
@@ -76,9 +77,9 @@ options:
           Trust: [ 0.1, -0.06 ]
           Shock resistance: +0.5
       failure:
-        headline: ""
-        story: Rival camps cannot agree on the index and the talks end.
-        legacy: ""
+        headline: Metals talks end over the price guide
+        story: Rival camps cannot agree who sets the price guide. Traders had already raised prices, and poorer buyers are left to pay. Trust between the camps slips.
+        legacy: In 2030 talks on a wide metals deal failed.
         effects:
           Who shares the gains: -0.12
           Trust: -0.06
@@ -92,27 +93,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Countries build their own mines and plants. Supplies are safer at home, but costs rise and trade between camps shrinks.
-        legacy: ""
+        headline: New mines and refineries open at home
+        story: Countries open mines and refineries, and workers find jobs in old industrial towns. Factories fear foreign bans less. Costs rise, and trade between the camps shrinks.
+        legacy: In 2030 countries built their own metal supply at higher cost.
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.432
           Who shares the gains: +0.22
           Shock resistance: +0.66
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Mines open, but refineries lag
+        story: Mines at home start work, while the refineries run late. Ore piles up for part of the year. Some towns gain jobs, and trade partners answer with tariffs.
+        legacy: In 2030 home mines opened, and refineries lagged behind.
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.432
           Who shares the gains: +0.11
           Shock resistance: +0.33
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Home mines are stuck in court
+        story: Local people fight the new mines in court, and the work stops. Tariffs meant to protect them stay in place. Factories pay more for metals and gain no new supply.
+        legacy: In 2030 home mining plans stalled, and trade barriers stayed.
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.432

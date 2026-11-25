@@ -23,9 +23,9 @@ options:
     condition: Institutions able to act
     outcomes:
       success:
-        headline: ""
-        story: A treaty sets red lines and independent audits for the biggest AI labs. AI spreads more slowly, but more safely.
-        legacy: ""
+        headline: AI treaty draws lines that labs must obey
+        story: Countries ban the riskiest uses of AI and send auditors into the biggest labs. One lab must delay a model until it passes. New tools spread more slowly, and some cross-border services close.
+        legacy: In 2030 a treaty set red lines for AI, with audits.
         effects:
           Open trade and travel: -0.12
           Rules for AI: +2.1375
@@ -34,10 +34,11 @@ options:
           Reliable information: +0.4275
           Institutions able to act: +0.4275
           Power not concentrated: +0.2565
+        sets: [ ai_treaty ]
       partial:
-        headline: ""
-        story: A treaty is signed by fewer countries than hoped. Audits cover only some of the biggest labs.
-        legacy: ""
+        headline: Some AI powers sign, others stay outside
+        story: Fewer countries sign than hoped, so audits reach only some of the biggest labs. A few labs move work to states outside the treaty. Those inside publish their test results.
+        legacy: In 2030 some countries signed an AI treaty, and others stayed out.
         effects:
           Open trade and travel: -0.12
           Rules for AI: +1.06875
@@ -47,9 +48,9 @@ options:
           Institutions able to act: +0.21375
           Power not concentrated: +0.12825
       failure:
-        headline: ""
-        story: The treaty is vetoed in the last round. Labs read it as a green light to keep racing.
-        legacy: ""
+        headline: A last-round veto sinks the AI treaty
+        story: A veto in the last round ends the talks. Labs that had paused for the treaty start to race again. Regulators go home with less sway than they came with.
+        legacy: In 2030 a veto sank the AI treaty.
         effects:
           Open trade and travel: -0.12
           Rules for AI: -0.45
@@ -68,25 +69,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Companies adopt common safety standards, but no one can make them.
-        legacy: ""
+        headline: Firms agree one safety test for AI
+        story: The main firms adopt one safety test, and shops and hospitals ask for its mark. Products cross borders more easily. No one can force a firm to take part.
+        legacy: In 2030 AI firms agreed shared safety tests.
         effects:
           Open trade and travel: +0.36
           Rules for AI: +1.44
           Speed AI spreads: -0.06
       partial:
-        headline: ""
-        story: Some firms adopt the standards; others ignore them.
-        legacy: ""
+        headline: Buyers face a patchwork of AI labels
+        story: Some firms use the shared test, and others print labels of their own. Hospitals learn which marks to trust. Small firms spend time on forms.
+        legacy: In 2030 some AI firms adopted shared safety tests.
         effects:
           Open trade and travel: +0.18
           Rules for AI: +0.72
           Speed AI spreads: -0.06
       failure:
-        headline: ""
-        story: The standards group splits, and each bloc writes its own.
-        legacy: ""
+        headline: Rival blocs write rival AI standards
+        story: The standards group splits after a fight over test data. Each bloc starts a rule book of its own. Firms must build two versions of the same tool.
+        legacy: In 2030 the AI standards group split into rival blocs.
         effects:
           Speed AI spreads: -0.06
 
@@ -99,9 +100,9 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Each country writes its own light rules. AI spreads fast and brings cheap services, while a few firms gain most.
-        legacy: ""
+        headline: Light rules bring fast, cheap AI
+        story: Under light national rules, firms release cheap tools for farms, power grids and clinics. Homes get steadier power. A few firms take most of the profit, and safety checks are thin.
+        legacy: In 2030 light rules spread cheap AI, and a few firms gained most.
         effects:
           Open trade and travel: +0.44
           Rules for AI: -0.54
@@ -110,10 +111,11 @@ options:
           Who shares the gains: -0.27
           Trust: -0.258
           Power not concentrated: -0.27
+        sets: [ ai_race ]
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: AI booms in cities and misses the rest
+        story: Firms build fast where data centres and buyers already are. Some power grids run better, while many towns see little change. Profits and control settle in a few firms.
+        legacy: In 2030 light rules brought AI gains to some places.
         effects:
           Open trade and travel: +0.22
           Rules for AI: -0.54
@@ -123,9 +125,9 @@ options:
           Trust: -0.258
           Power not concentrated: -0.27
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Weak rules leave AI tools unused
+        story: Untested tools make costly errors, so hospitals and grid firms stop buying. The big firms absorb their smaller rivals. People ask why no one checked.
+        legacy: In 2030 weak rules let faulty AI tools onto the market.
         effects:
           Rules for AI: -0.54
           Who shares the gains: -0.27

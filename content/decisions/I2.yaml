@@ -22,19 +22,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: A global standard is agreed. Real owners must be named, and secrecy havens face penalties. Dirty money gets harder to hide.
-        legacy: ""
+        headline: A public register names real owners
+        story: Countries agree to publish real owners, with shields for people at risk. Reporters trace stolen money to hidden firms, and courts seize it. Some havens cut their ties and take business with them.
+        legacy: In 2032 a public register named the real owners of firms.
         effects:
           Open trade and travel: -0.12
           Trust: +0.38
           Reliable information: +0.38
           Institutions able to act: +0.38
           Power not concentrated: +0.95
+        extra:
+          - when:
+              earlier: I1
+              option: a
+              outcome: success
+            text: Tax offices use the names to find wealth that had slipped past the G20 tax.
       partial:
-        headline: ""
-        story: A register is agreed, but access is limited to officials and journalists. Some havens sign up and others stay out.
-        legacy: ""
+        headline: Reporters get in, the public waits
+        story: Officials and reporters can search the new register, and the public cannot. Some theft cases move forward. Several havens stay out, and money follows them.
+        legacy: In 2032 officials and reporters gained access to owners' names.
         effects:
           Open trade and travel: -0.12
           Trust: +0.19
@@ -42,9 +48,9 @@ options:
           Institutions able to act: +0.19
           Power not concentrated: +0.475
       failure:
-        headline: ""
-        story: Privacy challenges and haven resistance sink the plan. The secrecy rules stay as they were.
-        legacy: ""
+        headline: Courts strike down the public register
+        story: Courts rule that the register breaks privacy rules. Havens refuse to help, and the sanctions on them disrupt some trade. Hidden owners grow bolder.
+        legacy: In 2032 courts struck down a public register of owners.
         effects:
           Open trade and travel: -0.12
           Trust: -0.08
@@ -61,23 +67,23 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Tax authorities share owner data. Evasion gets harder, but the public sees little.
-        legacy: ""
+        headline: Investigators follow money across borders
+        story: Tax offices can check each other's lists of owners. One hidden chain of firms leads to an unpaid bill, which is then collected. The public sees little of it.
+        legacy: In 2032 tax offices began to check owners across borders.
         effects:
           Trust: +0.1
           Power not concentrated: +0.5
       partial:
-        headline: ""
-        story: Sharing starts among a few countries.
-        legacy: ""
+        headline: Neighbours share owner lists
+        story: A few neighbouring states join their lists and find some hidden owners. Others are still building theirs. Money moves to the gaps between them.
+        legacy: In 2032 a few states joined their lists of owners.
         effects:
           Trust: +0.05
           Power not concentrated: +0.25
       failure:
-        headline: ""
-        story: Countries cannot agree on what to share and the effort fades.
-        legacy: ""
+        headline: Owner lists cannot be matched
+        story: Each country records owners in its own way, and the lists cannot be matched. The shared system is dropped. Tax offices go back to slow letters.
+        legacy: In 2032 a plan to share owner lists was dropped.
         effects: {}
 
   c:
@@ -89,25 +95,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Owners' names stay private. Money keeps flowing through financial centres, and many still suspect the rich.
-        legacy: ""
+        headline: Private ownership rules draw investors
+        story: Clear privacy rules draw investors back to financial centres. Families at risk keep their names out of public view. Hidden wealth stays hidden, and suspicion of the rich grows.
+        legacy: In 2032 owners' names stayed private, and money kept flowing.
         effects:
           Open trade and travel: +0.44
           Trust: -0.108
           Power not concentrated: -0.216
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Some investors return as doubts grow
+        story: Some investors return to financial centres, and others wait to see if the rules last. Families at risk stay shielded. Reporters hit dead ends when they trace bribes.
+        legacy: In 2032 private ownership drew some money and more doubt.
         effects:
           Open trade and travel: +0.22
           Trust: -0.108
           Power not concentrated: -0.216
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: A leak exposes the secret owners
+        story: A leak shows officials hiding money behind private firms. People at risk are named along with them. Investors stay away, and the rules still protect the large owners.
+        legacy: In 2032 a leak exposed what private ownership had hidden.
         effects:
           Trust: -0.108
           Power not concentrated: -0.216

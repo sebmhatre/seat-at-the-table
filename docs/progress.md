@@ -70,6 +70,8 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **C1:** balance Set 1 applied.
 - **Pilot (approved by the owner):** 54 outcomes for N1, C1, I1, aiincident, pandemic and energyspike, each with a headline, story and legacy line; two flags and one extra line. Effects are unchanged.
 
+- **Era 2 (drafted, not yet approved):** 36 outcomes for N2O, N2S, C2 and I2; three flags and one extra line. Effects are unchanged.
+
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
 - **Pictures:** 55 picture slots, all drawn, all with approved alt text.
