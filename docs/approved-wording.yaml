@@ -381,17 +381,17 @@ removed:
 # docs/option-c-proposal.yaml. Any later change to an option's text changes its fingerprint.
 options:
   C1: { a: "4ac2cecd", b: "0528edbd", c: "133b01e5" }
-  C2: { a: "4f72e9d6", b: "b6cb0adb", c: "f4c41f4e" }
+  C2: { a: "2efdb3ae", b: "3499e95a", c: "5542dcf6" }
   C3: { a: "c498c5d6", b: "ea3c1543", c: "769eb0fa" }
   C4: { a: "d6009540", b: "6d68f790", c: "7b13d9b7" }
   C5: { a: "2910f0b5", b: "e16b4982", c: "631a78f9" }
   I1: { a: "f3e0a1ef", b: "668dd9e1", c: "6d23ac9e" }
-  I2: { a: "083be4d0", b: "21f3581a", c: "d65f1082" }
+  I2: { a: "6dbfcc56", b: "a37141a7", c: "83cc9669" }
   I3: { a: "5f572a3a", b: "9a3a41f6", c: "c2e2ad51" }
   I4: { a: "049cd65a", b: "c0e68d84", c: "47d0ca0f" }
   N1: { a: "413c4aac", b: "b86f99ef", c: "78e75ef3" }
-  N2O: { a: "b6d6984e", b: "f61413d2", c: "cc2973f7" }
-  N2S: { a: "0cc7f505", b: "5bdfa5a6", c: "4fe6fe45" }
+  N2O: { a: "2e46a663", b: "478d9fcf", c: "7b451700" }
+  N2S: { a: "81162381", b: "924bd8b6", c: "bbd62ca2" }
   N3O: { a: "fb6322f8", b: "ce3c95d8", c: "64ca08ad" }
   N3S: { a: "861c431e", b: "af674b74", c: "37c1b91a" }
   N4O: { a: "e06b1739", b: "20b21bb4", c: "9e769bbb" }
