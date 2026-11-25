@@ -1,5 +1,7 @@
 # Balance proposal: nothing is certain (session 6, Stage B)
 
+**Status: the owner chose Set 1. It was applied in Stage C1, and the wording below was approved. "Now" in the tables means before a set was applied.**
+
 The session 3 proposal (parameter Set 2, and the session 5 no-brainer fixes) is in `docs/archive/balance-proposal-session3.md`.
 
 ## What changed in the data (B1 and B3)
@@ -225,7 +227,7 @@ Seat losses before era 3 all happen in era 2 (era 1: 0.1%). No set brings them b
 ## Recommendation: Set 1
 
 - **Option b's chance 0.9, option c's chance 0.8, and a success of option a or option c earns 1 capital back.**
-- It meets every target, with the lowest seat losses: 21% for typical players and 2.7% before era 3.
+- It meets the numeric targets. "Almost no seat loss before era 3" and "most of the time" have no number in the brief, so they are judgements: typical players lose 2.7% by then, but always-bold players 23.5%. It has the lowest seat losses: 21% for typical players and 2.7% before era 3.
 - Rewarding a successful option c fits the design: a country going its own way and making it work gains standing, just as a bold deal does.
 - Set 2 is the simpler choice (no new capital rule), but it puts typical seat losses near the top of the band (28.5%).
 - Set 3 makes option c riskier and more often the cause of a lost seat.
@@ -249,4 +251,4 @@ Seat losses before era 3 all happen in era 2 (era 1: 0.1%). No set brings them b
 
 - Option b's and option c's `chance` in the decision files.
 - `winFor` in `model/params.json` (Set 1 and Set 3).
-- The calibration targets in `reference/calibration.md`, which are provisional until then.
+- The calibration targets in `reference/calibration.md`, which were provisional until then (done).

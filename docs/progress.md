@@ -50,7 +50,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Accessibility:** an automated audit (axe-core, WCAG 2.1 AA and best practice) of every kind of screen, in light and dark, finds nothing. The light green, amber and red were darkened slightly to pass contrast on every tint.
 - **Keyboard and screen reader:** a whole game can be played with Tab, Space and Enter. On every new screen, focus moves to its heading, so a screen reader reads the new screen from the top. The page has one main heading and headings in order.
 - **Browser support:** the oldest browsers supported are from about 2022 (Safari 16, Chrome and Edge 107, Firefox 104). Where `color-mix()` is missing, the world scene mixes its colours in code; a screenshot test checks it looks the same.
-- **Performance:** with the CPU slowed six times, a world redraw takes about 3 ms (worst 6 ms), well inside one 16 ms frame. No change was needed.
+- **Performance:** with the CPU slowed six times, a world redraw takes about 3 ms (worst 6 ms), well inside one 16 ms frame. This times code and layout only; drawing needs a real phone.
 - **Polish:** a favicon and home-screen icon (a round table with one gold seat free), and a browser theme colour for light and dark.
 - **Fewer no-brainers:** nine option effects were adjusted (no wording changed), cutting debates and events where one option is always best from 12 to 3. Calibration targets were updated (`reference/calibration.md`).
 - **Cross-browser tests:** iPhone Safari and Firefox are set up (`npm run test:e2e:all`); they cannot start in my sandbox, so they need a run on your Mac.
@@ -63,8 +63,8 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 ### Session 6, Stage B: nothing is certain
 - **Every option rolls:** the 35 options that were certain (all but two options c) now roll. Their old result is the success; half a win keeps half the gain and the full cost; failure keeps the cost. Their stories for half a win and failure come in Stage C.
 - **Capital:** a failed or half-won option c now costs capital. On its own that raises typical players' seat losses from 28% to 40%.
-- **Balance sets:** three sets in `docs/balance-proposal.md` all meet the targets; Set 1 is recommended. The current data uses no set yet, and the calibration targets are provisional.
-- **Wording to approve:** the first-answer hint and the low-capital warning, which mentioned certain answers and bold choices.
+- **Balance sets:** three were proposed in `docs/balance-proposal.md`; the owner chose Set 1, applied in C1 with new calibration targets. Seat losses before era 3 remain at about 2.7% for typical and 23.5% for always-bold players.
+- **Wording:** the first-answer hint and the low-capital warning were approved.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
