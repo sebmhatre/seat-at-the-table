@@ -29,27 +29,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Joint stockpile releases calm prices, and a push for clean power starts to pay off.
-        legacy: ""
+        headline: Shared oil and clean power calm prices
+        story: Countries release oil on the same day, and prices fall. They use the calm to build wind power and stronger grids. Factories call workers back, better placed for the next shock.
+        legacy: In the energy crisis, countries shared oil and built clean power.
         effects:
           Access to energy: +0.323
           Cutting emissions: +0.323
           Trust: +0.1615
           Shock resistance: +0.24225
       partial:
-        headline: ""
-        story: The stockpiles help for a few months.
-        legacy: ""
+        headline: Stockpiles buy a calm winter
+        story: The joint release steadies prices through the winter. Some clean power projects start, while others wait for permits. Homes get a short rest from rising bills.
+        legacy: In the energy crisis, shared oil bought one calm winter.
         effects:
           Access to energy: +0.1615
           Cutting emissions: +0.1615
           Trust: +0.08075
           Shock resistance: +0.121125
       failure:
-        headline: ""
-        story: Countries release stockpiles at different times and prices stay high.
-        legacy: ""
+        headline: Oil stores empty out of step
+        story: Countries release oil at different times, so prices stay high. Stores run low, and some power plants turn back to coal. Promises to act together lose their weight.
+        legacy: In the energy crisis, countries emptied their oil stores out of step.
         effects:
           Access to energy: -0.08
           Cutting emissions: -0.08
@@ -64,23 +64,23 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Subsidies ease the pain for households.
-        legacy: ""
+        headline: Bill support keeps homes warm
+        story: Payments reach homes before winter, with the most for poorer families. People keep the heating on, and small shops stay open. Governments borrow to pay for it.
+        legacy: In the energy crisis, payments kept homes warm.
         effects:
           Access to energy: +0.2
           Who shares the gains: +0.1
       partial:
-        headline: ""
-        story: Subsidies reach only some.
-        legacy: ""
+        headline: Support misses many renters
+        story: Payments go to the families named on energy bills. Many renters and people without bank accounts miss out. Fewer homes are cut off, though many stay cold.
+        legacy: In the energy crisis, support reached some homes and missed many renters.
         effects:
           Access to energy: +0.1
           Who shares the gains: +0.05
       failure:
-        headline: ""
-        story: Subsidies add to debt without easing prices.
-        legacy: ""
+        headline: Support is lost to higher prices
+        story: Sellers raise their prices when the payments start. The help is soon gone, and families are no better off. Governments are left with the debt.
+        legacy: In the energy crisis, higher prices swallowed the support.
         effects: {}
 
   c:
@@ -92,27 +92,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Countries drill more at home. Supplies feel safer and prices ease over time, but emissions rise.
-        legacy: ""
+        headline: Home wells steady the supply
+        story: Wells at home start to flow, and fuel reaches power plants without a foreign port. Bills ease over time, and workers find jobs. Emissions rise, and countries with climate goals feel let down.
+        legacy: In the energy crisis, home drilling steadied supply and raised emissions.
         effects:
           Access to energy: +0.22
           Cutting emissions: -0.27
           Trust: -0.054
           Shock resistance: +0.11
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Old fields bring a little fuel
+        story: Old fields open again and supply a little more fuel. The larger wells are still years away. Emissions rise for a small gain, and climate partners lose trust.
+        legacy: In the energy crisis, old oil fields brought a little fuel.
         effects:
           Access to energy: +0.11
           Cutting emissions: -0.27
           Trust: -0.054
           Shock resistance: +0.055
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: New wells come up dry
+        story: Costly new wells come up nearly dry. The drilling still adds to emissions, and bills stay high. Partners ask what became of the climate promises.
+        legacy: In the energy crisis, new wells came up dry.
         effects:
           Cutting emissions: -0.27
           Trust: -0.054

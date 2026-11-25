@@ -1,4 +1,4 @@
-# Where we are (session 6, Stage B done)
+# Where we are (session 6, Stage C pilot awaiting review)
 
 The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is done except for the parts that need you: a playtest on a real phone, the Safari and Firefox test runs on your Mac, and the wording for an error screen. What is left after that is the content review and release.
 
@@ -65,6 +65,10 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Capital:** a failed or half-won option c now costs capital. On its own that raises typical players' seat losses from 28% to 40%.
 - **Balance sets:** three were proposed in `docs/balance-proposal.md`; the owner chose Set 1, applied in C1 with new calibration targets. Seat losses before era 3 remain at about 2.7% for typical and 23.5% for always-bold players.
 - **Wording:** the first-answer hint and the low-capital warning were approved.
+
+### Session 6, Stage C: C1 done, pilot drafted
+- **C1:** balance Set 1 applied.
+- **Pilot (not yet approved):** 54 outcomes for N1, C1, I1, aiincident, pandemic and energyspike, each with a headline, story and legacy line; two flags and one extra line. Effects are unchanged. Until the owner accepts the wording, `check:content` lists stories that read harder than the one-line story they replace.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.

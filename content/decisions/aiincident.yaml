@@ -28,9 +28,9 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: An emergency audit regime is agreed. Rules tighten, and trust in oversight recovers a little.
-        legacy: ""
+        headline: Global audit finds the flaw
+        story: Auditors from many countries trace how the AI system was misused. Their public report names the flaw, and labs must pass checks before release. New tools arrive later, and hospitals trust the checks.
+        legacy: After an AI attack, countries agreed to test strong systems before release.
         effects:
           Rules for AI: +0.8075
           Speed AI spreads: -0.12
@@ -38,9 +38,9 @@ options:
           Reliable information: +0.1615
           Institutions able to act: +0.1615
       partial:
-        headline: ""
-        story: Audits start in some countries only.
-        legacy: ""
+        headline: Some countries open their labs to auditors
+        story: Some countries let auditors into their labs and publish what they find. Others keep their results secret. Releases slow where the checks are made, and hospitals there fix the flaw.
+        legacy: After an AI attack, some countries began to audit their labs.
         effects:
           Rules for AI: +0.40375
           Speed AI spreads: -0.12
@@ -48,9 +48,9 @@ options:
           Reliable information: +0.08075
           Institutions able to act: +0.08075
       failure:
-        headline: ""
-        story: Governments argue over who audits whom. The moment passes.
-        legacy: ""
+        headline: Auditors are locked out of the labs
+        story: Governments fight over who may see the code, and auditors are kept out. Labs pause some releases while rumours spread. Hospitals are left to guess which systems are safe.
+        legacy: After an AI attack, governments fought over audits and agreed none.
         effects:
           Rules for AI: -0.2
           Speed AI spreads: -0.12
@@ -66,21 +66,21 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Labs agree new safeguards and publish incident reports.
-        legacy: ""
+        headline: AI labs agree a safety pact
+        story: The main labs agree to test for fraud and report attacks to each other. A shared alert stops a copycat attack on a bank. No law backs the pact, so it rests on their word.
+        legacy: After an AI attack, the main labs agreed a safety pact.
         effects:
           Rules for AI: +0.48
       partial:
-        headline: ""
-        story: Some labs sign up.
-        legacy: ""
+        headline: Some labs share, and rivals stay silent
+        story: Some labs publish reports and block the attack method. Rivals stay out to protect their secrets. How safe a bank is now depends on whose system it bought.
+        legacy: After an AI attack, some labs shared reports and others stayed silent.
         effects:
           Rules for AI: +0.24
       failure:
-        headline: ""
-        story: Few labs follow through.
-        legacy: ""
+        headline: A safety pledge fades in the race
+        story: Labs sign a short pledge, then return to the race for new releases. Few reports appear, and no one asks why. The rules are the same as before the attack.
+        legacy: After an AI attack, the labs made a pledge that soon faded.
         effects: {}
 
   c:
@@ -92,27 +92,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Police chase the attackers and AI rules stay as they are. Firms keep moving fast, but the weakness is not fixed.
-        legacy: ""
+        headline: Police break the fraud ring
+        story: Police in several countries arrest the gang and return some of the money. Firms keep releasing new tools at speed. The flaw stays open, and hospital staff fear the next attack.
+        legacy: After an AI attack, police broke the ring, and the flaw stayed open.
         effects:
           Rules for AI: -0.108
           Speed AI spreads: +0.33
           Trust: -0.054
           Institutions able to act: +0.11
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Couriers are caught, but planners escape
+        story: Police catch the people who moved the money, while the planners escape. Police teams keep working across borders. Firms carry on, and the flaw remains.
+        legacy: After an AI attack, police caught the couriers and missed the planners.
         effects:
           Rules for AI: -0.108
           Speed AI spreads: +0.165
           Trust: -0.054
           Institutions able to act: +0.055
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: The trail goes cold
+        story: The attackers hide behind stolen accounts, and the case goes cold. The flaw is left alone, since the matter went to the police. Victims stop expecting help.
+        legacy: After an AI attack, the attackers were never found.
         effects:
           Rules for AI: -0.108
           Trust: -0.054

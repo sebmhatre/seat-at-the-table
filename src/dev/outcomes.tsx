@@ -95,6 +95,8 @@ function Page() {
         {sel(world, setWorld, Object.entries(WORLD_NAMES), 'World')}
         {look && sel(earlier, setEarlier, Object.keys(look.mod).map((k) => [k, `${look.after}: ${k === 'none' ? 'not met' : `option ${k}`}`]), 'Earlier choice')}
         <button type="button" onClick={() => setRun(run + 1)}>Play the change again</button>
+        {/* Written in Stage C; the game's own screens show these from Stage D. */}
+        <span class="dev-note" data-dev-text>Headline: {o.outcomes[outNow].headline || 'none yet'} · Legacy: {o.outcomes[outNow].legacy || 'none yet'}{o.outcomes[outNow].sets?.length ? ` · Sets: ${o.outcomes[outNow].sets.join(', ')}` : ''}</span>
         <span class="dev-note">Chance {Math.round(res.p * 100)}%{res.u === null ? ' (certain)' : ''} · capital {res.capBefore} → {res.capAfter}</span>
       </div>
       <div id="layout" data-phase="outcome">

@@ -61,7 +61,7 @@ These act on the numbers in the decision files, in this order. Everything else a
 - The three one-time hints (`hints` in `content/ui.yaml`) are remembered in `seat2042:hints`. All storage is wrapped in try/catch; the game works without it.
 
 ## Content check (`npm run check:content`)
-Stops with a plain-English message for: a missing or misspelled id or trend; a debate that is not scheduled, or an event not in `eventPool`; a debate or event without options a, b and c; a chance outside 0 to 1; a missing outcome or story; an unknown dial name (with a suggestion); a bad flag or "when" rule; a story over 36 words, a headline over 8 or a legacy line over 20; a trend with no debate; a picture slot with no file or no alt text; a futures name or tagline in any text shown before the ending (anything outside `futures.yaml` and `ending.yaml`). Then it builds the model as the game does.
+Stops with a plain-English message for: a missing or misspelled id or trend; a debate that is not scheduled, or an event not in `eventPool`; a debate or event without options a, b and c; a chance outside 0 to 1; a missing outcome or story; an unknown dial name (with a suggestion); a bad flag or "when" rule; a story over 60 words, a headline over 8 or a legacy line over 20; a trend with no debate; a picture slot with no file or no alt text; a futures name or tagline in any text shown before the ending (anything outside `futures.yaml` and `ending.yaml`). Then it builds the model as the game does.
 
 Every option needs `backers` and `case`, and `success`, `partial` and `failure` outcomes. Headlines, legacy lines and the stories of the outcomes added in Stage B may be empty until Stage C (warnings; the review page lists them).
 

@@ -11,7 +11,7 @@ export interface Report { errors: string[]; warnings: string[] }
 const REQUIRED_FILES = ['ui.yaml', 'story.yaml', 'trends.yaml', 'eras.yaml', 'clusters.yaml', 'dials.yaml',
   'capital.yaml', 'futures.yaml', 'ending.yaml', 'images.yaml'];
 // Word limits by key: outcome stories, and (session 6) headlines and legacy lines.
-const MAX_WORDS: Record<string, number> = { story: 36, headline: 8, legacy: 20 };
+const MAX_WORDS: Record<string, number> = { story: 60, headline: 8, legacy: 20 };
 // Flesch-Kincaid cannot score short lines fairly, so lines under this many words never fail or warn
 // on grade (owner, session 3).
 export const GRADE_MIN_WORDS = 12;

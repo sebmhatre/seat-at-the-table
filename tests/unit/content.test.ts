@@ -52,12 +52,12 @@ describe('check:content rules', () => {
     const f = fresh(); delete D(f, 'N1').options.c.outcomes.partial;
     expect(errorsFor(f).join('\n')).toMatch(/Debate N1, option c, has no "partial" outcome/);
   });
-  it('fails a chance at or above 0.95 or at or below 0.05 (nothing is certain), and a story over 36 words', () => {
+  it('fails a chance at or above 0.95 or at or below 0.05 (nothing is certain), and a story over 60 words', () => {
     const f = fresh(); D(f, 'N1').options.a.chance = 1; D(f, 'N1').options.b.chance = 0.95; D(f, 'N1').options.c.chance = 0.05;
-    D(f, 'C2').options.b.outcomes.success.story = Array(37).fill('word').join(' ') + '.';
+    D(f, 'C2').options.b.outcomes.success.story = Array(61).fill('word').join(' ') + '.';
     const e = errorsFor(f).join('\n');
     for (const l of ['a', 'b', 'c']) expect(e).toMatch(new RegExp(`Debate N1, option ${l}, needs a "chance" above 0.05 and below 0.95`));
-    expect(e).toMatch(/37 words long/);
+    expect(e).toMatch(/61 words long/);
   });
   it('catches an unknown dial name, with a suggestion', () => {
     const f = fresh(); D(f, 'N1').options.a.outcomes.success.effects = { 'Calm between big power': 1 };

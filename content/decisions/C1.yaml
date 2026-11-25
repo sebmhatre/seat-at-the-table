@@ -22,27 +22,31 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: The fighting stops under a deal. Peacekeepers and rebuilding money move in, and neighbours feel safer.
-        legacy: ""
+        headline: Guaranteed peace ends the fighting
+        story: Both sides sign, and guarantor troops take posts along the line. Refugees start to go home, and crews rebuild bridges and power stations. Some land stays across the line, which many families find hard to accept.
+        legacy: In 2028 a guaranteed peace ended the fighting, and rebuilding began.
         effects:
           Calm between big powers: +0.475
           Wars contained: +1.235
           Trust: +0.095
           Shock resistance: +0.285
+        extra:
+          - when:
+              flag: treaty_signed
+            text: The arms treaty had shown that the big powers could keep a promise.
       partial:
-        headline: ""
-        story: A ceasefire holds along most of the front. Peacekeepers deploy slowly and the rebuilding fund is smaller than promised.
-        legacy: ""
+        headline: Most guns stop, but guarantors hold back
+        story: A ceasefire covers most of the front. Guarantor states send fewer troops than they pledged, and one sector still comes under fire. Rebuilding starts in the cities and misses the villages near the line.
+        legacy: In 2028 a peace deal held on most of the front.
         effects:
           Calm between big powers: +0.2375
           Wars contained: +0.6175
           Trust: +0.0475
           Shock resistance: +0.1425
       failure:
-        headline: ""
-        story: The deal falls through at the last signature. Fighting resumes, and the guarantors lose face.
-        legacy: ""
+        headline: Peace deal collapses on signing day
+        story: One side walks out over who will enforce the deal. Shelling starts again that night, and families turn back from the road home. The guarantors leave with their word in doubt.
+        legacy: In 2028 a peace deal collapsed on the day of signing.
         effects:
           Calm between big powers: -0.1
           Wars contained: -0.26
@@ -58,25 +62,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: The guns fall silent, but the borders stay disputed and troops stay on alert.
-        legacy: ""
+        headline: The front line freezes in place
+        story: Shelling stops, and aid trucks reach towns along the line. Schools open again, with mined fields still around them. Both armies stay dug in, and the cost eats into repair budgets.
+        legacy: In 2028 the fighting froze along the line, with no settlement.
         effects:
           Calm between big powers: +0.2
           Wars contained: +0.6
           Shock resistance: -0.12
       partial:
-        headline: ""
-        story: The ceasefire holds in places and breaks in others.
-        legacy: ""
+        headline: A patchy truce saves some towns
+        story: The truce holds around the big cities and fails in the countryside. Aid gets through on some days. Soldiers stay in place on both sides, and the bills keep coming.
+        legacy: In 2028 a patchy truce spared some towns.
         effects:
           Calm between big powers: +0.1
           Wars contained: +0.3
           Shock resistance: -0.12
       failure:
-        headline: ""
-        story: The freeze collapses within months and the fighting returns.
-        legacy: ""
+        headline: Both armies rearm, and the truce ends
+        story: Both sides use the pause to bring up shells and drones. Attacks resume, and the line is as deadly as before. Aid groups have spent their stores on a truce that broke.
+        legacy: In 2028 a truce broke after both sides used it to rearm.
         effects:
           Shock resistance: -0.12
 
@@ -89,27 +93,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: The defender wins back ground. Others think twice before they invade, and allies stand closer.
-        legacy: ""
+        headline: Defender wins ground as allies hold firm
+        story: New weapons help the defender win back towns, and allies run supply through one shared command. Other states see allies keep their word. The fighting grows fiercer, and stockpiles run low.
+        legacy: In 2028 the defender won back ground with allied arms.
         effects:
           Wars contained: -0.216
           Trust: +0.44
           Institutions able to act: +0.33
           Shock resistance: -0.162
       partial:
-        headline: ""
-        story: The front moves a little. The war goes on, but the defender holds.
-        legacy: ""
+        headline: Allied arms arrive late and hold the line
+        story: Weapons arrive late, so the push becomes a defence of the towns already held. Allies learn to repair and supply together. The war goes on, with heavy losses on both sides.
+        legacy: In 2028 allied arms helped the defender hold the line.
         effects:
           Wars contained: -0.216
           Trust: +0.22
           Institutions able to act: +0.165
           Shock resistance: -0.162
       failure:
-        headline: ""
-        story: The push stalls. Losses mount on both sides, and the war drags on.
-        legacy: ""
+        headline: The push stalls in the minefields
+        story: The attack stops in deep minefields. Towns near the front lose power again, and allied stores are nearly empty. Voters in allied countries ask how long the war can last.
+        legacy: In 2028 the defender's push stalled, and the war dragged on.
         effects:
           Wars contained: -0.216
           Shock resistance: -0.162

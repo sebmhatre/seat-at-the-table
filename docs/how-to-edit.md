@@ -46,9 +46,9 @@ Events also have a title, a setup, a shock line, and what the shock does (`shock
 
 ## Change a story
 
-Find the option (`a`, `b` or `c`), then the outcome (`success`, `partial` or `failure`), and change `story:`. A story can be at most 36 words. Long lines must read at grade 7 or below. Then run `npm run check:content` and `npm run wording:accept`.
+Find the option (`a`, `b` or `c`), then the outcome (`success`, `partial` or `failure`), and change `story:`. A story is 2 or 3 sentences, at most 60 words. Long lines must read at grade 7 or below. Then run `npm run check:content` and `npm run wording:accept`.
 
-`headline` (up to 8 words) and `legacy` (up to 20 words, past tense, for the ending) are empty for now. They will be written in Stage C.
+`headline` (up to 8 words) and `legacy` (up to 20 words, past tense, for the ending) are being written in Stage C, batch by batch.
 
 ## Change a chance
 

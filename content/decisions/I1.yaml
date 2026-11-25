@@ -23,9 +23,9 @@ options:
     condition: Calm between big powers
     outcomes:
       success:
-        headline: ""
-        story: The G20 backs a minimum tax. Billionaires pay at least 2% of their wealth, and the money funds public services.
-        legacy: ""
+        headline: G20 sets a tax floor for great fortunes
+        story: G20 countries agree that the very richest must pay a minimum share each year. Clinics and schools get new money, and tax offices swap records. Some fortunes leave first, and a few states resent the exit tax.
+        legacy: In 2029 the G20 set a minimum tax on the richest.
         effects:
           Calm between big powers: -0.12
           Open trade and travel: -0.18
@@ -34,9 +34,9 @@ options:
           Institutions able to act: +0.285
           Power not concentrated: +1.14
       partial:
-        headline: ""
-        story: A smaller club of countries adopts the tax, with loopholes. Some wealth moves, but revenue still flows.
-        legacy: ""
+        headline: A smaller club taxes the richest
+        story: A group of countries goes ahead without the rest. Its tax offices win some cases, while other owners move their wealth outside the club. The money raised pays for some public services.
+        legacy: In 2029 a smaller club of countries taxed the richest.
         effects:
           Calm between big powers: -0.12
           Open trade and travel: -0.18
@@ -45,9 +45,9 @@ options:
           Institutions able to act: +0.1425
           Power not concentrated: +0.57
       failure:
-        headline: ""
-        story: The plan is watered down in talks and then dropped. Anger grows, and wealthy donors fight harder.
-        legacy: ""
+        headline: Wealth tax talks fall apart
+        story: Big economies refuse to chase wealth across borders, and the plan is dropped. Some owners have already moved their money. Supporters lose faith, and rich families spend more to shape the next vote.
+        legacy: In 2029 talks on a wealth tax fell apart.
         effects:
           Calm between big powers: -0.12
           Open trade and travel: -0.18
@@ -65,23 +65,23 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Countries share data and close a few loopholes. The very rich pay a bit more.
-        legacy: ""
+        headline: Tax offices open hidden accounts
+        story: Tax offices trade records on shell companies and accounts abroad. Old gaps close, and some large owners pay more. Most private wealth is left untouched.
+        legacy: In 2029 tax offices shared records and closed old gaps.
         effects:
           Who shares the gains: +0.3
           Power not concentrated: +0.4
       partial:
-        headline: ""
-        story: Data sharing starts, but it has gaps.
-        legacy: ""
+        headline: Bank records flow, but trusts stay closed
+        story: Bank records begin to move between tax offices. Trusts are left out of the deal, so some owners shift money there. A few large bills are still collected.
+        legacy: In 2029 tax offices shared bank records but missed private trusts.
         effects:
           Who shares the gains: +0.15
           Power not concentrated: +0.2
       failure:
-        headline: ""
-        story: Countries cannot agree even on sharing data.
-        legacy: ""
+        headline: Secrecy rules block the data deal
+        story: Several states refuse to open their bank records. The meeting ends with a promise to talk again. Taxes on great fortunes stay as they were.
+        legacy: In 2029 bank secrecy blocked a deal on tax records.
         effects: {}
 
   c:
@@ -93,9 +93,9 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Taxes fall and investors arrive. Growth picks up, but the gap between the richest and everyone else widens.
-        legacy: ""
+        headline: Tax cuts draw new factories
+        story: Firms open factories and data centres where taxes fall. New jobs arrive, and more goods cross borders. Public budgets shrink, and the largest owners take most of the profit.
+        legacy: In 2029 tax cuts drew investment and widened the wealth gap.
         effects:
           Open trade and travel: +0.44
           Speed AI spreads: +0.22
@@ -103,9 +103,9 @@ options:
           Trust: -0.12
           Power not concentrated: -0.27
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Port towns gain while public services shrink
+        story: A few firms move to port towns, and people there find work. Other towns see no new jobs. Clinics and libraries cut their hours, while owners keep most of the gains.
+        legacy: In 2029 tax cuts helped a few towns and squeezed services.
         effects:
           Open trade and travel: +0.22
           Speed AI spreads: +0.11
@@ -113,9 +113,9 @@ options:
           Trust: -0.12
           Power not concentrated: -0.27
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Rival states match the tax cut
+        story: Rival countries cut their taxes too, so few firms move. Owners keep the savings, and public services lose money. Voters ask who the cut was for.
+        legacy: In 2029 countries cut taxes in a race that drew few firms.
         effects:
           Who shares the gains: -0.216
           Trust: -0.12
