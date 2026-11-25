@@ -33,7 +33,7 @@ options:
     outcomes:
       success:
         headline: Arms rules reach AI, space and cyber
-        story: The powers agree that a person must approve any AI attack. Satellites are off limits, and inspectors test the first systems. A lost satellite is explained before anyone sounds an alarm.
+        story: The powers agree that a person must approve any strike by AI. They ban attacks in space, and inspectors test the first systems. Planners fear a surprise attack less.
         legacy: In 2035 arms rules grew to cover AI, space and cyber.
         effects:
           Calm between big powers: +0.76
