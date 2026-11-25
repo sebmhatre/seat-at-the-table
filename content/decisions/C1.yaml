@@ -33,7 +33,7 @@ options:
         extra:
           - when:
               flag: treaty_signed
-            text: The arms treaty had shown that the big powers could keep a promise.
+            text: The arms treaty had shown that big powers can keep their word.
       partial:
         headline: Most guns stop, but guarantors hold back
         story: A ceasefire covers most of the front. Guarantor states send fewer troops than they pledged, and one sector still comes under fire. Rebuilding starts in the cities and misses the villages near the line.

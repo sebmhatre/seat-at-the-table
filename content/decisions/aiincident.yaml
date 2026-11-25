@@ -30,7 +30,7 @@ options:
       success:
         headline: Global audit finds the flaw
         story: Auditors from many countries trace how the AI system was misused. Their public report names the flaw, and labs must pass checks before release. New tools arrive later, and hospitals trust the checks.
-        legacy: After an AI attack, countries agreed to test strong systems before release.
+        legacy: After an AI attack, countries agreed to test new tools first.
         effects:
           Rules for AI: +0.8075
           Speed AI spreads: -0.12
