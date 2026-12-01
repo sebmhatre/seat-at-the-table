@@ -27,25 +27,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: The body is reformed with the returning power on board. It works better and trust grows.
-        legacy: ""
+        headline: The returning power helps fix the body
+        story: The power rejoins, and members agree reforms together. The body works better. Rivals sit at the same table again.
+        legacy: When a big power came back to a world body, members fixed it together.
         effects:
           Calm between big powers: +0.1938
           Trust: +0.2584
           Institutions able to act: +0.3876
       partial:
-        headline: ""
-        story: The power returns, but the reforms stall.
-        legacy: ""
+        headline: The power returns, but reforms stall
+        story: The power takes its seat again. Reform talks drag on. The body works a little better than before.
+        legacy: When a big power came back to a world body, the plans to fix it stalled.
         effects:
           Calm between big powers: +0.0969
           Trust: +0.1292
           Institutions able to act: +0.1938
       failure:
-        headline: ""
-        story: Talks fail and the power wavers.
-        legacy: ""
+        headline: Reform talks fail and the power wavers
+        story: Members cannot agree on reforms, and the power talks of leaving again. The body is weaker. Rivals blame each other.
+        legacy: When a big power came back to a world body, talks to fix it failed.
         effects:
           Calm between big powers: -0.048
           Trust: -0.064
@@ -59,21 +59,21 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: The power takes its seat again.
-        legacy: ""
+        headline: The power quietly takes its seat
+        story: Members welcome the power back without fuss. It pays its share and joins the work. The body gains strength.
+        legacy: When a big power came back to a world body, it was let back in quietly.
         effects:
           Institutions able to act: +0.2
       partial:
-        headline: ""
-        story: The power returns half-heartedly.
-        legacy: ""
+        headline: The power returns half-heartedly
+        story: The power returns but sends junior staff. It pays part of its share. The body gains a little.
+        legacy: When a big power came back to a world body, it came back only in part.
         effects:
           Institutions able to act: +0.1
       failure:
-        headline: ""
-        story: The power stays away.
-        legacy: ""
+        headline: The power stays away after all
+        story: The power delays its return and then drops it. The body carries on without it. Members are let down.
+        legacy: When a big power said it would come back to a world body, it stayed away.
         effects: {}
 
   c:
@@ -85,25 +85,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: The power agrees to pay its share before it returns. The body is on firmer ground, but relations cool.
-        legacy: ""
+        headline: The power agrees terms before it returns
+        story: Members ask the power to pay its share first, and it agrees. The body is on firmer ground. Relations between the powers cool.
+        legacy: When a big power came back to a world body, it first agreed to pay its share.
         effects:
           Calm between big powers: -0.108
           Trust: -0.054
           Institutions able to act: +0.33
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Terms are agreed after a long fight
+        story: Members and the power argue over terms for months. The power returns with half its share paid. Relations are strained.
+        legacy: When a big power came back to a world body, the terms took months to settle.
         effects:
           Calm between big powers: -0.108
           Trust: -0.054
           Institutions able to act: +0.165
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: The power refuses the terms
+        story: The power refuses to pay its share up front and stays away. Members who set terms are blamed. Relations cool.
+        legacy: When a big power would not accept the terms, it stayed out of a world body.
         effects:
           Calm between big powers: -0.108
           Trust: -0.054

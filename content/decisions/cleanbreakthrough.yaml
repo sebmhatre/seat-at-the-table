@@ -25,27 +25,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Open licences spread the technology fast. More households get power and the gains are widely shared.
-        legacy: ""
+        headline: Open licences light up poorer towns
+        story: The licences are shared for free, and factories in many countries make the new batteries. Towns that had little power get steady supply. The savings reach small firms and families.
+        legacy: When clean power got far cheaper, the licences were shared freely.
         effects:
           Access to energy: +0.24225
           Who shares the gains: +0.40375
           Trust: +0.1615
           Power not concentrated: +0.24225
       partial:
-        headline: ""
-        story: Licences are shared with some countries.
-        legacy: ""
+        headline: Licences reach some countries first
+        story: Some countries get licences, and their factories start work. Others wait for talks. Where the batteries arrive, bills fall.
+        legacy: When clean power got far cheaper, some countries got the licences.
         effects:
           Access to energy: +0.121125
           Who shares the gains: +0.201875
           Trust: +0.08075
           Power not concentrated: +0.121125
       failure:
-        headline: ""
-        story: Patent fights slow the spread.
-        legacy: ""
+        headline: Patent fights slow the clean revolution
+        story: Lawyers fight over who owns what, and factories wait. Prices fall less than hoped. People wonder why a cheap fix is so slow to arrive.
+        legacy: When clean power got far cheaper, patent fights slowed it.
         effects:
           Access to energy: -0.06
           Who shares the gains: -0.1
@@ -60,23 +60,23 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Markets roll it out, in rich countries first.
-        legacy: ""
+        headline: Markets roll out cheap clean power
+        story: Firms sell the new batteries where buyers can pay. Rich countries get them first. Prices fall, and the savings spread over time.
+        legacy: When clean power got far cheaper, markets rolled it out.
         effects:
           Access to energy: +0.1
           Who shares the gains: +0.2
       partial:
-        headline: ""
-        story: Rollout is slow and uneven.
-        legacy: ""
+        headline: Cheap batteries reach a few markets
+        story: Sales start slowly, and supplies are short. A few markets get the batteries. Others hear about them.
+        legacy: When clean power got far cheaper, it reached a few markets.
         effects:
           Access to energy: +0.05
           Who shares the gains: +0.1
       failure:
-        headline: ""
-        story: Rollout stalls.
-        legacy: ""
+        headline: The cheap batteries stay in the lab
+        story: Investors wait for others to move first. Factories are not built. The breakthrough stays in the lab.
+        legacy: When clean power got far cheaper, the rollout stalled.
         effects: {}
 
   c:
@@ -88,9 +88,9 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: The inventors keep their patents and invest the profits. Prices fall slowly, and a few firms gain most.
-        legacy: ""
+        headline: Inventors profit and build the next version
+        story: The inventors keep their patents and sell at a high price. They spend the profits on the next design. Clean power spreads slowly, and a few firms gain most.
+        legacy: When clean power got far cheaper, the inventors kept their patents.
         effects:
           Access to energy: +0.22
           Cutting emissions: +0.22
@@ -98,9 +98,9 @@ options:
           Trust: -0.09
           Power not concentrated: -0.162
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Patent income builds a few plants
+        story: The inventors build a few plants and sell to rich buyers. Some power plants switch. Most people still pay old prices.
+        legacy: When clean power got far cheaper, patents kept it for a few.
         effects:
           Access to energy: +0.11
           Cutting emissions: +0.11
@@ -108,9 +108,9 @@ options:
           Trust: -0.09
           Power not concentrated: -0.162
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Patents hold, and the product waits
+        story: The inventors protect their patents and are slow to build. Little changes on the grid. The profits that do come go to a few owners.
+        legacy: When clean power got far cheaper, patents held it back.
         effects:
           Who shares the gains: -0.162
           Trust: -0.09

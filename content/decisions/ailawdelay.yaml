@@ -26,25 +26,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Other blocs press back and a common baseline is agreed. The weakening is limited.
-        legacy: ""
+        headline: Other blocs hold the line on AI rules
+        story: Other blocs agree a common floor for AI safety, and the delaying bloc keeps its core checks. Firms cannot escape the floor by moving. Regulators in several blocs start to work as one team.
+        legacy: When a bloc weakened its AI law, others agreed a common floor.
         effects:
           Rules for AI: +0.56525
           Trust: +0.1615
           Institutions able to act: +0.1615
       partial:
-        headline: ""
-        story: A common baseline is agreed on paper only.
-        legacy: ""
+        headline: A common AI floor stays on paper
+        story: Blocs sign a common floor, and each reads it its own way. Few checks change in practice. Regulators at least share a list of what to test.
+        legacy: When a bloc weakened its AI law, others agreed a floor on paper.
         effects:
           Rules for AI: +0.282625
           Trust: +0.08075
           Institutions able to act: +0.08075
       failure:
-        headline: ""
-        story: The bloc ignores the pressure.
-        legacy: ""
+        headline: The delaying bloc shrugs off its critics
+        story: The bloc ignores the pressure and goes ahead with its delay. The talks show how far apart the blocs are. Firms note the weaker rules and plan around them.
+        legacy: When a bloc weakened its AI law, protests from others failed.
         effects:
           Rules for AI: -0.14
           Trust: -0.04
@@ -58,21 +58,21 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Your own rules hold. Companies keep to the stricter standard.
-        legacy: ""
+        headline: Home AI rules stay firm
+        story: Your rules stay as they were, and most firms keep to the stricter standard. Hospitals and banks prefer tools that pass it. Some sales go to the weaker bloc.
+        legacy: When a bloc weakened its AI law, your rules stayed firm.
         effects:
           Rules for AI: +0.3
       partial:
-        headline: ""
-        story: Some firms follow and others relocate.
-        legacy: ""
+        headline: Some AI firms stay, others relocate
+        story: Your rules hold, and some firms keep their work at home. Others move their testing to the weaker bloc. Buyers learn which labels to look for.
+        legacy: When a bloc weakened its AI law, some firms left your stricter rules.
         effects:
           Rules for AI: +0.15
       failure:
-        headline: ""
-        story: Firms shift to the weaker bloc.
-        legacy: ""
+        headline: AI firms move to the weaker bloc
+        story: Firms move their work to the bloc with looser rules. Your rules still stand, though they now cover less. Officials wonder how long they can hold.
+        legacy: When a bloc weakened its AI law, firms moved there.
         effects: {}
 
   c:
@@ -84,27 +84,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Others match the delay. Firms stay and invest, but AI rules weaken in more places.
-        legacy: ""
+        headline: Matched delays keep AI firms at home
+        story: You match the delay, and firms invest at home. New tools reach shops and offices quickly. Fewer checks stand in their way, and a few large firms gain most.
+        legacy: When a bloc weakened its AI law, others did the same.
         effects:
           Open trade and travel: +0.11
           Rules for AI: -0.162
           Speed AI spreads: +0.33
           Power not concentrated: -0.108
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Matching the delay wins back some firms
+        story: Some firms stay after you match the delay, and others had already left. Tools spread a little faster. The rules are weaker in more places.
+        legacy: When a bloc weakened its AI law, matching it kept some firms.
         effects:
           Open trade and travel: +0.055
           Rules for AI: -0.162
           Speed AI spreads: +0.165
           Power not concentrated: -0.108
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Weaker rules everywhere, and no new jobs
+        story: You weaken your rules, and the firms that left stay away. Checks are now thin in many places. A few big firms enjoy the looser market.
+        legacy: When a bloc weakened its AI law, matching it brought no gain.
         effects:
           Rules for AI: -0.162
           Power not concentrated: -0.108

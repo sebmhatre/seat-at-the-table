@@ -26,27 +26,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: A verifiable deal is struck. Calm and trust rise, and wars are easier to contain.
-        legacy: ""
+        headline: A checkable deal turns a thaw into calm
+        story: The rivals sign a deal with inspections. Troops pull back from the border. Neighbours trade more freely.
+        legacy: In a thaw between rivals, a checkable deal brought calm.
         effects:
           Calm between big powers: +0.646
           Wars contained: +0.323
           Trust: +0.323
           Institutions able to act: +0.1615
       partial:
-        headline: ""
-        story: A weaker deal is struck.
-        legacy: ""
+        headline: A weaker deal is struck
+        story: The rivals sign a limited deal. Some troops pull back. Tension eases a little.
+        legacy: In a thaw between rivals, a weaker deal was struck.
         effects:
           Calm between big powers: +0.323
           Wars contained: +0.1615
           Trust: +0.1615
           Institutions able to act: +0.08075
       failure:
-        headline: ""
-        story: The talks collapse over details.
-        legacy: ""
+        headline: Talks collapse over details
+        story: The rivals argue over inspections, and talks collapse. The thaw ends. Both sides blame each other.
+        legacy: In a thaw between rivals, talks collapsed.
         effects:
           Calm between big powers: -0.16
           Wars contained: -0.08
@@ -61,23 +61,23 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Talks build step by step.
-        legacy: ""
+        headline: Talks build step by step
+        story: Diplomats meet often and agree small steps. Visits start again. Trust grows slowly.
+        legacy: In a thaw between rivals, talks built step by step.
         effects:
           Calm between big powers: +0.3
           Trust: +0.1
       partial:
-        headline: ""
-        story: Talks continue without results.
-        legacy: ""
+        headline: Talks continue without results
+        story: Diplomats keep meeting, though nothing is agreed. The channel stays open. Tension eases a little.
+        legacy: In a thaw between rivals, talks continued without results.
         effects:
           Calm between big powers: +0.15
           Trust: +0.05
       failure:
-        headline: ""
-        story: The thaw ends.
-        legacy: ""
+        headline: The thaw ends
+        story: A small incident ends the talks. Diplomats go home. Tension returns.
+        legacy: In a thaw between rivals, the thaw ended.
         effects: {}
 
   c:
@@ -89,22 +89,22 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Talks go ahead, but defences stay up. Nothing is risked, and the chance for calm passes.
-        legacy: ""
+        headline: Talks go ahead, and defences stay up
+        story: The rivals talk, but defences stay on alert. Nothing is risked. The chance for calm passes.
+        legacy: In a thaw between rivals, defences stayed up.
         effects:
           Calm between big powers: -0.108
           Shock resistance: +0.22
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Wary talks make little headway
+        story: The rivals meet, but neither lowers its guard. A few contacts are made. The moment fades.
+        legacy: In a thaw between rivals, wary talks made little headway.
         effects:
           Calm between big powers: -0.108
           Shock resistance: +0.11
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Suspicion ends the thaw
+        story: Each side reads the other's caution as a threat. Talks stop. Tension rises.
+        legacy: In a thaw between rivals, suspicion ended the thaw.
         effects:
           Calm between big powers: -0.108

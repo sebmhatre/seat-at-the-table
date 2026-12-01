@@ -26,27 +26,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Reform bills pass on money in politics, ownership and fair taxes. Power spreads out and trust recovers.
-        legacy: ""
+        headline: Reform wave brings lasting laws
+        story: Parliaments pass laws on money in politics, who owns the news and fair taxes. Power is shared more widely. Voters see their anger turn into change.
+        legacy: In a wave of public demand, lasting reforms passed.
         effects:
           Who shares the gains: +0.24225
           Trust: +0.323
           Institutions able to act: +0.323
           Power not concentrated: +0.646
       partial:
-        headline: ""
-        story: Some bills pass before the wave fades.
-        legacy: ""
+        headline: Some reforms pass before the wave fades
+        story: A few laws pass before public attention moves on. Others are dropped. Some change sticks.
+        legacy: In a wave of public demand, some reforms passed.
         effects:
           Who shares the gains: +0.121125
           Trust: +0.1615
           Institutions able to act: +0.1615
           Power not concentrated: +0.323
       failure:
-        headline: ""
-        story: The wave fades before any laws pass.
-        legacy: ""
+        headline: The wave fades and no laws pass
+        story: Parliaments debate for months and pass nothing. Public attention moves on. Voters feel let down.
+        legacy: In a wave of public demand, no reforms passed.
         effects:
           Who shares the gains: -0.06
           Trust: -0.08
@@ -61,23 +61,23 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: A few reforms pass.
-        legacy: ""
+        headline: A few visible reforms pass
+        story: The main parties pass a few clear reforms. Voters see change, and trust rises. Bigger changes wait.
+        legacy: In a wave of public demand, a few visible reforms passed.
         effects:
           Trust: +0.2
           Power not concentrated: +0.3
       partial:
-        headline: ""
-        story: One reform passes.
-        legacy: ""
+        headline: One reform passes
+        story: One reform passes into law. It is a start. The rest waits.
+        legacy: In a wave of public demand, one reform passed.
         effects:
           Trust: +0.1
           Power not concentrated: +0.15
       failure:
-        headline: ""
-        story: Nothing passes.
-        legacy: ""
+        headline: Nothing passes
+        story: The parties argue over which reform comes first, and nothing passes. The moment slips away. Voters notice.
+        legacy: In a wave of public demand, nothing passed.
         effects: {}
 
   c:
@@ -89,25 +89,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Leaders promise a careful review and pass nothing fast. Things stay steady, but voters lose faith in change.
-        legacy: ""
+        headline: Leaders promise a careful review
+        story: Leaders set up a careful review and pass no rushed laws. Officials work steadily. Voters lose faith that change is possible.
+        legacy: In a wave of public demand, leaders chose a careful review.
         effects:
           Trust: -0.108
           Institutions able to act: +0.22
           Power not concentrated: -0.054
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: The review moves slowly
+        story: The review meets and reports some ideas. Nothing becomes law. Voters lose interest.
+        legacy: In a wave of public demand, a slow review produced ideas only.
         effects:
           Trust: -0.108
           Institutions able to act: +0.11
           Power not concentrated: -0.054
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: The review is quietly shelved
+        story: The review is shelved when attention moves on. Nothing changes. Voters feel ignored.
+        legacy: In a wave of public demand, the review was shelved.
         effects:
           Trust: -0.108
           Power not concentrated: -0.054

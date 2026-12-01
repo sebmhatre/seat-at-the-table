@@ -28,25 +28,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: A shared stockpile and new suppliers keep factories running. Dependence on one producer falls.
-        legacy: ""
+        headline: Shared stockpile keeps factories running
+        story: Allies release the shared stockpile and sign up new suppliers. Factories keep working. The producer's ban loses its force.
+        legacy: When a producer banned exports, a shared stockpile kept factories running.
         effects:
           Calm between big powers: +0.1615
           Open trade and travel: +0.24225
           Shock resistance: +0.4845
       partial:
-        headline: ""
-        story: The stockpile covers some needs.
-        legacy: ""
+        headline: Stockpile covers the most urgent needs
+        story: The stockpile covers chips for hospitals and power grids. Car factories slow down. New suppliers are still months away.
+        legacy: When a producer banned exports, the stockpile covered urgent needs.
         effects:
           Calm between big powers: +0.08075
           Open trade and travel: +0.121125
           Shock resistance: +0.24225
       failure:
-        headline: ""
-        story: Stocks run out before new suppliers are ready.
-        legacy: ""
+        headline: Stocks run out before new supply arrives
+        story: The stockpile runs out before new suppliers are ready. Factories close for weeks. Allies blame each other.
+        legacy: When a producer banned exports, stocks ran out too soon.
         effects:
           Calm between big powers: -0.04
           Open trade and travel: -0.06
@@ -60,21 +60,21 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: New sources come on stream over time.
-        legacy: ""
+        headline: Recycling and new mines end the hold
+        story: Recycling plants and new mines start work. Within a few years, factories have more than one source. The ban loses its power.
+        legacy: When a producer banned exports, new sources ended its hold.
         effects:
           Shock resistance: +0.3
       partial:
-        headline: ""
-        story: Projects start slowly.
-        legacy: ""
+        headline: Recycling starts slowly
+        story: Some recycling plants open, and new mines are still being built. Supply improves a little. Factories still wait.
+        legacy: When a producer banned exports, new sources started slowly.
         effects:
           Shock resistance: +0.15
       failure:
-        headline: ""
-        story: Funding falls short.
-        legacy: ""
+        headline: Funding for new sources falls short
+        story: Investors hold back, and projects stall. Factories depend on the same producer. The next ban will hurt as much.
+        legacy: When a producer banned exports, new sources were not funded.
         effects: {}
 
   c:
@@ -86,24 +86,24 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: A deal reopens supplies on the producer's terms. Factories restart fast, but we rely on that supplier even more.
-        legacy: ""
+        headline: A deal with the producer reopens supply
+        story: The producer lifts the ban in return for a long contract. Factories restart quickly. Buyers now depend on that producer even more.
+        legacy: When a producer banned exports, a deal reopened supply.
         effects:
           Calm between big powers: +0.11
           Open trade and travel: +0.33
           Shock resistance: -0.216
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: A deal reopens some supply
+        story: The producer sends some metals and chips under a new deal. Factories run part-time. The terms leave buyers exposed.
+        legacy: When a producer banned exports, a deal reopened some supply.
         effects:
           Calm between big powers: +0.055
           Open trade and travel: +0.165
           Shock resistance: -0.216
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: The producer signs and still holds back
+        story: The producer signs, then delays shipments. Factories wait. Buyers now rely on a supplier that has let them down.
+        legacy: When a producer banned exports, a deal failed to restart supply.
         effects:
           Shock resistance: -0.216
