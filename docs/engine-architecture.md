@@ -1,155 +1,92 @@
-# A general policy-game engine: proposed architecture (for the owner's decision)
+# A general policy-game engine: architecture (agreed design, not yet built)
 
-## The goal
+## Purpose
 
-One engine, many games. A game is a folder of files the owner can edit: its risk categories, ending scenarios, eras, decisions and their consequences, probabilities, rules, words and pictures. Changing any of these needs no code. Any game can also run in a **certain mode**, where choices have no dice.
+One engine for many policy games. Each game is built by co-creation: workshops with policy professionals or the public fill in templates (risk categories, scenarios, decisions, consequences, chances), and an importer turns the filled templates into the game. Participants never edit game files. The owner (or Claude, on request) runs the importer and edits files or the spreadsheet directly.
 
-*2042 - A Seat at the Table* becomes the first game in this engine. It must play exactly as it does today: a parity test of recorded games guards every step, as it did in Stage A.
+Games share one shape: players make choices about a policy challenge, the choices move the world towards one of several endings, and the game gives clear feedback on what each choice did and why. A game can be broad, like *2042 - A Seat at the Table*, or narrow, with a few categories, rounds and decisions.
 
-## What is fixed in the code today
+## Decisions made (owner, December 2026)
 
-| Fixed today | Where |
+- **Templates:** one spreadsheet workbook per game (Google Sheets or Excel), one tab per kind of template, with drop-down lists; printable cards with the same fields for work in the room; online forms only later, for large public input.
+- **Certain mode:** any game can run without dice. Each choice then turns out as its success outcome.
+- **Capital in certain mode:** optional; an option may carry a fixed capital cost, and a game may switch capital off.
+- **Proof:** a small second game (a city budget: about 6 categories, 3 endings, 3 rounds, 6 decisions, certain mode, no events, no capital, no drawn pictures), built only from filled templates.
+- **2042 keeps playing exactly as today** at every stage, guarded by a parity test of recorded games.
+
+Proposed defaults, to confirm when we reach them:
+
+- **Option ids:** short ids (a, b, c) with a `role:` (bold, steady, alone or none).
+- **Category ids:** short ids in files (`trust: +1.4`), with full names shown on screen.
+
+## Three layers
+
+1. **Templates** (filled by participants): plain headings, examples, free text for stories, drop-down lists for categories, effect sizes and chance words.
+2. **The importer** (run by the owner): checks every template, reports problems in plain words, shows a dry run of what would change, and writes nothing until approved. It merges many templates from a session, flags clashes, and records where each item came from.
+3. **Game files** (the single source the engine plays from): one folder per game.
+
+## The template workbook
+
+| Tab | One row per | Main columns |
+|---|---|---|
+| Read me | (instructions, examples and the scales) | |
+| Categories | risk category (dial) | id, name, what it means, low / mid / high words, starting level, weight |
+| Groups | status bar | id, name, short name, categories |
+| Endings | ending scenario | id, name, tagline, story (clearly there, leaning, between), target level per category |
+| Rounds | era or round | name, years or label, decisions |
+| Decisions | decision | id, question, why it matters, news, round, variant condition (optional) |
+| Options | option of a decision | decision, option id, role, label, backers, case, price, chance word |
+| Outcomes | outcome of an option | decision, option, success / half win / failure, headline, story, legacy, one column per category with an effect word or number |
+| Events | event | as Decisions, plus what the shock does and how likely it is |
+| Source | contribution | session, date, group, which rows (optional, for credit and review) |
+
+**Scales** turn words into numbers, and each game sets its own in the game file:
+
+- **Effects:** for example *down a lot -1.0, down some -0.5, down a little -0.2, up a little +0.2, up some +0.5, up a lot +1.0*.
+- **Chances:** the odds words players see, such as *Long shot 0.25, Unlikely 0.4, Even 0.5, Likely 0.7, Very likely 0.85*.
+
+An exact number is always allowed, for fine-tuning.
+
+**First version:** each tab is downloaded as a CSV file and imported, which needs no new software. **Later:** the workbook is read directly, which needs one library the owner installs.
+
+**Printable cards** are generated from the same columns. Example: a decision card with the question, option boxes, and "if it works / half works / fails" lines with tick boxes for effect sizes.
+
+## The engine: what becomes data
+
+| Fixed in code today | Becomes |
 |---|---|
-| 16 dials, known only by number | `model/dials.json`; the engine uses dials 1, 12 and 14 for mood, trust and institutions |
-| Four futures, by name | `src/engine/types.ts`, the engine, the test players, the ending pictures |
-| Five eras | the engine, the era recap, the progress pips, the era pictures |
-| Three options with fixed roles | a is bold (capital back, trust penalty on failure, second-look bonus), c needs no partners (gains ignore the mood) |
-| Every rule (capital, mood, era feedback, low-trust caps) | always on, in `src/engine/engine.ts` |
-| The world scene and topic pictures | drawn in code for these 16 dials and 37 decisions |
-| Many checks | specific to this game (T8 last, R3-R5 intros, the prototype wording) |
+| 16 numbered dials | named categories, any number, with groups (status bars) |
+| dials 1, 12 and 14 used as mood, trust and institutions | **roles** in the world file; a rule whose role is missing is off |
+| four futures by name | any number of endings, each with target levels and a "clearly there" distance |
+| five eras, 17 decisions | any number of rounds and decisions; the words "era", "debate" and "event" set per game |
+| options a, b, c with fixed rules | options with a role; two to four options per decision |
+| every rule always on | a list of rules in the game file, each switched on and tuned: capital, mood and odds, mood and gains, conditions, trust feedback, the failure penalty, low-trust caps, round feedback and drift, second looks, events |
+| dice always | `uncertainty: dice` or `certain` |
+| the hand-drawn world scene and topic pictures | optional: status bars alone, picture files, or picture layers chosen by category levels; 2042 keeps its drawn scene |
+| checks specific to 2042 | general checks for every game, plus checks a game switches on |
+| one wording approval record, compared with the 2042 prototype | a review record per game: each item draft, discussed or agreed, with its source |
 
-## The proposed design
+**The core every game keeps:** categories, decisions with effects, endings matched by distance, the outcome screen (what changed, why, what it sets up) and the story ending (turning points, where it is heading). The outcome screen mentions only the rules a game uses; in certain mode it explains consequences without a roll.
 
-### 1. A game is a folder
+## Tools for review and workshops
 
-```
-games/
-  seat-2042/                the current game, moved here
-    game.yaml               title, mode, eras, schedule, rules on or off
-    world.yaml              risk categories (dials), their groups, roles and start values
-    futures.yaml            ending scenarios: name, words and a target value for each dial
-    decisions/<id>.yaml     as today
-    text/                   the words for screens, story, hints (today's content/*.yaml)
-    art/                    optional picture files
-    approvals.yaml          this game's approved wording
-  example-city/             a small second game, to prove the engine is general
-engine/ ui/ tools/          shared by every game
-```
+- **The review page** works for any game, with prompts for discussion. Example: "Does each option have a fair success and failure story?"
+- **Balance warnings in plain words.** Examples: "Option 2 is the best choice almost every time", "No path leads to the Fair City ending".
+- **A facilitator view while playing:** each choice's effects, the chances and how close each ending is, so a group can see why things happened.
+- **A comparison report** between two versions of a game ("what did Tuesday's workshop change?").
+- **The guide:** `docs/make-a-game.md`, covering the templates, the import and every file.
 
-`npm run dev -- --game example-city` (or `GAME=example-city`) picks the game. `npm run new-game <name>` copies a small template.
+## Stages (each ends with every check passing, 2042 unchanged, and a stop for the owner's review)
 
-### 2. Risk categories have names, not numbers
+1. **Record and guard:** record at least 5,000 games of 2042 as a parity fixture.
+2. **Game folder:** move 2042 into `games/seat-2042/` and choose the game at build time.
+3. **Named categories and endings:** world and endings files, roles, any number of categories, groups and endings.
+4. **Rounds and option roles:** any number of rounds; option roles replace letter rules; the game's own words for era, debate and event.
+5. **Rules as a list,** each switched on and tuned in the game file.
+6. **Certain mode,** with optional fixed capital costs.
+7. **Scales:** effect and chance words turned into numbers.
+8. **The template workbook and importer:** CSV tabs, validation, dry run, merge, sources, review status; printable cards.
+9. **General tools and checks:** the review page, balance warnings, facilitator view, comparison report; the per-game review record.
+10. **The proof:** the city-budget game built only from filled templates, plus `docs/make-a-game.md`.
 
-```yaml
-# world.yaml
-dials:
-  - { id: calm, name: Calm between big powers, start: 2, weight: 2, low: On the brink, mid: An uneasy peace, high: Real calm }
-  - { id: trust, name: Trust, start: 2, weight: 2, low: Deep distrust, mid: Wary, high: High trust }
-groups:                     # the status bars (today's clusters); any number
-  - { id: peace, name: Peace and security, short: Peace, dials: [calm, wars, shocks] }
-roles:                      # which dials the rules use; a rule whose role is missing is off
-  mood: [calm, trust]
-  institutions: institutions
-  trust: trust
-```
-
-Any number of dials and groups. Decisions already use dial names; they would use the ids, or keep names.
-
-### 3. Ending scenarios are a list
-
-```yaml
-# futures.yaml
-futures:
-  - id: steered
-    name: Steered Transition
-    tagline: The world manages change together.
-    target: { calm: 4, trust: 4, ... }   # where this future sits on each dial
-    radius: 0.175                        # how close counts as "clearly there"
-    story: { clearly: ..., leaning: ..., between: ... }
-```
-
-Any number of futures (two or more). The test players aim at them by id.
-
-### 4. Options declare a role, not a letter
-
-```yaml
-options:
-  bold:   { role: bold, label: ..., chance: 0.4, outcomes: ... }
-  steady: { role: steady, ... }
-  alone:  { role: alone, ... }
-```
-
-Roles carry the rules that are letters today. `bold` earns capital back and pays a trust penalty when it fails; `alone`'s gains ignore the mood; and so on, all set in `game.yaml`. A role with no rules is plain. A decision can have two, three or four options. Today's a, b and c become `bold`, `steady` and `alone` (or keep the letters as ids, mapped to roles).
-
-### 5. Certain mode (no dice)
-
-```yaml
-# game.yaml
-uncertainty: dice          # dice: as today. certain: no rolls.
-```
-
-In certain mode every choice turns out as written in its `success` outcome. The roll screen, odds words, chance and half-win share are not shown or needed. Capital is either off, or charged as a fixed cost per option (a choice below). A decision may also set `certain: true` on one option in a dice game.
-
-### 6. Rules can be switched on and tuned
-
-```yaml
-# game.yaml
-rules:
-  capital:      { on: true, start: 8, fail: 2, partial: 1, win: 1, era: 1, winFor: [bold, alone] }
-  moodOdds:     { on: true, ... }       # today's params.odds
-  moodGains:    { on: true, perGauge: 0.35, min: 0.5, max: 1.4, except: [alone] }
-  conditions:   { on: true, ... }
-  trustFeedback:{ on: true, from: [fairness, information], share: 0.3 }
-  failPenalty:  { on: true, role: bold, dial: trust, amount: 0.8 }
-  lowTrustCaps: { on: true, ... }
-  eraFeedback:  { on: true, fb_up: 0.35, fb_dn: 0.3, drift: { ... } }
-  secondLooks:  { on: true, by: outcome }
-  events:       { on: true, extra: 0.25, first: after-first-decision }
-```
-
-Each rule is a small, named piece of the engine, tested on its own. A new game turns off what it does not need. New kinds of rules still need code, but they plug into the same list.
-
-### 7. Eras and schedule
-
-```yaml
-eras:
-  - { years: 2027-29, decisions: [N1, C1, I1] }
-  - { years: 2030-32, decisions: [N2*, C2, I2] }   # * picks a version by mood, as today
-```
-
-Any number of eras, with any number of decisions each.
-
-### 8. Pictures
-
-- Every picture slot can already be a file. That stays, and becomes the normal way for new games.
-- **The world scene for a new game:** the status bars alone (no picture), or picture layers chosen by dial levels (`art/world.yaml`: for each dial, an image for low, mid and high). The hand-drawn 2042 scene stays for 2042.
-
-### 9. Tools and checks
-
-- **General checks** for every game: structure, ids, dial and future names, chances, word limits, reading grade, missing lines, futures named early.
-- **Game-specific checks** a game can switch on, such as 2042's story order.
-- **The wording guard** gets a fresh baseline per game. The comparison with 2042's prototype stays for 2042 only.
-- **The review page, spreadsheet and `/dev/outcomes` and `/dev/ending`** work for any game. The spreadsheet gets one column per dial id.
-- **Balance tools** (the test players, calibration and always-best options) read the game's futures and roles. Each game keeps its own calibration targets.
-
-## How it would be built (each stage ends with every check passing and 2042 playing identically)
-
-1. **Record and guard:** record 5,000 or more games now as a parity fixture.
-2. **Game folder:** move 2042 into `games/seat-2042/` and choose the game at build time. No behaviour change.
-3. **Named dials and futures:** `world.yaml` and `futures.yaml`, roles for mood, trust and institutions, any number of dials, groups and futures.
-4. **Eras and roles for options:** any number of eras; option roles replace letters.
-5. **Rules as a list:** each rule switchable and tuned in `game.yaml`.
-6. **Certain mode.**
-7. **General tools and checks;** per-game wording baseline.
-8. **A second, small game** (for example a city budget: 6 dials, 3 futures, 3 eras, certain mode, no hand-drawn art) built only from files, to prove it works, plus `docs/make-a-game.md`.
-
-I estimate this as several working sessions. Stages 2 to 5 carry most of the risk. The parity test is what makes them safe.
-
-## Decisions for the owner
-
-1. **Certain mode:** should a choice (a) always turn out as its success outcome, or (b) apply a single "expected" result (the average of its three outcomes, weighted by their chances)? I suggest (a): simpler to write for, and the stories stay concrete.
-2. **Capital in certain mode:** off, or a fixed cost per option? I suggest a fixed cost per option (optional), so choices still trade off.
-3. **Option ids:** keep a, b, c as ids with a `role:`, or rename to role words? I suggest keeping short ids with a `role:`. Existing files and approvals stay valid.
-4. **Dial ids:** short ids (`calm`, `trust`) in the files, or keep full names in decision effects? I suggest ids in world.yaml and decisions, with names shown on screen. The editor writes `calm: +1.4`.
-5. **Second game:** should I build a small example game as proof (stage 8)? If so, on what topic?
-6. **Order:** start now, or finish the 2042 playtest decisions first (bold play, N1, N3O, N4O)?
+Stages 2 to 5 carry the most risk to 2042, and the parity test covers them. Stages 7 to 10 are where co-creation becomes practical.
