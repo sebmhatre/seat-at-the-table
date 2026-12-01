@@ -1,4 +1,6 @@
 // npm run explore:narrative
+// The owner's own analysis tool. It is not part of the published game: its pages stay in review/ (not in git) or
+// go to a private page for the owner, and nothing in the game links to it.
 // Writes review/narrative.html (for another game, review/<game>/narrative.html): an explorer of how the game's
 // choices reach forward, in four views. The decision map shows every link from one decision to a later one (second
 // looks, story flags, extra lines about an earlier choice, the mood that picks the next debate, conditions and event
