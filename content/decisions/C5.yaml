@@ -22,27 +22,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Poorer countries get computing, data and training, so AI reaches them sooner and the gains are shared more widely.
-        legacy: ""
+        headline: A shared fund trains local AI teams
+        story: The fund gives poorer countries computers, data and teachers. Local teams build tools for crops and clinics in their own languages. Use grows faster than the checks on it.
+        legacy: In 2040 a fund brought AI skills to poorer countries.
         effects:
           Rules for AI: -0.18
           Speed AI spreads: +0.285
           Who shares the gains: +0.76
           Trust: +0.285
       partial:
-        headline: ""
-        story: The fund opens with less money than planned. A few countries benefit.
-        legacy: ""
+        headline: Some cities get computers and teachers
+        story: The fund opens with less money than planned. Some universities gain computers and train teachers. Local use grows there, while rules for it lag behind.
+        legacy: In 2040 a small fund brought AI to some universities.
         effects:
           Rules for AI: -0.18
           Speed AI spreads: +0.1425
           Who shares the gains: +0.38
           Trust: +0.1425
       failure:
-        headline: ""
-        story: Donors do not pay in and the fund is never set up.
-        legacy: ""
+        headline: Donors leave the AI fund empty
+        story: Donors promise money and do not pay. Poorer countries had relaxed their rules to attract the new labs. The labs never open, and people feel misled.
+        legacy: In 2040 donors left a shared AI fund empty.
         effects:
           Rules for AI: -0.18
           Speed AI spreads: -0.06
@@ -58,25 +58,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: AI spreads through open models, without safeguards.
-        legacy: ""
+        headline: Open models reach local workshops
+        story: Firms release open models that run on cheap machines. Local workshops use them to fix pumps and teach classes. Anyone can remove the safety limits.
+        legacy: In 2040 open AI models spread to local workshops.
         effects:
           Rules for AI: -0.24
           Speed AI spreads: +0.3
           Who shares the gains: +0.3
       partial:
-        headline: ""
-        story: Some firms release open models and others do not.
-        legacy: ""
+        headline: Old models are shared, new ones stay closed
+        story: Some firms release older models, and teachers find uses for them. The newest stay closed. Copies without safety limits spread as well.
+        legacy: In 2040 firms shared older AI models.
         effects:
           Rules for AI: -0.24
           Speed AI spreads: +0.15
           Who shares the gains: +0.15
       failure:
-        headline: ""
-        story: The gifts dry up and nothing is shared.
-        legacy: ""
+        headline: Free AI comes with hidden strings
+        story: Firms offer free use and then end it. Schools that built lessons around it must start again. Copies with no safety limits are still passed around.
+        legacy: In 2040 gifts of free AI were taken back.
         effects:
           Rules for AI: -0.24
 
@@ -89,9 +89,9 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: AI is shared only with trusted partners. Safeguards hold, but poor countries fall further behind.
-        legacy: ""
+        headline: Trusted partners keep strong AI secure
+        story: Partners share strong AI in guarded centres and agree how to test it. An attempt to steal a model fails. States outside the group fall behind and resent the closed door.
+        legacy: In 2040 trusted partners guarded AI, and others fell behind.
         effects:
           Open trade and travel: -0.162
           Rules for AI: +0.22
@@ -99,9 +99,9 @@ options:
           Trust: -0.258
           Power not concentrated: -0.108
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Partners guard some AI, and some leaks
+        story: Partners agree tests for the strongest systems. A weaker copy leaks and is sold abroad. States outside pay high prices, and more power settles with the partners.
+        legacy: In 2040 partners guarded some AI and let some leak.
         effects:
           Open trade and travel: -0.162
           Rules for AI: +0.11
@@ -109,9 +109,9 @@ options:
           Trust: -0.258
           Power not concentrated: -0.108
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: The closed group splits over its secrets
+        story: Partners accuse each other of spying, and the shared tests never start. Firms inside the group keep their hold. States outside are shut out and have little reason to trust them.
+        legacy: In 2040 trusted AI partners split, and others stayed shut out.
         effects:
           Open trade and travel: -0.162
           Who shares the gains: -0.27

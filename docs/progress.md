@@ -78,6 +78,8 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 
 - **Era 4 (approved by the owner):** 45 outcomes for N4O, N4S, C4, R4 and I3; three extra lines. Effects are unchanged.
 
+- **Era 5 (drafted, not yet approved):** 45 outcomes for N5O, N5S, C5, R5 and I4; two extra lines (ten in all). Effects are unchanged.
+
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
 - **Pictures:** 55 picture slots, all drawn, all with approved alt text.

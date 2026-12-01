@@ -22,27 +22,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Countries adopt common limits on political money and publish lobbying records. Elections get cleaner and trust recovers.
-        legacy: ""
+        headline: Common rules shut out secret money
+        story: Countries agree spending caps and publish lobbying records. A foreign gift is traced and returned before a vote. Small parties compete on fairer terms, and more voters trust the count.
+        legacy: In 2041 common rules cut secret money from politics.
         effects:
           Trust: +0.57
           Reliable information: +0.285
           Institutions able to act: +0.38
           Power not concentrated: +1.14
       partial:
-        headline: ""
-        story: A group of democracies adopt the rules. Enforcement is uneven.
-        legacy: ""
+        headline: Clean-money rules hold in some states
+        story: A group of states caps spending and opens lobbying records. Reporters catch several breaches. Donors move some campaigns to states outside the group.
+        legacy: In 2041 some states agreed limits on political money.
         effects:
           Trust: +0.285
           Reliable information: +0.1425
           Institutions able to act: +0.19
           Power not concentrated: +0.57
       failure:
-        headline: ""
-        story: Parties that benefit from the current system block the rules.
-        legacy: ""
+        headline: Parties vote down their own limits
+        story: Parties that gain from the old rules vote down the caps. Donors give more while they can. Voters see the promise broken, and election offices lose standing.
+        legacy: In 2041 parties blocked limits on political money.
         effects:
           Trust: -0.12
           Reliable information: -0.06
@@ -58,23 +58,23 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Donations and political ads must be published. Sunlight helps, but money still flows.
-        legacy: ""
+        headline: Voters can see who paid for an ad
+        story: Campaigns must show who gave money and who paid for each ad. Voters and reporters use the records. Big gifts remain legal.
+        legacy: In 2041 voters could see who paid for politics.
         effects:
           Trust: +0.2
           Power not concentrated: +0.5
       partial:
-        headline: ""
-        story: Publishing rules apply in some places.
-        legacy: ""
+        headline: Donor lists open in some places
+        story: Some states publish donor lists before a vote. Reporters there find links between gifts and laws. In other states the lists come too late.
+        legacy: In 2041 some states opened their lists of donors.
         effects:
           Trust: +0.1
           Power not concentrated: +0.25
       failure:
-        headline: ""
-        story: The rules are written with loopholes.
-        legacy: ""
+        headline: Shell groups hide the real donors
+        story: The rules ask for the name of the last group to pay. Donors set up shell groups, so voters learn nothing new. Campaigns run as they did before.
+        legacy: In 2041 shell groups hid the real political donors.
         effects: {}
 
   c:
@@ -86,25 +86,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Political giving stays open. New challengers can raise money too, but big donors keep the most sway.
-        legacy: ""
+        headline: Open giving helps new parties compete
+        story: Giving stays free, and new parties raise enough to challenge old ones. Several win seats. The largest donors still open the most doors, and many voters doubt the system.
+        legacy: In 2041 open giving helped new parties and kept doubts alive.
         effects:
           Trust: -0.216
           Institutions able to act: -0.108
           Power not concentrated: +0.22
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: New parties rise beside richer rivals
+        story: A few new parties raise money online and win local seats. National parties spend far more with help from large donors. Election offices struggle to check the gifts.
+        legacy: In 2041 open giving helped a few new parties.
         effects:
           Trust: -0.216
           Institutions able to act: -0.108
           Power not concentrated: +0.11
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Large donors drown out new parties
+        story: Large donors fund both main parties, and new ones cannot pay to be heard. Election offices cannot keep up with the gifts. Fewer voters think their choice counts.
+        legacy: In 2041 large donors kept their hold on politics.
         effects:
           Trust: -0.216
           Institutions able to act: -0.108

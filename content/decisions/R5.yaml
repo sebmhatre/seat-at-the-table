@@ -35,27 +35,31 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Targets rise and more countries join the pricing club. Emissions fall faster and trust grows.
-        legacy: ""
+        headline: More countries join a higher carbon goal
+        story: More countries join a shared carbon price and raise their targets. The income builds sea walls and cuts power bills. Imports from outside need more checks.
+        legacy: In 2041 more countries raised climate targets together.
         effects:
           Open trade and travel: -0.06
           Cutting emissions: +0.855
           Coping with climate harm: +0.285
           Trust: +0.19
+        extra:
+          - when:
+              flag: carbon_club
+            text: The 2034 carbon club helps new members set up their checks.
       partial:
-        headline: ""
-        story: Targets rise in some countries. The club grows a little.
-        legacy: ""
+        headline: Some countries raise the climate bar
+        story: Some countries raise their targets and link their carbon prices. New flood defences open there. Others stay out, and border checks slow trade.
+        legacy: In 2041 some countries raised their climate targets.
         effects:
           Open trade and travel: -0.06
           Cutting emissions: +0.4275
           Coping with climate harm: +0.1425
           Trust: +0.095
       failure:
-        headline: ""
-        story: Countries refuse to raise targets and blame each other.
-        legacy: ""
+        headline: Climate talks end in blame
+        story: Countries blame each other for missed goals and refuse higher ones. Some had already set border checks, which slow trade. Plans for storm defences lose funding.
+        legacy: In 2041 talks on higher climate targets ended in blame.
         effects:
           Open trade and travel: -0.06
           Cutting emissions: -0.18
@@ -71,21 +75,25 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Targets stay put. Progress continues at the same pace.
-        legacy: ""
+        headline: Old climate targets are met on time
+        story: Countries keep their old targets, and firms finish the work they had planned. Emissions fall a little. Damage from past warming still grows.
+        legacy: In 2041 countries held their climate targets.
         effects:
           Cutting emissions: +0.1
+        extra:
+          - when:
+              flag: clean_industry
+            text: Clean mills built since 2034 do much of the work.
       partial:
-        headline: ""
-        story: Targets stay, but compliance weakens.
-        legacy: ""
+        headline: Targets stay as checks grow weaker
+        story: Countries keep their targets and check them less. Firms with work under way finish it. Others ask for more time.
+        legacy: In 2041 climate targets stayed, with weaker checks.
         effects:
           Cutting emissions: +0.05
       failure:
-        headline: ""
-        story: Targets slip as countries miss them.
-        legacy: ""
+        headline: Missed targets bring no penalty
+        story: Several countries miss their targets, and no one makes them pay. Their plans change little. The same goals are printed again for the next year.
+        legacy: In 2041 climate targets were missed with no penalty.
         effects: {}
 
   c:
@@ -97,27 +105,27 @@ options:
     partial_share: 0.4
     outcomes:
       success:
-        headline: ""
-        story: Deadlines move back to keep bills down. Public support holds, but emissions cuts slow and the damage grows.
-        legacy: ""
+        headline: Slower targets keep bills and support steady
+        story: Countries move their climate dates back, and bills hold steady. More voters back the new plan. Emissions cuts slow, and flood damage grows.
+        legacy: In 2041 slower climate targets held down bills.
         effects:
           Access to energy: +0.33
           Cutting emissions: -0.324
           Coping with climate harm: -0.108
           Trust: +0.22
       partial:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Bills ease while storms cost more
+        story: Later dates ease some bills, and part of the public returns to the plan. Storm repairs then take up the savings. Emissions cuts slow.
+        legacy: In 2041 later climate dates eased some bills.
         effects:
           Access to energy: +0.165
           Cutting emissions: -0.324
           Coping with climate harm: -0.108
           Trust: +0.11
       failure:
-        headline: ""
-        story: ""
-        legacy: ""
+        headline: Later targets bring no cheaper power
+        story: Countries move their dates back, yet bills stay high. Clean projects stop, and storm defences wait. Voters see little gain from the delay.
+        legacy: In 2041 later climate dates failed to cut bills.
         effects:
           Cutting emissions: -0.324
           Coping with climate harm: -0.108
