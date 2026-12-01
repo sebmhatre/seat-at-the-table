@@ -1,0 +1,30 @@
+# The words on the printable workshop cards (npm run templates:cards). Not shown in the game.
+title: Workshop cards
+decision: Decision
+event: Event
+round: Round
+question: The question
+why: Why it is hard
+setup: What happens
+shock: The shock
+option: Option
+label: The choice
+backers: Who backs it
+case: The case for it
+price: The price
+chance: How likely it is to work
+cost: Cost in capital
+outcomes:
+  success: If it works
+  partial: If it half works
+  failure: If it fails
+headline: Headline
+story: What happens next
+legacy: How it is remembered
+effects: What it changes
+noChange: No change
+blankDecision: A new decision
+blankOutcome: An outcome
+blankHint: Tick one box for each category this outcome changes. Leave the rest empty.
+id: Short id
+source: Group

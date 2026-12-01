@@ -162,6 +162,9 @@ To see one outcome exactly as a player does, run `npm run dev -- --host` and ope
 
 ## Edit in a spreadsheet
 
+The workshop templates (next section) do this and more. This older sheet is kept for now.
+
+
 1. Run `npm run sheet:export`. It writes `review/decisions.csv`, with one row per option and outcome and one column per dial.
 2. Open it in a spreadsheet, edit it, and save it as CSV (UTF-8). Keep the first row as it is. Leave a dial's cell empty for no change. Write two numbers as `0.19; -0.06`. The chance and half-win share must be the same on every row of an option.
 3. Run `npm run sheet:import review/decisions.csv`. It lists every change in plain English and changes nothing.
@@ -169,6 +172,28 @@ To see one outcome exactly as a player does, run `npm run dev -- --host` and ope
 5. If you changed any words, run `npm run wording:accept`.
 
 The `review/` folder is not saved in git. Export a fresh sheet before each round of edits.
+
+## Workshop templates
+
+The templates are the whole game as a workbook, for co-creation: workshop groups fill in tabs, and you import them. Nobody in the room edits game files.
+
+1. Run `npm run templates:export`. It writes `games/<game>/templates/`: one CSV file per tab (categories, groups, endings, rounds, decisions, events, options, outcomes, sources) and a `README.md` with the instructions, the categories and the game's effect and chance words. Add `-- --blank` for headings only, or `-- --out <folder>` to write somewhere else.
+2. Load the CSV files as tabs of one spreadsheet (Google Sheets or Excel) and share it, or print cards (step 6). A group needs only the tabs it fills in. A new decision is one row in **decisions**, its rows in **options** and its rows in **outcomes**.
+3. Download each tab as CSV. A file named like `Workshop 3 - Outcomes.csv` (as Google Sheets names it) is fine. Keep one folder per group if you like.
+4. Run `npm run templates:import <folder> [<folder> ...]`. It changes nothing. It lists every change, file by file, and names any problem with its file and row. It then checks the game as it would be, as `npm run check:content` does, and lists those problems too.
+5. If the list is right, add `-- --apply`. It writes the game files, keeping their comments, and records where each item came from and its review status in `review/sources.yaml`. If you changed any words, run `npm run wording:accept`.
+6. `npm run templates:cards [<folder>]` writes `cards.html`: one card per decision and event, then blank cards for the room (a decision card, and an outcome card with a box per category and effect word). Open it in a browser and print it. The card words are in `scripts/templates/cards.yaml`.
+
+How the import reads a tab:
+
+- **Only the columns in the file change.** A file with only `decision`, `option` and `chance` changes chances and nothing else.
+- **An empty cell means "none".** An empty category cell in outcomes removes that effect. An empty text cell removes that text. To leave something alone, leave its column out.
+- **Rows that are not in the templates stay as they are.** Remove an item in its file.
+- **Two groups, one row.** If two files have the same row (the same decision and option, say), the import merges them when they agree, and joins their sources. If they disagree, it names both files and rows, and writes nothing until you keep one.
+- **Category columns** can be headed by the category's name or id.
+- **`source` and `status`** (draft, discussed or agreed) are optional on every tab. They go to `review/sources.yaml`, not the game. Name the sources in the sources tab.
+
+Not in the templates (edit these in the files): second looks and their context lines, extra lines, event likelihood terms, the news "thin" flag, pictures, the rules and the screen words.
 
 ## The outcome screen and the ending
 
