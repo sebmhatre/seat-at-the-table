@@ -113,6 +113,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 
 ### The state of the project
 - **Ready to publish:** `npm run build:public` builds the game alone (no developer or smoke pages) with its title, a link preview and a share picture (a round table, one gold seat free). Netlify and GitHub Pages setups are ready; the guide is `docs/publish.md`. Still needed: a GitHub repository and a host account (the owner), and a check on real phones.
+- **Narrative explorer:** `npm run explore:narrative` makes a decision map (209 links between 2042's decisions and surprises, in six kinds) and an influence matrix (every option's effect on every category, and what each category feeds later). Published as a private page for the owner.
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
 - **Pictures:** 55 picture slots, all drawn, all with approved alt text.
 - **Tests:** 65 unit tests (engine, parity with the prototype, calibration for ten players, replay, content rules, components) and 19 browser tests (full runs, lost seat, resume, the futures never shown early, odds words, backers, storage, copy, screenshots, accessibility in light and dark, a keyboard-only game, older browsers).

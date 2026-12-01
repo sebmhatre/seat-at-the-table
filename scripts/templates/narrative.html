@@ -1,0 +1,367 @@
+<title>/*TITLE*/</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<style>
+/* Layout: a header with two views (the decision map, the influence matrix); each view is controls, then the picture,
+   then the detail for what is selected. Colours and type are the game's own (its blue and gold, Bricolage and Newsreader). */
+:root {
+  --bg: #E4EAF0; --surface: #F7F9FB; --surface2: #EBF0F5; --ink: #13202D; --ink2: #475A6D; --line: #C3CEDA;
+  --accent: #2347E0; --gold: #B07A12;
+  --k-secondLook: #B07A12; --k-flag: #7A3FD6; --k-earlier: #0E7C86; --k-mood: #2347E0; --k-condition: #C2410C; --k-event: #64748B;
+  --up: #1F6FD1; --down: #C23B3B;
+  --f-display: "Bricolage Grotesque", system-ui, sans-serif; --f-body: "Newsreader", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1520; --surface: #162331; --surface2: #1D2D3E; --ink: #E8EEF4; --ink2: #9DADBE; --line: #2B3C4F;
+  --accent: #8AA0FF; --gold: #F0BB4C;
+  --k-secondLook: #F0BB4C; --k-flag: #B79CFF; --k-earlier: #4FD1C5; --k-mood: #8AA0FF; --k-condition: #FB923C; --k-event: #94A3B8;
+  --up: #6FA8FF; --down: #FF7B7B; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1520; --surface: #162331; --surface2: #1D2D3E; --ink: #E8EEF4; --ink2: #9DADBE; --line: #2B3C4F;
+  --accent: #8AA0FF; --gold: #F0BB4C;
+  --k-secondLook: #F0BB4C; --k-flag: #B79CFF; --k-earlier: #4FD1C5; --k-mood: #8AA0FF; --k-condition: #FB923C; --k-event: #94A3B8;
+  --up: #6FA8FF; --down: #FF7B7B; color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }
+h1, h2, h3, .ui { font-family: var(--f-display); }
+h1 { font-size: 28px; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 0; }
+h3 { font-size: 15px; margin: 0 0 6px; }
+.lede { margin: 4px 0 0; color: var(--ink2); max-width: 70ch; }
+.meta { font-family: var(--f-display); font-size: 12px; color: var(--ink2); letter-spacing: .03em; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { font: 600 14px var(--f-display); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.tab:focus-visible, .chip:focus-visible, .node:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.controls .label { font: 600 12px var(--f-display); color: var(--ink2); text-transform: uppercase; letter-spacing: .06em; margin-right: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; font: 500 13px var(--f-display); padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink2); cursor: pointer; }
+.chip .sw { width: 18px; height: 3px; border-radius: 2px; background: var(--c); }
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+.chip .n { font-variant-numeric: tabular-nums; color: var(--ink2); }
+select { font: 500 14px var(--f-display); padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+
+/* ---- the map */
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+.map { position: relative; margin: 0 auto; }
+.map svg { position: absolute; inset: 0; overflow: visible; }
+.colhead { position: absolute; font: 600 12px var(--f-display); color: var(--ink2); text-transform: uppercase; letter-spacing: .06em; }
+.colhead b { display: block; font-size: 15px; color: var(--ink); text-transform: none; letter-spacing: 0; }
+.node { position: absolute; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 6px 8px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font: 13px/1.25 var(--f-body); overflow: hidden; transition: opacity .15s; }
+.node .id { font: 700 13px var(--f-display); display: flex; justify-content: space-between; gap: 6px; }
+.node .id small { font-weight: 500; color: var(--ink2); }
+.node .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink2); }
+.node.event { background: var(--surface2); }
+.node.sel { border: 2px solid var(--ink); }
+.node.dim { opacity: .35; }
+.pair { position: absolute; border-left: 2px dotted var(--k-mood); }
+.pair span { position: absolute; left: -6px; top: 50%; transform: translate(-100%, -50%); font: 600 11px var(--f-display); color: var(--k-mood); writing-mode: vertical-rl; rotate: 180deg; }
+path.e { fill: none; stroke-width: 1.6; transition: opacity .15s; }
+path.e.dim { opacity: .06; }
+path.e.hot { stroke-width: 2.6; }
+.detail { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 900px) { .detail { grid-template-columns: minmax(0, 1fr); } }
+.opts { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.opts li { display: grid; gap: 2px; }
+.opts .ol { font: 600 14px var(--f-display); }
+.tag { display: inline-block; font: 600 11px var(--f-display); padding: 1px 7px; border-radius: 999px; background: var(--surface2); color: var(--ink2); margin-right: 4px; letter-spacing: .02em; }
+.links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.links li { border-left: 3px solid var(--c); padding-left: 9px; }
+.links .h { font: 600 13px var(--f-display); }
+.links ul { margin: 2px 0 0; padding-left: 16px; color: var(--ink2); }
+.none { color: var(--ink2); font-style: italic; }
+.notes { font-size: 14px; color: var(--ink2); margin: 0; }
+
+/* ---- the matrix */
+.mx { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.mx th, .mx td { padding: 0; }
+.mx thead th { position: sticky; top: 0; background: var(--bg); z-index: 2; }
+.mx .gh { font: 600 11px var(--f-display); color: var(--ink2); text-transform: uppercase; letter-spacing: .05em; text-align: left; padding: 4px 4px 2px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+.mx .ch button { writing-mode: vertical-rl; rotate: 180deg; font: 500 12px var(--f-display); color: var(--ink); background: none; border: 0; cursor: pointer; padding: 6px 2px; height: 150px; width: 44px; text-align: left; }
+.mx .ch button[aria-sort] { color: var(--accent); font-weight: 700; }
+.mx .rh { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding: 5px 10px 5px 8px; border-bottom: 1px solid var(--line); min-width: 250px; max-width: 290px; }
+.mx .rh .ol { font: 600 13px var(--f-display); display: flex; gap: 6px; align-items: baseline; }
+.mx .rh .lb { font-size: 13px; color: var(--ink2); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mx tr.first .rh, .mx tr.first td { border-top: 2px solid var(--line); }
+.mx td.v { width: 44px; height: 38px; text-align: center; font: 500 11px var(--f-display); border-bottom: 1px solid var(--line); border-left: 1px solid color-mix(in srgb, var(--line) 50%, transparent); cursor: pointer; }
+.mx td.v.na { background: repeating-linear-gradient(45deg, transparent 0 4px, color-mix(in srgb, var(--line) 50%, transparent) 4px 5px); }
+.legend { display: flex; align-items: center; gap: 8px; font: 12px var(--f-display); color: var(--ink2); }
+.legend .bar { width: 160px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--down), var(--surface), var(--up)); border: 1px solid var(--line); }
+.cell-note { font-size: 14px; min-height: 1.5em; }
+.feeds { width: 100%; border-collapse: collapse; font-size: 14px; }
+.feeds th { text-align: left; font: 600 12px var(--f-display); color: var(--ink2); text-transform: uppercase; letter-spacing: .05em; padding: 6px 8px; border-bottom: 2px solid var(--line); }
+.feeds td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.feeds td:first-child { font: 600 14px var(--f-display); white-space: nowrap; }
+.feeds ul { margin: 0; padding-left: 16px; }
+.dots { display: flex; gap: 10px; flex-wrap: wrap; }
+.dots span { font: 12px var(--f-display); color: var(--ink2); white-space: nowrap; }
+.dots b { display: inline-block; min-width: 1.4em; text-align: center; border-radius: 4px; padding: 0 3px; color: var(--ink); background: color-mix(in srgb, var(--accent) calc(var(--l) * 18%), var(--surface)); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="meta" id="made"></div>
+    <h1 id="h1">Narrative map</h1>
+    <p class="lede">How each choice reaches forward: which later debates, chances, stories and surprises it changes. The map shows the links between decisions; the matrix shows what every option does to every category, and what each category feeds later.</p>
+  </header>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-map" aria-controls="view-map">Decision map</button>
+    <button class="tab" role="tab" id="tab-matrix" aria-controls="view-matrix">Influence matrix</button>
+  </div>
+
+  <section id="view-map" role="tabpanel" aria-labelledby="tab-map" class="wrap">
+    <div class="panel controls" id="kinds"><span class="label">Links</span></div>
+    <div class="panel scroll"><div class="map" id="map"></div></div>
+    <div class="panel detail" id="detail"></div>
+  </section>
+
+  <section id="view-matrix" role="tabpanel" aria-labelledby="tab-matrix" class="wrap" hidden>
+    <div class="panel controls">
+      <span class="label">Outcome</span>
+      <select id="mode" aria-label="Which outcome's effects to show"></select>
+      <span class="label">Show</span>
+      <select id="round" aria-label="Which round to show"></select>
+      <div class="legend" style="margin-left:auto"><span>Falls</span><span class="bar"></span><span>Rises</span></div>
+    </div>
+    <p class="notes" id="mx-note"></p>
+    <div class="scroll panel" style="padding:0"><table class="mx" id="mx"></table></div>
+    <div class="panel cell-note" id="cell-note">Click a cell to see that outcome's headline.</div>
+    <div class="panel">
+      <h2>What each category feeds</h2>
+      <p class="notes" style="margin:4px 0 10px">The rules that carry a category's level forward into later chances, debates, stories and surprises, and where each ending wants it (1 to 5).</p>
+      <div class="scroll"><table class="feeds" id="feeds"></table></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const cats = DATA.categories, catName = Object.fromEntries(cats.map((c) => [c.id, c.name]));
+const items = DATA.items, byId = Object.fromEntries(items.map((x) => [x.id, x]));
+const OUT_NAMES = { success: 'Success', partial: 'Half win', failure: 'Failure' };
+const KINDS = [
+  { id: 'secondLook', name: 'Second looks', on: true, help: 'How an earlier debate turned out changes this one\'s gains, costs and chance.' },
+  { id: 'flag', name: 'Story flags', on: true, help: 'An outcome sets a flag; a later story adds a line because of it.' },
+  { id: 'earlier', name: 'Earlier choices', on: true, help: 'A later story adds a line about an earlier choice.' },
+  { id: 'mood', name: 'Mood picks the debate', on: false, help: 'Moves a mood category, which decides whether the cooperative or the tense version of a later debate comes up.' },
+  { id: 'condition', name: 'Conditions', on: false, help: 'Moves a category that a later option needs: its gains shrink when that category is low.' },
+  { id: 'event', name: 'Surprise odds', on: false, help: 'Moves a category that makes a surprise more or less likely.' },
+];
+const kindOf = Object.fromEntries(KINDS.map((k) => [k.id, k]));
+const fmt = (v) => (v > 0 ? '+' : '') + (Math.abs(v) >= 1 ? v.toFixed(2) : v.toFixed(2).replace(/^(-?)0\./, '$10.'));
+const pct = (p) => `${Math.round(p * 100)}%`;
+
+$('#h1').textContent = `${DATA.title}: narrative map`;
+$('#made').textContent = `Made ${DATA.made} from the game's files · ${items.length} decisions and surprises · ${DATA.links.length} links`;
+
+// ---------------------------------------------------------------- tabs (#map, #matrix)
+function show(view) {
+  for (const v of ['map', 'matrix']) { $(`#view-${v}`).hidden = v !== view; $(`#tab-${v}`).setAttribute('aria-selected', String(v === view)); }
+  try { localStorage.setItem('narrative-view', view); } catch {}
+}
+$('#tab-map').onclick = () => show('map');
+$('#tab-matrix').onclick = () => show('matrix');
+
+// ---------------------------------------------------------------- the map
+const on = Object.fromEntries(KINDS.map((k) => [k.id, k.on]));
+const NW = 168, NH = 64, COL = 200, TOP = 46, GAP = 14, X0 = 30;
+const pos = {};
+let width = X0 + DATA.rounds.length * COL, colBottom = 0;
+DATA.rounds.forEach((r, i) => {
+  let y = TOP;
+  for (const s of r.slots) {
+    if (s.mood) {
+      s.ids.forEach((id, j) => { pos[id] = { x: X0 + i * COL, y: y + j * (NH + 4), w: NW, h: NH }; });
+      s.box = { x: X0 + i * COL - 8, y, h: 2 * NH + 4 };
+      y += 2 * NH + 4 + GAP;
+    } else { pos[s.ids[0]] = { x: X0 + i * COL, y, w: NW, h: NH }; y += NH + GAP; }
+  }
+  colBottom = Math.max(colBottom, y);
+});
+const events = items.filter((x) => x.type === 'event');
+const EV_TOP = colBottom + 40, EV_COLS = 8, EW = (width - X0 - (EV_COLS - 1) * 10) / EV_COLS;
+events.forEach((e, i) => { pos[e.id] = { x: X0 + (i % EV_COLS) * (EW + 10), y: EV_TOP + 26 + Math.floor(i / EV_COLS) * (NH + 12), w: EW, h: NH }; });
+const height = EV_TOP + 26 + Math.ceil(events.length / EV_COLS) * (NH + 12) + 10;
+width += 10;
+
+const map = $('#map');
+map.style.width = `${width}px`; map.style.height = `${height}px`;
+const svgNS = 'http://www.w3.org/2000/svg';
+const svg = document.createElementNS(svgNS, 'svg');
+svg.setAttribute('width', width); svg.setAttribute('height', height); svg.setAttribute('aria-hidden', 'true');
+map.appendChild(svg);
+DATA.rounds.forEach((r, i) => {
+  const h = document.createElement('div');
+  h.className = 'colhead'; h.style.left = `${X0 + i * COL}px`; h.style.top = '0px';
+  h.innerHTML = `Round ${r.n}<b>${esc(r.years)}</b>`;
+  map.appendChild(h);
+  for (const s of r.slots) if (s.box) {
+    const b = document.createElement('div');
+    b.className = 'pair'; b.style.left = `${s.box.x}px`; b.style.top = `${s.box.y}px`; b.style.height = `${s.box.h}px`;
+    b.innerHTML = '<span>by mood</span>';
+    map.appendChild(b);
+  }
+});
+const eh = document.createElement('div');
+eh.className = 'colhead'; eh.style.left = `${X0}px`; eh.style.top = `${EV_TOP}px`;
+eh.innerHTML = 'Surprises <b style="display:inline;font-size:13px;color:var(--ink2);font-weight:500">· can come in any round after the first decision</b>';
+map.appendChild(eh);
+
+const nodes = {};
+for (const x of items) {
+  const p = pos[x.id]; if (!p) continue;
+  const b = document.createElement('button');
+  b.className = `node ${x.type === 'event' ? 'event' : ''}`;
+  Object.assign(b.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${p.w}px`, height: `${p.h}px` });
+  const mood = x.id.match(/^N\dO$/) ? 'cooperative' : x.id.match(/^N\dS$/) ? 'tense' : '';
+  b.innerHTML = `<span class="id">${esc(x.id)}<small>${mood}</small></span><span class="t">${esc(x.title)}</span>`;
+  b.setAttribute('aria-label', `${x.id}: ${x.title}`);
+  b.onclick = () => select(x.id);
+  map.appendChild(b); nodes[x.id] = b;
+}
+
+function edgePath(a, b) {
+  const A = pos[a], B = pos[b];
+  if (byId[b].type === 'event') {
+    const sx = A.x + A.w / 2, sy = A.y + A.h, tx = B.x + B.w / 2, ty = B.y;
+    return `M${sx},${sy} C${sx},${sy + 120} ${tx},${ty - 120} ${tx},${ty}`;
+  }
+  if (Math.abs(A.x - B.x) < 1) { // same round: an arc out to the right
+    const sx = A.x + A.w, sy = A.y + A.h / 2, ty = B.y + B.h / 2;
+    return `M${sx},${sy} C${sx + 34},${sy} ${sx + 34},${ty} ${sx},${ty}`;
+  }
+  const sx = A.x + A.w, sy = A.y + A.h / 2, tx = B.x, ty = B.y + B.h / 2, dx = Math.max(40, (tx - sx) / 2);
+  return `M${sx},${sy} C${sx + dx},${sy} ${tx - dx},${ty} ${tx},${ty}`;
+}
+const edges = DATA.links.map((l) => {
+  const p = document.createElementNS(svgNS, 'path');
+  p.setAttribute('d', edgePath(l.from, l.to)); p.setAttribute('class', 'e'); p.setAttribute('stroke', `var(--k-${l.kind})`);
+  svg.appendChild(p);
+  return { l, p };
+});
+
+// Link-kind switches, with how many of each.
+for (const k of KINDS) {
+  const n = DATA.links.filter((l) => l.kind === k.id).length;
+  const c = document.createElement('button');
+  c.className = 'chip'; c.style.setProperty('--c', `var(--k-${k.id})`); c.title = k.help;
+  c.setAttribute('aria-pressed', String(on[k.id]));
+  c.innerHTML = `<span class="sw"></span>${esc(k.name)} <span class="n">${n}</span>`;
+  c.onclick = () => { on[k.id] = !on[k.id]; c.setAttribute('aria-pressed', String(on[k.id])); draw(); };
+  $('#kinds').appendChild(c);
+}
+const hint = document.createElement('span'); hint.className = 'notes'; hint.style.marginLeft = 'auto'; hint.textContent = 'Click a decision to trace its links.';
+$('#kinds').appendChild(hint);
+
+let sel = 'N1';
+function draw() {
+  const vis = edges.filter((e) => on[e.l.kind]);
+  const touching = new Set([sel]);
+  for (const e of vis) if (e.l.from === sel || e.l.to === sel) { touching.add(e.l.from); touching.add(e.l.to); }
+  for (const e of edges) {
+    const shown = on[e.l.kind], hot = shown && (e.l.from === sel || e.l.to === sel);
+    e.p.style.display = shown ? '' : 'none';
+    e.p.classList.toggle('dim', shown && !hot);
+    e.p.classList.toggle('hot', hot);
+    if (hot) svg.appendChild(e.p); // draw on top
+  }
+  for (const [id, n] of Object.entries(nodes)) { n.classList.toggle('sel', id === sel); n.classList.toggle('dim', !touching.has(id)); }
+  detail();
+}
+function select(id) { sel = id; draw(); }
+
+function linkList(list, side) {
+  if (!list.length) return '<p class="none">None among the links switched on.</p>';
+  const groups = {};
+  for (const l of list) (groups[l.kind] ??= []).push(l);
+  return `<ul class="links">${KINDS.filter((k) => groups[k.id]).map((k) => `<li style="--c:var(--k-${k.id})"><div class="h">${esc(k.name)}</div><ul>${groups[k.id].map((l) =>
+    l.detail.split(' | ').map((d) => `<li>${esc(d)}</li>`).join('')).join('')}</ul></li>`).join('')}</ul>`;
+}
+function detail() {
+  const x = byId[sel], vis = DATA.links.filter((l) => on[l.kind]);
+  const inn = vis.filter((l) => l.to === sel), out = vis.filter((l) => l.from === sel);
+  const where = x.type === 'event' ? `Surprise (${esc(x.kind)})` : `Round ${x.round}`;
+  const opts = x.options.map((o) => {
+    const eff = Object.entries(o.outcomes.success?.effects ?? {}).map(([c, v]) => `${catName[c]} ${fmt(v)}`).join(', ');
+    return `<li><span class="ol">${esc(o.lab)}. ${esc(o.label)}</span><span><span class="tag">${esc(o.role)}</span>${DATA.certain ? '' : `<span class="tag">chance ${pct(o.chance)}</span>`}${o.condition ? `<span class="tag">needs ${esc(catName[o.condition])}</span>` : ''}</span><span class="notes">If it works: ${esc(eff || 'no change')}</span></li>`;
+  }).join('');
+  const extra = x.type === 'event'
+    ? `<p class="notes">More likely when ${x.likelihood.terms.map((t) => `${esc(catName[t.cat])} is ${t.dir === 'down' ? 'below' : 'above'} ${t.from}`).join(', ') || '(no conditions)'}. The shock: ${Object.entries(x.shock).map(([c, v]) => `${esc(catName[c])} ${fmt(v)}`).join(', ')}.</p>` : '';
+  const unused = DATA.unusedFlags.filter((f) => f.by.startsWith(`${sel} `));
+  $('#detail').innerHTML = `
+    <div><div class="meta">${where}</div><h2>${esc(x.id)}: ${esc(x.title)}</h2>${extra}<ul class="opts">${opts}</ul>
+      ${unused.length ? `<p class="notes" style="margin-top:8px">Sets ${unused.map((f) => `"${esc(f.flag)}"`).join(', ')}, which no later story uses yet.</p>` : ''}</div>
+    <div><h3>What reaches it from earlier</h3>${linkList(inn, 'in')}</div>
+    <div><h3>What it reaches later</h3>${linkList(out, 'out')}</div>`;
+}
+draw();
+
+// ---------------------------------------------------------------- the matrix
+const order = [...items.filter((x) => x.type !== 'event').sort((a, b) => a.round - b.round || a.id.localeCompare(b.id)), ...events];
+const MODES = DATA.certain ? [['success', 'If it works']] : [['expected', 'Expected, at the written chance'], ['success', 'Success'], ['partial', 'Half win'], ['failure', 'Failure']];
+for (const [v, t] of MODES) $('#mode').insertAdjacentHTML('beforeend', `<option value="${v}">${esc(t)}</option>`);
+$('#round').insertAdjacentHTML('beforeend', '<option value="all">Every round</option>' + DATA.rounds.map((r) => `<option value="${r.n}">Round ${r.n} (${esc(r.years)})</option>`).join('') + '<option value="event">Surprises</option>');
+$('#mx-note').textContent = DATA.certain
+  ? 'Written effects: what each option does when chosen, before the game\'s rules scale it.'
+  : 'Written effects, before the game\'s rules (mood, conditions) scale them. "Expected" weighs success, half win and failure by the option\'s written chance; the game moves that chance with the mood.';
+const colOrder = DATA.groups.flatMap((g) => g.cats).concat(cats.map((c) => c.id).filter((c) => !DATA.groups.some((g) => g.cats.includes(c))));
+let sortBy = null, sortDir = -1;
+function value(o, c, mode) {
+  const at = (out) => o.outcomes[out]?.effects[c] ?? 0;
+  if (mode !== 'expected') return o.outcomes[mode] ? at(mode) : null;
+  if (!o.outcomes.partial) return at('success');
+  const p = o.chance, ps = o.partialShare;
+  return p * at('success') + (1 - p) * ps * at('partial') + (1 - p) * (1 - ps) * at('failure');
+}
+function cellStyle(v) {
+  if (v === null || Math.abs(v) < 0.005) return '';
+  const a = Math.min(1, Math.abs(v) / 1.2), c = v > 0 ? 'var(--up)' : 'var(--down)';
+  return `background:color-mix(in srgb, ${c} ${Math.round(12 + a * 70)}%, var(--surface));color:${a > 0.55 ? 'var(--surface)' : 'var(--ink)'}`;
+}
+function matrix() {
+  const mode = $('#mode').value, round = $('#round').value;
+  let rows = order.filter((x) => round === 'all' || (round === 'event' ? x.type === 'event' : String(x.round) === round))
+    .flatMap((x) => x.options.map((o, i) => ({ x, o, first: i === 0 })));
+  if (sortBy) { rows = rows.slice().sort((a, b) => sortDir * ((value(a.o, sortBy, mode) ?? -99) - (value(b.o, sortBy, mode) ?? -99))); rows.forEach((r) => (r.first = false)); }
+  const head1 = `<tr><th class="gh rh" style="z-index:3"></th>${DATA.groups.map((g) => `<th class="gh" colspan="${g.cats.length}">${esc(g.name)}</th>`).join('')}</tr>`;
+  const head2 = `<tr><th class="rh" style="z-index:3;vertical-align:bottom;background:var(--bg)"><span class="meta">${sortBy ? 'Sorted by ' + esc(catName[sortBy]) + ' · <a href="#" id="unsort">back to game order</a>' : 'Click a category to sort'}</span></th>${colOrder.map((c) =>
+    `<th class="ch"><button data-c="${c}" ${sortBy === c ? `aria-sort="${sortDir < 0 ? 'descending' : 'ascending'}"` : ''} title="${esc(catName[c])}">${esc(catName[c])}</button></th>`).join('')}</tr>`;
+  const body = rows.map(({ x, o, first }) => `<tr class="${first ? 'first' : ''}"><th class="rh" scope="row"><span class="ol">${esc(x.id)} ${esc(o.lab)}<span class="tag">${esc(o.role)}</span>${DATA.certain || x.type === 'event' && !o.outcomes.partial ? '' : `<span class="tag">${pct(o.chance)}</span>`}</span><span class="lb" title="${esc(o.label)}">${esc(o.label)}</span></th>${colOrder.map((c) => {
+    const v = value(o, c, mode);
+    return v === null ? '<td class="v na"></td>' : `<td class="v" data-x="${x.id}" data-o="${o.lab}" data-c="${c}" style="${cellStyle(v)}">${Math.abs(v) < 0.005 ? '' : fmt(v)}</td>`;
+  }).join('')}</tr>`).join('');
+  $('#mx').innerHTML = `<thead>${head1}${head2}</thead><tbody>${body}</tbody>`;
+  for (const b of document.querySelectorAll('.ch button')) b.onclick = () => { if (sortBy === b.dataset.c) sortDir = -sortDir; else { sortBy = b.dataset.c; sortDir = -1; } matrix(); };
+  const u = $('#unsort'); if (u) u.onclick = (e) => { e.preventDefault(); sortBy = null; matrix(); };
+}
+$('#mx').addEventListener('click', (e) => {
+  const td = e.target.closest('td.v[data-x]'); if (!td) return;
+  const x = byId[td.dataset.x], o = x.options.find((y) => y.lab === td.dataset.o), c = td.dataset.c;
+  const outs = Object.entries(o.outcomes).map(([out, t]) => `<b>${OUT_NAMES[out]}</b>: ${esc(t.headline || '(no headline)')} (${esc(catName[c])} ${t.effects[c] ? fmt(t.effects[c]) : 'no change'})`).join(' · ');
+  $('#cell-note').innerHTML = `<b>${esc(x.id)} ${esc(o.lab)}. ${esc(o.label)}</b> · ${outs}`;
+});
+$('#mode').onchange = matrix; $('#round').onchange = matrix;
+matrix();
+
+// What each category feeds, and where each ending wants it.
+$('#feeds').innerHTML = `<thead><tr><th>Category</th><th>What its level feeds later</th><th>Where each ending wants it (start ${'→'} target)</th></tr></thead><tbody>${colOrder.map((c) => {
+  const f = DATA.feeds.find((x) => x.id === c), cat = cats.find((x) => x.id === c);
+  return `<tr><td>${esc(cat.name)}<div class="meta">weight ${cat.weight}</div></td><td>${f.feeds.length ? `<ul>${f.feeds.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<span class="none">Only the endings</span>'}</td>
+    <td><div class="dots">${DATA.endings.map((e) => `<span>${esc(e.name)} <b style="--l:${f.targets[e.id]}">${cat.start}→${f.targets[e.id]}</b></span>`).join('')}</div></td></tr>`;
+}).join('')}</tbody>`;
+
+let start = 'map';
+try { start = localStorage.getItem('narrative-view') || 'map'; } catch {}
+if (location.hash === '#matrix' || location.hash === '#map') start = location.hash.slice(1);
+show(start);
+</script>

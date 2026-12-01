@@ -18,3 +18,17 @@ describe('the review page', () => {
     expect(html).toMatch(/start<\/b> \d+% · \w+/);
   });
 });
+
+describe('the narrative explorer', () => {
+  it('links decisions by second looks, story flags and earlier choices, read from the game files', () => {
+    const r = spawnSync(process.execPath, [join(ROOT, 'scripts', 'explore-narrative.ts')], { encoding: 'utf8' });
+    expect(r.status, r.stderr).toBe(0);
+    const html = readFileSync(join(ROOT, 'review', 'narrative.page.html'), 'utf8');
+    const data = JSON.parse(html.slice(html.indexOf('const DATA = ') + 13, html.indexOf(';\nconst $')));
+    expect(data.items.length).toBe(Object.keys(decisions).length);
+    const has = (kind: string, from: string, to: string) => data.links.some((l: any) => l.kind === kind && l.from === from && l.to === to);
+    expect([has('secondLook', 'N1', 'R3'), has('flag', 'N1', 'C1'), has('earlier', 'I1', 'I2')]).toEqual([true, true, true]);
+    expect(data.items.find((x: any) => x.id === 'N1').options[0].outcomes.success.effects.calm).toBeCloseTo(1.425);
+    expect(html).toContain('<title>2042 Narrative Map</title>');
+  });
+});
