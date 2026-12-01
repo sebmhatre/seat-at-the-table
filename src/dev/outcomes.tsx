@@ -15,6 +15,7 @@ import { makeEngine, model, type ChoiceResult, type Label, type Option, type Out
 import { reviewWorlds, type WorldId } from '../engine/worlds.ts';
 import { Hud, StatusStrip } from '../ui/parts.tsx';
 import { WorldView } from '../ui/visuals.tsx';
+import { biggestChanges } from '../game/explain.ts';
 import { Outcome as OutcomeScreen } from '../ui/screens.tsx';
 
 const D = content.decisions as Record<string, any>;
@@ -102,7 +103,7 @@ function Page() {
       <div id="layout" data-phase="outcome">
         <header id="left">
           <Hud engine={e} />
-          <WorldView D={shown} alt={content.images['world-scene'].alt} />
+          <WorldView D={shown} alt={content.images['world-scene'].alt} focus={biggestChanges(res.before, res.after, 2).map((c) => c.k)} />
           <StatusStrip D={shown} refD={res.before} era={e.st.era} />
         </header>
         <main id="stage"><OutcomeScreen key={`${id}${lab}${outNow}${world}${earlier}${run}`} res={res} engine={e} opt={opt} onNext={() => setRun(run + 1)} /></main>
