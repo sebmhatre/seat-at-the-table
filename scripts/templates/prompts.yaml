@@ -1,0 +1,13 @@
+# Questions for discussing each decision on the review page (npm run review:sheet). Edit freely; not shown in the game.
+# always: for every game. dice: when choices can fail. certain: in certain mode.
+always:
+  - Is the question clear to someone new to the topic?
+  - Does each option have a fair case, from people who would really back it?
+  - Are the effects about the right size, compared with other decisions?
+  - Is any option the obvious choice? Should it be?
+dice:
+  - Does each option have a fair story for success, a half win and failure?
+  - Do the chances feel right? Which option is the gamble?
+certain:
+  - Does each option's result follow from the choice?
+  - Is the price of each option clear before players choose?

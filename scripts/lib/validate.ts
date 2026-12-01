@@ -46,7 +46,7 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   for (const [id, d] of Object.entries<any>(decisions)) {
     if (d?.id !== id) errors.push(`${CONTENT}/decisions/${id}.yaml says its id is "${d?.id}". The id must match the file name, ${id}.`);
     if (d?.type !== 'debate' && d?.type !== 'event') errors.push(`${CONTENT}/decisions/${id}.yaml needs "type: debate" or "type: event".`);
-    if (!d?.trend) errors.push(`Decision ${id} has no trend. Add "trend:" with one of ${trendIds.join(', ')}.`);
+    if (!d?.trend) { if (P.checks?.trends !== false) errors.push(`Decision ${id} has no trend. Add "trend:" with one of ${trendIds.join(', ')}.`); }
     else if (!trendIds.includes(d.trend)) errors.push(`Decision ${id} is tagged to trend "${d.trend}", which is not in content/trends.yaml.${hint(d.trend, trendIds)}`);
   }
   const scheduled = new Set<string>();
@@ -57,13 +57,13 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
         if (!debates[id]) errors.push(`${MODEL}/rules.yaml schedules debate ${id} in era ${era}, but there is no debate with that id in content/decisions/.${hint(id, debateIds)}`);
         else if (debates[id].era !== Number(era)) errors.push(`Debate ${id} says era ${debates[id].era}, but model/rules.yaml schedules it in era ${era}.`);
       }
-  for (const id of debateIds) if (!scheduled.has(id)) errors.push(`Debate ${id} is never scheduled. Add it to "schedule" in model/rules.yaml.`);
+  for (const id of debateIds) if (!scheduled.has(id)) errors.push(`Debate ${id} is never scheduled. Add it to its round: "schedule" in model/rules.yaml, or the decisions column of the rounds tab in the templates.`);
   if (P.eventsOn === false && eventIds.length) warnings.push(`Events are switched off in model/rules.yaml, so the ${eventIds.length} event file(s) in ${CONTENT}/decisions/ are not used.`);
   for (const id of P.eventPool ?? []) if (!events[id]) errors.push(`${MODEL}/rules.yaml lists event ${id} in "eventPool", but there is no event with that id in content/decisions/.${hint(id, eventIds)}`);
   if (P.eventsOn !== false) for (const id of eventIds) if (!(P.eventPool ?? []).includes(id)) errors.push(`Event ${id} is not in "eventPool" in model/rules.yaml, so it can never happen.`);
 
   // ---- trends: every trend reaches the table through at least one debate
-  for (const t of files['trends.yaml'].trends ?? [])
+  if (P.checks?.trends !== false) for (const t of files['trends.yaml'].trends ?? [])
     if (!debateIds.some((id) => debates[id].trend === t.id)) errors.push(`Trend ${t.id} (${t.title}) feeds no debate. At least one debate in content/decisions/ needs "trend: ${t.id}".`);
 
   // ---- events
@@ -188,8 +188,8 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
       if (!DRAW_IDS.includes(s.draw)) errors.push(`Picture slot "${id}" draws "${s.draw}", which is not a built-in drawing.${hint(s.draw, DRAW_IDS)}`);
     } else errors.push(`Picture slot "${id}" in content/images.yaml has no file and no drawing. Add "file: assets/art/<name>" or "draw: <id>".`);
   }
-  // Every debate, event, era and ending has its picture.
-  const need = [
+  // Every debate, event, era and ending has its picture (a check a game can switch off: checks.pictures).
+  const need = P.checks?.pictures === false ? [] : [
     ...debateIds.map((id) => `debate-${id}`), ...eventIds.map((id) => `event-${id}`),
     ...(files['eras.yaml'].eras ?? []).map((e: any) => `era-${e.n}`), ...Object.keys(model.dials.scenarios).map((f) => `ending-${f}`),
   ];
@@ -206,13 +206,14 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     if (p.trend && p.text) errors.push(`Story panel ${p.id} has both a trend and its own text. A trend panel takes its words from content/trends.yaml.`);
     if (!p.trend && !p.text?.trim()) errors.push(`Story panel ${p.id} has no text and no trend.`);
   }
-  // The story ends on T8 (shocks that compound), then a one-line handoff.
-  const trendPanels = panels.filter((p) => p.trend);
-  if (trendPanels.length) {
+  // The story shows every trend and ends on the last one (2042: T8, shocks that compound), then a one-line handoff
+  // (a check a game can switch off: checks.story).
+  const trendPanels = panels.filter((p) => p.trend), lastTrend = trendIds[trendIds.length - 1];
+  if (trendPanels.length && P.checks?.story !== false) {
     const shown = new Set(trendPanels.map((p) => p.trend));
     for (const id of trendIds) if (!shown.has(id)) errors.push(`The story in content/story.yaml never shows trend ${id}.`);
-    if (panels.indexOf(trendPanels[trendPanels.length - 1]) !== panels.length - 2 || trendPanels[trendPanels.length - 1].trend !== 'T8')
-      errors.push('In content/story.yaml, trend T8 must be the last trend panel, just before the final handoff panel.');
+    if (panels.indexOf(trendPanels[trendPanels.length - 1]) !== panels.length - 2 || trendPanels[trendPanels.length - 1].trend !== lastTrend)
+      errors.push(`In content/story.yaml, trend ${lastTrend} (the last in content/trends.yaml) must be the last trend panel, just before the final handoff panel.`);
   }
 
   // ---- text lines

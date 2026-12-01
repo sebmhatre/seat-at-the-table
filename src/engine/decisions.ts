@@ -34,7 +34,7 @@ export function flatRules(file: Record<string, any>): Record<string, any> {
   const cap = body('capital'), mg = body('moodGains'), rf = body('roundFeedback'), ev = body('events');
   const schedule = file.rounds?.schedule ?? {};
   return {
-    certain: file.uncertainty === 'certain', scales: { effects: file.scales?.effects ?? {}, chances: file.scales?.chances ?? {} }, schedule, moodThreshold: file.rounds?.moodThreshold ?? 2.5,
+    certain: file.uncertainty === 'certain', checks: { trends: file.checks?.trends !== false, pictures: file.checks?.pictures !== false, story: file.checks?.story !== false }, scales: { effects: file.scales?.effects ?? {}, chances: file.scales?.chances ?? {} }, schedule, moodThreshold: file.rounds?.moodThreshold ?? 2.5,
     totalDecisions: file.rounds?.decisions ?? Object.values<string[]>(schedule).reduce((n, l) => n + l.length, 0),
     roles: file.roles, optionRoles: file.optionRoles ?? {},
     partialShare: file.chance?.partialShare ?? 0.4, betweenGap: file.ending?.betweenGap ?? 0.03, luckMargin: file.ending?.luckMargin ?? 1.2,

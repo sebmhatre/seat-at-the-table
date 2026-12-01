@@ -106,6 +106,7 @@ export interface Params {
   // Rules switched off in the game's rules file (model/rules.yaml). Missing means on.
   capitalOn?: boolean;
   certain?: boolean; // uncertainty: certain. No dice: every option turns out as its success outcome.
+  checks?: { trends: boolean; pictures: boolean; story: boolean }; // checks only some games need (check:content); all on unless switched off
   // Words files may use in place of numbers (rules.yaml scales), turned into numbers when the game loads.
   scales?: { effects: Record<string, number>; chances: Record<string, number> };
   secondLooks?: boolean;

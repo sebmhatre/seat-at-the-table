@@ -58,6 +58,14 @@ scales:
   effects: { down a lot: -1.0, down some: -0.5, down a little: -0.2, up a little: 0.2, up some: 0.5, up a lot: 1.0 }
   chances: { Long shot: 0.25, Unlikely: 0.4, Even: 0.5, Likely: 0.7, Very likely: 0.85 }
 
+# Checks that only some games need (npm run check:content). Each is on unless switched off. trends: every decision
+# names a trend from content/trends.yaml, and every trend feeds a debate. pictures: every debate, event, round and
+# ending has a picture slot in content/images.yaml. story: the opening story shows every trend, ending on the last.
+checks:
+  trends: true
+  pictures: true
+  story: true
+
 # Each rule can be switched off with on: false. The numbers are what 2042 uses.
 rules:
   # Political capital: start, what a failure and half a win cost, what a success of the winFor roles and each new round
