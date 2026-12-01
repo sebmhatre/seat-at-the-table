@@ -101,6 +101,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Stage 10 done:** `games/city-budget/`, a second game made only from the starter and filled templates (6 categories, 3 endings, 3 rounds, 6 decisions, certain mode, no events, capital or pictures), played start to finish in the browser; `npm run game:new`; `docs/make-a-game.md`. The owner approved its 415 lines of wording. 2042 plays identically.
 - **Browser tests after stage 10** (owner's Mac, phone-360): 22 passed, 8 skipped, the same as after stage 5. 2042's screens are unchanged by the engine work.
 - **Quick fixes after the review:** one-column layout on wide screens for a game with no world picture; capital pips follow the game's starting capital; a browser test that plays the city game through, on a phone and a wide screen (`city-360`, `city-wide`, part of `npm run test:e2e`); the old `sheet:export` and `sheet:import` removed.
+- **Browser tests after the quick fixes** (owner's Mac): 24 passed, 8 skipped, including both city-budget tests (phone and wide screen).
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
