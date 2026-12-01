@@ -1,4 +1,4 @@
-# Where we are (session 6, Stage C: events awaiting review (all stories drafted))
+# Where we are (session 6, Stage C: all stories approved; no-brainer fixes proposed)
 
 The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is done except for the parts that need you: a playtest on a real phone, the Safari and Firefox test runs on your Mac, and the wording for an error screen. What is left after that is the content review and release.
 
@@ -80,7 +80,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 
 - **Era 5 (approved by the owner):** 45 outcomes for N5O, N5S, C5, R5 and I4; two extra lines (ten in all). Effects are unchanged.
 
-- **Events (drafted, not yet approved):** 117 outcomes for the 13 remaining events. Every outcome now has a headline, story and legacy line. Effects are unchanged.
+- **Events (approved by the owner):** 117 outcomes for the 13 remaining events. Every outcome now has a headline, story and legacy line. Effects are unchanged.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.

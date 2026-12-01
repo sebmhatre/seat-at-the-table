@@ -486,18 +486,18 @@ options:
   R4: { a: "205ec711", b: "d9ac8103", c: "27bb94c0" }
   R5: { a: "3d178d7e", b: "8a90d511", c: "b914f90d" }
   aiincident: { a: "bb61b0a7", b: "14b286fc", c: "957445cd" }
-  ailawdelay: { a: "1af3b4a0", b: "86daf255", c: "3191eef9" }
-  audittools: { a: "78b1bf35", b: "b323000f", c: "b1966fe9" }
-  cleanbreakthrough: { a: "7f02bc25", b: "99401143", c: "89fbfcd6" }
-  climatedisaster: { a: "de3a6f22", b: "f05b2ba8", c: "000bf26f" }
-  crash: { a: "3d9917d8", b: "27a97d8b", c: "6ee46844" }
+  ailawdelay: { a: "d1d32a6a", b: "9c5a9381", c: "dbf3a25c" }
+  audittools: { a: "6e778af1", b: "bac9dab5", c: "dca671c2" }
+  cleanbreakthrough: { a: "11b33730", b: "0249b1cd", c: "5c00b9f8" }
+  climatedisaster: { a: "88dcfea4", b: "2e7f70f0", c: "5a461eb9" }
+  crash: { a: "597b0fdf", b: "e5c67a8a", c: "c0f6eca6" }
   energyspike: { a: "41989cfd", b: "4e742b84", c: "6ed91340" }
-  exportban: { a: "09177fe8", b: "28e81a35", c: "366e143e" }
-  flareup: { a: "11ded4a5", b: "396ff3e0", c: "f5b27133" }
-  leak: { a: "3e8b70ca", b: "1553d471", c: "bb8457e1" }
-  mediapurchase: { a: "0c79b8cf", b: "50274060", c: "d70a23f8" }
+  exportban: { a: "b9fc8553", b: "0cbd9419", c: "261b5d12" }
+  flareup: { a: "17e162a2", b: "c6f79834", c: "ce94d119" }
+  leak: { a: "b83a4d18", b: "1e7c48e0", c: "f1760fd3" }
+  mediapurchase: { a: "c14b7b11", b: "043b50ba", c: "3dd1b9a1" }
   pandemic: { a: "ad09d286", b: "0649dda3", c: "0fa1f99c" }
-  reformwave: { a: "5a1fab25", b: "e3f487c2", c: "5342eb43" }
-  rejoin: { a: "44603bfc", b: "09bf5e2d", c: "9cc7e350" }
-  tariffs: { a: "cadec0ac", b: "449057e1", c: "fc388e8c" }
-  thaw: { a: "ad7d8b6a", b: "de326bf0", c: "5f1a79db" }
+  reformwave: { a: "234d4424", b: "496ba685", c: "39832ec2" }
+  rejoin: { a: "24264163", b: "0ab00aeb", c: "c77c762e" }
+  tariffs: { a: "e5bbc8df", b: "03a3105e", c: "e918fef8" }
+  thaw: { a: "54aba04d", b: "b9eeb252", c: "88b3d16f" }
