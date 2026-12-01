@@ -629,6 +629,30 @@ added:
   - file: ui.yaml
     path: outcome.setsUpSame
     text: Neither answer there gets easier.
+  - file: ui.yaml
+    path: facilitator.title
+    text: Facilitator view
+  - file: ui.yaml
+    path: facilitator.endings
+    text: How close each ending is
+  - file: ui.yaml
+    path: facilitator.nearest
+    text: Nearest
+  - file: ui.yaml
+    path: facilitator.clearly
+    text: Clearly there
+  - file: ui.yaml
+    path: facilitator.chance
+    text: "{pct}% chance to work ({word})"
+  - file: ui.yaml
+    path: facilitator.certain
+    text: No dice. It turns out as its success.
+  - file: ui.yaml
+    path: facilitator.effects
+    text: What it would change now
+  - file: ui.yaml
+    path: facilitator.noChange
+    text: No change
 
 removed:
   - { path: intro.how, reason: '"How a game works" screen removed (PLAN.md)' }
