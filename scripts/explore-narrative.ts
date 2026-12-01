@@ -35,7 +35,7 @@ for (const r of rounds) for (const s of r.slots) for (const id of s.ids) roundOf
 
 // ---- every decision and event: its words, options and written effects (numbers, before the rules)
 const lineMap = (lines: [number, number][] = []) => { const o: Record<string, number> = {}; for (const [k, v] of lines) o[cat(k)] = Math.round(((o[cat(k)] ?? 0) + v) * 1000) / 1000; return o; };
-const items = Object.entries<any>(decisions).map(([id, d]) => {
+const items: any[] = Object.entries<any>(decisions).map(([id, d]) => {
   const m: any = d.type === 'event' ? M.events[id] : M.cards[id];
   const options = (m?.options ?? []).map((o: any) => {
     const t = d.options?.[o.label] ?? {};
@@ -53,7 +53,6 @@ const items = Object.entries<any>(decisions).map(([id, d]) => {
     likelihood: { base: m.weight.base, terms: m.weight.terms.map((t: any) => ({ cat: cat(t.dial), coef: t.coef, from: t.from, dir: t.dir })) } };
   return { ...base, secondLook: m.secondLook ? { after: m.secondLook.after, rows: Object.entries<any>(m.secondLook.mod).map(([key, [gains, costs, chance]]) => ({ key, gains, costs, chance, context: d.context?.[key] ?? '' })) } : null };
 });
-const byId = Object.fromEntries(items.map((x) => [x.id, x]));
 const touches = (x: any, c: string) => x.options.some((o: any) => Object.values<any>(o.outcomes).some((t) => (t.effects[c] ?? 0) !== 0));
 const touchList = (x: any, cs: string[]) => cs.filter((c) => touches(x, c));
 const earlier = (a: any, b: any) => a.type !== 'event' && (b.type === 'event' || (a.round ?? 0) < (b.round ?? 0));
