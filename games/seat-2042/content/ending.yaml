@@ -1,9 +1,6 @@
 # Ending templates, luck lines and share text.
 ending:
   nearest: Closest to {name}
-  clearly: Your world landed clearly in {name}.
-  between: Your world sits between {a} and {b}.
-  leaning: Your world is closest to {name}, but not clearly there.
   luck: You won {w} of your {n} rolls. {tail}
   luck_tails:
     low: You had bad luck, and bad luck matters.

@@ -34,7 +34,7 @@ describe('replay from a seed and a list of choices', () => {
 describe('capital settings', () => {
   it('uses setting D by default', () => {
     expect(model.params.capitalSetting).toBe('D');
-    expect(model.params.capitalSettings.D).toEqual({ start: 8, fail: 2, partial: 1, win: 1, era: 1, winFor: ['bold', 'alone'] }); // Set 1 (session 6)
+    expect(model.params.capitalSettings.D).toEqual({ start: 8, fail: 2, partial: 0, win: 1, era: 1, winFor: ['bold', 'alone'] }); // Set 1 (session 6); a half win free (December 2026)
   });
   it('setting C charges nothing for a partial win, and otherwise matches D', () => {
     expect(model.params.capitalSettings.C).toEqual({ start: 8, fail: 2, partial: 0, win: 1, era: 1, winFor: ['bold'] });
@@ -58,12 +58,14 @@ describe('capital settings', () => {
     }
     expect(partials).toBeGreaterThan(100);
   });
-  it('setting C loses fewer seats than setting D for bold players', () => {
+  // Since half wins became free in D too (December 2026), C and D differ only in option c's wins, which bold
+  // players never take.
+  it('settings C and D lose the same seats for bold players', () => {
     let lostC = 0, lostD = 0;
     for (let i = 0; i < 1000; i++) {
       if (playGame(model, i + 1, PLAYERS.bold(mulberry32(i)), { capitalSetting: 'C' }).lost) lostC++;
       if (playGame(model, i + 1, PLAYERS.bold(mulberry32(i))).lost) lostD++;
     }
-    expect(lostC).toBeLessThan(lostD);
+    expect(lostC).toBe(lostD);
   });
 });

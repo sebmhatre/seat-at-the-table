@@ -105,6 +105,11 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Safe category renames:** both games' decision files now name categories by id (`trust`, not `Trust`), checked to mean exactly the same; the content check requires ids, and the templates write them. Renaming a category is now one change to its name. 2042 plays identically.
 - **Pilot workshop planned:** `docs/pilot-workshop.md` (2 hours, 6 to 8 people, the city game; paper cards and the spreadsheet side by side; observation sheet, feedback form and success measures). Checking its commands found and fixed a bug: exporting a game with a sources tab blanked the source ids.
 - **Solo process test ready:** `workshops/pilot/` has sample work from two groups (with two typical mistakes), the printable pack (running order, observation sheet, feedback form, results summary), a step-by-step guide on a throwaway branch, and the output expected at each step. Running it found four things to decide: the edited-line grade rule blocks easy edits; empty effect boxes remove effects silently in the room; the change list is long; balance is checked only after applying.
+- **Release decisions (owner, December 2026):**
+  - **Bold play softened:** a half win no longer costs capital (setting D, `partial: 0`). Seat losses roughly halve (always bold 62% to 43%, typical 22% to 12%); where games end moves by at most 3.4 points. The recorded games and calibration targets were re-recorded; the prototype comparison keeps the prototype's own capital setting.
+  - **The easy picks ship as they are** (N1, N3O, N4O, borderline R4): each option leads toward a different ending. Revisit after players' feedback.
+  - **Unused text removed:** the welcome text and the old ending lines (clearly, between, leaning), with the template fields for the welcome. Removals recorded in the approved wording.
+  - **Error screen added:** "Something went wrong", "The game hit a problem. Your saved game is still on this device.", with "Try again" and "Start a new game". Approved and recorded for both games.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
@@ -133,9 +138,9 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Hosting:** a free static host. The build already runs from any folder.
 
 ### Decisions waiting for you
-1. **The 3 remaining no-brainers (N1, N3O, N4O).** N1 can only be made a close call; N3O and N4O need option a redesigned, probably with new price wording (`docs/balance-proposal.md`, session 5).
-2. **Bold play:** keep the 59% lost-seat rate, or soften it.
+1. **The 3 remaining no-brainers (N1, N3O, N4O):** decided December 2026: ship as they are, revisit after feedback.
+2. **Bold play:** decided December 2026: a half win costs nothing (43% lost seats for always-bold play).
 3. **Commissioned art:** whether to commission or generate images for the most visible slots (story panels and ending scenes), and in what style.
-4. **The welcome text:** keep or remove it.
+4. **The welcome text:** decided December 2026: removed.
 5. **Hosting:** which static host, and whether the game needs its own address.
-6. **Error screen wording:** approve the few lines it needs.
+6. **Error screen wording:** decided December 2026: approved and built.

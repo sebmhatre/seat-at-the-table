@@ -14,12 +14,6 @@ items:
   game subtitle:
     status: draft
     sources: [ W1 ]
-  game welcome heading:
-    status: draft
-    sources: [ W1 ]
-  game welcome text:
-    status: draft
-    sources: [ W1 ]
   game about time:
     status: draft
     sources: [ W1 ]

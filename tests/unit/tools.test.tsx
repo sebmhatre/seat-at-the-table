@@ -17,11 +17,11 @@ import { validate } from '../../scripts/lib/validate.ts';
 const run = (script: string, ...args: string[]) => spawnSync(process.execPath, [join(ROOT, 'scripts', script), ...args], { encoding: 'utf8' });
 
 describe('balance warnings', () => {
-  it('reports where 2042 games end, and the seat lost by always picking bold', () => {
+  it('reports where 2042 games end, and how often the seat is lost', () => {
     const b = balance(model, 200);
     expect(Object.keys(b.endings)).toEqual(['Steered', 'Fortress', 'Hollow', 'Crisis']);
     expect(b.notes.join('\n')).toMatch(/Steered: \d+% of games with random choices end nearest it; \d+% of games aiming for it\./);
-    expect(b.warnings.join('\n')).toMatch(/A player who always picks bold options loses the seat in \d+% of games\./);
+    expect(b.notes.join('\n')).toMatch(/Seat lost: \d+% of games always picking bold options/);
   });
   it('names an ending no path leads to, an option that always wins, one that never does, and a decision never met', () => {
     const dials = { '1': { id: 'air', name: 'Clean air', start: 3, weight: 1 }, '2': { id: 'jobs', name: 'Good jobs', start: 3, weight: 1 } };

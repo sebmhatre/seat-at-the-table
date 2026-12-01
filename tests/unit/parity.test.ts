@@ -23,7 +23,8 @@ const legacy = convertModel({
   params: {
     ...(model.params as any), ...model6.params, oddsMood: 0.10, boldWin: 1, failBack: 0, luckScale: 1, eventAScale: 1,
     secondLookBy: 'option',
-    capitalSettings: { ...model.params.capitalSettings, D: { ...model.params.capitalSettings.D, winFor: ['bold'] } },
+    // The prototype's own capital setting D (a half win cost 1; only option a earned capital back).
+    capitalSettings: { ...model.params.capitalSettings, D: { start: 8, fail: 2, partial: 1, win: 1, era: 1, winFor: ['bold'] } },
     optionC: { gainScale: 1, costScale: 1, moodFree: false },
   },
 });

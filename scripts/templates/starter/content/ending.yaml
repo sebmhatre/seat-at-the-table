@@ -2,9 +2,6 @@
 # the "endings" tab of the templates; the share line from the "game" tab.
 ending:
   nearest: Closest to {name}
-  clearly: You ended up clearly in {name}.
-  between: You ended up between {a} and {b}.
-  leaning: You are closest to {name}, but not clearly there.
   luck: You won {w} of your {n} rolls. {tail}
   luck_tails:
     low: You had bad luck, and bad luck matters.

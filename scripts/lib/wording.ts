@@ -53,7 +53,6 @@ export function compareWording() {
     title: take('ui.yaml', 'title'),
     subtitle: take('ui.yaml', 'subtitle'),
     intro: [
-      { id: 'welcome', heading: take('ui.yaml', 'welcome.heading'), body: take('ui.yaml', 'welcome.body') },
       { id: 'trends', heading: take('trends.yaml', 'heading'), body: take('trends.yaml', 'intro') },
     ],
     trends: take('trends.yaml', 'trends'),
@@ -75,9 +74,10 @@ export function compareWording() {
   const ref = { ...content6, intro: byId(content6.intro), trends: byId(content6.trends) };
   rebuilt.intro = byId(rebuilt.intro);
   rebuilt.trends = byId(rebuilt.trends);
-  // Lists of ids (which debates a trend feeds, an event's trend, which options earn capital back) are not wording.
+  // Lists of ids (which debates a trend feeds, an event's trend, which options earn capital back) and the capital
+  // numbers are not wording.
   // Category ids, start levels and weights, and the endings' targets and radii, are numbers and settings.
-  const notWording = (p: string) => /\.debates\.\d+$/.test(p) || /^events\.[^.]+\.trend$/.test(p) || /^capital\.winFor\./.test(p)
+  const notWording = (p: string) => /\.debates\.\d+$/.test(p) || /^events\.[^.]+\.trend$/.test(p) || /^capital\.winFor\./.test(p) || /^capital\.(start|fail|partial|win|era)$/.test(p)
     || /^dials\.\d+\.(id|start|weight)$/.test(p) || /^futures\.[^.]+\.(target|radius)(\.|$)/.test(p);
   // A whole debate or event option approved by fingerprint (review/approved-wording.yaml (in the game folder), options).
   const optionOf = (p: string) => { const m = p.match(/^(debates|events)\.([^.]+)\.options\.([a-z][a-z0-9_]*)\./); return m ? `${m[2]}.${m[3]}` : undefined; };

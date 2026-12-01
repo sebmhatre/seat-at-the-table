@@ -209,12 +209,12 @@ describe('political capital (setting D)', () => {
     return out;
   };
   it('starts at 8', () => expect(makeEngine(model, 1).st.cap).toBe(8));
-  it('charges -2 for failure, -1 for partial, +1 for a success of option a or c, and never goes above 8', () => {
+  it('charges -2 for failure, nothing for a half win, +1 for a success of option a or c, and never goes above 8', () => {
     for (const { log } of games('random', 300))
       for (const r of log.filter((x) => 'lab' in x)) {
         expect(r.capAfter).toBeLessThanOrEqual(8);
         if (r.capBefore <= 0) continue;
-        const want = r.out === 'failure' ? -2 : r.out === 'partial' ? -1 : r.lab !== 'b' ? Math.min(8, r.capBefore + 1) - r.capBefore : 0;
+        const want = r.out === 'failure' ? -2 : r.out === 'partial' ? 0 : r.lab !== 'b' ? Math.min(8, r.capBefore + 1) - r.capBefore : 0;
         expect(r.capDelta).toBe(want);
         expect(r.capAfter).toBe(Math.max(r.capBefore + want, 0));
       }

@@ -284,14 +284,12 @@ const OUTCOMES: Tab = {
   },
 };
 
-// The game's own words: its title, welcome, opening story and so on (the rest of the screen words come from the
+// The game's own words: its title, opening story and so on (the rest of the screen words come from the
 // starter, content/ui.yaml). One row per field.
 const lastPanel = (ctx: Ctx) => Math.max(0, (ctx.docs['content/story.yaml']?.panels ?? []).length - 1);
 export const GAME_FIELDS: Record<string, { file: string; path: (ctx: Ctx) => Path; kind?: Kind }> = {
   title: { file: 'content/ui.yaml', path: () => ['title'] },
   subtitle: { file: 'content/ui.yaml', path: () => ['subtitle'] },
-  'welcome heading': { file: 'content/ui.yaml', path: () => ['welcome', 'heading'] },
-  'welcome text': { file: 'content/ui.yaml', path: () => ['welcome', 'body'], kind: 'lines' },
   'about time': { file: 'content/ui.yaml', path: () => ['labels', 'aboutTime'] },
   'opening story': { file: 'content/story.yaml', path: () => ['panels', 0, 'text'] },
   'closing line': { file: 'content/story.yaml', path: (ctx) => ['panels', lastPanel(ctx), 'text'] },

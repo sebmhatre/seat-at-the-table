@@ -74,7 +74,7 @@ rules:
     on: true
     setting: D
     settings:
-      D: { start: 8, fail: 2, partial: 1, win: 1, era: 1, winFor: [ bold, alone ] }
+      D: { start: 8, fail: 2, partial: 0, win: 1, era: 1, winFor: [ bold, alone ] }
       C: { start: 8, fail: 2, partial: 0, win: 1, era: 1, winFor: [ bold ] }
 
   # Gains grow or shrink with the mood: x (perGauge x gauge), kept between min and max, then x scale.

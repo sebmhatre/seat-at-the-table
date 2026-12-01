@@ -10,12 +10,11 @@ settings:
   story: { transition: fade, worsenMs: 2400 }
   # World scene (when the game has one): change after a decision, time-lapse on recaps, crossfade under reduced motion.
   world: { changeMs: 1500, timelapseMs: 2600, crossfadeMs: 400 }
-welcome:
-  heading: You run the city council
-  body:
-    - Riverton is a small city by a river. Rents are high, buses are slow and money is tight.
-    - You will make six choices over three years. Each one changes the city.
-    - This is a game, not advice. The effects are rough guesses.
+# The error screen, shown instead of a blank page if something breaks.
+error:
+  heading: Something went wrong
+  text: The game hit a problem. Your saved game is still on this device.
+  retry: Try again
 outcomeHeads:
   success: It worked
   partial: Half a win

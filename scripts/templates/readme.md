@@ -8,7 +8,7 @@ You do not need every tab. A group that writes one new decision fills in one row
 
 {columns}
 
-- **game**: the game's own words, one row per field: title, subtitle, welcome heading, welcome text (one paragraph per line), about time, opening story, closing line, first round heading, end heading and share line (`{name}` stands for the ending).
+- **game**: the game's own words, one row per field: title, subtitle, about time, opening story, closing line, first round heading, end heading and share line (`{name}` stands for the ending).
 - **categories**: the risk categories. `start` is the level at the start (1 to 5). `weight` is how much the category counts when the game decides which ending the world is closest to.
 - **groups**: the status bars. `categories` lists category ids, split by `;`.
 - **endings**: the endings. `feel` has one line per point (start a new line in the cell). `radius` is how close (0 to 1) counts as clearly there. One column per category gives the ending's level for it (1 to 5).

@@ -653,6 +653,15 @@ added:
   - file: ui.yaml
     path: facilitator.noChange
     text: No change
+  - file: ui.yaml
+    path: error.heading
+    text: Something went wrong
+  - file: ui.yaml
+    path: error.text
+    text: The game hit a problem. Your saved game is still on this device.
+  - file: ui.yaml
+    path: error.retry
+    text: Try again
 
 removed:
   - { path: intro.how, reason: '"How a game works" screen removed (PLAN.md)' }
@@ -666,6 +675,22 @@ removed:
     reason: Accepted by the owner (npm run wording:accept, 2026-11-25).
   - path: debates.R5.context.a
     reason: Accepted by the owner (npm run wording:accept, 2026-11-25).
+  - path: intro.welcome.id
+    reason: Accepted by the owner (npm run wording:accept, 2026-12-01).
+  - path: intro.welcome.heading
+    reason: Accepted by the owner (npm run wording:accept, 2026-12-01).
+  - path: intro.welcome.body.0
+    reason: Accepted by the owner (npm run wording:accept, 2026-12-01).
+  - path: intro.welcome.body.1
+    reason: Accepted by the owner (npm run wording:accept, 2026-12-01).
+  - path: intro.welcome.body.2
+    reason: Accepted by the owner (npm run wording:accept, 2026-12-01).
+  - path: ending.clearly
+    reason: Accepted by the owner (npm run wording:accept, 2026-12-01).
+  - path: ending.between
+    reason: Accepted by the owner (npm run wording:accept, 2026-12-01).
+  - path: ending.leaning
+    reason: Accepted by the owner (npm run wording:accept, 2026-12-01).
 
 # options: whole options approved by id, with a fingerprint of all their text (label, price, backers, case
 # and outcome lines). Session 3: every option's new backers and case, and option c's new wording, from

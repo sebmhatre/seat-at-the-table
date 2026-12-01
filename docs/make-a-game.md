@@ -30,7 +30,7 @@ The tabs, and what a workshop decides in each:
 
 | Tab | One row per | What it decides |
 |---|---|---|
-| game | field | the title, welcome, opening story, closing line and share line |
+| game | field | the title, subtitle, opening story, closing line and share line |
 | categories | category | what the game measures (for example "City money"), its words for low, middle and high, where it starts (1 to 5) and how much it counts |
 | groups | status bar | which categories show together on screen |
 | endings | ending | each ending's name and story, and its level (1 to 5) for every category |
