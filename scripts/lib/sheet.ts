@@ -59,8 +59,8 @@ const sameValue = (a: Value | undefined, b: Value | undefined) => {
 // ---------------------------------------------------------------- export
 export function exportCsv(decisions: Record<string, any>, dialNames: string[]): string {
   const lines = [toCsvLine([...FIXED, ...dialNames])];
-  for (const [id, d] of Object.entries(decisions)) for (const lab of ['a', 'b', 'c']) {
-    const o = d.options?.[lab];
+  for (const [id, d] of Object.entries(decisions)) for (const lab of Object.keys(d.options ?? {})) {
+    const o = d.options[lab];
     if (!o) continue;
     for (const out of OUTS) {
       const t = o.outcomes?.[out];
@@ -93,7 +93,7 @@ export function compareSheet(decisions: Record<string, any>, dialNames: string[]
     const d = decisions[id];
     const where = `Row ${line} (${id} option ${lab}, ${out})`;
     if (!d) return errors.push(`Row ${line}: there is no decision "${id}".`);
-    if (!['a', 'b', 'c'].includes(lab)) return errors.push(`Row ${line}: option must be a, b or c, not "${lab}".`);
+    if (!d.options?.[lab]) return errors.push(`Row ${line}: ${id} has no option "${lab}" (its options are ${Object.keys(d.options ?? {}).join(', ')}).`);
     if (!(OUTS as readonly string[]).includes(out)) return errors.push(`Row ${line}: outcome must be success, partial or failure, not "${out}".`);
     const key = `${id}.${lab}.${out}`;
     if (seen.has(key)) return errors.push(`${where} appears twice.`);
@@ -128,7 +128,7 @@ export function compareSheet(decisions: Record<string, any>, dialNames: string[]
       changes.push({ file, path: [...base, 'effects', n], value: next, say: `${at}, ${out}: ${say}` });
     }
   });
-  for (const [id, d] of Object.entries(decisions)) for (const lab of ['a', 'b', 'c']) for (const out of OUTS)
+  for (const [id, d] of Object.entries(decisions)) for (const lab of Object.keys(d.options ?? {})) for (const out of OUTS)
     if (d.options?.[lab]?.outcomes?.[out] && !seen.has(`${id}.${lab}.${out}`)) notes.push(`${id} option ${lab}, ${out} is not in the sheet, so it is left as it is.`);
   return { changes, errors, notes };
 }
@@ -158,7 +158,7 @@ export function applyToText(text: string, changes: Change[], dialNames: string[]
     doc.setIn(c.path, node);
   }
   // Empty effects stay as {} rather than disappearing.
-  for (const lab of ['a', 'b', 'c']) for (const out of OUTS) {
+  for (const lab of Object.keys((doc.toJS() as any)?.options ?? {})) for (const out of OUTS) {
     const e = doc.getIn(['options', lab, 'outcomes', out, 'effects'], true);
     if (isScalar(e) && e.value === null) doc.setIn(['options', lab, 'outcomes', out, 'effects'], doc.createNode({}));
   }

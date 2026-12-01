@@ -19,6 +19,7 @@ likelihood:
 options:
   a:
     label: Share the licences openly
+    role: bold
     backers: developing countries and climate groups
     case: Free licences get cheap clean power to all, fast.
     chance: 0.45
@@ -54,6 +55,7 @@ options:
 
   b:
     label: Let the market roll it out
+    role: steady
     backers: energy firms and economists
     case: Markets scale up what works without public money.
     chance: 0.9
@@ -81,6 +83,7 @@ options:
 
   c:
     label: Keep the patents to reward the inventors
+    role: alone
     price: Prices fall slowly and the gains gather in a few firms.
     backers: the inventing firms and their investors
     case: Patents pay for the next breakthrough, and free licences would slow it.

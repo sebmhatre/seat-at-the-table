@@ -35,10 +35,11 @@ describe('check:content rules', () => {
     const m2 = structuredClone(m); m2.params.schedule['2'][0] = 'N2X*';
     expect(validate(fresh(), m2, null).errors.join('\n')).toMatch(/schedules debate N2XO in era 2, but there is no debate/);
   });
-  it('catches a missing option and a missing outcome', () => {
-    const f = fresh(); delete D(f, 'N1').options.c; delete D(f, 'crash').options.a.outcomes.partial;
+  it('catches too few options, an option with no role, and a missing outcome', () => {
+    const f = fresh(); delete D(f, 'N1').options.c; delete D(f, 'N1').options.b; delete D(f, 'C1').options.a.role; delete D(f, 'crash').options.a.outcomes.partial;
     const e = errorsFor(f).join('\n');
-    expect(e).toMatch(/Debate N1 has no option "c"/);
+    expect(e).toMatch(/Debate N1 has 1 option\(s\). A debate needs two to four/);
+    expect(e).toMatch(/Debate C1, option a, has no "role"/);
     expect(e).toMatch(/Event crash, option a, has no "partial" outcome/);
   });
   it('catches an option without backers or case, and a decision without a trend', () => {

@@ -47,7 +47,7 @@ export const loadParams = (dir = MODEL_DIR) => JSON.parse(readFileSync(join(dir,
 
 // Keys whose string values are ids, settings or file names, not text shown to players.
 const NOT_TEXT = new Set(['id', 'kind', 'file', 'transition', 'image', 'debates', 'trend', 'draw', 'style', 'settings',
-  'type', 'condition', 'second_look', 'resilience_dial', 'likelihood', 'sets', 'when']);
+  'type', 'condition', 'second_look', 'resilience_dial', 'likelihood', 'sets', 'when', 'role']);
 
 export interface TextLine {
   file: string; // e.g. decisions/N1.yaml

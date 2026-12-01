@@ -6,6 +6,7 @@ import { type Files, closest, debatesOf, decisionsOf, eventsOf, textLines, where
 import { LIMIT, grade, type Baseline } from './readability.ts';
 import { lineApproved, loadApprovals, type Approvals } from './approvals.ts';
 import { DRAW_IDS } from '../../src/art/registry.ts';
+import { lookKey } from '../../src/engine/engine.ts';
 
 export interface Report { errors: string[]; warnings: string[] }
 
@@ -32,6 +33,7 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   const debateIds = Object.keys(debates), eventIds = Object.keys(events), allIds = Object.keys(decisions);
   const P = model.params;
   const dialNames = Object.values<any>(files['dials.yaml'].dials ?? {}).map((d) => d?.name);
+  const dialIdsAll = Object.values<any>(files['dials.yaml'].dials ?? {}).map((d) => d?.id);
   const dialOk = (where: string, name: unknown) => {
     if (dialNames.includes(name)) return true;
     errors.push(`${where} names a dial "${name}", which is not in ${CONTENT}/dials.yaml.${hint(String(name), dialNames)}`);
@@ -80,16 +82,21 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     else if (w.flag) { if (!FLAG.test(w.flag)) errors.push(`${where}: the flag "${w.flag}" must be lowercase words joined by _.`); }
     else if (w.earlier) {
       if (!decisions[w.earlier]) errors.push(`${where}: "earlier: ${w.earlier}" names no decision.${hint(w.earlier, allIds)}`);
-      if (w.option && !['a', 'b', 'c'].includes(w.option)) errors.push(`${where}: "option" must be a, b or c.`);
+      if (w.option && decisions[w.earlier] && !decisions[w.earlier].options?.[w.option]) errors.push(`${where}: "option" must be one of ${w.earlier}'s options (${Object.keys(decisions[w.earlier].options ?? {}).join(', ')}).`);
       if (w.outcome && !['success', 'partial', 'failure'].includes(w.outcome)) errors.push(`${where}: "outcome" must be success, partial or failure.`);
     } else errors.push(`${where} has a "when" rule it does not understand. Use mood, dial, flag or earlier (docs/how-to-edit.md).`);
   };
   for (const [id, d] of Object.entries<any>(decisions)) {
     const kind = d?.type === 'event' ? 'Event' : 'Debate';
-    const opts = d?.options ?? {};
-    for (const lab of ['a', 'b', 'c']) {
+    const opts = d?.options ?? {}, labs = Object.keys(opts);
+    // Two to four options, each with a short id (2042: a, b, c) and a role (params.optionRoles).
+    if (labs.length < 2 || labs.length > 4) errors.push(`${kind} ${id} has ${labs.length} option(s). A ${kind.toLowerCase()} needs two to four.`);
+    for (const lab of labs) {
       const o = opts[lab], at = `${kind} ${id}, option ${lab}`;
-      if (!o) { errors.push(`${kind} ${id} has no option "${lab}". Every ${kind.toLowerCase()} needs options a, b and c.`); continue; }
+      if (!/^[a-z][a-z0-9_]*$/.test(lab)) errors.push(`${kind} ${id} has an option called "${lab}". Option ids are lowercase letters, numbers and _.`);
+      if (!o || typeof o !== 'object') { errors.push(`${at}, is empty.`); continue; }
+      if (!o.role) errors.push(`${at}, has no "role". Roles are ${Object.keys(P.optionRoles ?? {}).join(', ')}.`);
+      else if (!P.optionRoles?.[o.role]) warnings.push(`${at}, has the role "${o.role}", which has no rules in model/params.json (optionRoles), so it plays plain.`);
       if (!o.label?.trim?.()) errors.push(`${at}, has no label.`);
       if (!o.backers?.trim?.()) errors.push(`${at}, has no "backers" (who supports it).`);
       if (!o.case?.trim?.()) errors.push(`${at}, has no "case" (their best argument).`);
@@ -97,7 +104,7 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
       if (typeof o.chance !== 'number' || !(o.chance > 0.05 && o.chance < 0.95)) errors.push(`${at}, needs a "chance" above 0.05 and below 0.95. Every option rolls; none is certain.`);
       if (o.partial_share !== undefined && (typeof o.partial_share !== 'number' || o.partial_share < 0 || o.partial_share > 1)) errors.push(`${at}, has a "partial_share" that is not between 0 and 1.`);
       if (o.condition !== undefined && dialOk(`${at}, condition,`, o.condition)) {
-        const k = dialNames.indexOf(o.condition) + 1;
+        const k = dialNames.indexOf(o.condition) + 1 || dialIdsAll.indexOf(o.condition) + 1;
         if (!P.conditions?.[k]) errors.push(`${at}, has the condition "${o.condition}", but model/params.json has no rule for it under "conditions".`);
       }
       // Every option needs success, partial and failure.
@@ -117,18 +124,19 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
         for (const x of t?.extra ?? []) { whenOk(`${w}`, x?.when); if (!x?.text?.trim?.()) errors.push(`${w}, has an extra line with no text.`); }
       }
     }
-    for (const lab of Object.keys(opts)) if (!['a', 'b', 'c'].includes(lab)) errors.push(`${kind} ${id} has an unknown option "${lab}". Options must be a, b and c.`);
   }
   // Second looks: the earlier debate exists, and there is context text for each earlier choice.
   for (const [id, d] of Object.entries<any>(debates)) {
     const look = d.second_look;
     if (!look) continue;
     if (!debates[look.after]) errors.push(`Debate ${id} takes a second look after "${look.after}", which is not a debate.${hint(String(look.after), debateIds)}`);
+    const earlier = debates[look.after]?.options ?? {};
     for (const k of Object.keys(look.earlier_choice ?? {})) {
-      if (!['a', 'b', 'c', 'none'].includes(k)) errors.push(`Debate ${id}, second_look: "${k}" must be a, b, c or none.`);
+      if (k !== 'none' && !earlier[k]) errors.push(`Debate ${id}, second_look: "${k}" is not an option of ${look.after}. Use ${[...Object.keys(earlier), 'none'].join(', ')}.`);
     }
-    // One intro line for each way the earlier debate can turn out.
-    for (const k of ['a_success', 'a_partial', 'a_failure', 'b', 'b_failure', 'c', ...(look.earlier_choice?.none ? ['none'] : [])])
+    // One intro line for each way the earlier debate can turn out (by the earlier option's role: lookKey).
+    const keys = Object.entries<any>(earlier).flatMap(([l, o]) => (['success', 'partial', 'failure'] as const).map((out) => lookKey(l, out, o?.role ?? '')));
+    for (const k of [...new Set(keys), ...(look.earlier_choice?.none ? ['none'] : [])])
       if (!d.context?.[k]) errors.push(`Debate ${id} has no context text for an earlier result of "${k}".`);
   }
 

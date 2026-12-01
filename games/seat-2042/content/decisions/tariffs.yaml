@@ -21,6 +21,7 @@ likelihood:
 options:
   a:
     label: Build a coalition to push back together
+    role: bold
     backers: trading nations and exporters
     case: Standing together gives partners the weight to make it change.
     chance: 0.45
@@ -53,6 +54,7 @@ options:
 
   b:
     label: Negotiate quietly and seek exemptions
+    role: steady
     backers: exporters with a lot to lose
     case: Quiet talks can win relief without a trade war.
     chance: 0.9
@@ -78,6 +80,7 @@ options:
 
   c:
     label: Retaliate with tariffs of your own
+    role: alone
     price: Prices rise and trade between blocs shrinks.
     backers: industries hit by the tariffs, and their workers
     case: Matching tariffs show the policy has a cost and protect jobs at home.

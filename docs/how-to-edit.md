@@ -50,6 +50,16 @@ Events also have a title, a setup, a shock line, and what the shock does (`shock
 - **Endings** are in `games/seat-2042/content/futures.yaml`: each has a `target` level for every category and a `radius` (how close, from 0 to 1, counts as "clearly there"). Test players aim for the first ending in the file.
 - **Which categories the rules use** is set under `roles` in `games/seat-2042/model/params.json`: `mood` (averaged into the mood gauge), `institutions`, `trust`, and `tension` (for the review page's tense and cooperative worlds). Remove a role and the rules that use it do nothing.
 
+## Options and their roles
+
+Each option has an id (2042 uses `a`, `b` and `c`) and a `role`. The role carries the rules, set under `optionRoles` in `model/params.json`:
+
+- **bold:** its chance moves with the mood and institutions; a failure also costs trust; a second look boosts it; its success earns capital back.
+- **steady:** the autopilot takes it after a lost seat.
+- **alone:** its gains ignore the mood; a second look changes its costs; its success earns capital back.
+
+A decision can have two to four options. A role with no rules plays plain: its chance stays as written, and nothing extra happens.
+
 ## Change a story
 
 Find the option (`a`, `b` or `c`), then the outcome (`success`, `partial` or `failure`), and change `story:`. A story is 2 or 3 sentences, at most 60 words. Long lines must read at grade 7 or below. Then run `npm run check:content` and `npm run wording:accept`.
@@ -58,10 +68,10 @@ Find the option (`a`, `b` or `c`), then the outcome (`success`, `partial` or `fa
 
 ## Change a chance
 
-Change `chance:`, a number between 0.05 and 0.95. For example, 0.4 means a 40% chance of full success in a neutral world. The game then moves it with the world, using the rules in `games/seat-2042/model/params.json` under `odds`:
+Change `chance:`, a number between 0.05 and 0.95. For example, 0.4 means a 40% chance of full success in a neutral world. The game then moves it with the world, using the rules for the option's `role` in `games/seat-2042/model/params.json` under `optionRoles`:
 
-- **Option a:** better when the mood is calm and when institutions are strong. It always stays between 8% and 90%.
-- **Options b and c:** a little better in a calm mood. Option b stays between 60% and 95%; option c between 30% and 95%.
+- **bold** (option a in 2042): better when the mood is calm and when institutions are strong. It always stays between 8% and 90%.
+- **steady** and **alone** (options b and c): a little better in a calm mood. Steady stays between 60% and 95%; alone between 30% and 95%.
 
 Nothing is certain: every option rolls, and the check fails for a chance at or above 0.95 or at or below 0.05.
 
@@ -73,12 +83,12 @@ Under `effects:`, each line is a dial and a change. The dial names must match `g
 
 The numbers are what the outcome does before a few rules that the game applies everywhere (in `games/seat-2042/model/params.json`):
 
-- **Gains (plus numbers) grow or shrink with the world's mood,** from ×0.5 in a very tense world to ×1.4 in a very calm one. Option c's gains do not depend on the mood, because a country can make that choice alone.
+- **Gains (plus numbers) grow or shrink with the world's mood,** from ×0.5 in a very tense world to ×1.4 in a very calm one. The gains of an option with the role `alone` do not depend on the mood, because a country can make that choice alone.
 - **Costs (minus numbers) apply as written.**
 - **A condition** (`condition: Institutions able to act`, on a few options) shrinks the gains when that dial is low.
 - **Gains to "Who shares the gains" or "Reliable information" also raise trust a little.**
-- **A failed option a also costs trust** (0.8, `fail_trust`).
-- **Second looks** (R3, R4 and R5): an earlier choice makes option a's effects bigger or smaller and moves its chance; it also changes option c's costs. The numbers are under `second_look:`. A half win of option a counts as option b, and a failure of a or b counts as option c. The intro lines are under `context:`, one for each result.
+- **A failed bold option also costs trust** (0.8, `fail_trust`).
+- **Second looks** (R3, R4 and R5): an earlier choice makes the bold option's effects bigger or smaller and moves its chance; it also changes the alone option's costs. The numbers are under `second_look:`. A half win of the bold option counts as the steady one, and a failure counts as the alone one. The intro lines are under `context:`, one for each result.
 
 A dial can have two numbers, for example `Trust: [+0.19, -0.06]`: a gain (which grows with the mood) and a fixed cost. Most dials have one.
 

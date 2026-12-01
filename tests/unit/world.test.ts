@@ -1,7 +1,7 @@
 // Named categories, endings and roles (engine stage 3): a game can have any number of categories and endings,
 // the rules find categories by role, and a rule whose role is missing does nothing.
 import { describe, expect, it } from 'vitest';
-import { buildModel, buildWorld, futuresOf, makeEngine, model, moodGauge, mulberry32, playGame, PLAYERS } from '../../src/engine/index.ts';
+import { buildModel, buildWorld, futuresOf, makeEngine, model, moodGauge, mulberry32, playGame, PLAYERS, ROUNDS } from '../../src/engine/index.ts';
 import { loadContent, loadParams } from '../../scripts/lib/content.ts';
 import { validate } from '../../scripts/lib/validate.ts';
 
@@ -37,7 +37,37 @@ describe('a game of any size, with no roles', () => {
   });
 });
 
+describe('options of any id and number, with roles', () => {
+  // One decision with two options, "spend" and "save"; a made-up role with its own rules; a role with none.
+  const two = { id: 'D1', type: 'debate', era: 1, options: { spend: { ...option('Spend', { air: 1 }), role: 'bold' }, save: { ...option('Save', { budget: 0.5 }), role: 'careful' } } };
+  const p2 = { ...params, schedule: { 1: ['D1'] }, roles: { mood: ['air'], trust: 'jobs' }, fail_trust: 0.5,
+    optionRoles: { bold: { odds: { mood: 0, institutions: 0, bonus: 0, min: 0.1, max: 0.9 }, failPenalty: true }, careful: { autopilot: true } } };
+  const M = buildModel({ D1: two }, dials, futures, p2);
+  const e = makeEngine(M, 3); e.startEra(1); e.current(); e.advance();
+  const step = e.current();
+  it('offers the options in file order, with their roles', () => {
+    expect(step.t === 'card' && step.options.map((o) => [o.lab, o.role])).toEqual([['spend', 'bold'], ['save', 'careful']]);
+  });
+  it('applies the rules of a role: the bold failure penalty falls on the trust role, a plain role has none', () => {
+    const D = [3, 3, 3];
+    expect(e.applyEffects(D, [], null, 'bold', 'failure')[1]).toBeCloseTo(2.5);
+    expect(e.applyEffects(D, [], null, 'careful', 'failure')[1]).toBe(3);
+    expect(e.oddsFor(D, 0.95, 'bold')).toBe(0.9);
+    expect(e.oddsFor(D, 0.5, 'careful')).toBe(0.5); // no odds rule: the chance as written
+  });
+  it('lets the test players and the autopilot pick by role', () => {
+    expect(step.t === 'card' && PLAYERS.bold(mulberry32(1))(step)).toBe('spend');
+    expect(step.t === 'card' && PLAYERS.modest(mulberry32(1))(step)).toBe('spend'); // no steady option: the first one
+    const r = playGame(M, 5, PLAYERS.random(mulberry32(5)));
+    expect(['spend', 'save']).toContain(r.hist[0].lab);
+  });
+});
+
 describe('2042 by roles', () => {
+  it('has five rounds, and each option a, b and c carries the role bold, steady or alone', () => {
+    expect(ROUNDS).toBe(5);
+    for (const c of [...Object.values(model.cards), ...Object.values(model.events)]) expect(c.options.map((o) => o.role)).toEqual(['bold', 'steady', 'alone']);
+  });
   it('reads its mood from calm and trust, and its institutions and trust from their ids', () => {
     const R = model.params.roles, ids = model.dials.ids;
     expect(R.mood.map((k) => ids[k - 1])).toEqual(['calm', 'trust']);

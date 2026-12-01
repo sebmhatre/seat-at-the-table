@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A global levy on AI profits, with public stakes, paid out as a dividend
+    role: bold
     price: Double-taxation risk and a small loss of open trade.
     backers: developing countries and tax justice groups
     case: A global levy shares AI's gains with every country, not only the hosts.
@@ -57,6 +58,7 @@ options:
 
   b:
     label: Extend the existing minimum tax only
+    role: steady
     price: A modest gain.
     backers: most rich countries
     case: Building on rules we already have is quicker and avoids double tax.
@@ -83,6 +85,7 @@ options:
 
   c:
     label: Tax AI at home and spend it at home
+    role: alone
     price: Firms move profits around, and poorer countries get little.
     backers: national governments wary of global tax deals
     case: Each country should set its own taxes and spend the money on its own people.

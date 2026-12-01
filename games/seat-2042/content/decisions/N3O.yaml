@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A phase-out roadmap with tripled adaptation aid and energy finance
+    role: bold
     price: Oil-producing states lose income, which raises the risk of instability.
     backers: island states and climate groups
     case: A firm date and real money give every country a reason to move.
@@ -60,6 +61,7 @@ options:
 
   b:
     label: Only willing countries sign, aid stays flat
+    role: steady
     price: Modest gains.
     backers: a coalition of willing countries
     case: Willing countries can start now and not wait for everyone.
@@ -88,6 +90,7 @@ options:
 
   c:
     label: Keep fuel cheap and save energy jobs
+    role: alone
     price: Emissions cuts slow, and climate harm grows.
     backers: oil-producing states and energy workers' unions
     case: Cheap, steady energy keeps bills down and jobs safe while clean power grows.

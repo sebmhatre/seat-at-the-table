@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: "Binding: share samples and profits"
+    role: bold
     price: Industry resistance slows open trade.
     backers: poorer countries and global health groups
     case: Sharing samples and doses fast keeps us all safe.
@@ -54,6 +55,7 @@ options:
 
   b:
     label: Voluntary, bilateral deals
+    role: steady
     price: A small gain.
     backers: several rich countries with vaccine makers
     case: Deals between countries can move faster than a treaty.
@@ -80,6 +82,7 @@ options:
 
   c:
     label: Protect patents to pay for research
+    role: alone
     price: Poorer countries wait longer for vaccines.
     backers: drug makers and the countries that host them
     case: Profits pay for the next vaccine, so giving them away could slow research.

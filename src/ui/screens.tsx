@@ -1,7 +1,7 @@
 // The game's screens. Every word comes from content/ (via content or label()).
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { content, fill } from '../content/index.ts';
-import { model, type ChoiceResult, type Engine, type Label, type Option, type Step } from '../engine/index.ts';
+import { model, ROUNDS, type ChoiceResult, type Engine, type Label, type Option, type Step } from '../engine/index.ts';
 import {
   avg, clusterState, dialWord, distances, label, missingTrendsLine, oddsClass, oddsWord, pctMatch, reducedMotion, trendOf, trendTitleOf, yearsOf,
 } from '../game/format.ts';
@@ -112,8 +112,8 @@ function Options({ step, data, onDecide }: { step: CardStep | EventStep; data: a
     <>
       <Hint id="firstAnswer" />
       <div class="opts" role="group" aria-label={label('yourChoices')}>
-        {(['a', 'b', 'c'] as Label[]).map((l) => {
-          const o = step.options.find((x) => x.lab === l)!, d = data.options[l];
+        {step.options.map((o) => {
+          const l = o.lab, d = data.options[l];
           return (
             <button type="button" class="opt" key={l} data-lab={l} aria-pressed={sel === l} onClick={() => setSel(l)}>
               <div class="opt-top">
@@ -219,7 +219,7 @@ export function Outcome({ res, engine, onNext, opt }: { res: ChoiceResult; engin
   const lowWarn = !res.lostNow && engine.st.cap <= CAP.fail && engine.st.cap > 0;
   return (
     <section class="card" data-outcome={res.out}>
-      <Picture slot={`${res.kind === 'card' ? 'debate' : 'event'}-${res.id}`} outcome={res.out} alone={res.lab === 'c'} />
+      <Picture slot={`${res.kind === 'card' ? 'debate' : 'event'}-${res.id}`} outcome={res.out} alone={res.role === 'alone'} />
       <div class="meta">
         <span class="tag">{res.kind === 'card' ? (trendTitleOf[res.id] ?? label('debateTag')) : data.kindLabel}</span>
         <span>{o.label}</span>
@@ -273,7 +273,7 @@ export function Lost({ onSee }: { onSee: () => void }) {
 
 // ---------------------------------------------------------------- era recap
 export function Recap({ step, onNext }: { step: Extract<Step, { t: 'recap' }>; onNext: () => void }) {
-  const last = step.era === 5;
+  const last = step.era === ROUNDS;
   return (
     <section class="card" data-screen="recap">
       <div class="meta"><span class="tag">{label('eraOver', { years: yearsOf(step.era) })}</span></div>

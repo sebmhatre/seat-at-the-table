@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A full three-way treaty with limits and inspections
+    role: bold
     price: Needs China at the table; a failed round sours trust.
     backers: arms control groups and most countries without nuclear weapons
     case: Only limits that can be checked stop a costly and dangerous race.
@@ -49,6 +50,7 @@ options:
 
   b:
     label: Only hotlines and risk-reduction steps
+    role: steady
     price: Weapons stay uncapped.
     backers: military planners and career diplomats
     case: Hotlines cut the risk of a mistake now, with no wait for a treaty.
@@ -77,6 +79,7 @@ options:
 
   c:
     label: Build up deterrence
+    role: alone
     price: A new arms race, with more tension and spending.
     backers: defence ministries in several nuclear powers
     case: Strong forces make attack too risky, and a deal no one can check invites cheating.

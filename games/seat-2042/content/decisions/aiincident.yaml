@@ -22,6 +22,7 @@ likelihood:
 options:
   a:
     label: Set up emergency international audits
+    role: bold
     backers: safety researchers and regulators
     case: Quick checks find the weak spot before the next attack.
     chance: 0.45
@@ -60,6 +61,7 @@ options:
 
   b:
     label: Ask labs to follow voluntary safeguards
+    role: steady
     backers: the AI labs
     case: Labs know their systems best and can act at once.
     chance: 0.9
@@ -85,6 +87,7 @@ options:
 
   c:
     label: Treat it as a crime, not an AI problem
+    role: alone
     price: The weakness may be used again.
     backers: AI firms and some police and security agencies
     case: Catch and punish the people behind it, since new rules would weigh on everyone else.

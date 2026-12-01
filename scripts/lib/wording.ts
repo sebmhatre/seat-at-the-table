@@ -77,12 +77,12 @@ export function compareWording() {
   const notWording = (p: string) => /\.debates\.\d+$/.test(p) || /^events\.[^.]+\.trend$/.test(p) || /^capital\.winFor\./.test(p)
     || /^dials\.\d+\.(id|start|weight)$/.test(p) || /^futures\.[^.]+\.(target|radius)(\.|$)/.test(p);
   // A whole debate or event option approved by fingerprint (review/approved-wording.yaml (in the game folder), options).
-  const optionOf = (p: string) => { const m = p.match(/^(debates|events)\.([^.]+)\.options\.([abc])\./); return m ? `${m[2]}.${m[3]}` : undefined; };
+  const optionOf = (p: string) => { const m = p.match(/^(debates|events)\.([^.]+)\.options\.([a-z][a-z0-9_]*)\./); return m ? `${m[2]}.${m[3]}` : undefined; };
   // Where a line of text lives in content/ (found by its text; used to record approvals).
   const lines = textLines(files);
   const locate = (text: unknown) => { const l = lines.find((x) => x.text === text); return l ? { file: l.file, at: l.path } : {}; };
   const optionOk = (p: string) => {
-    const m = p.match(/^(debates|events)\.([^.]+)\.options\.([abc])\./);
+    const m = p.match(/^(debates|events)\.([^.]+)\.options\.([a-z][a-z0-9_]*)\./);
     if (!m) return false;
     const item = (m[1] === 'debates' ? debates : events)[m[2]];
     return optionApproved(approvals, `${m[2]}.${m[3]}`, item?.options?.[m[3]]);

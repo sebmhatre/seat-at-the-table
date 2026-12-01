@@ -11,3 +11,5 @@ export const model: Model = buildModel(content.decisions, content.dials, content
 // The game's endings in file order, and its mood gauge.
 export const FUTURES = futuresOf(model);
 export const gauge = (D: number[]) => moodGauge(model, D);
+// The game's rounds (2042: five eras), one for each entry of the schedule.
+export const ROUNDS = Object.keys(model.params.schedule).length;

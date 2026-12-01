@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A UN fund for computing, data and skills
+    role: bold
     price: AI spreads faster than the rules do.
     backers: poorer countries and UN agencies
     case: A shared fund stops AI widening the gap between rich and poor.
@@ -51,6 +52,7 @@ options:
 
   b:
     label: Open AI models and voluntary gifts
+    role: steady
     price: A smaller gain, and rules weaken.
     backers: open-source developers and some firms
     case: Open models spread the gains fast and cheaply.
@@ -82,6 +84,7 @@ options:
 
   c:
     label: Share AI only with trusted partners
+    role: alone
     price: Poor countries fall further behind.
     backers: security officials and the leading AI countries
     case: Sharing strong AI with everyone could put it in the wrong hands.

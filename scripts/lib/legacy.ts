@@ -43,7 +43,7 @@ function option(o: LegacyOption, chance: number, isEvent: boolean, P: LegacyPara
   const outcomes: OptionModel['outcomes'] = {};
   for (const out of (chance < 1 ? ['success', 'partial', 'failure'] : ['success']) as Outcome[])
     outcomes[out] = explicitLines(o.effects, o.label, out, isEvent, P);
-  return { label: o.label, chance, partialShare: P.partialShare, cond: o.cond ? COND[o.cond] : null, outcomes };
+  return { label: o.label, role: ({ a: 'bold', b: 'steady', c: 'alone' } as Record<string, string>)[o.label], chance, partialShare: P.partialShare, cond: o.cond ? COND[o.cond] : null, outcomes };
 }
 
 // Old chances: option a the debate's base (events 0.45), b 0.85, c certain unless it has a rollBase.
@@ -58,19 +58,29 @@ export const LEGACY_WORLD = {
   feedback: { up: [1, 2, 3, 12, 14], down: [1, 2, 3, 12] },
 };
 
+// Option roles from the rules the old parameters tied to letters (before engine stage 4).
+export function legacyOptionRoles(P: { odds: Record<string, unknown>; optionC: { moodFree: boolean } }) {
+  return {
+    bold: { odds: P.odds.a, failPenalty: true, secondLook: 'gains' },
+    steady: { odds: P.odds.b, autopilot: true },
+    alone: { odds: P.odds.c, moodFree: P.optionC.moodFree, secondLook: 'costs' },
+  };
+}
+export const LETTER_ROLES: Record<string, string> = { a: 'bold', b: 'steady', c: 'alone' };
+
 // The old parameters, with the folded ones removed and the rules named.
 export function convertParams(P: LegacyParams, eventPool: string[]): Params {
-  const { boldWin, failBack, eventAScale, neg_scale, oddsMood, odds_shift, optionC, ...rest } = P;
+  const { boldWin, failBack, eventAScale, neg_scale, oddsMood, odds_shift, optionC, odds, ...rest } = P as any;
+  void odds;
   void boldWin; void failBack; void eventAScale; void neg_scale;
   return {
     ...(rest as any),
-    odds: {
-      a: { mood: oddsMood, institutions: 0.05, bonus: odds_shift, min: 0.08, max: 0.9 },
-      b: { mood: 0.05, institutions: 0, bonus: 0, min: 0.6, max: 0.95 },
-      c: { mood: 0.05, institutions: 0, bonus: 0, min: 0.3, max: 0.95 },
+    optionRoles: {
+      bold: { odds: { mood: oddsMood, institutions: 0.05, bonus: odds_shift, min: 0.08, max: 0.9 }, failPenalty: true, secondLook: 'gains' },
+      steady: { odds: { mood: 0.05, institutions: 0, bonus: 0, min: 0.6, max: 0.95 }, autopilot: true },
+      alone: { odds: { mood: 0.05, institutions: 0, bonus: 0, min: 0.3, max: 0.95 }, moodFree: optionC.moodFree, secondLook: 'costs' },
     },
     moodGain: { perGauge: 0.35, min: 0.5, max: 1.4 },
-    optionC: { moodFree: optionC.moodFree },
     conditions: { 1: { below: 2.5, scale: 0.6 }, 14: { below: 2.5, scale: 0.7 } },
     trustFeedback: { dials: [10, 13], share: 0.3 },
     lowTrust: { atOrBelow: 2.0, caps: [4, 15], max: 3.5 },

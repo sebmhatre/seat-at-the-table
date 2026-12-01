@@ -1,7 +1,9 @@
 // Types for the engine's model and steps. The model is built from content/decisions/ and model/ JSON by
 // decisions.ts. Odds and effects only, no text.
 
-export type Label = 'a' | 'b' | 'c';
+// An option's id within its decision (2042: a, b, c), and its role, which carries the rules (params.optionRoles).
+export type Label = string;
+export type OptionRole = string; // 2042: bold, steady, alone
 export type Mood = 'O' | 'S';
 export type Outcome = 'success' | 'partial' | 'failure';
 // An ending's id, as listed in the game's content/futures.yaml (2042: Steered, Fortress, Hollow, Crisis).
@@ -31,6 +33,7 @@ export interface Roles {
 
 export interface OptionModel {
   label: Label;
+  role: OptionRole;
   chance: number;        // base chance of full success; 1 means certain (no roll)
   partialShare?: number; // share of the rest of the chance that is a half win (default params.partialShare)
   cond: number | null;   // a dial whose low level weakens the gains (params.conditions)
@@ -47,8 +50,8 @@ export interface CardModel {
 }
 
 export type CapitalSettingId = 'C' | 'D';
-// winFor: the options whose full success earns `win` back (default: option a only).
-export interface CapitalSetting { start: number; fail: number; partial: number; win: number; era: number; winFor?: Label[] }
+// winFor: the option roles whose full success earns `win` back.
+export interface CapitalSetting { start: number; fail: number; partial: number; win: number; era: number; winFor?: OptionRole[] }
 
 export type WeightTerm =
   | { dial: number; coef: number; from: number; dir: 'down' | 'up' }
@@ -65,6 +68,13 @@ export interface EventModel {
 // How an option's chance moves with the world: chance + mood x (gauge - 2.5) + institutions x (dial 14 - 2.5)
 // + bonus, kept between min and max.
 export interface OddsRule { mood: number; institutions: number; bonus: number; min: number; max: number }
+export interface RoleRules {
+  odds?: OddsRule;
+  moodFree?: boolean;         // gains ignore the mood
+  failPenalty?: boolean;      // a failure costs params.fail_trust of the trust role
+  secondLook?: 'gains' | 'costs'; // a second look multiplies this option's gains (and moves its chance) or its costs
+  autopilot?: boolean;        // the option the autopilot takes after a lost seat
+}
 
 export interface Params {
   drift: Effects;
@@ -76,10 +86,11 @@ export interface Params {
   neg_event_bias: number;
   fail_trust: number;   // trust lost when option a fails (a rule on top of the explicit failure effects)
   luckScale: number;    // scales the positive shocks of events
-  odds: Record<Label, OddsRule>;
+  // The rules each option role carries: how its chance moves, whether its gains ignore the mood, whether a failure
+  // costs trust, what a second look changes, and which option the autopilot takes. A role not listed plays plain.
+  optionRoles: Record<OptionRole, RoleRules>;
   // Gains (positive effects) are multiplied by perGauge x the mood gauge, kept between min and max.
   moodGain: { perGauge: number; min: number; max: number };
-  optionC: { moodFree: boolean }; // option c's gains ignore the mood (a choice a country can make alone)
   // Gains shrink to scale when the named dial is below `below` (an option's condition).
   conditions: Record<string, { below: number; scale: number }>;
   // Gains to these dials also raise trust by share x the gain (after scaling).
@@ -113,6 +124,7 @@ export interface Model {
 
 export interface Option {
   lab: Label;
+  role: OptionRole;
   outcomes: Partial<Record<Outcome, Line[]>>;
   cond: number | null;
   shift: number;
@@ -133,6 +145,7 @@ export interface ChoiceResult {
   kind: 'card' | 'event';
   id: string;
   lab: Label;
+  role: OptionRole;
   out: Outcome;
   p: number;
   ps: number;

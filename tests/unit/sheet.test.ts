@@ -70,7 +70,7 @@ describe('the review page', () => {
     const html = readFileSync(join(ROOT, 'review', 'decisions.html'), 'utf8');
     for (const id of Object.keys(decisions)) expect(html).toContain(`id="${id}"`);
     expect(html).toContain(decisions.N1.options.a.outcomes.success.story);
-    expect(html).toMatch(/Option b is the best choice for reaching a steered world in 100%/);
+    expect(html).toMatch(/Option b is the best choice for reaching Steered Transition in 100%/);
     expect(html).toMatch(/start<\/b> \d+% · \w+/);
   });
 });

@@ -12,8 +12,8 @@ export function legacyPairs(d: any, withNew = false): [string, string][] {
   const top = event ? ['kind', 'trend', 'kindLabel', 'title', 'setup', 'shock'] : ['era', 'ask', 'why'];
   for (const k of top) pairs.push([k, k]);
   if (!event) for (const k of Object.keys(d?.news ?? {})) pairs.push([`hook.${k}`, `news.${k}`]);
-  for (const lab of ['a', 'b', 'c']) {
-    const o = d?.options?.[lab];
+  for (const lab of Object.keys(d?.options ?? {})) {
+    const o = d.options[lab];
     if (!o) continue;
     for (const k of ['label', 'price', 'backers', 'case']) if (k in o) pairs.push([`options.${lab}.${k}`, `options.${lab}.${k}`]);
     // An option with one story (certain until session 6, or rolling whose half-win and failure stories are not

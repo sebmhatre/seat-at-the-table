@@ -21,6 +21,7 @@ likelihood:
 options:
   a:
     label: Welcome it back and reform the body together
+    role: bold
     backers: the body's leaders and smaller members
     case: Fixing the body with the returning power on board makes it stronger.
     chance: 0.45
@@ -53,6 +54,7 @@ options:
 
   b:
     label: Welcome it back quietly
+    role: steady
     backers: most members
     case: A quiet welcome avoids stirring up old fights.
     chance: 0.9
@@ -78,6 +80,7 @@ options:
 
   c:
     label: Set terms before it comes back
+    role: alone
     price: The return is slower and relations cool.
     backers: members who stayed and paid their share
     case: A power that left once should commit to its share before it gets a full say.

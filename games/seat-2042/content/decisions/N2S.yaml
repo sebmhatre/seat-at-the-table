@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A US-led club that guarantees minimum prices
+    role: bold
     price: Less open trade and more tension.
     backers: the US and its closest allies
     case: A club of friends guarantees supply and fair prices for its members.
@@ -48,6 +49,7 @@ options:
 
   b:
     label: A wide G7-plus deal with a price index and shared stockpile
+    role: steady
     price: Higher costs for buyers. Tense relations weaken it.
     backers: the EU, Japan and many producer countries
     case: A wide deal shares supply and avoids splitting the world into camps.
@@ -86,6 +88,7 @@ options:
 
   c:
     label: Build our own mines and refineries
+    role: alone
     price: Higher costs, less open trade and more tension with rivals.
     backers: industry unions and national security officials
     case: Making our own supplies keeps jobs at home and stops rivals using them against us.

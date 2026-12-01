@@ -20,6 +20,7 @@ likelihood:
 options:
   a:
     label: Use the moment to push for open registers
+    role: bold
     backers: anti-corruption campaigners
     case: Public anger is the best chance to pass rules that stick.
     chance: 0.45
@@ -55,6 +56,7 @@ options:
 
   b:
     label: Order investigations and promise reform
+    role: steady
     backers: prosecutors and tax officials
     case: Police and courts can punish wrongdoing without rushed new laws.
     chance: 0.9
@@ -82,6 +84,7 @@ options:
 
   c:
     label: Protect privacy and leave it to the courts
+    role: alone
     price: Voters see little change and trust falls.
     backers: privacy and legal groups
     case: Leaked data can be wrong or unfair, so cases belong in court, not the press.

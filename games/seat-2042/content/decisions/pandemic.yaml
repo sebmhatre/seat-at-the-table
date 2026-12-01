@@ -23,6 +23,7 @@ likelihood:
 options:
   a:
     label: "Coordinate: share data, vaccines and funding"
+    role: bold
     backers: health agencies and scientists
     case: Germs do not stop at borders, so sharing data and doses works best.
     chance: 0.45
@@ -55,6 +56,7 @@ options:
 
   b:
     label: Help the hardest-hit places
+    role: steady
     backers: aid groups
     case: Help where the outbreak is worst slows it for everyone.
     chance: 0.9
@@ -80,6 +82,7 @@ options:
 
   c:
     label: Secure supplies for our own people first
+    role: alone
     price: Others wait for help, and trust between countries falls.
     backers: governments under pressure at home
     case: Leaders must protect their own people first, then send help abroad.

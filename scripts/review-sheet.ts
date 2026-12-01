@@ -26,8 +26,10 @@ const trends = Object.fromEntries((files['trends.yaml'].trends as any[]).map((t)
 const W = reviewWorlds(M);
 const E = makeEngine(M, 1);
 
-// ---- which option is best for reaching Steered, in the world states random games meet
-const best: Record<string, [number, number, number]> = {};
+// ---- which option is best for reaching the first ending, in the world states random games meet
+// Test players aim for the first ending; "best" means best for reaching it.
+const GOAL = Object.keys(M.dials.scenarios)[0], goalName = files['futures.yaml'].futures[GOAL]?.name ?? GOAL;
+const best: Record<string, Record<string, number>> = {};
 const P = makePlayers(M);
 for (let i = 0; i < GAMES; i++) {
   const e = makeEngine(M, i + 1), pl = P.random(mulberry32(1_000_000 + i));
@@ -36,7 +38,7 @@ for (let i = 0; i < GAMES; i++) {
     const c = e.current();
     if (c.t === 'end') break;
     if (c.t === 'card' || c.t === 'event') {
-      if (!e.st.lost) (best[c.id] ??= [0, 0, 0])['abc'.indexOf(bestFor(e, M, c, 'Steered'))]++;
+      if (!e.st.lost) { const b = (best[c.id] ??= {}), l = bestFor(e, M, c, GOAL); b[l] = (b[l] ?? 0) + 1; }
       const r = e.choose(pl(c, e)); e.advance();
       if (r.lostNow) { e.autoFinish(); break; }
     } else e.advance();
@@ -60,12 +62,13 @@ const order = [...Object.values(decisions).filter((d) => d.type !== 'event').sor
 for (const d of order) {
   const id = d.id, isEvent = d.type === 'event';
   const warns: string[] = [];
-  const share = best[id] ? best[id].map((x) => x / (best[id][0] + best[id][1] + best[id][2])) : null;
-  if (share) share.forEach((s, i) => { if (s >= 0.8) warns.push(`Option ${'abc'[i]} is the best choice for reaching a steered world in ${pct(s)} of the world states where this ${isEvent ? 'event' : 'debate'} comes up.`); });
+  const labs = Object.keys(d.options), met = best[id] ? labs.reduce((t, l) => t + (best[id][l] ?? 0), 0) : 0;
+  const share = met ? Object.fromEntries(labs.map((l) => [l, (best[id][l] ?? 0) / met])) : null;
+  if (share) for (const l of labs) if (share[l] >= 0.8) warns.push(`Option ${l} is the best choice for reaching ${goalName} in ${pct(share[l])} of the world states where this ${isEvent ? 'event' : 'debate'} comes up.`);
   let missingLines = 0;
-  const opts = (['a', 'b', 'c'] as Label[]).map((lab) => {
+  const opts = (labs as Label[]).map((lab) => {
     const o = d.options[lab];
-    const chances = (['start', 'tense', 'cooperative'] as const).map((w) => [w, E.oddsFor(W[w], o.chance, lab)] as const);
+    const chances = (['start', 'tense', 'cooperative'] as const).map((w) => [w, E.oddsFor(W[w], o.chance, o.role)] as const);
     for (const [w, p] of chances) {
       if (p >= 1) { warns.push(`Option ${lab} is certain (no roll).`); break; }
       if (p < 0.1 || p > 0.9) warns.push(`Option ${lab} has a ${pct(p)} chance in the ${w} world.`);
@@ -75,7 +78,7 @@ for (const d of order) {
       for (const k of ['headline', 'story', 'legacy']) if (!t[k]?.trim?.()) missingLines++;
       const lines = linesOf(t.effects, dial, `${id} ${lab} ${out}`);
       const cond = o.condition ? dial(o.condition, id) : null;
-      const after = E.applyEffects(W.start, lines, cond, lab, out);
+      const after = E.applyEffects(W.start, lines, cond, o.role, out);
       const applied = after.map((x, i) => [i + 1, x - W.start[i]] as [number, number]).filter(([, v]) => Math.abs(v) >= 0.005);
       return `<div class="out out-${out}">
         <p class="kind">${out === 'success' && o.chance >= 1 ? 'Result' : out[0].toUpperCase() + out.slice(1)}</p>
@@ -95,7 +98,7 @@ for (const d of order) {
       <p class="small">Backed by ${esc(o.backers)}. ${esc(o.case)}${o.price ? ` <em>Price: ${esc(o.price)}</em>` : ''}</p>
       <p class="chances">${chances.map(([w, p]) => `<span><b>${w}</b> ${pct(p)} · ${word(p)}</span>`).join('')}
         <span class="small">written chance ${fmt(o.chance)}, half win share ${fmt(o.partial_share ?? 0.4)}${o.condition ? `, gains weaker when ${esc(o.condition)} is low` : ''}</span></p>
-      ${share ? `<p class="small">Best choice for a steered world in ${pct(share['abc'.indexOf(lab)])} of world states met.</p>` : ''}
+      ${share ? `<p class="small">Best choice for reaching ${esc(goalName)} in ${pct(share[lab])} of world states met.</p>` : ''}
       <div class="outs">${outs}</div>
     </div>`;
   }).join('');
@@ -136,8 +139,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px; } h1 { font-size: 24px;
 nav { line-height: 2; word-spacing: 4px; } a { color: inherit; }
 </style></head><body><main>
 <h1>Decision review</h1>
-<p class="small">Made by <code>npm run review:sheet</code> from <code>content/decisions/</code> and <code>model/params.json</code>. Worlds: the start of 2027; a tense world and a cooperative world (the start with calm, wars contained and trust at 1.6 or at 3.6). "Best choice" comes from ${GAMES} random games: at each debate or event met, which option most improves the chance of a steered world.</p>
-<p class="small">How written effects become changes (the rules in model/params.json): gains are multiplied by the world's mood, from ×${M.params.moodGain.min} to ×${M.params.moodGain.max} (option c's gains are not); costs apply as written; gains to who shares the gains or to reliable information also raise trust; a failed option a also costs ${M.params.fail_trust} trust; a condition weakens gains when its dial is low.</p>
+<p class="small">Made by <code>npm run review:sheet</code> from <code>content/decisions/</code> and <code>model/params.json</code>. Worlds: the start; a tense world and a cooperative world (the start with the tension categories at 1.6 or at 3.6). "Best choice" comes from ${GAMES} random games: at each debate or event met, which option most improves the chance of reaching ${esc(goalName)}.</p>
+<p class="small">How written effects become changes (the rules in model/params.json): gains are multiplied by the world's mood, from ×${M.params.moodGain.min} to ×${M.params.moodGain.max}${(() => { const f = Object.entries(M.params.optionRoles).filter(([, r]) => r.moodFree).map(([k]) => k); return f.length ? ` (not for options with the role ${f.join(' or ')})` : ''; })()}; costs apply as written; gains to the trust-feedback categories also raise trust; a failure of an option with the role ${Object.entries(M.params.optionRoles).filter(([, r]) => r.failPenalty).map(([k]) => k).join(' or ') || '(none)'} also costs ${M.params.fail_trust} trust; a condition weakens gains when its category is low.</p>
 <p><b>${warnCount}</b> warning(s). Best choice in nearly every world: ${summary.join(', ') || 'none'}.</p>
 <nav>${nav}</nav>
 ${sections.join('\n')}

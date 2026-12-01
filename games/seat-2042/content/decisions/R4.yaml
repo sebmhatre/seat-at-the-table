@@ -30,6 +30,7 @@ second_look:
 options:
   a:
     label: Tighten after a serious incident
+    role: bold
     price: AI spreads more slowly and openness dips slightly.
     backers: safety researchers and groups for the people harmed
     case: A serious incident shows the old rules were too weak.
@@ -70,6 +71,7 @@ options:
 
   b:
     label: Hold the line
+    role: steady
     price: Little gain.
     backers: regulators and many firms
     case: Steady rules let firms plan and give the rules time to work.
@@ -96,6 +98,7 @@ options:
 
   c:
     label: Ease the rules to keep the lead in AI
+    role: alone
     price: Weaker rules, and the gains gather in a few firms.
     backers: AI firms and security officials worried about rivals
     case: If careful countries slow down, less careful rivals will set the pace.

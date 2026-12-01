@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: Large-scale work-visa agreements
+    role: bold
     price: Political backlash, which this game does not capture.
     backers: care providers, employers and migrants' groups
     case: Workers moving where they are needed keep hospitals and care homes open.
@@ -48,6 +49,7 @@ options:
 
   b:
     label: Regional deals only
+    role: steady
     price: A smaller gain.
     backers: neighbouring countries with close ties
     case: Regional deals are easier to win support for at home.
@@ -74,6 +76,7 @@ options:
 
   c:
     label: Train our own workers and use machines in care
+    role: alone
     price: Shortages last for years while training catches up.
     backers: voters wary of migration and some unions
     case: Training our own people and using new tools fills jobs, so fewer workers must move here.

@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A global 2% minimum tax on the richest, with an exit tax
+    role: bold
     price: The rich may move, and it needs big powers to cooperate.
     backers: tax justice campaigners and many voters
     case: A floor stops the richest paying a smaller share of their wealth than workers do.
@@ -58,6 +59,7 @@ options:
 
   b:
     label: Tighten the existing minimum tax and share tax data
+    role: steady
     price: It leaves personal wealth mostly untouched.
     backers: tax officials in most rich countries
     case: Closing gaps in the rules raises money with no new global fight.
@@ -86,6 +88,7 @@ options:
 
   c:
     label: Cut taxes to bring in investment
+    role: alone
     price: Less money for public services, and wealth gathers at the top.
     backers: low-tax countries and business groups
     case: Low taxes bring investment and jobs, and the rich pay more when they stay.

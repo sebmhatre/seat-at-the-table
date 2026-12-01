@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: Deep reform of the UN, IMF and trade bodies, properly funded
+    role: bold
     price: Needs a high-trust world to pass.
     backers: reformers and many developing countries
     case: Global problems need global bodies with the money to act.
@@ -48,6 +49,7 @@ options:
 
   b:
     label: Trim and merge agencies
+    role: steady
     price: A small gain.
     backers: the main funders of the UN
     case: Trimming waste wins back funders without a long fight.
@@ -74,6 +76,7 @@ options:
 
   c:
     label: Move money to bodies closer to home
+    role: alone
     price: Global bodies lose reach, and shared problems get less shared help.
     backers: governments that put sovereignty first, and taxpayers' groups
     case: Bodies closer to home cost less, act faster and answer to their own voters.

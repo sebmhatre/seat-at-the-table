@@ -20,6 +20,7 @@ likelihood:
 options:
   a:
     label: Seize it with a deal that can be checked
+    role: bold
     backers: peace groups and trading partners
     case: A deal that can be checked turns a moment into lasting calm.
     chance: 0.45
@@ -55,6 +56,7 @@ options:
 
   b:
     label: Welcome it and build slowly
+    role: steady
     backers: diplomats
     case: Small steps build trust without big risks.
     chance: 0.9
@@ -82,6 +84,7 @@ options:
 
   c:
     label: Stay on guard
+    role: alone
     price: The chance for calm may pass.
     backers: intelligence agencies and allies near the rival
     case: Rivals have used talks before to buy time, so trust must be earned.

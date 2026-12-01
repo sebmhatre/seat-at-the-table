@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: Coordinated break-up powers and strict interoperability
+    role: bold
     price: AI spreads more slowly and trade friction rises.
     backers: competition lawyers and small firms
     case: Breaking up giants lets new rivals in and spreads power.
@@ -63,6 +64,7 @@ options:
 
   b:
     label: Strict conduct rules, no break-up
+    role: steady
     price: A smaller gain.
     backers: regulators in the EU and elsewhere
     case: Firm conduct rules curb abuse without slowing progress.
@@ -91,6 +93,7 @@ options:
 
   c:
     label: Back our own giant firms
+    role: alone
     price: Power gathers in a few giant firms.
     backers: industry ministries and the largest tech firms
     case: Only giant firms can pay for the chips and research needed to keep up with rivals.

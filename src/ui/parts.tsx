@@ -2,7 +2,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { content } from '../content/index.ts';
-import { FUTURES, model, type Engine } from '../engine/index.ts';
+import { FUTURES, model, ROUNDS, type Engine } from '../engine/index.ts';
 import { avg, clusterState, dialWord, distances, label, pctMatch, trendOf, yearsOf } from '../game/format.ts';
 import { hintSeen, markHintSeen, type HintId } from '../game/storage.ts';
 
@@ -45,7 +45,7 @@ export function Hud({ engine }: { engine: Engine }) {
         </div>
       </div>
       <div class="eras" aria-hidden="true">
-        {[1, 2, 3, 4, 5].map((e) => <i key={e} class={e < st.era ? 'done' : e === st.era ? 'now' : ''} />)}
+        {Array.from({ length: ROUNDS }, (_, i) => i + 1).map((e) => <i key={e} class={e < st.era ? 'done' : e === st.era ? 'now' : ''} />)}
       </div>
     </div>
   );

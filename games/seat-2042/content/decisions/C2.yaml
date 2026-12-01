@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: Fast, standard relief with payment pauses
+    role: bold
     price: Higher borrowing costs and less open capital flow.
     backers: indebted countries and aid groups
     case: Quick, standard relief frees money for schools and clinics.
@@ -54,6 +55,7 @@ options:
 
   b:
     label: Case by case, a bit quicker
+    role: steady
     price: Small gains.
     backers: the IMF and most lending governments
     case: Talks on each case keep lenders willing to lend again.
@@ -82,6 +84,7 @@ options:
 
   c:
     label: Lend only with strict reform conditions
+    role: alone
     price: Deep cuts in poor countries, and anger at lenders.
     backers: big lenders and some finance ministries
     case: Clear terms protect the lenders' money and push borrowers to spend it well.

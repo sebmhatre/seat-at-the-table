@@ -12,36 +12,41 @@ export function expectedDistance(e: Engine, model: Model, step: ChoiceStep, lab:
   const o = step.options.find((x) => x.lab === lab)!;
   const outs: [Outcome, number][] = o.rolls ? [['success', o.p], ['partial', (1 - o.p) * o.ps], ['failure', (1 - o.p) * (1 - o.ps)]] : [['success', 1]];
   let tot = 0;
-  for (const [out, pr] of outs) if (pr > 0) tot += pr * e.dist(e.applyEffects(e.st.D, o.outcomes[out]!, o.cond, lab, out), model.dials.scenarios[target]);
+  for (const [out, pr] of outs) if (pr > 0) tot += pr * e.dist(e.applyEffects(e.st.D, o.outcomes[out]!, o.cond, o.role, out), model.dials.scenarios[target]);
   return tot;
 }
 export function bestFor(e: Engine, model: Model, step: ChoiceStep, target: FutureId): Label {
-  let best: Label = 'b', bd = Infinity;
-  for (const lab of ['a', 'b', 'c'] as Label[]) { const d = expectedDistance(e, model, step, lab, target); if (d < bd - 1e-12) { bd = d; best = lab; } }
+  let best: Label = step.options[0].lab, bd = Infinity;
+  for (const lab of step.options.map((o) => o.lab)) { const d = expectedDistance(e, model, step, lab, target); if (d < bd - 1e-12) { bd = d; best = lab; } }
   return best;
 }
 
-const rand = (rng: Rng): Label => (['a', 'b', 'c'] as const)[Math.floor(rng() * 3)];
+// Options by role, falling back to the first option when a decision has none of that role. The prototype's steps
+// (reference/engine.js, in the parity test) have no roles: there the letters a, b, c stand for them.
+const LETTER: Record<string, string> = { bold: 'a', steady: 'b', alone: 'c' };
+const byRole = (s: ChoiceStep, role: string): Label =>
+  (s.options.find((o) => o.role === role) ?? s.options.find((o) => o.role === undefined && o.lab === LETTER[role]) ?? s.options[0]).lab;
+const rand = (rng: Rng, s: ChoiceStep): Label => s.options[Math.floor(rng() * s.options.length)].lab;
 // Player types from reference/calibration.md. Each gets its own seeded random numbers.
 // The expert always takes the option with the best expected distance to Steered; thoughtful players do that
 // part of the time and choose at random otherwise; the seekers aim at another future.
 // The four players that need no model (used by the smoke page and older tests).
 export const PLAYERS: Record<'random' | 'typical' | 'bold' | 'modest', (rng: Rng) => Player> = {
-  random: (rng) => () => rand(rng),
-  typical: (rng) => () => { const u = rng(); return u < 0.3 ? 'a' : u < 0.8 ? 'b' : 'c'; },
-  bold: () => () => 'a',
-  modest: () => () => 'b',
+  random: (rng) => (s) => rand(rng, s),
+  typical: (rng) => (s) => { const u = rng(); return byRole(s, u < 0.3 ? 'bold' : u < 0.8 ? 'steady' : 'alone'); },
+  bold: () => (s) => byRole(s, 'bold'),
+  modest: () => (s) => byRole(s, 'steady'),
 };
 
 export function makePlayers(model: Model): Record<string, (rng: Rng) => Player> {
   // Test players aim for the game's first ending (2042: Steered); seekers aim for one ending each.
   const [goal, ...others] = Object.keys(model.dials.scenarios);
   const expert = (t: FutureId): Player => (s, e) => bestFor(e!, model, s, t);
-  const thoughtful = (q: number, t: FutureId = goal) => (rng: Rng): Player => (s, e) => (rng() < q ? expert(t)(s, e) : rand(rng));
+  const thoughtful = (q: number, t: FutureId = goal) => (rng: Rng): Player => (s, e) => (rng() < q ? expert(t)(s, e) : rand(rng, s));
   const seekers = Object.fromEntries(others.map((f) => [`${f.charAt(0).toLowerCase()}${f.slice(1)}Seeker70`, thoughtful(0.7, f)]));
   return {
     ...PLAYERS, // typical: 30% bold, 50% modest, 20% option c
-    readsOdds: () => (s) => (s.options.find((o) => o.lab === 'a')!.p > 0.6 ? 'a' : 'b'), // bold when "Likely" or "Very likely"
+    readsOdds: () => (s) => (s.options.find((o) => o.lab === byRole(s, 'bold'))!.p > 0.6 ? byRole(s, 'bold') : byRole(s, 'steady')), // bold when "Likely" or "Very likely"
     thoughtful50: thoughtful(0.5),
     thoughtful70: thoughtful(0.7),
     expert: () => expert(goal),

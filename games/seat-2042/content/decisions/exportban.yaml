@@ -22,6 +22,7 @@ likelihood:
 options:
   a:
     label: Release the shared stockpile and line up other suppliers
+    role: bold
     backers: allied governments
     case: A shared stockpile and new suppliers break the hold of one producer.
     chance: 0.45
@@ -54,6 +55,7 @@ options:
 
   b:
     label: Fund recycling and new mines
+    role: steady
     backers: recycling firms and mining states
     case: New sources take time but end the dependence for good.
     chance: 0.9
@@ -79,6 +81,7 @@ options:
 
   c:
     label: Strike a deal with the producer to keep supplies flowing
+    role: alone
     price: We rely even more on one supplier.
     backers: manufacturers that need the parts now
     case: Keeping the factories open matters more than a win.

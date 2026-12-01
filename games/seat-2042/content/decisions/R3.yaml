@@ -28,6 +28,7 @@ second_look:
 options:
   a:
     label: Widen it to cover AI-enabled weapons, space and cyber
+    role: bold
     price: Needs rivals to accept new inspections.
     backers: arms control groups and states without nuclear weapons
     case: New weapons need new rules before they cause a crisis.
@@ -74,6 +75,7 @@ options:
 
   b:
     label: Keep the rules we have now
+    role: steady
     price: The agreement falls behind new technology.
     backers: the nuclear powers' diplomats
     case: Keeping what works is safer than starting all over.
@@ -100,6 +102,7 @@ options:
 
   c:
     label: Rely on strong forces and new defences
+    role: alone
     price: Calm and trust between the powers fall.
     backers: defence planners in several powers
     case: Old treaties cannot keep up with new weapons, so strong defences keep the peace.

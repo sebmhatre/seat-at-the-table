@@ -20,6 +20,7 @@ likelihood:
 options:
   a:
     label: Write audits into law everywhere
+    role: bold
     backers: safety researchers and regulators
     case: Cheap audits make it possible to check every big system.
     chance: 0.45
@@ -55,6 +56,7 @@ options:
 
   b:
     label: Encourage voluntary audits
+    role: steady
     backers: AI labs and standards groups
     case: Labs adopt good tools fast when the choice is theirs.
     chance: 0.9
@@ -80,6 +82,7 @@ options:
 
   c:
     label: Keep audits in government hands
+    role: alone
     price: Officials gain power over AI, and no one else can check.
     backers: security agencies
     case: Only trusted officials should check the strongest AI.

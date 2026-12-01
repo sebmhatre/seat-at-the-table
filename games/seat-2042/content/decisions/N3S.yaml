@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A big development-bank scale-up
+    role: bold
     price: More debt for poor borrowers, which leaves them less resilient.
     backers: African governments and development banks
     case: Public banks reach the places that private money skips.
@@ -54,6 +55,7 @@ options:
 
   b:
     label: A club of willing donors for clean power
+    role: steady
     price: A smaller gain.
     backers: donor countries and clean energy groups
     case: A club of willing donors can move without waiting for a big deal.
@@ -80,6 +82,7 @@ options:
 
   c:
     label: Let private investors build what pays, gas included
+    role: alone
     price: More emissions, and the poorest places wait longest.
     backers: energy firms and some fast-growing economies
     case: Gas and private money bring power fastest to people who need it now.

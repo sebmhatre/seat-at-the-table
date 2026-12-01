@@ -20,6 +20,7 @@ likelihood:
 options:
   a:
     label: Press for common rules across blocs
+    role: bold
     backers: safety groups and other blocs
     case: A common baseline stops a race to the weakest rules.
     chance: 0.45
@@ -52,6 +53,7 @@ options:
 
   b:
     label: Keep your own rules as they are
+    role: steady
     backers: regulators at home
     case: Strong rules at home keep trust high whatever others do.
     chance: 0.9
@@ -77,6 +79,7 @@ options:
 
   c:
     label: Match the delay to stay competitive
+    role: alone
     price: AI rules weaken in more places.
     backers: AI firms and investors
     case: Stricter rules than rivals only push firms and jobs elsewhere.

@@ -23,6 +23,7 @@ likelihood:
 options:
   a:
     label: "Coordinate: a joint backstop and stimulus"
+    role: bold
     backers: central banks and the G20
     case: When banks and governments act together, the panic stops.
     chance: 0.45
@@ -58,6 +59,7 @@ options:
 
   b:
     label: Support the banks and workers who need it most
+    role: steady
     backers: unions and small business groups
     case: Help aimed at those hit hardest costs less and works faster.
     chance: 0.9
@@ -85,6 +87,7 @@ options:
 
   c:
     label: "Austerity: cut spending to restore confidence"
+    role: alone
     price: A slow recovery, with the poorest hit hardest.
     backers: finance ministries and bond investors
     case: Lower debt calms lenders and keeps borrowing costs down.

@@ -22,6 +22,7 @@ likelihood:
 options:
   a:
     label: Hold a summit and open a crisis hotline
+    role: bold
     backers: neutral states and mediators
     case: Leaders talking face to face can stop an accident becoming a war.
     chance: 0.45
@@ -54,6 +55,7 @@ options:
 
   b:
     label: Quiet diplomacy, and reassure allies
+    role: steady
     backers: seasoned diplomats
     case: Quiet talks let both sides step back without losing face.
     chance: 0.9
@@ -81,6 +83,7 @@ options:
 
   c:
     label: Show strength to deter the next move
+    role: alone
     price: Tension rises, and one mistake could start a war.
     backers: defence planners and allies near the sea
     case: Backing down invites more pushing, and a firm answer deters it.

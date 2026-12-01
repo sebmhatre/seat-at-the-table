@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A public register of real owners, with sanctions on secrecy havens
+    role: bold
     price: Enforcement costs, and some havens walk away.
     backers: anti-corruption groups and investigative journalists
     case: Naming real owners makes stolen and untaxed money hard to hide.
@@ -60,6 +61,7 @@ options:
 
   b:
     label: Each country keeps a register, shared with tax authorities only
+    role: steady
     price: Limited public scrutiny.
     backers: tax authorities and many EU states
     case: Officials get the data they need, and private people stay safe.
@@ -88,6 +90,7 @@ options:
 
   c:
     label: Keep owners' names private
+    role: alone
     price: Hidden wealth stays hidden, and suspicion of the rich grows.
     backers: privacy groups and financial centres
     case: Naming owners in public can put them at risk, and courts have sided with them.

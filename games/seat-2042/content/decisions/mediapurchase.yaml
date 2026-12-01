@@ -22,6 +22,7 @@ likelihood:
 options:
   a:
     label: Agree cross-border rules on media ownership
+    role: bold
     backers: media unions and allied governments
     case: Shared rules on ownership stop one person shaping what millions read.
     chance: 0.45
@@ -57,6 +58,7 @@ options:
 
   b:
     label: Require editorial transparency
+    role: steady
     backers: journalists' groups
     case: Showing who decides what runs lets readers judge for themselves.
     chance: 0.9
@@ -84,6 +86,7 @@ options:
 
   c:
     label: Leave ownership to the market and the courts
+    role: alone
     price: One owner gains a lot of sway over the news.
     backers: free press groups wary of state control, and investors
     case: Letting governments pick who owns the news is a bigger danger than one owner.

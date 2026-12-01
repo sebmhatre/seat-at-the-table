@@ -34,10 +34,10 @@ describe('replay from a seed and a list of choices', () => {
 describe('capital settings', () => {
   it('uses setting D by default', () => {
     expect(model.params.capitalSetting).toBe('D');
-    expect(model.params.capitalSettings.D).toEqual({ start: 8, fail: 2, partial: 1, win: 1, era: 1, winFor: ['a', 'c'] }); // Set 1 (session 6)
+    expect(model.params.capitalSettings.D).toEqual({ start: 8, fail: 2, partial: 1, win: 1, era: 1, winFor: ['bold', 'alone'] }); // Set 1 (session 6)
   });
   it('setting C charges nothing for a partial win, and otherwise matches D', () => {
-    expect(model.params.capitalSettings.C).toEqual({ start: 8, fail: 2, partial: 0, win: 1, era: 1 });
+    expect(model.params.capitalSettings.C).toEqual({ start: 8, fail: 2, partial: 0, win: 1, era: 1, winFor: ['bold'] });
     let partials = 0;
     for (let seed = 1; seed <= 300; seed++) {
       const e = makeEngine(model, seed, { capitalSetting: 'C' }); e.startEra(1);

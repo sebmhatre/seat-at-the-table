@@ -28,6 +28,7 @@ second_look:
 options:
   a:
     label: Raise targets and widen the carbon-pricing club
+    role: bold
     price: A small loss of open trade.
     backers: climate groups and the carbon-pricing club
     case: Faster cuts now cost less than the damage later.
@@ -68,6 +69,7 @@ options:
 
   b:
     label: Hold targets where they are
+    role: steady
     price: Little gain.
     backers: many governments and businesses
     case: Steady targets let firms plan, and people can trust the promises.
@@ -98,6 +100,7 @@ options:
 
   c:
     label: Keep bills low and slow the timetable
+    role: alone
     price: Emissions cuts slow, and climate harm grows.
     backers: governments facing high bills, and some industries
     case: People only back climate action they can pay for, so a slower pace keeps support.

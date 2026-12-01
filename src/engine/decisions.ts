@@ -70,13 +70,13 @@ export function linesOf(effects: EffectsText | null | undefined, dial: (n: unkno
 }
 
 function options(id: string, d: any, dial: ReturnType<typeof dialLookup>): OptionModel[] {
-  return (['a', 'b', 'c'] as Label[]).map((label) => {
-    const o = d.options?.[label];
-    if (!o) throw new Error(`Decision ${id} has no option ${label}.`);
+  // Options in file order, of any id (2042: a, b, c), each with a role (params.optionRoles).
+  return (Object.keys(d.options ?? {}) as Label[]).map((label) => {
+    const o = d.options[label];
     const outcomes: OptionModel['outcomes'] = {};
     for (const out of OUTS) if (o.outcomes?.[out]) outcomes[out] = linesOf(o.outcomes[out].effects, dial, `Decision ${id}, option ${label}, ${out}`);
     return {
-      label, chance: o.chance, partialShare: o.partial_share, outcomes,
+      label, role: o.role ?? '', chance: o.chance, partialShare: o.partial_share, outcomes,
       cond: o.condition ? dial(o.condition, `Decision ${id}, option ${label}, condition`) : null,
     };
   });

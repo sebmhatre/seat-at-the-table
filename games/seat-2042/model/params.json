@@ -27,6 +27,40 @@
   "event_extra": 0.25,
   "neg_event_bias": 1,
   "fail_trust": 0.8,
+  "optionRoles": {
+    "bold": {
+      "odds": {
+        "mood": 0.11,
+        "institutions": 0.05,
+        "bonus": 0.05,
+        "min": 0.08,
+        "max": 0.9
+      },
+      "failPenalty": true,
+      "secondLook": "gains"
+    },
+    "steady": {
+      "odds": {
+        "mood": 0.05,
+        "institutions": 0,
+        "bonus": 0,
+        "min": 0.6,
+        "max": 0.95
+      },
+      "autopilot": true
+    },
+    "alone": {
+      "odds": {
+        "mood": 0.05,
+        "institutions": 0,
+        "bonus": 0,
+        "min": 0.3,
+        "max": 0.95
+      },
+      "moodFree": true,
+      "secondLook": "costs"
+    }
+  },
   "luckScale": 0.7,
   "capitalSetting": "D",
   "capitalSettings": {
@@ -37,8 +71,8 @@
       "win": 1,
       "era": 1,
       "winFor": [
-        "a",
-        "c"
+        "bold",
+        "alone"
       ]
     },
     "C": {
@@ -46,7 +80,10 @@
       "fail": 2,
       "partial": 0,
       "win": 1,
-      "era": 1
+      "era": 1,
+      "winFor": [
+        "bold"
+      ]
     }
   },
   "eventsAfterFirstDecision": true,
@@ -84,36 +121,10 @@
   "partialShare": 0.4,
   "betweenGap": 0.03,
   "luckMargin": 1.2,
-  "odds": {
-    "a": {
-      "mood": 0.11,
-      "institutions": 0.05,
-      "bonus": 0.05,
-      "min": 0.08,
-      "max": 0.9
-    },
-    "b": {
-      "mood": 0.05,
-      "institutions": 0,
-      "bonus": 0,
-      "min": 0.6,
-      "max": 0.95
-    },
-    "c": {
-      "mood": 0.05,
-      "institutions": 0,
-      "bonus": 0,
-      "min": 0.3,
-      "max": 0.95
-    }
-  },
   "moodGain": {
     "perGauge": 0.35,
     "min": 0.5,
     "max": 1.4
-  },
-  "optionC": {
-    "moodFree": true
   },
   "conditions": {
     "calm": {

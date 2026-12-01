@@ -11,7 +11,7 @@ export interface Approvals {
   edits: { path: string; old: string; new: string; file?: string; at?: string }[];
   removed: { path: string; reason: string }[];
   added?: { file: string; path: string; text: string }[];
-  options?: Record<string, Partial<Record<'a' | 'b' | 'c', string>>>; // N1: { a: fingerprint, ... }
+  options?: Record<string, Record<string, string>>; // N1: { a: fingerprint, ... }
 }
 
 export const OPTION_TEXT = ['label', 'price', 'backers', 'case', 'success', 'partial', 'failure', 'result'];
@@ -33,7 +33,7 @@ export function loadApprovals(): Approvals {
 
 // Is the option with this id (e.g. "N1.c") approved exactly as it now reads?
 export function optionApproved(A: Approvals, key: string, option: Record<string, unknown>): boolean {
-  const [id, lab] = key.split('.') as [string, 'a' | 'b' | 'c'];
+  const [id, lab] = key.split('.') as [string, string];
   return !!option && A.options?.[id]?.[lab] === fingerprint(option);
 }
 
@@ -42,7 +42,7 @@ export function lineApproved(A: Approvals, files: Record<string, any>, file: str
   if ((A.added ?? []).some((a) => a.file === file && a.path === path && a.text === text)) return true;
   if (A.edits.some((e) => e.file === file && e.at === path && e.new === text)) return true;
   const m = (file.match(/^decisions\/(.+)\.yaml$/) ?? []) as string[];
-  const o = path.match(/^options\.([abc])\./);
+  const o = path.match(/^options\.([a-z][a-z0-9_]*)\./);
   if (m[1] && o) return optionApproved(A, `${m[1]}.${o[1]}`, legacyView(files[file])?.options?.[o[1]]);
   return false;
 }

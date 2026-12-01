@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A linked club with a common carbon price
+    role: bold
     price: Poorer exporters carry the cost.
     backers: the EU and many climate economists
     case: One shared carbon price rewards clean firms in every country.
@@ -55,6 +56,7 @@ options:
 
   b:
     label: Border taxes with exemptions and aid for poorer exporters
+    role: steady
     price: A moderate gain, with friction among trading partners.
     backers: poorer exporting countries and trade officials
     case: Help and a few breaks keep poor exporters from being shut out.
@@ -88,6 +90,7 @@ options:
 
   c:
     label: Pay for clean industry at home instead of taxing imports
+    role: alone
     price: Big public bills, less open trade and friction with partners.
     backers: industrial states and manufacturing unions
     case: Paying for clean plants at home cuts emissions and makes jobs, with no tax on trade.

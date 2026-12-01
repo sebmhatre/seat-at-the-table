@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A deal with binding guarantees and a rebuilding fund
+    role: bold
     price: A long commitment for the guarantors, and a precedent for land taken by force.
     backers: mediators and the countries that would guarantee a deal
     case: Binding guarantees and money to rebuild give peace the best chance to last.
@@ -55,6 +56,7 @@ options:
 
   b:
     label: A ceasefire freeze, guarantees later
+    role: steady
     price: A frozen conflict that drains resources.
     backers: neighbouring states and aid groups
     case: Stop the killing now. The hard questions can wait.
@@ -86,6 +88,7 @@ options:
 
   c:
     label: Arm the defender to push the invader back
+    role: alone
     price: More fighting, and a longer, costlier war.
     backers: the defender's closest allies
     case: A deal that rewards land taken by force invites the next war.

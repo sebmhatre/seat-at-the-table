@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: Binding rules for big platforms
+    role: bold
     price: Less open content flow. Weak institutions weaken it.
     backers: election officials and fact-checkers
     case: Binding rules for big platforms cut fakes at the source.
@@ -49,6 +50,7 @@ options:
 
   b:
     label: A voluntary code with a hard deadline
+    role: steady
     price: A modest gain.
     backers: big platforms and media groups
     case: A firm deadline pushes action and leaves room to adjust.
@@ -75,6 +77,7 @@ options:
 
   c:
     label: Let each country set its own media rules
+    role: alone
     price: Fakes cross borders freely, and rules differ from place to place.
     backers: governments wary of rules made abroad
     case: Each country knows its own media and voters best.

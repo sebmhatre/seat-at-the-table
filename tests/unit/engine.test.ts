@@ -5,26 +5,26 @@ const flat = (v: number) => Array(16).fill(v) as number[];
 const eng = () => makeEngine(model, 1);
 
 describe('odds (params.odds)', () => {
-  const A = model.params.odds.a;
+  const A = model.params.optionRoles.bold.odds!;
   it('gives option a its chance plus the bonus at a neutral world', () => {
     const D = flat(2.5); // mood gauge 2.5, institutions 2.5
-    expect(eng().oddsFor(D, 0.4, 'a')).toBeCloseTo(0.4 + A.bonus);
+    expect(eng().oddsFor(D, 0.4, 'bold')).toBeCloseTo(0.4 + A.bonus);
   });
   it('raises option a with mood and institutions', () => {
     const D = flat(2.5); D[0] = 3.5; D[11] = 3.5; D[13] = 3.5;
-    expect(eng().oddsFor(D, 0.4, 'a')).toBeCloseTo(0.4 + A.mood + A.institutions + A.bonus);
+    expect(eng().oddsFor(D, 0.4, 'bold')).toBeCloseTo(0.4 + A.mood + A.institutions + A.bonus);
   });
   it('keeps option a between its min and max', () => {
-    expect(eng().oddsFor(flat(1), 0.1, 'a')).toBe(A.min);
-    expect(eng().oddsFor(flat(5), 0.9, 'a')).toBe(A.max);
+    expect(eng().oddsFor(flat(1), 0.1, 'bold')).toBe(A.min);
+    expect(eng().oddsFor(flat(5), 0.9, 'bold')).toBe(A.max);
   });
   it('gives option b its chance at a neutral mood, within its min and max', () => {
-    expect(eng().oddsFor(flat(2.5), 0.85, 'b')).toBeCloseTo(0.85);
-    expect(eng().oddsFor(flat(5), 0.85, 'b')).toBe(model.params.odds.b.max);
+    expect(eng().oddsFor(flat(2.5), 0.85, 'steady')).toBeCloseTo(0.85);
+    expect(eng().oddsFor(flat(5), 0.85, 'steady')).toBe(model.params.optionRoles.steady.odds!.max);
   });
   it('never rolls an option with a chance of 1, and moves a rolling option c with the mood', () => {
-    expect(eng().oddsFor(flat(1), 1, 'c')).toBe(1);
-    expect(eng().oddsFor(flat(3.5), 0.4, 'c')).toBeCloseTo(0.4 + model.params.odds.c.mood);
+    expect(eng().oddsFor(flat(1), 1, 'alone')).toBe(1);
+    expect(eng().oddsFor(flat(3.5), 0.4, 'alone')).toBeCloseTo(0.4 + model.params.optionRoles.alone.odds!.mood);
   });
 });
 
@@ -32,38 +32,38 @@ describe('rules on the explicit effects', () => {
   const D = flat(3); // gauge 3, so gains are scaled by 0.35 * 3 = 1.05
   const m = model.params.moodGain.perGauge * 3;
   it('scales gains by the mood and applies costs as written', () => {
-    expect(eng().applyEffects(D, [[1, 1]], null, 'b', 'success')[0]).toBeCloseTo(3 + m);
-    expect(eng().applyEffects(D, [[1, 1]], null, 'a', 'partial')[0]).toBeCloseTo(3 + m);
-    expect(eng().applyEffects(D, [[2, -0.5]], null, 'b', 'failure')[1]).toBeCloseTo(2.5);
+    expect(eng().applyEffects(D, [[1, 1]], null, 'steady', 'success')[0]).toBeCloseTo(3 + m);
+    expect(eng().applyEffects(D, [[1, 1]], null, 'bold', 'partial')[0]).toBeCloseTo(3 + m);
+    expect(eng().applyEffects(D, [[2, -0.5]], null, 'steady', 'failure')[1]).toBeCloseTo(2.5);
   });
   it('gives option c its gains whatever the mood', () => {
     const tense = flat(1.5); // gauge 1.5: mood scaling would give 0.525
-    expect(eng().applyEffects(tense, [[2, 1]], null, 'c', 'success')[1]).toBeCloseTo(1.5 + (model.params.optionC.moodFree ? 1 : 0.525));
+    expect(eng().applyEffects(tense, [[2, 1]], null, 'alone', 'success')[1]).toBeCloseTo(1.5 + (model.params.optionRoles.alone.moodFree ? 1 : 0.525));
   });
   it('costs trust when option a fails, on top of its effects', () => {
-    expect(eng().applyEffects(D, [], null, 'a', 'failure')[11]).toBeCloseTo(3 - model.params.fail_trust);
-    expect(eng().applyEffects(D, [], null, 'b', 'failure')[11]).toBeCloseTo(3);
+    expect(eng().applyEffects(D, [], null, 'bold', 'failure')[11]).toBeCloseTo(3 - model.params.fail_trust);
+    expect(eng().applyEffects(D, [], null, 'steady', 'failure')[11]).toBeCloseTo(3);
   });
   it('lets gains to fairness and information spill into trust', () => {
-    expect(eng().applyEffects(D, [[10, 1]], null, 'b', 'success')[11]).toBeCloseTo(3 + model.params.trustFeedback.share * m);
-    expect(eng().applyEffects(D, [[10, -1]], null, 'b', 'success')[11]).toBeCloseTo(3); // a cost's trust effect is written in the data
+    expect(eng().applyEffects(D, [[10, 1]], null, 'steady', 'success')[11]).toBeCloseTo(3 + model.params.trustFeedback.share * m);
+    expect(eng().applyEffects(D, [[10, -1]], null, 'steady', 'success')[11]).toBeCloseTo(3); // a cost's trust effect is written in the data
   });
   it('weakens gains under a condition when its dial is low', () => {
     const low = flat(3); low[13] = 2; low[0] = 2;
     const g = Math.min(1.4, Math.max(0.5, 0.35 * ((low[0] + low[11]) / 2)));
-    expect(eng().applyEffects(low, [[4, 1]], 14, 'b', 'success')[3]).toBeCloseTo(3 + g * 0.7);
-    expect(eng().applyEffects(low, [[4, 1]], 1, 'b', 'success')[3]).toBeCloseTo(3 + g * 0.6);
+    expect(eng().applyEffects(low, [[4, 1]], 14, 'steady', 'success')[3]).toBeCloseTo(3 + g * 0.7);
+    expect(eng().applyEffects(low, [[4, 1]], 1, 'steady', 'success')[3]).toBeCloseTo(3 + g * 0.6);
   });
   it('caps AI rules and shock resistance at 3.5 when trust is 2 or less', () => {
     const lowTrust = flat(5); lowTrust[11] = 2;
-    const out = eng().applyEffects(lowTrust, [], null, 'b', 'success');
+    const out = eng().applyEffects(lowTrust, [], null, 'steady', 'success');
     expect(out[3]).toBe(3.5); expect(out[14]).toBe(3.5);
   });
   it('applies a dial listed twice (a gain and a fixed cost) as both', () => {
-    expect(eng().applyEffects(D, [[12, 0.2], [12, -0.06]], null, 'b', 'success')[11]).toBeCloseTo(3 + 0.2 * m - 0.06);
+    expect(eng().applyEffects(D, [[12, 0.2], [12, -0.06]], null, 'steady', 'success')[11]).toBeCloseTo(3 + 0.2 * m - 0.06);
   });
   it('keeps every dial between 1 and 5', () => {
-    const out = eng().applyEffects(flat(4.9), [[1, 5], [2, -9]], null, 'a', 'success');
+    const out = eng().applyEffects(flat(4.9), [[1, 5], [2, -9]], null, 'bold', 'success');
     expect(out[0]).toBe(5); expect(out[1]).toBe(1);
   });
 });
@@ -86,7 +86,7 @@ describe('second look (R3 after N1)', () => {
     const shift = (k: string) => r3(k).options[0].shift;
     expect([shift('a_success'), shift('a_partial'), shift('a_failure')]).toEqual([mod.a[2], mod.b[2], mod.c[2]]);
     expect([shift('b'), shift('b_failure'), shift('c')]).toEqual([mod.b[2], mod.c[2], mod.c[2]]);
-    expect([lookKey('a', 'failure'), lookKey('b', 'partial'), lookKey('b', 'failure'), lookKey('c', 'failure')]).toEqual(['a_failure', 'b', 'b_failure', 'c']);
+    expect([lookKey('a', 'failure', 'bold'), lookKey('b', 'partial', 'steady'), lookKey('b', 'failure', 'steady'), lookKey('c', 'failure', 'alone')]).toEqual(['a_failure', 'b', 'b_failure', 'c']);
     expect(r3('a_failure').ctxKey).toBe('a_failure');
   });
   it('remembers the outcome when N1 is played', () => {

@@ -23,6 +23,7 @@ likelihood:
 options:
   a:
     label: Release stockpiles together and speed up clean power
+    role: bold
     backers: climate groups and energy agencies
     case: Shared stocks calm prices now, and clean power ends the next spike.
     chance: 0.45
@@ -58,6 +59,7 @@ options:
 
   b:
     label: Subsidise bills for households
+    role: steady
     backers: consumer groups
     case: Help with bills protects households while prices settle.
     chance: 0.9
@@ -85,6 +87,7 @@ options:
 
   c:
     label: Drill more at home
+    role: alone
     price: More emissions, and new wells take years to pay off.
     backers: energy producers and households worried about bills
     case: More fuel from home cuts prices and dependence on others.

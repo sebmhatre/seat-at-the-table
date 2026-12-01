@@ -20,6 +20,7 @@ likelihood:
 options:
   a:
     label: Channel it into lasting reforms
+    role: bold
     backers: reform campaigners
     case: Public demand like this is rare, so use it for lasting change.
     chance: 0.45
@@ -55,6 +56,7 @@ options:
 
   b:
     label: Back a few visible reforms
+    role: steady
     backers: the main parties
     case: A few visible wins show change is possible without chaos.
     chance: 0.9
@@ -82,6 +84,7 @@ options:
 
   c:
     label: Keep things steady and avoid rushed laws
+    role: alone
     price: Voters lose faith in change.
     backers: senior officials and cautious voters
     case: Laws written in anger are often badly made and hard to undo.

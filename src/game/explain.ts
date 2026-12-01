@@ -2,7 +2,7 @@
 // Pure helpers over the engine; every word comes from content/ (ui.yaml outcome, ending.yaml story).
 import { content, fill } from '../content/index.ts';
 import { gauge, model, type ChoiceResult, type Engine, type FutureId, type HistoryEntry, type Label } from '../engine/index.ts';
-import { lookKey } from '../engine/engine.ts';
+import { lookKey, lookRow } from '../engine/engine.ts';
 import { avg, dialWord, distances, label } from './format.ts';
 
 const C = content;
@@ -38,7 +38,7 @@ export function clusterMoves(before: number[], after: number[]): ClusterMove[] {
 // ---------------------------------------------------------------- why it went this way
 // The odds, the roll, and the world conditions that moved the chance or the size of the gains.
 export function whyLines(res: ChoiceResult, oddsWordOf: (p: number) => string, shift = 0, cond: number | null = null): string[] {
-  const P = model.params, r = P.odds[res.lab], D = res.before, lines: string[] = [];
+  const P = model.params, role = P.optionRoles[res.role] ?? {}, r = role.odds ?? { mood: 0, institutions: 0 }, D = res.before, lines: string[] = [];
   lines.push(fill(O().whyOdds, { word: oddsWordOf(res.p), pct: Math.round(res.p * 100) }));
   if (res.u !== null) {
     const lucky = (res.out === 'success' && res.p < 0.5) || (res.out !== 'failure' && res.p < 0.3);
@@ -52,7 +52,7 @@ export function whyLines(res: ChoiceResult, oddsWordOf: (p: number) => string, s
   // Gains (not option c's, which do not depend on the mood) grow or shrink with the mood; a condition can cut them.
   if (res.out !== 'failure') {
     const G = P.moodGain, m = Math.min(G.max, Math.max(G.min, G.perGauge * gauge(D))) * P.effect_scale;
-    if (!(res.lab === 'c' && P.optionC.moodFree)) { if (m <= 0.85) lines.push(O().gainsShrank); else if (m >= 1.15) lines.push(O().gainsGrew); }
+    if (!role.moodFree) { if (m <= 0.85) lines.push(O().gainsShrank); else if (m >= 1.15) lines.push(O().gainsGrew); }
     if (cond !== null && D[cond - 1] < P.conditions[cond].below) lines.push(fill(O().conditionCut, { dial: C.dials[cond].name }));
   }
   return lines;
@@ -61,10 +61,11 @@ export function whyLines(res: ChoiceResult, oddsWordOf: (p: number) => string, s
 // ---------------------------------------------------------------- what it sets up
 // Only where a later debate takes a second look at this one (N1 -> R3, N2O -> R4, C3 -> R5).
 export function setsUp(id: string, lab: Label, out: ChoiceResult['out']): { ask: string; line: string } | null {
+  const role = model.cards[id]?.options.find((o) => o.label === lab)?.role ?? '';
   const later = Object.entries(model.cards).find(([, c]) => c.secondLook?.after === id);
   if (!later) return null;
-  const [rid, card] = later, key = model.params.secondLookBy === 'outcome' ? lookKey(lab, out) : lab;
-  const row = card.secondLook!.mod[({ a_success: 'a', a_partial: 'b', a_failure: 'c', b_failure: 'c' } as Record<string, string>)[key] ?? key];
+  const [rid, card] = later, key = model.params.secondLookBy === 'outcome' ? lookKey(lab, out, role) : lab;
+  const row = card.secondLook!.mod[lookRow(model.cards[id], card.secondLook!.mod, key)];
   const line = !row ? '' : row[2] > 0 ? O().setsUpEasier : row[2] < 0 ? O().setsUpHarder : O().setsUpSame;
   return { ask: C.decisions[rid].ask, line };
 }

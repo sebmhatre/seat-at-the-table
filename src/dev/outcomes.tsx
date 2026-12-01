@@ -37,7 +37,7 @@ function offer(id: string, world: number[], earlier: string) {
   if (d.type === 'event') {
     const ev = model.events[id];
     const before = e.applyShock(world, ev);
-    const options: Option[] = ev.options.map((o) => ({ lab: o.label, outcomes: o.outcomes, cond: o.cond, shift: 0, rolls: o.chance < 1, ps: o.partialShare ?? model.params.partialShare, p: e.oddsFor(before, o.chance, o.label) }));
+    const options: Option[] = ev.options.map((o) => ({ lab: o.label, role: o.role, outcomes: o.outcomes, cond: o.cond, shift: 0, rolls: o.chance < 1, ps: o.partialShare ?? model.params.partialShare, p: e.oddsFor(before, o.chance, o.role) }));
     return { e, before, options, era: 2 };
   }
   const look = model.cards[id].secondLook;
@@ -63,14 +63,14 @@ function Page() {
   const { e, res, opt } = useMemo(() => {
     const { e, before, options, era } = offer(id, WORLDS[world], earlier);
     const opt = options.find((x) => x.lab === lab)!;
-    const after = e.applyEffects(before, opt.outcomes[outNow]!, opt.cond, lab, outNow);
-    const capDelta = outNow === 'failure' ? -CAP.fail : outNow === 'partial' ? -CAP.partial : lab === 'a' ? Math.min(CAP.start, CAP_BEFORE + CAP.win) - CAP_BEFORE : 0;
+    const after = e.applyEffects(before, opt.outcomes[outNow]!, opt.cond, opt.role, outNow);
+    const capDelta = outNow === 'failure' ? -CAP.fail : outNow === 'partial' ? -CAP.partial : (CAP.winFor ?? []).includes(opt.role) ? Math.min(CAP.start, CAP_BEFORE + CAP.win) - CAP_BEFORE : 0;
     const u = !opt.rolls ? null : outNow === 'success' ? opt.p / 2 : outNow === 'partial' ? opt.p + (1 - opt.p) * opt.ps / 2 : (1 + opt.p + (1 - opt.p) * opt.ps) / 2;
     e.st.era = era; e.st.steps = []; e.st.D = after; e.st.eraStartD = before; e.st.cap = CAP_BEFORE + capDelta;
     if (look && earlier !== 'none') e.st.hist.push({ kind: 'card', id: look.after, lab: earlier[0] as Label, out: (earlier.split('_')[1] ?? 'success') as Outcome, p: 1, rolled: false, auto: false, era: 1 });
     e.st.hist.push({ kind: d.type === 'event' ? 'event' : 'card', id, lab, out: outNow, p: opt.p, rolled: opt.rolls, auto: false, era });
     const res: ChoiceResult = {
-      kind: d.type === 'event' ? 'event' : 'card', id, lab, out: outNow, p: opt.p, ps: opt.ps, u, before, after,
+      kind: d.type === 'event' ? 'event' : 'card', id, lab, role: opt.role, out: outNow, p: opt.p, ps: opt.ps, u, before, after,
       capDelta, capBefore: CAP_BEFORE, capAfter: CAP_BEFORE + capDelta, lostNow: false, auto: false,
     };
     return { e, res, opt };

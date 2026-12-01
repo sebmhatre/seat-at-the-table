@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: "Global norms: spending caps, lobbying disclosure and protection from foreign money"
+    role: bold
     price: Takes political courage and may be hard to enforce.
     backers: clean-politics campaigners and many voters
     case: Caps and open records stop big donors and foreign states buying sway.
@@ -51,6 +52,7 @@ options:
 
   b:
     label: "Transparency only: publish donors and ads"
+    role: steady
     price: A smaller gain.
     backers: transparency groups and election watchdogs
     case: Sunlight lets voters judge for themselves, with no limits on speech.
@@ -79,6 +81,7 @@ options:
 
   c:
     label: Protect giving to politics as free speech
+    role: alone
     price: Big money keeps its sway over politics.
     backers: civil liberties groups and many donors
     case: Giving to a cause is a form of speech, and limits help those already in power.

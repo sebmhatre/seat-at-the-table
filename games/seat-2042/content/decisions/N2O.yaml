@@ -15,6 +15,7 @@ news:
 options:
   a:
     label: A binding treaty with red lines and audits
+    role: bold
     price: AI spreads more slowly and openness dips slightly. Weak institutions weaken it.
     backers: safety researchers and many smaller countries
     case: Red lines and audits catch dangers before they spread.
@@ -62,6 +63,7 @@ options:
 
   b:
     label: Shared standards that firms follow voluntarily
+    role: steady
     price: Weaker rules, but little slowdown.
     backers: big tech firms and standards bodies
     case: Shared standards can move fast and keep firms on board.
@@ -93,6 +95,7 @@ options:
 
   c:
     label: Let firms move fast under national rules
+    role: alone
     price: Weak rules for AI, and the gains gather in a few firms.
     backers: AI firms, investors and some national governments
     case: Fast progress brings cures and growth, and rules can follow once the risks are clear.
