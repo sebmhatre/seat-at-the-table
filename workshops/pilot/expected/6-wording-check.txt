@@ -1,0 +1,26 @@
+✗ decisions/budget.yaml options.b.label  [NOT ALLOWED: new text]
+    old: (new game)
+    new: Sell empty council buildings
+--
+✗ decisions/budget.yaml options.b.price  [NOT ALLOWED: new text]
+    old: (new game)
+    new: The city loses buildings it may need later.
+--
+✗ decisions/budget.yaml options.b.backers  [NOT ALLOWED: new text]
+    old: (new game)
+    new: some councillors and builders
+--
+✗ decisions/budget.yaml options.b.case  [NOT ALLOWED: new text]
+    old: (new game)
+    new: Empty buildings cost money. Selling them brings in cash now.
+--
+✗ decisions/budget.yaml options.b.outcomes.success.headline  [NOT ALLOWED: new text]
+    old: (new game)
+    new: The council sells empty buildings
+--
+✗ decisions/budget.yaml options.b.outcomes.success.story  [NOT ALLOWED: new text]
+    old: (new game)
+    new: Three empty offices are sold to builders. The money fills most of the gap. Some people ask where the city will find space later.
+--
+...
+394 difference(s): 364 allowed, 30 not allowed.

@@ -1,0 +1,11 @@
+Balance check for city-budget: 1000 games with random choices, and games aiming for each ending (0.1s).
+
+  A city that works: 27% of games with random choices end nearest it; 100% of games aiming for it.
+  Tight and tired: 3% of games with random choices end nearest it; 100% of games aiming for it.
+  Shiny but broke: 70% of games with random choices end nearest it; 100% of games aiming for it.
+
+Warnings (4). These do not stop anything; they are for discussion:
+  ! Most games end nearest Shiny but broke: 70% of games with random choices.
+  ! budget option b is almost never the best choice, whatever ending a player aims for (at most 0% of the times it comes up).
+  ! buses option c is almost never the best choice, whatever ending a player aims for (at most 0% of the times it comes up).
+  ! clinics option b is almost never the best choice, whatever ending a player aims for (at most 4% of the times it comes up).

@@ -1,0 +1,5 @@
+Templates for city-budget: 8 file(s), 1 rounds, 1 decisions, 4 options, 4 outcomes, 2 sources.
+
+
+Problems in the templates (1). Nothing was changed:
+  ✗ workshops/pilot/group-a/outcomes.csv row 2 (budget option b, success): Homes people can afford: "up abit" is not a number or one of the effect words (down a lot, down some, down a little, up a little, up some, up a lot).

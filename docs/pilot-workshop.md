@@ -1,6 +1,6 @@
 # Pilot workshop plan: co-creating with the city game
 
-A small, low-stakes test of the co-creation process before using it on a real policy topic. It uses the city-budget game (`games/city-budget/`), because its topic is familiar and nothing rides on it.
+A small, low-stakes test of the co-creation process before using it on a real policy topic. To try the whole process alone first, with sample group work and the output to expect at each step, follow `workshops/pilot/README.md`; the printable pack is `workshops/pilot/pack.html`. It uses the city-budget game (`games/city-budget/`), because its topic is familiar and nothing rides on it.
 
 ## What the pilot should answer
 

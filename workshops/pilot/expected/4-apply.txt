@@ -1,0 +1,4 @@
+The game passes the content check with these changes.
+
+Wrote 4 file(s) in games/city-budget/.
+Some wording changed. Check it with npm run check:wording, and record it with npm run wording:accept when you are happy with it.
