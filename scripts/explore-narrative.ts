@@ -16,7 +16,6 @@ const decisions = decisionsOf(files);
 const ids: string[] = M.dials.ids;
 const dialsFile = files['dials.yaml'].dials as Record<string, any>;
 const cat = (k: number) => ids[k - 1];
-const catOf = (v: unknown) => { const i = ids.indexOf(String(v)); return i >= 0 ? ids[i] : Object.values(dialsFile).find((d) => d.name === v)?.id ?? String(v); };
 const OUTS = ['success', 'partial', 'failure'] as const;
 
 // ---- categories, in screen order, with their group
@@ -37,7 +36,7 @@ for (const r of rounds) for (const s of r.slots) for (const id of s.ids) roundOf
 // ---- every decision and event: its words, options and written effects (numbers, before the rules)
 const lineMap = (lines: [number, number][] = []) => { const o: Record<string, number> = {}; for (const [k, v] of lines) o[cat(k)] = Math.round(((o[cat(k)] ?? 0) + v) * 1000) / 1000; return o; };
 const items = Object.entries<any>(decisions).map(([id, d]) => {
-  const m = d.type === 'event' ? M.events[id] : M.cards[id];
+  const m: any = d.type === 'event' ? M.events[id] : M.cards[id];
   const options = (m?.options ?? []).map((o: any) => {
     const t = d.options?.[o.label] ?? {};
     return {
