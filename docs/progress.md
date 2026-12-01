@@ -89,6 +89,9 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Story ending:** the future's story in three versions, turning points with legacy lines, momentum, the closest futures; an epilogue for a lost seat.
 - **Done:** wording approved; phone-sized browser tests pass on the owner's Mac; screenshots in `docs/art-review/stage-d-*.png`. **Not yet done:** the phone check. **Firefox:** all 15 Firefox tests failed on the owner's Mac (cause not yet known; probably the browser is not installed). Left for later by the owner.
 
+### Engine work (docs/engine-architecture.md)
+- **Stages 1 and 2 done:** 5,400 games recorded as a guard; 2042 moved into `games/seat-2042/`, chosen with `GAME`. 2042 plays identically.
+
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
 - **Pictures:** 55 picture slots, all drawn, all with approved alt text.
@@ -109,7 +112,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Facts:** every "In the news" hook is dated late 2026 and needs checking at release. Two (N4S, N5S) are marked thin evidence.
 - **Wording review:**
   - Lines approved "for now": the story's opening and handoff, the hints and the new labels.
-  - 65 existing lines read above grade 7 (`docs/readability-baseline.md`).
+  - 65 existing lines read above grade 7 (`review/readability-baseline.md (in the game folder)`).
   - The fresh-eyes list in `docs/option-c-proposal.yaml`: for example "defender" and "invader" in C1, "the best chance", and the "Budget cuts need no decision at all" line in N4O.
   - The old welcome text in `content/ui.yaml` is no longer shown anywhere; keep it or remove it.
 - **Credits:** the fonts' open licence (OFL) and any commissioned art.

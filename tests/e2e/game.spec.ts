@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { makeEngine } from '../../src/engine/engine.ts';
 import { loadModel } from '../../scripts/lib/content.ts';
+import { CONTENT_DIR } from '../../scripts/lib/game.ts';
 import type { Label, Model } from '../../src/engine/types.ts';
 import { expect, expectNoFutures, expectNoSideScroll, futures, test, ui } from './fixtures.ts';
 
@@ -96,7 +97,7 @@ test('a) full scripted run from title to ending, with odds words matching the en
   await page.goto(`/#seed=${seed}`);
   await expect(page.locator('[data-panel="p01"]')).toBeVisible();
   // Story: every panel in content/story.yaml, ending on T8 then the handoff.
-  const panels = (parse(readFileSync(join(import.meta.dirname, '..', '..', 'content', 'story.yaml'), 'utf8')).panels as unknown[]).length;
+  const panels = (parse(readFileSync(join(CONTENT_DIR, 'story.yaml'), 'utf8')).panels as unknown[]).length;
   for (let i = 1; i <= panels; i++) {
     await expect(page.locator(`[data-panel="p${String(i).padStart(2, '0')}"]`)).toBeVisible();
     await expectNoFutures(page, `story panel ${i}`);
@@ -194,7 +195,7 @@ test('copy result falls back to selectable text when there is no clipboard', asy
 });
 
 test('every debate card shows who backs each of its three options, and the case when one is picked', async ({ page }) => {
-  const dir = join(import.meta.dirname, '..', '..', 'content', 'decisions');
+  const dir = join(CONTENT_DIR, 'decisions');
   const debates = Object.fromEntries(readdirSync(dir).map((f) => readFileSync(join(dir, f), 'utf8')).filter((t) => /^type: debate$/m.test(t)).map((t) => [t.match(/^id: (\S+)$/m)![1], true]));
   const seen = new Set<string>();
   const onCard = async (p: Page) => {

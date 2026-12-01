@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { ROOT, decisionsOf, loadContent } from '../../scripts/lib/content.ts';
+import { CONTENT_DIR } from '../../scripts/lib/game.ts';
 import { applyToText, compareSheet, exportCsv, parseCsv, toCsvLine } from '../../scripts/lib/sheet.ts';
 
 const { files } = loadContent();
@@ -38,7 +39,7 @@ describe('the decision sheet', () => {
   });
   it('writes changes into a decision file, keeping its comments and plus signs', () => {
     const s = edit('N1', 'b', 'failure', 'Trust', '-0.1');
-    const text = readFileSync(join(ROOT, 'content', 'decisions', 'N1.yaml'), 'utf8');
+    const text = readFileSync(join(CONTENT_DIR, 'decisions', 'N1.yaml'), 'utf8');
     const out = applyToText(text, compareSheet(decisions, dialNames, s).changes, dialNames);
     expect(out.split('\n')[0]).toBe(text.split('\n')[0]); // the header comment
     expect(out).toContain('Calm between big powers: +1.425');

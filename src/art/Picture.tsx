@@ -7,8 +7,9 @@ import { SCENES, type SceneProps } from './scenes.tsx';
 import { TOPICS } from './topics.tsx';
 import { World } from './world.tsx';
 
-const files = import.meta.glob('../../assets/art/*', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
-const fileUrl = (f: string) => files[`../../${f}`];
+// Picture files the game supplies (its assets/art/ folder); a slot names one as assets/art/<name>.
+const files = import.meta.glob('@game/assets/art/*', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+const fileUrl = (f: string) => Object.entries(files).find(([k]) => k.endsWith(`/${f}`))?.[1];
 
 export type Treatment = Outcome | 'decided' | null; // decided: a certain option c
 

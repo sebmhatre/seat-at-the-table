@@ -15,7 +15,8 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
-    "types": ["vite/client", "node"]
+    "types": ["vite/client", "node"],
+    "paths": { "@game/*": ["./games/seat-2042/*"] }
   },
   "include": ["src", "scripts", "tests", "vite.config.ts", "playwright.config.ts"],
   "exclude": ["scripts/analysis", "scripts/archive"]

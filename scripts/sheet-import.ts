@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ROOT, decisionsOf, loadContent } from './lib/content.ts';
+import { CONTENT, CONTENT_DIR } from './lib/game.ts';
 import { applyToText, compareSheet, type Change } from './lib/sheet.ts';
 
 const args = process.argv.slice(2);
@@ -32,10 +33,10 @@ if (!apply) process.exit(0);
 const byFile = new Map<string, Change[]>();
 for (const c of changes) byFile.set(c.file, [...(byFile.get(c.file) ?? []), c]);
 for (const [f, cs] of byFile) {
-  const p = join(ROOT, 'content', f);
+  const p = join(CONTENT_DIR, f);
   writeFileSync(p, applyToText(readFileSync(p, 'utf8'), cs, dialNames));
 }
-console.log(`\nWrote ${byFile.size} file(s) in content/decisions/. Running the content check:\n`);
+console.log(`\nWrote ${byFile.size} file(s) in ${CONTENT}/decisions/. Running the content check:\n`);
 const r = spawnSync(process.execPath, [join(ROOT, 'scripts', 'check-content.ts'), '--quiet'], { stdio: 'inherit' });
 if (changes.some((c) => typeof c.value === 'string' || (Array.isArray(c.value) && typeof c.value[0] === 'string')))
   console.log('\nSome wording changed. When you are happy with it, record it with npm run wording:accept.');

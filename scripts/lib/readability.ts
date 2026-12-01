@@ -9,5 +9,8 @@ export const LIMIT = 7;
 export const grade = (text: string): number =>
   Math.round(rs.fleschKincaidGrade(text.replace(/\{[a-z]+\}/gi, 'it')) * 10) / 10;
 
-export const BASELINE_FILE = 'docs/readability-baseline.json';
+import { join, relative } from 'node:path';
+import { REVIEW_DIR, ROOT } from './game.ts';
+// The game's reading-grade baseline (its review/ folder), relative to the project folder.
+export const BASELINE_FILE = relative(ROOT, join(REVIEW_DIR, 'readability-baseline.json'));
 export type Baseline = { package: string; measured: string; lines: Record<string, { text: string; grade: number }> };

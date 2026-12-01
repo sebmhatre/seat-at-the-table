@@ -1,15 +1,16 @@
 // npm run wording:accept
 // For the owner: after editing content/ by hand, records the current wording as approved in
-// docs/approved-wording.yaml, so that npm run check:wording passes again. It lists what it recorded.
+// review/approved-wording.yaml (in the game folder), so that npm run check:wording passes again. It lists what it recorded.
 // Options are recorded whole, by fingerprint; other lines as edits, additions or removals.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseDocument } from 'yaml';
-import { ROOT } from './lib/content.ts';
+import { relative } from 'node:path';
+import { REVIEW_DIR, ROOT } from './lib/game.ts';
 import { fingerprint } from './lib/approvals.ts';
 import { compareWording } from './lib/wording.ts';
 
-const FILE = join(ROOT, 'docs', 'approved-wording.yaml');
+const FILE = join(REVIEW_DIR, 'approved-wording.yaml');
 const today = new Date().toISOString().slice(0, 10);
 const note = `Accepted by the owner (npm run wording:accept, ${today}).`;
 const { diffs, debates, events } = compareWording();
@@ -47,5 +48,5 @@ for (const key of options) {
   recorded.push(`option   ${key}: ${item.options[lab].label}`);
 }
 writeFileSync(FILE, doc.toString({ lineWidth: 0 }));
-console.log(`Recorded ${recorded.length} approval(s) in docs/approved-wording.yaml:\n`);
+console.log(`Recorded ${recorded.length} approval(s) in ${relative(ROOT, FILE)}:\n`);
 for (const r of recorded) console.log(`  ${r}`);

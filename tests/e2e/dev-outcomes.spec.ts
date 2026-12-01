@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { expect, test } from './fixtures.ts';
+import { CONTENT_DIR } from '../../scripts/lib/game.ts';
 
-const decision = (id: string) => parse(readFileSync(join(import.meta.dirname, '..', '..', 'content', 'decisions', `${id}.yaml`), 'utf8'));
+const decision = (id: string) => parse(readFileSync(join(CONTENT_DIR, 'decisions', `${id}.yaml`), 'utf8'));
 
 test('the outcomes page shows any outcome as a player sees it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

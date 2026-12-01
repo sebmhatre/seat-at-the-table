@@ -1,6 +1,6 @@
 // The wording comparison behind npm run check:wording and npm run wording:accept.
 // Compares every line of text in content/ with the prototype wording in reference/content6.json
-// (and, for interface labels, reference/template.html), allowing what docs/approved-wording.yaml lists.
+// (and, for interface labels, reference/template.html), allowing what review/approved-wording.yaml (in the game folder) lists.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadContent, loadModel, debatesOf, eventsOf, textLines } from './content.ts';
@@ -74,7 +74,7 @@ export function compareWording() {
   rebuilt.trends = byId(rebuilt.trends);
   // Lists of ids (which debates a trend feeds, an event's trend, which options earn capital back) are not wording.
   const notWording = (p: string) => /\.debates\.\d+$/.test(p) || /^events\.[^.]+\.trend$/.test(p) || /^capital\.winFor\./.test(p);
-  // A whole debate or event option approved by fingerprint (docs/approved-wording.yaml, options).
+  // A whole debate or event option approved by fingerprint (review/approved-wording.yaml (in the game folder), options).
   const optionOf = (p: string) => { const m = p.match(/^(debates|events)\.([^.]+)\.options\.([abc])\./); return m ? `${m[2]}.${m[3]}` : undefined; };
   // Where a line of text lives in content/ (found by its text; used to record approvals).
   const lines = textLines(files);

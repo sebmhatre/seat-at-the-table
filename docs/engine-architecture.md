@@ -78,8 +78,8 @@ An exact number is always allowed, for fine-tuning.
 
 ## Stages (each ends with every check passing, 2042 unchanged, and a stop for the owner's review)
 
-1. **Record and guard:** record at least 5,000 games of 2042 as a parity fixture.
-2. **Game folder:** move 2042 into `games/seat-2042/` and choose the game at build time.
+1. **Record and guard** (done): 5,400 games of 2042 in `tests/fixtures/parity-engine.json`.
+2. **Game folder** (done): 2042 is in `games/seat-2042/`; the game is chosen with `GAME` (the `@game` alias for the build, `scripts/lib/game.ts` for scripts).
 3. **Named categories and endings:** world and endings files, roles, any number of categories, groups and endings.
 4. **Rounds and option roles:** any number of rounds; option roles replace letter rules; the game's own words for era, debate and event.
 5. **Rules as a list,** each switched on and tuned in the game file.

@@ -5,11 +5,12 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadContent, loadModel } from './lib/content.ts';
+import { MODEL_DIR } from './lib/game.ts';
 import { BASELINE_FILE } from './lib/readability.ts';
 import { validate } from './lib/validate.ts';
 
 const { files, errors: loadErrors } = loadContent();
-const read = (f: string) => JSON.parse(readFileSync(join(ROOT, 'model', f), 'utf8'));
+const read = (f: string) => JSON.parse(readFileSync(join(MODEL_DIR, f), 'utf8'));
 const model = { dials: read('dials.json'), params: read('params.json') };
 const baselinePath = join(ROOT, BASELINE_FILE);
 const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null;

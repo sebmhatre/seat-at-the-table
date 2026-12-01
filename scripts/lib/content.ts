@@ -5,11 +5,12 @@ import { parse } from 'yaml';
 import { buildModel } from '../../src/engine/decisions.ts';
 import type { Model } from '../../src/engine/types.ts';
 
-export const ROOT = join(import.meta.dirname, '..', '..');
+import { CONTENT, CONTENT_DIR, MODEL_DIR, ROOT } from './game.ts';
+export { ROOT };
 
 export type Files = Record<string, any>; // relative path -> parsed file
 
-export function loadContent(dir = join(ROOT, 'content')): { files: Files; errors: string[] } {
+export function loadContent(dir = CONTENT_DIR): { files: Files; errors: string[] } {
   const files: Files = {};
   const errors: string[] = [];
   const walk = (d: string) => {
@@ -21,7 +22,7 @@ export function loadContent(dir = join(ROOT, 'content')): { files: Files; errors
         try {
           files[rel] = parse(readFileSync(p, 'utf8'));
         } catch (e) {
-          errors.push(`content/${rel} is not valid YAML: ${(e as Error).message.split('\n')[0]}`);
+          errors.push(`${CONTENT}/${rel} is not valid YAML: ${(e as Error).message.split('\n')[0]}`);
         }
       }
     }
@@ -38,7 +39,7 @@ export const eventsOf = (files: Files) => Object.fromEntries(Object.entries(deci
 
 // The engine's model, built from the decision files and model/ as the game builds it. Throws a plain-English
 // error if a decision names a dial that does not exist.
-export function loadModel(files: Files = loadContent().files, dir = join(ROOT, 'model')): Model {
+export function loadModel(files: Files = loadContent().files, dir = MODEL_DIR): Model {
   const read = (f: string) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
   return buildModel(decisionsOf(files), files['dials.yaml']?.dials ?? {}, read('dials.json'), read('params.json'));
 }
@@ -67,7 +68,7 @@ export function textLines(files: Files): TextLine[] {
   return out;
 }
 
-export const where = (l: { file: string; path: string }) => `content/${l.file} at ${l.path}`;
+export const where = (l: { file: string; path: string }) => `${CONTENT}/${l.file} at ${l.path}`;
 
 // Closest id for "did you mean" hints.
 export function closest(word: string, options: string[]): string | null {

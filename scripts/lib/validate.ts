@@ -1,7 +1,8 @@
 // The rules behind npm run check:content. Returns plain-English problems (errors stop the check).
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Files, ROOT, closest, debatesOf, decisionsOf, eventsOf, textLines, where } from './content.ts';
+import { ASSETS_DIR, CONTENT, MODEL } from './game.ts';
+import { type Files, closest, debatesOf, decisionsOf, eventsOf, textLines, where } from './content.ts';
 import { LIMIT, grade, type Baseline } from './readability.ts';
 import { lineApproved, loadApprovals, type Approvals } from './approvals.ts';
 import { DRAW_IDS } from '../../src/art/registry.ts';
@@ -22,9 +23,9 @@ const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const hint = (id: string, ids: string[]) => { const c = closest(id, ids); return c ? ` Did you mean "${c}"?` : ''; };
 
 // model: model/dials.json and model/params.json ({ dials, params }); the decisions come from files.
-export function validate(files: Files, model: any, baseline: Baseline | null, assetsDir = join(ROOT, 'assets'), approvals: Approvals = loadApprovals()): Report {
+export function validate(files: Files, model: any, baseline: Baseline | null, assetsDir = ASSETS_DIR, approvals: Approvals = loadApprovals()): Report {
   const errors: string[] = [], warnings: string[] = [];
-  for (const f of REQUIRED_FILES) if (!files[f]) errors.push(`content/${f} is missing.`);
+  for (const f of REQUIRED_FILES) if (!files[f]) errors.push(`${CONTENT}/${f} is missing.`);
   if (errors.length) return { errors, warnings };
 
   const decisions = decisionsOf(files), debates = debatesOf(files), events = eventsOf(files);
@@ -33,15 +34,15 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   const dialNames = Object.values<any>(files['dials.yaml'].dials ?? {}).map((d) => d?.name);
   const dialOk = (where: string, name: unknown) => {
     if (dialNames.includes(name)) return true;
-    errors.push(`${where} names a dial "${name}", which is not in content/dials.yaml.${hint(String(name), dialNames)}`);
+    errors.push(`${where} names a dial "${name}", which is not in ${CONTENT}/dials.yaml.${hint(String(name), dialNames)}`);
     return false;
   };
   const trendIds: string[] = (files['trends.yaml'].trends ?? []).map((t: any) => t.id);
 
   // ---- ids, types and the schedule
   for (const [id, d] of Object.entries<any>(decisions)) {
-    if (d?.id !== id) errors.push(`content/decisions/${id}.yaml says its id is "${d?.id}". The id must match the file name, ${id}.`);
-    if (d?.type !== 'debate' && d?.type !== 'event') errors.push(`content/decisions/${id}.yaml needs "type: debate" or "type: event".`);
+    if (d?.id !== id) errors.push(`${CONTENT}/decisions/${id}.yaml says its id is "${d?.id}". The id must match the file name, ${id}.`);
+    if (d?.type !== 'debate' && d?.type !== 'event') errors.push(`${CONTENT}/decisions/${id}.yaml needs "type: debate" or "type: event".`);
     if (!d?.trend) errors.push(`Decision ${id} has no trend. Add "trend:" with one of ${trendIds.join(', ')}.`);
     else if (!trendIds.includes(d.trend)) errors.push(`Decision ${id} is tagged to trend "${d.trend}", which is not in content/trends.yaml.${hint(d.trend, trendIds)}`);
   }
@@ -50,11 +51,11 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     for (const slot of list)
       for (const id of slot.includes('*') ? [slot.replace('*', 'O'), slot.replace('*', 'S')] : [slot]) {
         scheduled.add(id);
-        if (!debates[id]) errors.push(`model/params.json schedules debate ${id} in era ${era}, but there is no debate with that id in content/decisions/.${hint(id, debateIds)}`);
+        if (!debates[id]) errors.push(`${MODEL}/params.json schedules debate ${id} in era ${era}, but there is no debate with that id in content/decisions/.${hint(id, debateIds)}`);
         else if (debates[id].era !== Number(era)) errors.push(`Debate ${id} says era ${debates[id].era}, but model/params.json schedules it in era ${era}.`);
       }
   for (const id of debateIds) if (!scheduled.has(id)) errors.push(`Debate ${id} is never scheduled. Add it to "schedule" in model/params.json.`);
-  for (const id of P.eventPool ?? []) if (!events[id]) errors.push(`model/params.json lists event ${id} in "eventPool", but there is no event with that id in content/decisions/.${hint(id, eventIds)}`);
+  for (const id of P.eventPool ?? []) if (!events[id]) errors.push(`${MODEL}/params.json lists event ${id} in "eventPool", but there is no event with that id in content/decisions/.${hint(id, eventIds)}`);
   for (const id of eventIds) if (!(P.eventPool ?? []).includes(id)) errors.push(`Event ${id} is not in "eventPool" in model/params.json, so it can never happen.`);
 
   // ---- trends: every trend reaches the table through at least one debate
@@ -133,13 +134,13 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
 
   // ---- clusters, dials, futures
   const dialIds = Object.keys(files['dials.yaml'].dials ?? {});
-  if (dialIds.length !== model.dials.count) errors.push(`content/dials.yaml has ${dialIds.length} dials, but the model has ${model.dials.count}.`);
+  if (dialIds.length !== model.dials.count) errors.push(`${CONTENT}/dials.yaml has ${dialIds.length} dials, but the model has ${model.dials.count}.`);
   for (const c of files['clusters.yaml'].clusters ?? [])
     for (const k of c.dials ?? []) if (!files['dials.yaml'].dials?.[k]) errors.push(`Cluster "${c.id}" uses dial ${k}, which does not exist in content/dials.yaml.`);
   const futures = files['futures.yaml'].futures ?? {};
   for (const id of Object.keys(model.dials.scenarios)) if (!futures[id]) errors.push(`The model scores a future "${id}", but content/futures.yaml has no text for it.${hint(id, Object.keys(futures))}`);
-  for (const id of Object.keys(futures)) if (!model.dials.scenarios[id]) errors.push(`content/futures.yaml has a future "${id}" that the model does not score.${hint(id, Object.keys(model.dials.scenarios))}`);
-  if (files['ui.yaml'].settings?.showFuturesGauge !== false) errors.push('content/ui.yaml must set settings.showFuturesGauge to false. The futures are not shown before the ending.');
+  for (const id of Object.keys(futures)) if (!model.dials.scenarios[id]) errors.push(`${CONTENT}/futures.yaml has a future "${id}" that the model does not score.${hint(id, Object.keys(model.dials.scenarios))}`);
+  if (files['ui.yaml'].settings?.showFuturesGauge !== false) errors.push(`${CONTENT}/ui.yaml must set settings.showFuturesGauge to false. The futures are not shown before the ending.`);
 
   // ---- images
   const slots = files['images.yaml'].slots ?? {};
@@ -158,7 +159,7 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     ...debateIds.map((id) => `debate-${id}`), ...eventIds.map((id) => `event-${id}`),
     ...(files['eras.yaml'].eras ?? []).map((e: any) => `era-${e.n}`), ...Object.keys(model.dials.scenarios).map((f) => `ending-${f}`),
   ];
-  for (const id of need) if (!slots[id]) errors.push(`content/images.yaml has no picture slot "${id}".${hint(id, Object.keys(slots))}`);
+  for (const id of need) if (!slots[id]) errors.push(`${CONTENT}/images.yaml has no picture slot "${id}".${hint(id, Object.keys(slots))}`);
   const panelIds = new Set<string>();
   const panels: any[] = files['story.yaml'].panels ?? [];
   for (const p of panels) {

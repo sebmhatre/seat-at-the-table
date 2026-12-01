@@ -1,10 +1,10 @@
-// Reads docs/approved-wording.yaml and answers "is this text approved?" for the wording and content checks.
+// Reads review/approved-wording.yaml (in the game folder) and answers "is this text approved?" for the wording and content checks.
 // Options (a, b, c of each debate and event) are approved by id with a fingerprint of all their text, so the
 // whole option is approved at once and any later change to it shows up as unapproved.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { ROOT } from './content.ts';
+import { REVIEW_DIR } from './game.ts';
 import { legacyView } from './decision-text.ts';
 
 export interface Approvals {
@@ -28,7 +28,7 @@ export function fingerprint(option: Record<string, unknown>): string {
 }
 
 export function loadApprovals(): Approvals {
-  return parse(readFileSync(join(ROOT, 'docs', 'approved-wording.yaml'), 'utf8'));
+  return parse(readFileSync(join(REVIEW_DIR, 'approved-wording.yaml'), 'utf8'));
 }
 
 // Is the option with this id (e.g. "N1.c") approved exactly as it now reads?

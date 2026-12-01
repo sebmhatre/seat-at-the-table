@@ -4,9 +4,10 @@ import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { expect, expectNoSideScroll, test } from './fixtures.ts';
+import { CONTENT_DIR } from '../../scripts/lib/game.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
-const content = (f: string) => parse(readFileSync(join(ROOT, 'content', f), 'utf8'));
+const content = (f: string) => parse(readFileSync(join(CONTENT_DIR, f), 'utf8'));
 const decision = (id: string) => content(`decisions/${id}.yaml`);
 const ending = content('ending.yaml').ending, futures = content('futures.yaml').futures;
 const shot = async (page: any, name: string) => {

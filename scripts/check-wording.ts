@@ -1,7 +1,7 @@
 // npm run check:wording
 // A guard for Claude's sessions: compares every line of text in content/ with the prototype wording
 // (reference/content6.json and reference/template.html) and prints each difference, old and new together.
-// Only what docs/approved-wording.yaml lists is allowed. The owner's own edits are always allowed:
+// Only what review/approved-wording.yaml (in the game folder) lists is allowed. The owner's own edits are always allowed:
 // after editing by hand, run npm run wording:accept to record them. Not part of npm test or the build.
 import { compareWording } from './lib/wording.ts';
 

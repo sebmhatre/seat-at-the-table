@@ -3,7 +3,12 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { resolve } from 'node:path';
 
+// The game to build (docs/engine-architecture.md): GAME=<folder in games/>, default seat-2042. Code reaches its
+// files through the @game alias.
+const GAME = process.env.GAME || 'seat-2042';
+
 export default defineConfig({
+  resolve: { alias: { '@game': resolve(import.meta.dirname, 'games', GAME) } },
   // Relative base so the built folder runs from any path or static host.
   base: './',
   plugins: [preact()],

@@ -1,6 +1,6 @@
 # How to edit a decision
 
-Every debate and event has one file in `content/decisions/`, named after its id: `N1.yaml`, `flareup.yaml` and so on. The file holds everything about it: its words, its chances and what each outcome does to the world. Edit it in any text editor. The game reloads within a second if `npm run dev` is running.
+The game's files are in `games/seat-2042/` (its words and decisions in `content/`, its numbers and rules in `model/`, picture files in `assets/`, approvals in `review/`). Every debate and event has one file in `games/seat-2042/content/decisions/`, named after its id: `N1.yaml`, `flareup.yaml` and so on. The file holds everything about it: its words, its chances and what each outcome does to the world. Edit it in any text editor. The game reloads within a second if `npm run dev` is running.
 
 After any edit, run:
 
@@ -52,7 +52,7 @@ Find the option (`a`, `b` or `c`), then the outcome (`success`, `partial` or `fa
 
 ## Change a chance
 
-Change `chance:`, a number between 0.05 and 0.95. For example, 0.4 means a 40% chance of full success in a neutral world. The game then moves it with the world, using the rules in `model/params.json` under `odds`:
+Change `chance:`, a number between 0.05 and 0.95. For example, 0.4 means a 40% chance of full success in a neutral world. The game then moves it with the world, using the rules in `games/seat-2042/model/params.json` under `odds`:
 
 - **Option a:** better when the mood is calm and when institutions are strong. It always stays between 8% and 90%.
 - **Options b and c:** a little better in a calm mood. Option b stays between 60% and 95%; option c between 30% and 95%.
@@ -63,9 +63,9 @@ Nothing is certain: every option rolls, and the check fails for a chance at or a
 
 ## Change what an outcome does
 
-Under `effects:`, each line is a dial and a change. The dial names must match `content/dials.yaml` exactly. A plus sign raises the dial and a minus sign lowers it. Dials run from 1 to 5, so +1 is a big change and +0.1 a small one.
+Under `effects:`, each line is a dial and a change. The dial names must match `games/seat-2042/content/dials.yaml` exactly. A plus sign raises the dial and a minus sign lowers it. Dials run from 1 to 5, so +1 is a big change and +0.1 a small one.
 
-The numbers are what the outcome does before a few rules that the game applies everywhere (in `model/params.json`):
+The numbers are what the outcome does before a few rules that the game applies everywhere (in `games/seat-2042/model/params.json`):
 
 - **Gains (plus numbers) grow or shrink with the world's mood,** from ×0.5 in a very tense world to ×1.4 in a very calm one. Option c's gains do not depend on the mood, because a country can make that choice alone.
 - **Costs (minus numbers) apply as written.**
@@ -121,9 +121,9 @@ The `review/` folder is not saved in git. Export a fresh sheet before each round
 
 ## The outcome screen and the ending
 
-The outcome screen shows, in order: the headline, the story (and any extra line), "What changed", "Why it went this way", "What it sets up" (only after N1, N2O and C3, which R3, R4 and R5 look back on), and the capital line. Its fixed words are in `content/ui.yaml` under `outcome:`; the words in curly brackets, such as `{dial}`, are filled in by the game.
+The outcome screen shows, in order: the headline, the story (and any extra line), "What changed", "Why it went this way", "What it sets up" (only after N1, N2O and C3, which R3, R4 and R5 look back on), and the capital line. Its fixed words are in `games/seat-2042/content/ui.yaml` under `outcome:`; the words in curly brackets, such as `{dial}`, are filled in by the game.
 
-The ending tells a story built from the game. Its words are in `content/ending.yaml` under `story:`:
+The ending tells a story built from the game. Its words are in `games/seat-2042/content/ending.yaml` under `story:`:
 
 - a headline and a paragraph for each future, in three versions: `clearly` there, `leaning` towards it, or `between` two futures (`{other}` is the second one);
 - `turningHeading`: the three decisions that moved the world most, each shown with its outcome's legacy line;

@@ -1,10 +1,11 @@
 // npm run baseline:readability
 // Measures the reading grade of every line in content/ once, and writes
-// docs/readability-baseline.json (used by check:content) and docs/readability-baseline.md.
+// review/readability-baseline.json (in the game folder) (used by check:content) and review/readability-baseline.md (in the game folder).
 // It refuses to overwrite an existing baseline unless run with --force.
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadContent, textLines } from './lib/content.ts';
+import { REVIEW_DIR } from './lib/game.ts';
 import { BASELINE_FILE, LIMIT, PACKAGE, grade, type Baseline } from './lib/readability.ts';
 import { GRADE_MIN_WORDS } from './lib/validate.ts';
 
@@ -41,5 +42,5 @@ const md = [
   ...over.map((l) => `| ${l.grade.toFixed(1)} | \`${l.file}\` ${l.path} | ${l.text.replace(/\|/g, '\\|')} |`),
   '',
 ].join('\n');
-writeFileSync(join(ROOT, 'docs', 'readability-baseline.md'), md);
-console.log(`Measured ${lines.length} lines; ${over.length} of ${GRADE_MIN_WORDS}+ words above grade ${LIMIT}. Wrote ${BASELINE_FILE} and docs/readability-baseline.md.`);
+writeFileSync(join(REVIEW_DIR, 'readability-baseline.md'), md);
+console.log(`Measured ${lines.length} lines; ${over.length} of ${GRADE_MIN_WORDS}+ words above grade ${LIMIT}. Wrote ${BASELINE_FILE} and review/readability-baseline.md (in the game folder).`);
