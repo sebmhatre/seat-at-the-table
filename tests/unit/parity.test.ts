@@ -39,7 +39,7 @@ function run(make: () => any, player: (c: any) => string) {
   // Effects are now multiplied out in the data, so values can differ in the last binary digit: compare them to
   // six decimals, rounded down after a small offset so an exact short decimal never sits on a boundary.
   const q = (x: number) => Math.floor(x * 1e6 + 0.3141);
-  return { hist: e.st.hist.map((h: any) => ({ ...h, p: q(h.p) })), D: e.st.D.map(q), cap: e.st.cap, lost: e.st.lost, nearest: e.ending().nearest, kind: e.ending().kind };
+  return { hist: e.st.hist.map(({ moved, ...h }: any) => (void moved, { ...h, p: q(h.p) })) /* moved: added in session 6 */, D: e.st.D.map(q), cap: e.st.cap, lost: e.st.lost, nearest: e.ending().nearest, kind: e.ending().kind };
 }
 
 describe('parity with reference/engine.js', () => {

@@ -140,6 +140,7 @@ export interface HistoryEntry {
   rolled: boolean;
   auto: boolean;
   era: number;
+  moved?: number; // how far the choice moved the world (weighted distance, as for the futures)
 }
 
 export interface Ending {

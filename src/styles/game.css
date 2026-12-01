@@ -123,8 +123,6 @@ h1, h2, h3, p { margin: 0; }
 .out-head { font-family: var(--f-display); font-weight: 800; font-size: 34px; letter-spacing: -.02em; line-height: 1; }
 .out-success { color: var(--good); } .out-partial { color: var(--warn); } .out-failure { color: var(--bad); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.dchip { font-family: var(--f-display); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--surface2); }
-.dchip.up { color: var(--good); } .dchip.down { color: var(--bad); }
 .capline { font-family: var(--f-display); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 /* story */
@@ -178,6 +176,9 @@ textarea.copybox { width: 100%; font: 16px/1.4 var(--f-body); background: var(--
 .world-layer.new { animation: fade-in var(--xfade, 400ms) ease both; }
 .world-svg { width: 100%; height: auto; display: block; transition: transform 1.5s cubic-bezier(.2,.8,.2,1); transform-origin: 55% 60%; }
 .picture.world.push .world-svg { transform: scale(1.045); }
+/* Spotlight on the cues an outcome changed (session 6, D1). */
+.spot { animation: spot-pulse 1.6s ease-in-out 2; transform-box: fill-box; transform-origin: center; }
+@keyframes spot-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
 .reveal-line { display: inline; animation: line-rise .5s ease both; }
@@ -195,6 +196,7 @@ textarea.copybox { width: 100%; font: 16px/1.4 var(--f-body); background: var(--
 @media (prefers-reduced-motion: reduce) {
   .reveal-line, .panel-stage, .panel-stage .picture, .panel-stage .panel-text { animation: none !important; opacity: 1 !important; transform: none !important; }
   .world-svg { transition: none !important; transform: none !important; }
+  .spot { animation: none !important; }
   .world-layer.old { animation: fade-out .4s ease forwards !important; }
   .world-layer.new { animation: fade-in .4s ease both !important; }
 }
@@ -202,3 +204,14 @@ textarea.copybox { width: 100%; font: 16px/1.4 var(--f-body); background: var(--
 #stage [tabindex="-1"]:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .card h2.h3 { font-size: 18px; letter-spacing: 0; }
+
+/* ---- outcome screen and story ending (session 6, D1 and D2) ---- */
+.out-headline { font-size: 22px; margin: 4px 0 6px; }
+.out-block { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; }
+.out-block .h3 { margin: 0 0 6px; }
+.changes { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
+.changes li.up span { color: var(--good); } .changes li.down span { color: var(--bad); }
+.strip.mini { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.strip.mini .cl-top { font-size: 11px; }
+.ending .turns { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.ending .momentum-note { font-size: 13px; color: var(--ink2); }

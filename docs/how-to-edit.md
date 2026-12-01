@@ -118,3 +118,16 @@ To see one outcome exactly as a player does, run `npm run dev -- --host` and ope
 5. If you changed any words, run `npm run wording:accept`.
 
 The `review/` folder is not saved in git. Export a fresh sheet before each round of edits.
+
+## The outcome screen and the ending
+
+The outcome screen shows, in order: the headline, the story (and any extra line), "What changed", "Why it went this way", "What it sets up" (only after N1, N2O and C3, which R3, R4 and R5 look back on), and the capital line. Its fixed words are in `content/ui.yaml` under `outcome:`; the words in curly brackets, such as `{dial}`, are filled in by the game.
+
+The ending tells a story built from the game. Its words are in `content/ending.yaml` under `story:`:
+
+- a headline and a paragraph for each future, in three versions: `clearly` there, `leaning` towards it, or `between` two futures (`{other}` is the second one);
+- `turningHeading`: the three decisions that moved the world most, each shown with its outcome's legacy line;
+- `momentum`: what three more years of drift would do with no new decisions (labelled as momentum, not a forecast);
+- `lost`: the epilogue for a player who lost their seat.
+
+To see any ending, run `npm run dev -- --host` and open `/dev/ending/`; pick a future, a kind and whether the seat was lost.

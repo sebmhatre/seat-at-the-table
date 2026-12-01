@@ -88,7 +88,7 @@ The story (`content/story.yaml`) is an opening panel, the eight trends, then a h
 5. Polish and hardening (done except the phone playtest, the Safari and Firefox runs, and an error screen, which needs wording).
 6. Content review and release.
 
-Session 6 (owner's brief, four stages, stopping after each): A, one file per decision and review tools (done); B, nothing certain, every option rolls, rebalance (done, Set 1); C, story outcomes in batches (done: all 333 outcomes approved); D, new outcome screen and story ending.
+Session 6 (owner's brief, four stages, stopping after each): A, one file per decision and review tools (done); B, nothing certain, every option rolls, rebalance (done, Set 1); C, story outcomes in batches (done: all 333 outcomes approved); D, new outcome screen and story ending (built; its wording awaits the owner's approval, and its browser tests and screenshots have not been run).
 
 Changes from the prototype: all text in YAML under `content/`; mechanics in `model/`; no "How a game works" screen (three one-time hints instead: first answer, first roll, first capital change); an illustrated story intro of about ten panels with line-by-line text transitions; no futures named or described until the ending, and no mid-game futures gauge. Hosting: local first (dev and preview with `--host`), then a free static host; the build is a static folder with a relative base path.
 
@@ -96,6 +96,8 @@ Changes from the prototype: all text in YAML under `content/`; mechanics in `mod
 - Story panels and era briefs reveal text line by line (tap to show it all); trend pictures get worse as their panel opens; the T8 panel shows the other five trends linked and worsening. Speeds and styles are in `content/ui.yaml` under `settings` (reveal, story, world).
 - After a decision the world scene moves to its new state with a small camera push; era recaps play a time-lapse. Under reduced motion everything is a plain crossfade or instant.
 - Option cards show the topic picture; the outcome keeps it with a treatment: success warm, half a win muted, failure grey; option c adds a fence on every outcome (going it alone).
+- Outcome screen (session 6, D1; `src/game/explain.ts`): headline, story, what changed (the biggest dial changes in words, five cluster bars), why it went this way (odds, the roll, the conditions that moved the chance or the gains), what it sets up (only for debates a second look reads), capital. The world scene puts a spotlight on the cues of the two biggest changes (`spotZone` in `world.tsx`; a plain highlight under reduced motion).
+- Story ending (session 6, D2): the future's story by kind, the lost-seat epilogue, three turning points (the choices that moved the world most, `moved` in the history), momentum (one more `eraEnd` with no decisions, not a forecast), then the closest futures, missing trends, log, dials and luck. Words in `content/ending.yaml` under `story`. `/dev/ending/` forces any ending (`src/dev/forced.ts`).
 - Story continuity (session 6): an outcome can set flags (`sets:`) and carry `extra` lines, each with a `when` rule (mood, a dial band, a flag, or an earlier choice); the outcome screen shows the first that holds, at most one (`src/game/story.ts`). None are written yet.
 
 ## Accessibility and browsers (session 5)

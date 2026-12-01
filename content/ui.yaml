@@ -98,3 +98,28 @@ hints:
   firstAnswer: Bold deals can fail. The word beside each answer shows how likely it is to work. No answer is certain.
   firstRoll: The marker lands at random. Where it stops decides how your choice turns out.
   firstCapital: Political capital is how much room you have to take risks. If it runs out, you lose your seat.
+# Session 6 (Stage D): the outcome screen. Drafted for the owner's approval.
+outcome:
+  changeFromTo: "{dial}: {from} to {to}"
+  changeSameUp: "{dial}: still {word}, a little higher"
+  changeSameDown: "{dial}: still {word}, a little lower"
+  nothingChanged: Nothing moved much.
+  whyHeading: Why it went this way
+  whyOdds: "The odds were {word} ({pct}%)."
+  rollWell: You rolled well.
+  rollBadly: You rolled badly.
+  rollExpected: The roll went about as expected.
+  moodLow: Calm and trust were low, which made it harder.
+  moodHigh: Calm and trust were high, which made it easier.
+  instLow: Weak institutions made it harder.
+  instHigh: Strong institutions made it easier.
+  earlierHelped: An earlier debate made it easier.
+  earlierHurt: An earlier debate made it harder.
+  gainsShrank: A tense world made the gains smaller.
+  gainsGrew: A calm world made the gains bigger.
+  conditionCut: "{dial} was low, which cut the gains."
+  setsUpHeading: What it sets up
+  setsUp: "This will shape a later debate: {ask}"
+  setsUpEasier: A bold answer there will be easier.
+  setsUpHarder: A bold answer there will be harder.
+  setsUpSame: Neither answer there gets easier.

@@ -35,6 +35,7 @@ export interface EngineState {
   eraStartD: number[];
   nDec: number;
   outcome: ChoiceResult | null;
+  lostD: number[] | null; // the world when the seat was lost (for the ending's epilogue)
 }
 
 export interface EngineOptions { capitalSetting?: CapitalSettingId }
@@ -54,7 +55,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
 
   const st: EngineState = {
     D: M.dials.start.slice(), prior: {}, used: new Set(), hist: [], cap: CAP.start, lost: false, lostNow: false,
-    era: 0, steps: [], si: 0, eraCards: [], eraStartD: [], nDec: 0, outcome: null,
+    era: 0, steps: [], si: 0, eraCards: [], eraStartD: [], nDec: 0, outcome: null, lostD: null,
   };
 
   // Chance that an option fully succeeds: its chance moved by the world (params.odds). A chance of 1 never rolls.
@@ -241,7 +242,8 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
       kind: cur.t, id: cur.id, lab, out, p: o.p, ps: o.ps, u, before: D0, after: st.D.slice(),
       capDelta, capBefore, capAfter: st.cap, lostNow: st.lostNow, auto,
     };
-    st.hist.push({ kind: cur.t, id: cur.id, lab, out, p: o.p, rolled: o.rolls, auto, era: st.era });
+    st.hist.push({ kind: cur.t, id: cur.id, lab, out, p: o.p, rolled: o.rolls, auto, era: st.era, moved: dist(D0, st.D) });
+    if (st.lostNow) st.lostD = st.D.slice();
     st.outcome = res;
     return res;
   }

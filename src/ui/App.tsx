@@ -6,6 +6,7 @@ import { checkSave, clearSave, newSeed, resume, seedFromHash, Session } from '..
 import { reducedMotion } from '../game/format.ts';
 import { Hud, StatusStrip } from './parts.tsx';
 import { WorldView } from './visuals.tsx';
+import { biggestChanges } from '../game/explain.ts';
 import { Brief, Debate, Ending, EventCard, Lost, Outcome, Recap, Roll, Story, Title } from './screens.tsx';
 
 type Phase = 'title' | 'story' | 'play' | 'roll' | 'outcome' | 'lost' | 'end';
@@ -99,7 +100,9 @@ export function App() {
         {phase !== 'title' && <h1 class="sr-only">{content.ui.title}</h1>}
         {showHud && <Hud engine={eng!} />}
         {/* The story and the ending have their own pictures, so the world scene steps aside there. */}
-        {phase !== 'story' && phase !== 'end' && <WorldView D={D} replayFrom={replayFrom} alt={content.images['world-scene'].alt} />}
+        {/* On an outcome, the cues of the two biggest changes get a spotlight while the world moves. */}
+        {phase !== 'story' && phase !== 'end' && <WorldView D={D} replayFrom={replayFrom} alt={content.images['world-scene'].alt}
+          focus={phase === 'outcome' && res ? biggestChanges(res.before, res.after, 2).map((c) => c.k) : undefined} />}
         {showHud && <StatusStrip D={D} refD={eng!.st.eraStartD.length ? eng!.st.eraStartD : D} era={eng!.st.era} />}
       </header>
       <main id="stage" data-key={`${phase}:${eng?.st.era ?? 0}:${eng?.st.si ?? 0}:${eng?.st.hist.length ?? 0}`}>{screen}</main>

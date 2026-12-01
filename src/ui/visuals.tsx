@@ -27,7 +27,7 @@ export function useProgress(ms: number, key: unknown = null) {
 // The world scene. When the dials change it moves to the new state over settings.world.changeMs with a
 // small camera push; with replayFrom it plays a time-lapse from that state (era recaps). Reduced motion:
 // a crossfade from the old picture to the new one.
-export function WorldView({ D, replayFrom, alt }: { D: number[]; replayFrom?: number[]; alt: string }) {
+export function WorldView({ D, replayFrom, alt, focus }: { D: number[]; replayFrom?: number[]; alt: string; focus?: number[] }) {
   const W = S().world ?? {};
   const key = D.map((x) => x.toFixed(3)).join(',') + (replayFrom ? `|${replayFrom.join(',')}` : '');
   const [shown, setShown] = useState(D);
@@ -52,7 +52,7 @@ export function WorldView({ D, replayFrom, alt }: { D: number[]; replayFrom?: nu
   return (
     <figure class={`picture world ${push ? 'push' : ''}`} role="img" aria-label={alt} data-slot="world-scene">
       {prev && <div class="world-layer old"><World D={prev} /></div>}
-      <div class={`world-layer ${prev ? 'new' : ''}`}><World D={shown} /></div>
+      <div class={`world-layer ${prev ? 'new' : ''}`}><World D={shown} focus={focus} /></div>
     </figure>
   );
 }

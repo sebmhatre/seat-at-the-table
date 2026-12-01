@@ -12,3 +12,64 @@ ending:
   note: This is a game, not a forecast. The effects are estimates, and real events are messier.
   replay: Play again
   share: I steered the world to {name} in 2042 - A Seat at the Table. Where would you take it?
+  # Session 6 (Stage D): the story ending. Drafted for the owner's approval.
+  story:
+    Steered:
+      clearly:
+        headline: The world steered through
+        text: By 2042 the big powers still compete, but they talk and keep their promises. Rules for AI hold, and many people share its gains. Floods and heat still hit hard, and countries cope and keep cutting emissions.
+      leaning:
+        headline: A steered world within reach
+        text: By 2042 much of the world works together, and many rules hold. Some gaps remain. A few hard shocks could still undo what was built.
+      between:
+        headline: "Between {name} and {other}"
+        text: "Your world has parts of both. Countries work together in some places, while others look more like {other}. The next few years will decide which way it goes."
+    Fortress:
+      clearly:
+        headline: A world of walls
+        text: By 2042 the world has split into camps. Trade and trust flow inside each bloc and stop at its edge. Peace holds, though every bloc builds its own rules and weapons.
+      leaning:
+        headline: Walls going up
+        text: By 2042 the camps are taking shape. Some trade still crosses between them, while fences rise along the borders. Each side watches the other.
+      between:
+        headline: "Between {name} and {other}"
+        text: "Your world has parts of both. Blocs guard their own in some places, while others look more like {other}. The next few years will decide which way it goes."
+    Hollow:
+      clearly:
+        headline: Rich, fast and fragile
+        text: By 2042 AI and cheap power have made the world richer. A few firms and people hold most of the wealth, and the rules are weak. Life looks good on paper, though many feel cheated and unsafe.
+      leaning:
+        headline: Riches on thin ice
+        text: By 2042 the world is getting richer, and the gains gather at the top. Rules lag behind. One bad shock could show how thin the base is.
+      between:
+        headline: "Between {name} and {other}"
+        text: "Your world has parts of both. Fast growth drives some places, while others look more like {other}. The next few years will decide which way it goes."
+    Crisis:
+      clearly:
+        headline: Shocks that never stopped
+        text: By 2042 wars, floods and failing rules feed on each other. Trust has gone, and global bodies cannot act. Each new shock finds the world less able to cope.
+      leaning:
+        headline: A world close to the edge
+        text: By 2042 the shocks are piling up. Some defences still hold, and many are wearing thin. One more blow could tip the world over.
+      between:
+        headline: "Between {name} and {other}"
+        text: "Your world has parts of both. Shocks pile up in some places, while others look more like {other}. The next few years will decide which way it goes."
+    lost:
+      heading: The autopilot years
+      one: After you lost your seat, others made one decision, and they chose the careful answer.
+      many: "After you lost your seat, others made {n} decisions. They chose the careful answer each time."
+      rose: "Over those years, {list} rose."
+      fell: "Over those years, {list} fell."
+      both: "Over those years, {rise} rose, while {fall} fell."
+      flat: Over those years, little changed.
+    turningHeading: Turning points
+    momentum:
+      heading: Where it is heading
+      note: This is momentum, not a forecast. It shows what three more years of drift would do if no one decided anything.
+      rise: "{list} would rise."
+      fall: "{list} would fall."
+      flat: Little would change.
+      toward: "The world would drift toward {name}."
+      changeHigh: Calm and trust are high, so they would keep lifting the world. A shock that breaks them would change this.
+      changeLow: Calm and trust are low, so they would keep dragging the world down. Rebuilding them would change this.
+      changeMid: Calm and trust are in the middle, so slow drift decides. Raising them would tip the world upward.

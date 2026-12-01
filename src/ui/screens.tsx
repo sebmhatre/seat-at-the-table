@@ -1,12 +1,13 @@
 // The game's screens. Every word comes from content/ (via content or label()).
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { content, fill } from '../content/index.ts';
-import { model, type ChoiceResult, type Engine, type Label, type Step } from '../engine/index.ts';
+import { model, type ChoiceResult, type Engine, type Label, type Option, type Step } from '../engine/index.ts';
 import {
   avg, clusterState, dialWord, distances, label, missingTrendsLine, oddsClass, oddsWord, pctMatch, reducedMotion, trendOf, trendTitleOf, yearsOf,
 } from '../game/format.ts';
 import { hintSeen } from '../game/storage.ts';
 import { extraLine } from '../game/story.ts';
+import { biggestChanges, clusterMoves, endingStory, epilogue, momentum, setsUp, turningPoints, whyLines } from '../game/explain.ts';
 import { Btn, Dock, Hint, Pips } from './parts.tsx';
 import { PanelStage, Reveal, useProgress } from './visuals.tsx';
 import { Picture } from '../art/Picture.tsx';
@@ -201,13 +202,18 @@ export function Roll({ res, data, onDone }: { res: ChoiceResult; data: any; onDo
 }
 
 // ---------------------------------------------------------------- outcome
-export function Outcome({ res, engine, onNext }: { res: ChoiceResult; engine: Engine; onNext: () => void }) {
+// The outcome (session 6, D1): headline, story, what changed, why it went this way, what it sets up, capital.
+// opt: the option as the engine offered it (its second-look shift and condition); the step on screen by default.
+export function Outcome({ res, engine, onNext, opt }: { res: ChoiceResult; engine: Engine; onNext: () => void; opt?: Pick<Option, 'shift' | 'cond'> }) {
   const data = C.decisions[res.id];
   const o = data.options[res.lab], told = o.outcomes[res.out];
   const extra = extraLine(told, res.before, engine.st.hist.slice(0, -1));
-  const changes: [number, number][] = [];
-  for (let k = 1; k <= 16; k++) { const d = res.after[k - 1] - res.before[k - 1]; if (Math.abs(d) >= 0.15) changes.push([k, d]); }
-  changes.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  const step = engine.current();
+  const offered = opt ?? ((step.t === 'card' || step.t === 'event') && step.id === res.id ? step.options.find((x) => x.lab === res.lab) : undefined);
+  const changes = biggestChanges(res.before, res.after), moves = clusterMoves(res.before, res.after);
+  const why = whyLines(res, oddsWord, offered?.shift ?? 0, offered?.cond ?? null);
+  const sets = res.kind === 'card' ? setsUp(res.id, res.lab, res.out) : null;
+  const U = C.ui.outcome;
   const K = C.capital;
   const capTxt = res.capDelta <= -CAP.fail ? K.lose_fail : res.capDelta < 0 ? K.lose_partial : res.capDelta > 0 ? K.gain_win : '';
   const lowWarn = !res.lostNow && engine.st.cap <= CAP.fail && engine.st.cap > 0;
@@ -219,12 +225,30 @@ export function Outcome({ res, engine, onNext }: { res: ChoiceResult; engine: En
         <span>{o.label}</span>
       </div>
       <div class={`out-head out-${res.out}`} role="status">{C.ui.outcomeHeads[res.out]}</div>
+      {told.headline && <h2 class="out-headline">{told.headline}</h2>}
       {told.story && <p class="lede">{told.story}</p>}
       {extra && <p class="lede extra">{extra}</p>}
-      {changes.length > 0 && (
-        <div class="chips" aria-label={label('whatChanged')}>
-          {changes.slice(0, 5).map(([k, d]) => <span key={k} class={`dchip ${d > 0 ? 'up' : 'down'}`}>{d > 0 ? '▲' : '▼'} {C.dials[k].name}</span>)}
+      <section class="out-block" data-block="changed">
+        <h3 class="h3">{label('whatChanged')}</h3>
+        {changes.length ? <ul class="changes">{changes.map((c) => <li key={c.k} class={c.d > 0 ? 'up' : 'down'}><span aria-hidden="true">{c.d > 0 ? '▲' : '▼'}</span> {c.line}</li>)}</ul> : <p class="why">{U.nothingChanged}</p>}
+        <div class="strip mini" aria-hidden="true">
+          {moves.map((m) => (
+            <div class={`cl st-${clusterState(m.v)}`} key={m.id}>
+              <div class="cl-top"><span>{m.short}</span><span class={`arrow ${m.dir}`}>{m.dir === 'up' ? '▲' : m.dir === 'down' ? '▼' : '–'}</span></div>
+              <div class="bar"><i style={{ width: `${Math.round(((m.v - 1) / 4) * 100)}%` }} /></div>
+            </div>
+          ))}
         </div>
+      </section>
+      <section class="out-block" data-block="why">
+        <h3 class="h3">{U.whyHeading}</h3>
+        <p>{why.join(' ')}</p>
+      </section>
+      {sets && (
+        <section class="out-block" data-block="sets">
+          <h3 class="h3">{U.setsUpHeading}</h3>
+          <p>{fill(U.setsUp, { ask: sets.ask })} {sets.line}</p>
+        </section>
       )}
       {capTxt && <div class="capline"><span>{capTxt}</span><Pips cap={engine.st.cap} /></div>}
       <Hint id="firstCapital" when={res.capDelta !== 0} />
@@ -273,14 +297,15 @@ export function Recap({ step, onNext }: { step: Extract<Step, { t: 'recap' }>; o
 // ---------------------------------------------------------------- ending (the only place futures are named)
 export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number; onAgain: () => void }) {
   const en = engine.ending();
-  const E = C.ending, F = C.futures;
-  const f = F[en.nearest], sec = F[en.second];
-  const line = en.kind === 'clearly' ? fill(E.clearly, { name: f.name }) : en.kind === 'between' ? fill(E.between, { a: f.name, b: sec.name }) : fill(E.leaning, { name: f.name });
+  const E = C.ending, F = C.futures, S = E.story;
+  const f = F[en.nearest];
   const lost = engine.st.lost;
   const luck = fill(E.luck, { w: en.wins, n: en.rolls, tail: E.luck_tails[en.luckTail] });
   const missing = missingTrendsLine(engine.st.hist);
   const ds = distances(en.D);
   const share = fill(E.share, { name: f.name });
+  // The story ending (session 6, D2): the future's story, turning points, momentum, then the closest futures.
+  const story = endingStory(en), turns = turningPoints(engine.st.hist), mo = momentum(engine), epi = epilogue(engine);
   const [copied, setCopied] = useState(false);
   const [showBox, setShowBox] = useState(false);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -301,10 +326,27 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
       <p class="kicker">{fill(E.nearest, { name: '' }).trim()}</p>
       <h1 class="end-name">{f.name}</h1>
       <p class="lede">{f.tagline} <strong class="pct-big">{pctMatch(en.ds[en.nearest])}%</strong></p>
-      <Reveal text={line} />
-      <p class="why">{f.text}</p>
+      <h2 data-ending-kind={en.kind}>{story.headline}</h2>
+      <Reveal text={story.text} />
       <ul class="feel">{f.feel.map((x: string) => <li key={x}>{x}</li>)}</ul>
-      <div class="matches" aria-label={label('howCloseEach')}>
+      {epi && (
+        <section class="out-block" data-block="epilogue">
+          <h2 class="h3">{S.lost.heading}</h2>
+          <p>{epi.join(' ')}</p>
+        </section>
+      )}
+      {turns.length > 0 && (
+        <section class="out-block" data-block="turning">
+          <h2 class="h3">{S.turningHeading}</h2>
+          <ol class="turns">{turns.map((t) => <li key={t.id}><small>{yearsOf(t.era)} · {t.title}</small><br />{t.legacy}</li>)}</ol>
+        </section>
+      )}
+      <section class="out-block" data-block="heading">
+        <h2 class="h3">{S.momentum.heading}</h2>
+        <p class="momentum-note">{S.momentum.note}</p>
+        <p>{mo.lines.join(' ')} {mo.change}</p>
+      </section>
+      <div class="matches out-block" aria-label={label('howCloseEach')}>
         <h2 class="h3">{label('howCloseEach')}</h2>
         {en.order.map((n, i) => (
           <div class={`m-row ${i === 0 ? 'top' : ''}`} key={n}>
@@ -314,8 +356,7 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
           </div>
         ))}
       </div>
-      {lost && <p class="warnbox">{C.capital.lost_text}</p>}
-      <p>{luck}</p>
+      {missing && <p class="missing" data-missing>{missing}</p>}
       <details>
         <summary>{label('yourDecisions')}</summary>
         <div class="log">
@@ -334,7 +375,6 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
           })}
         </div>
       </details>
-      {missing && <p class="missing" data-missing>{missing}</p>}
       <details>
         <summary>{label('dialByDial')}</summary>
         <div class="dial-rows">
@@ -346,6 +386,7 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
           ))}
         </div>
       </details>
+      <p>{luck}</p>
       <p class="note">{E.note} <span data-seed={seed}>{label('gameNumber', { seed })}</span></p>
       {showBox && <textarea class="copybox" id="share-text" rows={3} readOnly ref={box} aria-label={label('copyResult')} value={share} />}
       <Dock>

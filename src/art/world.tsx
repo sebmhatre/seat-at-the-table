@@ -23,9 +23,22 @@ const mix = (a: string, b: string, t: number) => {
 
 const BLDS: [number, number, number][] = [[150, 24, 46], [178, 20, 34], [222, 26, 52], [252, 22, 40], [278, 28, 58], [310, 20, 36]];
 
-export interface WorldProps { D: number[]; time?: number } // time: 0 dawn .. 0.5 midday .. 1 dusk (era cards)
+// time: 0 dawn .. 0.5 midday .. 1 dusk (era cards). focus: dials whose cue gets a spotlight (an outcome's changes).
+export interface WorldProps { D: number[]; time?: number; focus?: number[] }
 
-export function World({ D, time }: WorldProps) {
+// Where each dial's cue sits in the 400 x 225 picture (docs/world-scene.md): [cx, cy, rx, ry].
+export function spotZone(k: number, D: number[]): [number, number, number, number] {
+  const tower = 46 + (1 - n(D, 16)) * 104, coping = n(D, 9);
+  const Z: Record<number, [number, number, number, number]> = {
+    1: [110, 38, 92, 22], 2: [262, 156, 140, 14], 3: [370, 100, 34, 20], 4: [345, 112, 36, 28], 5: [345, 126, 38, 30],
+    6: [240, 128, 80, 30], 7: [58, 82, 56, 26], 8: [330, 54, 30, 30], 9: [200, 201 - coping * 11, 196, 10], 10: [68, 172, 66, 16],
+    11: [296, 181, 62, 10], 12: [188, 171, 46, 13], 13: [179, 168 - tower * 0.5, 20, 14], 14: [86, 122, 34, 34],
+    15: [366, 164, 22, 18], 16: [208, 154 - tower / 2, 18, tower / 2 + 4],
+  };
+  return Z[k];
+}
+
+export function World({ D, time, focus }: WorldProps) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   const calm = Math.pow(n(D, 1), 0.7), trade = n(D, 2), wars = n(D, 3), rules = n(D, 4), ai = n(D, 5), energy = n(D, 6),
     clean = n(D, 7), climate = n(D, 8), coping = n(D, 9), shares = n(D, 10), ageing = n(D, 11), trust = n(D, 12),
@@ -135,6 +148,13 @@ export function World({ D, time }: WorldProps) {
         {[0, 1].map((k) => { const g = (1 - trade) * 26, x0 = k ? 200 + g : -10 - g, piv = k ? 200 + g : 200 - g; return <g key={k} transform={`rotate(${(k ? -1 : 1) * (1 - trade) * 4} ${piv} 200)`}><rect x={x0} y="198" width="210" height="4" rx="2" />{[0, 1, 2, 3].map((p) => <rect key={p} x={x0 + 24 + p * 52} y="202" width="3" height="10" />)}</g>; })}
       </g>
       {tint && <rect width="400" height="225" fill={tint} style={{ mixBlendMode: 'multiply' }} opacity=".5" />}
+      {/* Spotlight on the cues an outcome changed: a soft glow and a ring (a plain ring under reduced motion). */}
+      {focus?.map((k) => { const [cx, cy, rx, ry] = spotZone(k, D); return (
+        <g key={k} class="spot" data-spot={k}>
+          <ellipse cx={cx} cy={cy} rx={rx + 4} ry={ry + 4} fill={C.light} opacity=".18" />
+          <ellipse cx={cx} cy={cy} rx={rx + 4} ry={ry + 4} fill="none" stroke={C.light} stroke-width="2.5" />
+        </g>
+      ); })}
     </svg>
   );
 }

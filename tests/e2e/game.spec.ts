@@ -74,6 +74,8 @@ async function playToEnd(page: Page, seed: number, pick: (n: number) => Label, o
           if (step.t === 'card' || step.t === 'event') {
             // Every option rolls (session 6): each shows the odds word the engine gives it.
             for (const o of step.options) await expect(page.locator(`.opt[data-lab="${o.lab}"] [data-odds]`)).toHaveText(oddsWordFor(o.p));
+            // Nothing is certain (session 6): no option carries a "Certain" mark.
+            await expect(page.locator('.opts')).not.toContainText(/certain/i);
           }
         }
         const lab = pick(choices.length);

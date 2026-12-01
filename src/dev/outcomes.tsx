@@ -59,7 +59,7 @@ function Page() {
   const outNow = outs.includes(out) ? out : 'success';
   const look = model.cards[id]?.secondLook;
 
-  const { e, res } = useMemo(() => {
+  const { e, res, opt } = useMemo(() => {
     const { e, before, options, era } = offer(id, WORLDS[world], earlier);
     const opt = options.find((x) => x.lab === lab)!;
     const after = e.applyEffects(before, opt.outcomes[outNow]!, opt.cond, lab, outNow);
@@ -72,7 +72,7 @@ function Page() {
       kind: d.type === 'event' ? 'event' : 'card', id, lab, out: outNow, p: opt.p, ps: opt.ps, u, before, after,
       capDelta, capBefore: CAP_BEFORE, capAfter: CAP_BEFORE + capDelta, lostNow: false, auto: false,
     };
-    return { e, res };
+    return { e, res, opt };
   }, [id, lab, outNow, world, earlier, run]);
 
   // The world first shows the world before the choice, then moves to the world after it, as in the game.
@@ -105,7 +105,7 @@ function Page() {
           <WorldView D={shown} alt={content.images['world-scene'].alt} />
           <StatusStrip D={shown} refD={res.before} era={e.st.era} />
         </header>
-        <main id="stage"><OutcomeScreen key={`${id}${lab}${outNow}${world}${earlier}${run}`} res={res} engine={e} onNext={() => setRun(run + 1)} /></main>
+        <main id="stage"><OutcomeScreen key={`${id}${lab}${outNow}${world}${earlier}${run}`} res={res} engine={e} opt={opt} onNext={() => setRun(run + 1)} /></main>
       </div>
     </>
   );
