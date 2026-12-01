@@ -102,7 +102,7 @@ export function App() {
         {showHud && <Hud engine={eng!} />}
         {/* The story and the ending have their own pictures, so the world scene steps aside there. */}
         {/* On an outcome, the cues of the two biggest changes get a spotlight while the world moves. */}
-        {phase !== 'story' && phase !== 'end' && <WorldView D={D} replayFrom={replayFrom} alt={content.images['world-scene'].alt}
+        {phase !== 'story' && phase !== 'end' && content.images?.['world-scene'] && <WorldView D={D} replayFrom={replayFrom} alt={content.images['world-scene'].alt}
           focus={phase === 'outcome' && res ? biggestChanges(res.before, res.after, 2).map((c) => c.k) : undefined} />}
         {showHud && <StatusStrip D={D} refD={eng!.st.eraStartD.length ? eng!.st.eraStartD : D} era={eng!.st.era} />}
       </header>

@@ -1,0 +1,7 @@
+id,name,meaning,low,mid,high,start,weight,source,status
+money,City money,How well the city can pay its bills.,Broke,Tight,Healthy,3,2,W1,draft
+homes,Homes people can afford,How easy it is to find a home you can pay for.,Out of reach,Hard to find,Within reach,2,1,W1,draft
+transport,Getting around,How easy it is to get to work and school.,Jammed,Slow,Easy,3,1,W1,draft
+green,Clean air and parks,How clean and green the city is.,Grey,Patchy,Green,2,1,W1,draft
+services,Schools and clinics,"How well schools, clinics and help desks work.",Failing,Coping,Strong,3,1,W1,draft
+trust,Trust in the council,How much people believe the council works for them.,Angry,Unsure,On side,3,1,W1,draft

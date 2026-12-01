@@ -199,7 +199,7 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   for (const p of panels) {
     if (panelIds.has(p.id)) errors.push(`Story panel id "${p.id}" is used twice in content/story.yaml.`);
     panelIds.add(p.id);
-    if (!p.image) errors.push(`Story panel ${p.id} has no picture slot.`);
+    if (!p.image) { if (P.checks?.pictures !== false) errors.push(`Story panel ${p.id} has no picture slot.`); }
     else if (!slots[p.image]) errors.push(`Story panel ${p.id} uses picture slot "${p.image}", which is not in content/images.yaml.${hint(p.image, Object.keys(slots))}`);
     else if (p.image.startsWith('ending-')) errors.push(`Story panel ${p.id} uses the ending picture "${p.image}". Ending pictures can only be shown at the ending.`);
     if (p.trend && !trendIds.includes(p.trend)) errors.push(`Story panel ${p.id} shows trend "${p.trend}", which is not in content/trends.yaml.${hint(p.trend, trendIds)}`);

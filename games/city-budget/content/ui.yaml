@@ -1,0 +1,133 @@
+# Buttons, labels, hints and settings: the starter words for a new game (npm run game:new). The title, subtitle and
+# welcome come from the "game" tab of the templates. Text only: no odds or effects here.
+title: "City Budget: Riverton"
+subtitle: Run a city for three years. Every choice has a price.
+settings:
+  showFuturesGauge: false
+  # Text reveal on story panels, round briefs and the ending: style rise, fade or none.
+  reveal: { lineDelayMs: 450, style: rise }
+  # Story panels: transition pan or fade; worsenMs is how long a trend picture takes to get worse.
+  story: { transition: fade, worsenMs: 2400 }
+  # World scene (when the game has one): change after a decision, time-lapse on recaps, crossfade under reduced motion.
+  world: { changeMs: 1500, timelapseMs: 2600, crossfadeMs: 400 }
+welcome:
+  heading: You run the city council
+  body:
+    - Riverton is a small city by a river. Rents are high, buses are slow and money is tight.
+    - You will make six choices over three years. Each one changes the city.
+    - This is a game, not advice. The effects are rough guesses.
+outcomeHeads:
+  success: It worked
+  partial: Half a win
+  failure: It failed
+facilitator:
+  title: Facilitator view
+  endings: How close each ending is
+  nearest: Nearest
+  clearly: Clearly there
+  chance: "{pct}% chance to work ({word})"
+  certain: No dice. It turns out as its success.
+  effects: What it would change now
+  noChange: No change
+oddsWords:
+  - max: 0.3
+    label: Long shot
+  - max: 0.45
+    label: Unlikely
+  - max: 0.6
+    label: Even
+  - max: 0.8
+    label: Likely
+  - max: 1.01
+    label: Very likely
+labels:
+  aboutTime: About 5 minutes. Nothing you do here leaves your device.
+  begin: Begin
+  back: Back
+  next: Next
+  takeSeat: Start
+  firstEraHeading: Your first year
+  newEraHeading: A new round begins
+  debatesThisEra: "{n} decisions this round."
+  openFirstDebate: Open the first decision
+  chooseAnswer: Choose an answer
+  decide: Decide
+  inTheNews: In the news
+  thinEvidence: The evidence here is thin.
+  debateTag: Decision
+  yourChoices: Your choices
+  howRespond: How do you respond?
+  rollTag: The roll
+  rollHelp: The bar shows the odds. The marker lands where the dice fall.
+  rollSuccess: It works
+  rollPartial: Half a win
+  rollFailure: It fails
+  whatChanged: What changed
+  continue: Continue
+  seatLostTag: Seat lost
+  seeWhereWorldEnded: See where things ended up
+  eraOver: "{years} is over"
+  lastDecisions: The last decisions are made
+  whereWorldStands: Where things stand
+  eraRecapNote: Here is how things stand after this round.
+  seeWorld2042: See where you ended up
+  startNextEra: Start the next round
+  decisionCount: Decision {n} of {total}
+  capital: Capital
+  capitalAria: Capital {cap} of 8
+  stateOfWorld: How things stand
+  showDetail: Show detail
+  hideDetail: Hide detail
+  rose: rose
+  fell: fell
+  steady: steady
+  endTag: Three years on
+  seatLostAutopilot: Seat lost, then autopilot
+  onAutopilot: ", on autopilot"
+  yourDecisions: Your decisions
+  dialByDial: Where things ended up, one by one
+  howCloseEach: How close each ending is
+  gameNumber: Game number {seed}.
+  copyResult: Copy result
+  copied: Copied
+  howCloseToEach: How close to each ending
+  skipStory: Skip the story
+  newGame: Start a new game
+  restartConfirm: Start a new game? Your saved game will be lost.
+  restartYes: Start again
+  restartNo: Keep my game
+  saveCleared: Your saved game came from an older version, so it was cleared.
+  backedBy: Backed by {backers}
+  missingOne: "One topic never came up: {list}. Another game may bring it."
+  missingMany: "{n} topics never came up: {list}. Another game may bring them."
+  listAnd: and
+# One-time hints. Each shows once per player.
+hints:
+  firstAnswer: Every answer has a price. Read it before you choose.
+  firstRoll: The marker lands at random. Where it stops decides how your choice turns out.
+  firstCapital: Capital is how much room you have to take risks. If it runs out, you lose your seat.
+# The outcome screen.
+outcome:
+  changeFromTo: "{dial}: {from} to {to}"
+  changeSameUp: "{dial}: up a little (still {word})"
+  changeSameDown: "{dial}: down a little (still {word})"
+  nothingChanged: Nothing moved much.
+  whyHeading: Why it went this way
+  whyOdds: "The odds were {word} ({pct}%)."
+  rollWell: You rolled well.
+  rollBadly: You rolled badly.
+  rollExpected: The roll went about as expected.
+  moodLow: The mood was low, which made it harder.
+  moodHigh: The mood was high, which made it easier.
+  instLow: Weak institutions made it harder.
+  instHigh: Strong institutions made it easier.
+  earlierHelped: An earlier decision made it easier.
+  earlierHurt: An earlier decision made it harder.
+  gainsShrank: A tense mood made the gains smaller.
+  gainsGrew: A good mood made the gains bigger.
+  conditionCut: "{dial} was low, which cut the gains."
+  setsUpHeading: What it sets up
+  setsUp: "This will shape a later decision: {ask}"
+  setsUpEasier: A bold answer there will be easier.
+  setsUpHarder: A bold answer there will be harder.
+  setsUpSame: Neither answer there gets easier.

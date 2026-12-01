@@ -1,0 +1,49 @@
+# Debate voice: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: voice
+type: debate
+era: 3
+ask: Many people feel the council does not listen. What should it do?
+why: Giving people a say takes time and money. Ignoring them makes trust fall.
+options:
+  a:
+    label: Let residents vote on part of the budget
+    role: bold
+    price: It takes time and some money.
+    backers: community groups and young people
+    case: When people choose how money is spent, they trust the council more.
+    outcomes:
+      success:
+        headline: Residents vote on the budget
+        story: Every street can put forward ideas, and residents vote on them. A play area and a bus shelter win. People feel heard.
+        legacy: In year 3 residents voted on part of the budget.
+        effects:
+          City money: down a little
+          Trust in the council: up a lot
+  b:
+    label: Hold open meetings each month
+    role: steady
+    price: Only some people come.
+    backers: councillors and local papers
+    case: Monthly meetings let people speak to the council face to face.
+    outcomes:
+      success:
+        headline: Monthly meetings begin
+        story: The council hall opens once a month for anyone to speak. The same voices come most often. Some new faces appear.
+        legacy: In year 3 the council began monthly open meetings.
+        effects:
+          Trust in the council: up some
+  c:
+    label: Put on a big summer festival
+    role: alone
+    price: Costs money, and changes little.
+    backers: shops and event firms
+    case: A festival lifts the mood and brings people into town.
+    outcomes:
+      success:
+        headline: A big festival fills the park
+        story: Music fills the park for a weekend. Shops do well. A week later, people still feel the council does not listen.
+        legacy: In year 3 the city put on a big summer festival.
+        effects:
+          City money: down some
+          Trust in the council: up a little

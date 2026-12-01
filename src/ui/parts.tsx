@@ -7,6 +7,8 @@ import { avg, clusterState, dialWord, distances, label, pctMatch, trendOf, years
 import { hintSeen, markHintSeen, type HintId } from '../game/storage.ts';
 
 const C = content;
+// A game whose rules give no mood categories (roles.mood) has no mood to show.
+export const MOODS = model.params.roles.mood.length > 0;
 
 export function Btn(props: { id?: string; onClick: () => void; ghost?: boolean; disabled?: boolean; children: ComponentChildren }) {
   return (
@@ -40,7 +42,7 @@ export function Hud({ engine }: { engine: Engine }) {
           <div class="sub">{label('decisionCount', { n: Math.max(nd, 1), total })}</div>
         </div>
         <div class="hud-right">
-          <span class={`chip ${m}`}><i />{C.eras.moods[m].name}</span>
+          {MOODS && <span class={`chip ${m}`}><i />{C.eras.moods[m].name}</span>}
           {model.params.capitalOn !== false && <span class="cap"><span class="cap-lab">{label('capital')}</span><Pips cap={st.cap} /></span>}
         </div>
       </div>

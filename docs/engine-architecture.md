@@ -1,4 +1,4 @@
-# A general policy-game engine: architecture (agreed design, not yet built)
+# A general policy-game engine: architecture (agreed design, built in ten stages)
 
 ## Purpose
 
@@ -87,6 +87,6 @@ An exact number is always allowed, for fine-tuning.
 7. **Scales** (done): `scales` in `model/rules.yaml` (effect words and chance words); decision files and the spreadsheet accept a word wherever a number goes; words become numbers when the game loads, and unknown words are named by the check and by the import's dry run.
 8. **The template workbook and importer** (done): `templates:export` writes nine CSV tabs and a read me; `templates:import` reads one or many groups' tabs, merges them and names clashes, lists every change, checks the changed game as `check:content` does, and writes only with `--apply` (keeping comments); sources and review status go to `review/sources.yaml`; `templates:cards` prints decision cards and blank cards. Second looks, extra lines, likelihood terms and pictures stay in the files. The code is `scripts/lib/templates.ts`, one pair of maps per tab.
 9. **General tools and checks** (done): `checks` in `model/rules.yaml` switches off the checks only 2042 needs (trends, pictures, story); `check:balance` (`scripts/lib/balance.ts`) gives balance warnings in plain words; the review page works for any game, with balance, review status and sources, and prompts to discuss (`scripts/templates/prompts.yaml`); `compare` reports what changed since a commit or folder; `?facilitator` shows endings' closeness, chances and effects while playing. The per-game review record is `review/sources.yaml` (stage 8), with wording approvals in `review/approved-wording.yaml`.
-10. **The proof:** the city-budget game built only from filled templates, plus `docs/make-a-game.md`.
+10. **The proof** (done): `games/city-budget/`, made by `npm run game:new` from the starter (`scripts/templates/starter/`) and its filled templates (`games/city-budget/templates/`, with a new **game** tab for the title, welcome and opening story); `tests/unit/city.test.ts` rebuilds it from those and compares every file. The screens now cope with no pictures, no news line, no mood and nothing to explain. A game with no prototype (`prototype: false` in its approved wording) has every line approved as it reads. The guide is `docs/make-a-game.md`.
 
 Stages 2 to 5 carry the most risk to 2042, and the parity test covers them. Stages 7 to 10 are where co-creation becomes practical.

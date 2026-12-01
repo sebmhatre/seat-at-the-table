@@ -1,0 +1,36 @@
+# Ending templates, luck lines and share text: the starter words for a new game. The story of each ending comes from
+# the "endings" tab of the templates; the share line from the "game" tab.
+ending:
+  nearest: Closest to {name}
+  clearly: You ended up clearly in {name}.
+  between: You ended up between {a} and {b}.
+  leaning: You are closest to {name}, but not clearly there.
+  luck: You won {w} of your {n} rolls. {tail}
+  luck_tails:
+    low: You had bad luck, and bad luck matters.
+    mid: You had about the luck anyone would.
+    high: You had good luck.
+  note: This is a game, not a forecast. The effects are estimates, and real life is messier.
+  replay: Play again
+  share: I ended up in {name}. Where would you end up?
+  story:
+    lost:
+      heading: The autopilot years
+      one: After you lost your seat, others made one decision, and they chose the careful answer.
+      many: "After you lost your seat, others made {n} decisions. They chose the careful answer each time."
+      rose: "Over those years, {list} rose."
+      fell: "Over those years, {list} fell."
+      both: "Over those years, {rise} rose, while {fall} fell."
+      flat: Over those years, little changed.
+    turningHeading: Turning points
+    momentum:
+      heading: Where it is heading
+      note: This is momentum, not a forecast. It shows what three more years of drift would do if no one decided anything.
+      rise: "{list} would rise."
+      fall: "{list} would fall."
+      flat: Little would change.
+      toward: "Things would drift toward {name}."
+      stay: "Things would stay closest to {name}."
+      changeHigh: The mood is good, so it would keep lifting things. A shock that breaks it would change this.
+      changeLow: The mood is low, so it would keep dragging things down. Rebuilding it would change this.
+      changeMid: The mood is in the middle, so slow drift decides. A better mood would tip things upward.

@@ -108,7 +108,7 @@ export function momentum(engine: Engine) {
   const toward = stays ? nearest(then) : (Object.keys(now) as FutureId[]).sort((a, b) => (then[a] - now[a]) - (then[b] - now[b]))[0];
   lines.push(fill(stays ? M.stay : M.toward, { name: C.futures[toward].name }));
   const g = gauge(D);
-  const change = g >= 3.0 ? M.changeHigh : g < 2.0 ? M.changeLow : M.changeMid;
+  const change = !model.params.roles.mood.length ? '' : g >= 3.0 ? M.changeHigh : g < 2.0 ? M.changeLow : M.changeMid;
   return { lines, change, toward };
 }
 

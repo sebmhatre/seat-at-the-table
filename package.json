@@ -25,7 +25,8 @@
     "templates:import": "node scripts/templates-import.ts",
     "templates:cards": "node scripts/templates-cards.ts",
     "check:balance": "node scripts/check-balance.ts",
-    "compare": "node scripts/compare.ts"
+    "compare": "node scripts/compare.ts",
+    "game:new": "node scripts/game-new.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",

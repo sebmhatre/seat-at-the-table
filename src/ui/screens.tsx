@@ -22,6 +22,7 @@ const C = content;
 const CAP = model.params.capitalSettings[model.params.capitalSetting];
 // Certain mode (model/rules.yaml, uncertainty: certain): no odds, no roll, no outcome word, no luck line.
 const CERTAIN = model.params.certain === true;
+const MOODS = model.params.roles.mood.length > 0; // no mood categories: no mood chip or mood line
 type CardStep = Extract<Step, { t: 'card' }>;
 type EventStep = Extract<Step, { t: 'event' }>;
 
@@ -97,10 +98,10 @@ export function Brief({ step, D, onGo }: { step: Extract<Step, { t: 'brief' }>; 
   return (
     <section class="card" data-screen="brief">
       <Picture slot={`era-${step.era}`} D={D} />
-      <div class="meta"><span class="tag">{yearsOf(step.era)}</span><span class={`chip ${step.mood}`}><i />{mood.name}</span></div>
+      <div class="meta"><span class="tag">{yearsOf(step.era)}</span>{MOODS && <span class={`chip ${step.mood}`}><i />{mood.name}</span>}</div>
       <h2>{step.era === 1 ? label('firstEraHeading') : label('newEraHeading')}</h2>
-      <Reveal key={step.era} class="lede" text={step.era === 1 ? e.intro : e[step.mood]} />
-      <p class="why">{mood.text}</p>
+      <Reveal key={step.era} class="lede" text={step.era === 1 ? e.intro : e[step.mood] ?? e.intro} />
+      {MOODS && <p class="why">{mood.text}</p>}
       <p class="why">{label('debatesThisEra', { n: step.cards })}</p>
       <Dock><Btn id="go" onClick={onGo}>{label('openFirstDebate')}</Btn></Dock>
     </section>
@@ -146,12 +147,15 @@ export function Debate({ step, onDecide }: { step: CardStep; onDecide: (l: Label
       <h2>{d.ask}</h2>
       <p class="why">{d.why}</p>
       {ctx && <p class="ctx">{ctx}</p>}
-      <div class="news">
-        <span class="news-head">{label('inTheNews')}</span>
-        <span>{hook.text}</span>
-        <span class="src">{hook.source}{hook.asOf ? `, ${hook.asOf}` : ''}</span>
-        {hook.thin && <span class="thin">{label('thinEvidence')}</span>}
-      </div>
+      {/* The news line is optional (a game's decisions may have none). */}
+      {hook?.text && (
+        <div class="news">
+          <span class="news-head">{label('inTheNews')}</span>
+          <span>{hook.text}</span>
+          <span class="src">{hook.source}{hook.asOf ? `, ${hook.asOf}` : ''}</span>
+          {hook.thin && <span class="thin">{label('thinEvidence')}</span>}
+        </div>
+      )}
       <Options key={step.id} step={step} data={d} onDecide={onDecide} />
     </section>
   );
@@ -244,10 +248,12 @@ export function Outcome({ res, engine, onNext, opt }: { res: ChoiceResult; engin
           ))}
         </div>
       </section>
-      <section class="out-block" data-block="why">
-        <h3 class="h3">{U.whyHeading}</h3>
-        <p>{why.join(' ')}</p>
-      </section>
+      {why.length > 0 && (
+        <section class="out-block" data-block="why">
+          <h3 class="h3">{U.whyHeading}</h3>
+          <p>{why.join(' ')}</p>
+        </section>
+      )}
       {sets && (
         <section class="out-block" data-block="sets">
           <h3 class="h3">{U.setsUpHeading}</h3>
@@ -345,11 +351,14 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
           <ol class="turns">{turns.map((t) => <li key={t.id}><small>{yearsOf(t.era)} · {t.title}</small><br />{t.legacy}</li>)}</ol>
         </section>
       )}
-      <section class="out-block" data-block="heading">
-        <h2 class="h3">{S.momentum.heading}</h2>
-        <p class="momentum-note">{S.momentum.note}</p>
-        <p>{mo.lines.join(' ')} {mo.change}</p>
-      </section>
+      {/* Momentum needs something that moves between rounds: drift, or a mood. */}
+      {(Object.keys(model.params.drift ?? {}).length > 0 || MOODS) && (
+        <section class="out-block" data-block="heading">
+          <h2 class="h3">{S.momentum.heading}</h2>
+          <p class="momentum-note">{S.momentum.note}</p>
+          <p>{mo.lines.join(' ')} {mo.change}</p>
+        </section>
+      )}
       <div class="matches out-block" aria-label={label('howCloseEach')}>
         <h2 class="h3">{label('howCloseEach')}</h2>
         {en.order.map((n, i) => (

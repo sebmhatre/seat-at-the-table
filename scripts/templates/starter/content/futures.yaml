@@ -1,0 +1,3 @@
+# The endings (from the "endings" tab of the templates). Shown only at the ending. Each has a target level for every
+# category and a radius: how close (0 to 1) counts as clearly there. Test players aim for the first ending.
+futures: {}

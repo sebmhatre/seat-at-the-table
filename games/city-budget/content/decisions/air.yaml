@@ -1,0 +1,52 @@
+# Debate air: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: air
+type: debate
+era: 2
+ask: Smog is bad on hot days. How should the city clean the air?
+why: Cleaner air can mean fees or slower change. Dirty air makes people ill.
+options:
+  a:
+    label: Charge cars to enter the centre
+    role: bold
+    price: Drivers and some shops are upset.
+    backers: doctors, parents and green groups
+    case: A fee cuts traffic fast and pays for cleaner buses.
+    outcomes:
+      success:
+        headline: Cars pay to enter the centre
+        story: Cameras go up at the edge of town. Traffic in the centre drops, and the smog clears. Some shop owners say fewer people come.
+        legacy: In year 2 cars began to pay to enter the centre.
+        effects:
+          City money: up some
+          Getting around: up a little
+          Clean air and parks: up a lot
+          Trust in the council: down some
+  b:
+    label: Plant trees and add bike lanes
+    role: steady
+    price: A modest cost, and slow to help.
+    backers: cyclists and park groups
+    case: Trees and bike lanes clean the air a little and make streets nicer.
+    outcomes:
+      success:
+        headline: Trees and bike lanes spread
+        story: New trees line the main streets, and bike lanes link the parks. The air gets a little cleaner each month.
+        legacy: In year 2 the city planted trees and built bike lanes.
+        effects:
+          City money: down a little
+          Getting around: up a little
+          Clean air and parks: up some
+  c:
+    label: Wait for cleaner cars
+    role: alone
+    price: The smog stays for now.
+    backers: drivers and some business owners
+    case: Cars are getting cleaner anyway, so the council can save its money.
+    outcomes:
+      success:
+        headline: The smog stays
+        story: The council waits. On hot days the smog hangs over the river. More children need inhalers.
+        legacy: In year 2 the council waited, and the smog stayed.
+        effects:
+          Clean air and parks: down a little

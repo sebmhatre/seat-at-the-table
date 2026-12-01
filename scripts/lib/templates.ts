@@ -275,11 +275,36 @@ const OUTCOMES: Tab = {
   item: (r) => `outcome ${r.decision}.${r.option}.${r.outcome}`, label: (r) => `${r.decision} option ${r.option}, ${r.outcome}`,
   fields: (r, ctx) => {
     const f = decisionFile(r.decision), b = ['options', r.option, 'outcomes', r.outcome], now = at(ctx.docs[f], b);
-    return [...(now ? [] : [fixed(f, [...b, 'effects'], {}, `adds the ${r.outcome} outcome`)]),
+    // A new outcome: its words first, then its effects (an empty map when it changes nothing).
+    return [...(now ? [] : [fixed(f, b, {}, `adds the ${r.outcome} outcome`)]),
       t('headline', f, [...b, 'headline']), t('story', f, [...b, 'story']), t('legacy', f, [...b, 'legacy']),
+      ...(now ? [] : [fixed(f, [...b, 'effects'], {}, '')]),
       ...ctx.cats.map((c) => t(c.name, f, [...b, 'effects', keyIn(now?.effects, c, c.name)], c.name, 'effect')),
       t('sets', f, [...b, 'sets'], 'flags set', 'list', true)];
   },
+};
+
+// The game's own words: its title, welcome, opening story and so on (the rest of the screen words come from the
+// starter, content/ui.yaml). One row per field.
+const lastPanel = (ctx: Ctx) => Math.max(0, (ctx.docs['content/story.yaml']?.panels ?? []).length - 1);
+export const GAME_FIELDS: Record<string, { file: string; path: (ctx: Ctx) => Path; kind?: Kind }> = {
+  title: { file: 'content/ui.yaml', path: () => ['title'] },
+  subtitle: { file: 'content/ui.yaml', path: () => ['subtitle'] },
+  'welcome heading': { file: 'content/ui.yaml', path: () => ['welcome', 'heading'] },
+  'welcome text': { file: 'content/ui.yaml', path: () => ['welcome', 'body'], kind: 'lines' },
+  'about time': { file: 'content/ui.yaml', path: () => ['labels', 'aboutTime'] },
+  'opening story': { file: 'content/story.yaml', path: () => ['panels', 0, 'text'] },
+  'closing line': { file: 'content/story.yaml', path: (ctx) => ['panels', lastPanel(ctx), 'text'] },
+  'first round heading': { file: 'content/ui.yaml', path: () => ['labels', 'firstEraHeading'] },
+  'end heading': { file: 'content/ui.yaml', path: () => ['labels', 'endTag'] },
+  'share line': { file: 'content/ending.yaml', path: () => ['ending', 'share'] },
+};
+const GAME_TAB: Tab = {
+  name: 'game', keys: ['field'],
+  columns: () => ['text'],
+  rows: (ctx) => Object.entries(GAME_FIELDS).map(([field, f]) => ({ field, text: (f.kind === 'lines' ? showLines : show)(at(ctx.docs[f.file], f.path(ctx))) })),
+  item: (r) => `game ${r.field}`, label: (r) => `Game ${r.field}`,
+  fields: (r, ctx) => { const f = GAME_FIELDS[r.field]; return f ? [t('text', f.file, f.path(ctx), r.field, f.kind ?? 'text')] : []; },
 };
 
 const SOURCES: Tab = {
@@ -290,7 +315,7 @@ const SOURCES: Tab = {
   fields: (r) => ['session', 'date', 'group', 'notes'].map((k) => t(k, RECORD, ['sources', r.source, k])),
 };
 
-export const TABS: Tab[] = [CATEGORIES, GROUPS, ENDINGS, ROUNDS, DECISIONS, EVENTS, OPTIONS, OUTCOMES, SOURCES];
+export const TABS: Tab[] = [GAME_TAB, CATEGORIES, GROUPS, ENDINGS, ROUNDS, DECISIONS, EVENTS, OPTIONS, OUTCOMES, SOURCES];
 const hasMeta = (tab: Tab) => tab !== SOURCES;
 export const headerOf = (tab: Tab, ctx: Ctx) => [...tab.keys, ...tab.columns(ctx), ...(hasMeta(tab) ? META : [])];
 
@@ -396,7 +421,8 @@ export function planImport(docs: Record<string, any>, rules: any, inputs: Input[
     if (tab === OUTCOMES && !ctx.options.has(`${row.decision}.${row.option}`)) { bad(`${row.decision} has no option "${row.option}". Add it in the options tab`); continue; }
     if (tab === OUTCOMES && !OUTS.includes(row.outcome)) { bad(`the outcome must be ${OUTS.join(', ')}, not "${row.outcome}"`); continue; }
     if ((tab === DECISIONS || tab === EVENTS) && docs[decisionFile(row.id)] && (docs[decisionFile(row.id)].type === 'event') !== (tab === EVENTS)) { bad(`"${row.id}" is already ${tab === EVENTS ? 'a decision' : 'an event'}`); continue; }
-    if (!/^[A-Za-z0-9_*-]+$/.test(tab.keys.map((k) => row[k]).join('')) ) { bad(`ids may use only letters, numbers, - and _`); continue; }
+    if (tab === GAME_TAB) { if (!GAME_FIELDS[row.field]) { bad(`the field must be one of ${Object.keys(GAME_FIELDS).join(', ')}, not "${row.field}"`); continue; } }
+    else if (!/^[A-Za-z0-9_*-]+$/.test(tab.keys.map((k) => row[k]).join(''))) { bad(`ids may use only letters, numbers, - and _`); continue; }
     for (const f of tab.fields(row, ctx)) {
       let value: unknown;
       if (f.value !== undefined) value = f.value;

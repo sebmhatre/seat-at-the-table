@@ -1,0 +1,10 @@
+# The status bars (from the "groups" tab of the templates), their short labels, and the words for their levels.
+clusters: []
+short: []
+states:
+  - max: 2.2
+    label: Fragile
+  - max: 3.4
+    label: Mixed
+  - max: 5.1
+    label: Solid

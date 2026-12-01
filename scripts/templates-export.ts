@@ -24,7 +24,8 @@ for (const [name, csv] of Object.entries(tabs)) writeFileSync(join(out, `${name}
 const words = (s: Record<string, number> = {}) => Object.entries(s).map(([w, n]) => `- ${w}: ${n > 0 ? '+' : ''}${fmt(n)}`).join('\n') || '- (none: use numbers)';
 const fill: Record<string, string> = {
   game: GAME,
-  columns: TABS.map((t) => `- **${t.name}**: ${headerOf(t, ctx).join(', ')}`).join('\n').replace(new RegExp(ctx.cats.map((c) => c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(', '), 'g'), '(one column per category)'),
+  // Tabs with a column per category say so, rather than list every category.
+  columns: TABS.map((t) => `- **${t.name}**: ${[...t.keys, ...t.columns({ ...ctx, cats: [] }), ...(t.catColumns ? ['(one column per category)'] : []), ...headerOf(t, ctx).slice(t.keys.length + t.columns({ ...ctx, cats: [] }).length + (t.catColumns ? ctx.cats.length : 0))].join(', ')}`).join('\n'),
   categories: ctx.cats.map((c) => `- ${c.id}: ${c.name}`).join('\n') || '- (none yet)',
   roles: Object.keys(docs['model/rules.yaml']?.optionRoles ?? {}).join(', ') || '(none)',
   effects: words(ctx.scales.effects), chances: words(ctx.scales.chances),

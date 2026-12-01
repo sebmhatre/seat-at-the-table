@@ -1,0 +1,19 @@
+decision,option,role,label,backers,case,price,source,status
+homes,a,bold,Build council homes,housing groups and young families,"The city builds homes people can pay for, and keeps the rents low.",Costs a lot of money now.,W1,draft
+homes,b,steady,Give builders faster permits,builders and some councillors,"Builders can start sooner, so more homes come faster.",Some green space is lost.,W1,draft
+homes,c,alone,Leave it to the market,landlords and some business owners,The council saves its money and lets builders decide.,Rents keep climbing.,W1,draft
+buses,a,bold,Free buses for everyone,"students, older people and green groups",Free buses get cars off the road and help people with little money.,Costs a lot every year.,W1,draft
+buses,b,steady,More buses on busy routes,bus drivers and commuters,More buses where they are needed most cuts waits without a huge bill.,A modest cost.,W1,draft
+buses,c,alone,Widen the main road,drivers and delivery firms,A wider road lets cars and vans move faster.,More cars and dirtier air.,W1,draft
+budget,a,bold,Raise council tax,council staff and service users,More tax keeps every service open.,"People pay more, and many are angry.",W1,draft
+budget,b,steady,Trim spending on parks and libraries,some councillors and business owners,Small cuts spread the pain and keep tax the same.,Parks and libraries open less.,W1,draft
+budget,c,alone,Borrow the money,some councillors and banks,Borrowing keeps services going and puts off the hard choice.,The debt must be paid back later.,W1,draft
+air,a,bold,Charge cars to enter the centre,"doctors, parents and green groups",A fee cuts traffic fast and pays for cleaner buses.,Drivers and some shops are upset.,W1,draft
+air,b,steady,Plant trees and add bike lanes,cyclists and park groups,Trees and bike lanes clean the air a little and make streets nicer.,"A modest cost, and slow to help.",W1,draft
+air,c,alone,Wait for cleaner cars,drivers and some business owners,"Cars are getting cleaner anyway, so the council can save its money.",The smog stays for now.,W1,draft
+clinics,a,bold,Open two new clinics,nurses and patient groups,New clinics cut waits for good.,Costs a lot of money.,W1,draft
+clinics,b,steady,Keep clinics open longer,some doctors and working parents,Longer hours help people who work in the day.,"A modest cost, and staff get tired.",W1,draft
+clinics,c,alone,Ask charities to help,charities and some councillors,Charities can help for little cost to the city.,Help is patchy.,W1,draft
+voice,a,bold,Let residents vote on part of the budget,community groups and young people,"When people choose how money is spent, they trust the council more.",It takes time and some money.,W1,draft
+voice,b,steady,Hold open meetings each month,councillors and local papers,Monthly meetings let people speak to the council face to face.,Only some people come.,W1,draft
+voice,c,alone,Put on a big summer festival,shops and event firms,A festival lifts the mood and brings people into town.,"Costs money, and changes little.",W1,draft

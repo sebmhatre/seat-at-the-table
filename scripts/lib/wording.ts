@@ -5,13 +5,16 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadContent, loadModel, debatesOf, eventsOf, textLines } from './content.ts';
 import { legacyPairs, legacyView, setPath } from './decision-text.ts';
-import { loadApprovals, optionApproved } from './approvals.ts';
+import { lineApproved, loadApprovals, optionApproved } from './approvals.ts';
 
 // kind: changed (a prototype line now reads differently), missing (a prototype line is gone),
 // new (text that is not in the prototype). file and at say where the line lives in content/.
 export type Diff = { kind: 'changed' | 'missing' | 'new'; path: string; old: unknown; new: unknown; status: string; option?: string; file?: string; at?: string };
 
+// A game made after 2042 has no prototype to compare with (prototype: false in its review/approved-wording.yaml): every
+// line of its text must be approved as it reads.
 export function compareWording() {
+  if (loadApprovals().prototype === false) return compareApprovedOnly();
   const content6 = JSON.parse(readFileSync(join(ROOT, 'reference', 'content6.json'), 'utf8'));
   const template = readFileSync(join(ROOT, 'reference', 'template.html'), 'utf8');
   const approvals = loadApprovals();
@@ -129,4 +132,15 @@ export function compareWording() {
 
 
   return { diffs, files, debates, events };
+}
+
+function compareApprovedOnly() {
+  const approvals = loadApprovals();
+  const { files, errors } = loadContent();
+  if (errors.length) throw new Error(errors.join('\n'));
+  const diffs: Diff[] = textLines(files).map((l) => ({
+    kind: 'new' as const, file: l.file, at: l.path, path: `${l.file} ${l.path}`, old: '(new game)', new: l.text,
+    status: lineApproved(approvals, files, l.file, l.path, l.text) ? 'allowed: approved new text' : 'NOT ALLOWED: new text',
+  }));
+  return { diffs, files, debates: {} as Record<string, any>, events: {} as Record<string, any> };
 }

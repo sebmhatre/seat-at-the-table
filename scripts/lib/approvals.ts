@@ -12,6 +12,7 @@ export interface Approvals {
   removed: { path: string; reason: string }[];
   added?: { file: string; path: string; text: string }[];
   options?: Record<string, Record<string, string>>; // N1: { a: fingerprint, ... }
+  prototype?: boolean; // false: a game with no prototype wording to compare with (every line approved as it reads)
 }
 
 export const OPTION_TEXT = ['label', 'price', 'backers', 'case', 'success', 'partial', 'failure', 'result'];

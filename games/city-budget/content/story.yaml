@@ -1,0 +1,8 @@
+# The opening story: an opening panel and a one-line handoff. Their words come from the "game" tab of the templates.
+panels:
+  - id: open
+    text: It is the start of the year in Riverton. The council has a hard budget to set, and people want more than it can pay for.
+    transition: line-by-line
+  - id: close
+    text: Three years of choices start now.
+    transition: line-by-line

@@ -1,0 +1,53 @@
+# Debate buses: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: buses
+type: debate
+era: 1
+ask: Buses are slow and roads are jammed. Where should transport money go?
+why: Better buses cost money every year. Wider roads fill up again fast.
+options:
+  a:
+    label: Free buses for everyone
+    role: bold
+    price: Costs a lot every year.
+    backers: students, older people and green groups
+    case: Free buses get cars off the road and help people with little money.
+    outcomes:
+      success:
+        headline: Buses become free
+        story: Anyone can hop on a bus for free. Buses fill up, and traffic thins. The council must find the money every year.
+        legacy: In year 1 Riverton made its buses free.
+        effects:
+          City money: down a lot
+          Getting around: up a lot
+          Clean air and parks: up some
+  b:
+    label: More buses on busy routes
+    role: steady
+    price: A modest cost.
+    backers: bus drivers and commuters
+    case: More buses where they are needed most cuts waits without a huge bill.
+    outcomes:
+      success:
+        headline: More buses on busy routes
+        story: Buses on the main routes now come every ten minutes. Waits get shorter, and a few people leave the car at home.
+        legacy: In year 1 the busiest bus routes got more buses.
+        effects:
+          City money: down a little
+          Getting around: up some
+          Clean air and parks: up a little
+  c:
+    label: Widen the main road
+    role: alone
+    price: More cars and dirtier air.
+    backers: drivers and delivery firms
+    case: A wider road lets cars and vans move faster.
+    outcomes:
+      success:
+        headline: The main road gets wider
+        story: Diggers widen the main road for a year. Traffic moves faster at first, then fills up again. The air gets worse.
+        legacy: In year 1 the council widened the main road.
+        effects:
+          City money: down some
+          Getting around: up a little
+          Clean air and parks: down some

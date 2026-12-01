@@ -1,0 +1,10 @@
+# The status bars (from the "groups" tab of the templates), their short labels, and the words for their levels.
+clusters: [ { id: money, name: City money, dials: [ 1 ] }, { id: life, name: Daily life, dials: [ 2, 3, 5 ] }, { id: air, name: Air and trust, dials: [ 4, 6 ] } ]
+short: [ Money, Life, Air & trust ]
+states:
+  - max: 2.2
+    label: Fragile
+  - max: 3.4
+    label: Mixed
+  - max: 5.1
+    label: Solid

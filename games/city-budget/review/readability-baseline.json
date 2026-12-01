@@ -1,0 +1,1666 @@
+{
+ "package": "text-readability 1.1.1",
+ "measured": "2026-12-01",
+ "lines": {
+  "capital.yaml#capital.name": {
+   "text": "Capital",
+   "grade": 20.2
+  },
+  "capital.yaml#capital.lose_fail": {
+   "text": "You lost 2 capital.",
+   "grade": 1.3
+  },
+  "capital.yaml#capital.lose_partial": {
+   "text": "You lost 1 capital.",
+   "grade": 1.3
+  },
+  "capital.yaml#capital.gain_win": {
+   "text": "You earned 1 capital back.",
+   "grade": 0.5
+  },
+  "capital.yaml#capital.gain_era": {
+   "text": "A new round brings 1 capital back.",
+   "grade": 0.1
+  },
+  "capital.yaml#capital.low": {
+   "text": "Your capital is running low. A failed choice could cost you your seat.",
+   "grade": 1.1
+  },
+  "capital.yaml#capital.lost_title": {
+   "text": "You have lost your seat",
+   "grade": -1.9
+  },
+  "capital.yaml#capital.lost_text": {
+   "text": "Your capital has run out. Others take over and play it safe for the rest of the game. Here is where things ended up.",
+   "grade": 1.7
+  },
+  "clusters.yaml#clusters.0.name": {
+   "text": "City money",
+   "grade": 8.8
+  },
+  "clusters.yaml#clusters.1.name": {
+   "text": "Daily life",
+   "grade": 2.9
+  },
+  "clusters.yaml#clusters.2.name": {
+   "text": "Air and trust",
+   "grade": -2.7
+  },
+  "clusters.yaml#short.0": {
+   "text": "Money",
+   "grade": 8.4
+  },
+  "clusters.yaml#short.1": {
+   "text": "Life",
+   "grade": -3.5
+  },
+  "clusters.yaml#short.2": {
+   "text": "Air & trust",
+   "grade": -3.1
+  },
+  "clusters.yaml#states.0.label": {
+   "text": "Fragile",
+   "grade": 8.4
+  },
+  "clusters.yaml#states.1.label": {
+   "text": "Mixed",
+   "grade": -3.5
+  },
+  "clusters.yaml#states.2.label": {
+   "text": "Solid",
+   "grade": 8.4
+  },
+  "decisions/air.yaml#ask": {
+   "text": "Smog is bad on hot days. How should the city clean the air?",
+   "grade": -0.2
+  },
+  "decisions/air.yaml#why": {
+   "text": "Cleaner air can mean fees or slower change. Dirty air makes people ill.",
+   "grade": 2.3
+  },
+  "decisions/air.yaml#options.a.label": {
+   "text": "Charge cars to enter the centre",
+   "grade": 4.5
+  },
+  "decisions/air.yaml#options.a.price": {
+   "text": "Drivers and some shops are upset.",
+   "grade": 2.1
+  },
+  "decisions/air.yaml#options.a.backers": {
+   "text": "doctors, parents and green groups",
+   "grade": 2.9
+  },
+  "decisions/air.yaml#options.a.case": {
+   "text": "A fee cuts traffic fast and pays for cleaner buses.",
+   "grade": 3.7
+  },
+  "decisions/air.yaml#options.a.outcomes.success.headline": {
+   "text": "Cars pay to enter the centre",
+   "grade": 2.1
+  },
+  "decisions/air.yaml#options.a.outcomes.success.story": {
+   "text": "Cameras go up at the edge of town. Traffic in the centre drops, and the smog clears. Some shop owners say fewer people come.",
+   "grade": 2.9
+  },
+  "decisions/air.yaml#options.a.outcomes.success.legacy": {
+   "text": "In year 2 cars began to pay to enter the centre.",
+   "grade": 2.9
+  },
+  "decisions/air.yaml#options.a.outcomes.success.effects.City money": {
+   "text": "up some",
+   "grade": -3.1
+  },
+  "decisions/air.yaml#options.a.outcomes.success.effects.Getting around": {
+   "text": "up a little",
+   "grade": 0.9
+  },
+  "decisions/air.yaml#options.a.outcomes.success.effects.Clean air and parks": {
+   "text": "up a lot",
+   "grade": -2.7
+  },
+  "decisions/air.yaml#options.a.outcomes.success.effects.Trust in the council": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/air.yaml#options.b.label": {
+   "text": "Plant trees and add bike lanes",
+   "grade": -1.5
+  },
+  "decisions/air.yaml#options.b.price": {
+   "text": "A modest cost, and slow to help.",
+   "grade": 0.1
+  },
+  "decisions/air.yaml#options.b.backers": {
+   "text": "cyclists and park groups",
+   "grade": 1.3
+  },
+  "decisions/air.yaml#options.b.case": {
+   "text": "Trees and bike lanes clean the air a little and make streets nicer.",
+   "grade": 3.6
+  },
+  "decisions/air.yaml#options.b.outcomes.success.headline": {
+   "text": "Trees and bike lanes spread",
+   "grade": -1.9
+  },
+  "decisions/air.yaml#options.b.outcomes.success.story": {
+   "text": "New trees line the main streets, and bike lanes link the parks. The air gets a little cleaner each month.",
+   "grade": 1.3
+  },
+  "decisions/air.yaml#options.b.outcomes.success.legacy": {
+   "text": "In year 2 the city planted trees and built bike lanes.",
+   "grade": 1.7
+  },
+  "decisions/air.yaml#options.b.outcomes.success.effects.City money": {
+   "text": "down a little",
+   "grade": 0.9
+  },
+  "decisions/air.yaml#options.b.outcomes.success.effects.Getting around": {
+   "text": "up a little",
+   "grade": 0.9
+  },
+  "decisions/air.yaml#options.b.outcomes.success.effects.Clean air and parks": {
+   "text": "up some",
+   "grade": -3.1
+  },
+  "decisions/air.yaml#options.c.label": {
+   "text": "Wait for cleaner cars",
+   "grade": 1.3
+  },
+  "decisions/air.yaml#options.c.price": {
+   "text": "The smog stays for now.",
+   "grade": -1.9
+  },
+  "decisions/air.yaml#options.c.backers": {
+   "text": "drivers and some business owners",
+   "grade": 5.2
+  },
+  "decisions/air.yaml#options.c.case": {
+   "text": "Cars are getting cleaner anyway, so the council can save its money.",
+   "grade": 6.8
+  },
+  "decisions/air.yaml#options.c.outcomes.success.headline": {
+   "text": "The smog stays",
+   "grade": -2.7
+  },
+  "decisions/air.yaml#options.c.outcomes.success.story": {
+   "text": "The council waits. On hot days the smog hangs over the river. More children need inhalers.",
+   "grade": 3
+  },
+  "decisions/air.yaml#options.c.outcomes.success.legacy": {
+   "text": "In year 2 the council waited, and the smog stayed.",
+   "grade": 1.3
+  },
+  "decisions/air.yaml#options.c.outcomes.success.effects.Clean air and parks": {
+   "text": "down a little",
+   "grade": 0.9
+  },
+  "decisions/budget.yaml#ask": {
+   "text": "The city is short of money this year. How should it fill the gap?",
+   "grade": 0.1
+  },
+  "decisions/budget.yaml#why": {
+   "text": "Every way to find money hurts someone. Doing nothing means bills go unpaid.",
+   "grade": 3.5
+  },
+  "decisions/budget.yaml#options.a.label": {
+   "text": "Raise council tax",
+   "grade": 0.9
+  },
+  "decisions/budget.yaml#options.a.price": {
+   "text": "People pay more, and many are angry.",
+   "grade": 3.7
+  },
+  "decisions/budget.yaml#options.a.backers": {
+   "text": "council staff and service users",
+   "grade": 5.2
+  },
+  "decisions/budget.yaml#options.a.case": {
+   "text": "More tax keeps every service open.",
+   "grade": 4.5
+  },
+  "decisions/budget.yaml#options.a.outcomes.success.headline": {
+   "text": "Council tax goes up",
+   "grade": 1.3
+  },
+  "decisions/budget.yaml#options.a.outcomes.success.story": {
+   "text": "Bills land on every doormat with a higher number. The budget gap closes. Some people write angry letters to the paper.",
+   "grade": 4.8
+  },
+  "decisions/budget.yaml#options.a.outcomes.success.legacy": {
+   "text": "In year 2 the council raised the tax to close the gap.",
+   "grade": 0.9
+  },
+  "decisions/budget.yaml#options.a.outcomes.success.effects.City money": {
+   "text": "up a lot",
+   "grade": -2.7
+  },
+  "decisions/budget.yaml#options.a.outcomes.success.effects.Trust in the council": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/budget.yaml#options.b.label": {
+   "text": "Trim spending on parks and libraries",
+   "grade": 4.5
+  },
+  "decisions/budget.yaml#options.b.price": {
+   "text": "Parks and libraries open less.",
+   "grade": 5.2
+  },
+  "decisions/budget.yaml#options.b.backers": {
+   "text": "some councillors and business owners",
+   "grade": 7.6
+  },
+  "decisions/budget.yaml#options.b.case": {
+   "text": "Small cuts spread the pain and keep tax the same.",
+   "grade": 0.1
+  },
+  "decisions/budget.yaml#options.b.outcomes.success.headline": {
+   "text": "Parks and libraries open less",
+   "grade": 5.2
+  },
+  "decisions/budget.yaml#options.b.outcomes.success.story": {
+   "text": "Libraries close two days a week, and park staff are cut. The budget gap shrinks. Families miss their weekend visits.",
+   "grade": 3.5
+  },
+  "decisions/budget.yaml#options.b.outcomes.success.legacy": {
+   "text": "In year 2 parks and libraries opened less to save money.",
+   "grade": 4
+  },
+  "decisions/budget.yaml#options.b.outcomes.success.effects.City money": {
+   "text": "up some",
+   "grade": -3.1
+  },
+  "decisions/budget.yaml#options.b.outcomes.success.effects.Clean air and parks": {
+   "text": "down a little",
+   "grade": 0.9
+  },
+  "decisions/budget.yaml#options.b.outcomes.success.effects.Schools and clinics": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/budget.yaml#options.c.label": {
+   "text": "Borrow the money",
+   "grade": 5.6
+  },
+  "decisions/budget.yaml#options.c.price": {
+   "text": "The debt must be paid back later.",
+   "grade": 0.1
+  },
+  "decisions/budget.yaml#options.c.backers": {
+   "text": "some councillors and banks",
+   "grade": 3.7
+  },
+  "decisions/budget.yaml#options.c.case": {
+   "text": "Borrowing keeps services going and puts off the hard choice.",
+   "grade": 4.8
+  },
+  "decisions/budget.yaml#options.c.outcomes.success.headline": {
+   "text": "The city borrows to get by",
+   "grade": 2.1
+  },
+  "decisions/budget.yaml#options.c.outcomes.success.story": {
+   "text": "A bank lends the city what it needs. Nothing closes this year. The loan must be paid back with interest.",
+   "grade": 2.4
+  },
+  "decisions/budget.yaml#options.c.outcomes.success.legacy": {
+   "text": "In year 2 the city borrowed to fill the gap.",
+   "grade": 1.3
+  },
+  "decisions/budget.yaml#options.c.outcomes.success.effects.City money": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/budget.yaml#options.c.outcomes.success.effects.Schools and clinics": {
+   "text": "up a little",
+   "grade": 0.9
+  },
+  "decisions/buses.yaml#ask": {
+   "text": "Buses are slow and roads are jammed. Where should transport money go?",
+   "grade": 2.1
+  },
+  "decisions/buses.yaml#why": {
+   "text": "Better buses cost money every year. Wider roads fill up again fast.",
+   "grade": 4.5
+  },
+  "decisions/buses.yaml#options.a.label": {
+   "text": "Free buses for everyone",
+   "grade": 7.2
+  },
+  "decisions/buses.yaml#options.a.price": {
+   "text": "Costs a lot every year.",
+   "grade": 0.5
+  },
+  "decisions/buses.yaml#options.a.backers": {
+   "text": "students, older people and green groups",
+   "grade": 4.5
+  },
+  "decisions/buses.yaml#options.a.case": {
+   "text": "Free buses get cars off the road and help people with little money.",
+   "grade": 4.8
+  },
+  "decisions/buses.yaml#options.a.outcomes.success.headline": {
+   "text": "Buses become free",
+   "grade": 5.6
+  },
+  "decisions/buses.yaml#options.a.outcomes.success.story": {
+   "text": "Anyone can hop on a bus for free. Buses fill up, and traffic thins. The council must find the money every year.",
+   "grade": 2.6
+  },
+  "decisions/buses.yaml#options.a.outcomes.success.legacy": {
+   "text": "In year 1 Riverton made its buses free.",
+   "grade": 2.9
+  },
+  "decisions/buses.yaml#options.a.outcomes.success.effects.City money": {
+   "text": "down a lot",
+   "grade": -2.7
+  },
+  "decisions/buses.yaml#options.a.outcomes.success.effects.Getting around": {
+   "text": "up a lot",
+   "grade": -2.7
+  },
+  "decisions/buses.yaml#options.a.outcomes.success.effects.Clean air and parks": {
+   "text": "up some",
+   "grade": -3.1
+  },
+  "decisions/buses.yaml#options.b.label": {
+   "text": "More buses on busy routes",
+   "grade": 2.9
+  },
+  "decisions/buses.yaml#options.b.price": {
+   "text": "A modest cost.",
+   "grade": 0.9
+  },
+  "decisions/buses.yaml#options.b.backers": {
+   "text": "bus drivers and commuters",
+   "grade": 7.2
+  },
+  "decisions/buses.yaml#options.b.case": {
+   "text": "More buses where they are needed most cuts waits without a huge bill.",
+   "grade": 3.6
+  },
+  "decisions/buses.yaml#options.b.outcomes.success.headline": {
+   "text": "More buses on busy routes",
+   "grade": 2.9
+  },
+  "decisions/buses.yaml#options.b.outcomes.success.story": {
+   "text": "Buses on the main routes now come every ten minutes. Waits get shorter, and a few people leave the car at home.",
+   "grade": 2.9
+  },
+  "decisions/buses.yaml#options.b.outcomes.success.legacy": {
+   "text": "In year 1 the busiest bus routes got more buses.",
+   "grade": 2.5
+  },
+  "decisions/buses.yaml#options.b.outcomes.success.effects.City money": {
+   "text": "down a little",
+   "grade": 0.9
+  },
+  "decisions/buses.yaml#options.b.outcomes.success.effects.Getting around": {
+   "text": "up some",
+   "grade": -3.1
+  },
+  "decisions/buses.yaml#options.b.outcomes.success.effects.Clean air and parks": {
+   "text": "up a little",
+   "grade": 0.9
+  },
+  "decisions/buses.yaml#options.c.label": {
+   "text": "Widen the main road",
+   "grade": 1.3
+  },
+  "decisions/buses.yaml#options.c.price": {
+   "text": "More cars and dirtier air.",
+   "grade": 2.9
+  },
+  "decisions/buses.yaml#options.c.backers": {
+   "text": "drivers and delivery firms",
+   "grade": 9.6
+  },
+  "decisions/buses.yaml#options.c.case": {
+   "text": "A wider road lets cars and vans move faster.",
+   "grade": 2.1
+  },
+  "decisions/buses.yaml#options.c.outcomes.success.headline": {
+   "text": "The main road gets wider",
+   "grade": 0.5
+  },
+  "decisions/buses.yaml#options.c.outcomes.success.story": {
+   "text": "Diggers widen the main road for a year. Traffic moves faster at first, then fills up again. The air gets worse.",
+   "grade": 1.3
+  },
+  "decisions/buses.yaml#options.c.outcomes.success.legacy": {
+   "text": "In year 1 the council widened the main road.",
+   "grade": 0.9
+  },
+  "decisions/buses.yaml#options.c.outcomes.success.effects.City money": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/buses.yaml#options.c.outcomes.success.effects.Getting around": {
+   "text": "up a little",
+   "grade": 0.9
+  },
+  "decisions/buses.yaml#options.c.outcomes.success.effects.Clean air and parks": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/clinics.yaml#ask": {
+   "text": "Clinics have long waits. What should the council do?",
+   "grade": 0.3
+  },
+  "decisions/clinics.yaml#why": {
+   "text": "New clinics cost a lot. Long waits leave people sick for longer.",
+   "grade": 2.1
+  },
+  "decisions/clinics.yaml#options.a.label": {
+   "text": "Open two new clinics",
+   "grade": 3.7
+  },
+  "decisions/clinics.yaml#options.a.price": {
+   "text": "Costs a lot of money.",
+   "grade": 0.5
+  },
+  "decisions/clinics.yaml#options.a.backers": {
+   "text": "nurses and patient groups",
+   "grade": 1.3
+  },
+  "decisions/clinics.yaml#options.a.case": {
+   "text": "New clinics cut waits for good.",
+   "grade": 0.9
+  },
+  "decisions/clinics.yaml#options.a.outcomes.success.headline": {
+   "text": "Two new clinics open",
+   "grade": 3.7
+  },
+  "decisions/clinics.yaml#options.a.outcomes.success.story": {
+   "text": "Two clinics open in the busiest parts of town. Waits drop from weeks to days. The budget takes a big hit.",
+   "grade": 1.3
+  },
+  "decisions/clinics.yaml#options.a.outcomes.success.legacy": {
+   "text": "In year 3 the city opened two new clinics.",
+   "grade": 2.1
+  },
+  "decisions/clinics.yaml#options.a.outcomes.success.effects.City money": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/clinics.yaml#options.a.outcomes.success.effects.Schools and clinics": {
+   "text": "up a lot",
+   "grade": -2.7
+  },
+  "decisions/clinics.yaml#options.a.outcomes.success.effects.Trust in the council": {
+   "text": "up some",
+   "grade": -3.1
+  },
+  "decisions/clinics.yaml#options.b.label": {
+   "text": "Keep clinics open longer",
+   "grade": 7.2
+  },
+  "decisions/clinics.yaml#options.b.price": {
+   "text": "A modest cost, and staff get tired.",
+   "grade": 0.1
+  },
+  "decisions/clinics.yaml#options.b.backers": {
+   "text": "some doctors and working parents",
+   "grade": 5.2
+  },
+  "decisions/clinics.yaml#options.b.case": {
+   "text": "Longer hours help people who work in the day.",
+   "grade": 2.1
+  },
+  "decisions/clinics.yaml#options.b.outcomes.success.headline": {
+   "text": "Clinics stay open later",
+   "grade": 7.2
+  },
+  "decisions/clinics.yaml#options.b.outcomes.success.story": {
+   "text": "Clinics now open in the evening and on Saturdays. Waits get a little shorter. Staff work long days.",
+   "grade": 3.3
+  },
+  "decisions/clinics.yaml#options.b.outcomes.success.legacy": {
+   "text": "In year 3 clinics stayed open longer.",
+   "grade": 2.5
+  },
+  "decisions/clinics.yaml#options.b.outcomes.success.effects.City money": {
+   "text": "down a little",
+   "grade": 0.9
+  },
+  "decisions/clinics.yaml#options.b.outcomes.success.effects.Schools and clinics": {
+   "text": "up some",
+   "grade": -3.1
+  },
+  "decisions/clinics.yaml#options.c.label": {
+   "text": "Ask charities to help",
+   "grade": 3.7
+  },
+  "decisions/clinics.yaml#options.c.price": {
+   "text": "Help is patchy.",
+   "grade": 0.9
+  },
+  "decisions/clinics.yaml#options.c.backers": {
+   "text": "charities and some councillors",
+   "grade": 9.6
+  },
+  "decisions/clinics.yaml#options.c.case": {
+   "text": "Charities can help for little cost to the city.",
+   "grade": 4.4
+  },
+  "decisions/clinics.yaml#options.c.outcomes.success.headline": {
+   "text": "Charities step in",
+   "grade": 5.6
+  },
+  "decisions/clinics.yaml#options.c.outcomes.success.story": {
+   "text": "Charities run a few drop-in sessions. Some people get help sooner. Others are not sure where to go.",
+   "grade": 3.3
+  },
+  "decisions/clinics.yaml#options.c.outcomes.success.legacy": {
+   "text": "In year 3 charities helped with the clinic waits.",
+   "grade": 3.3
+  },
+  "decisions/clinics.yaml#options.c.outcomes.success.effects.Schools and clinics": {
+   "text": "up a little",
+   "grade": 0.9
+  },
+  "decisions/clinics.yaml#options.c.outcomes.success.effects.Trust in the council": {
+   "text": "down a little",
+   "grade": 0.9
+  },
+  "decisions/homes.yaml#ask": {
+   "text": "Rents are rising fast. What should the council do about homes?",
+   "grade": 1.9
+  },
+  "decisions/homes.yaml#why": {
+   "text": "New homes take years and cost money. Doing nothing pushes families out.",
+   "grade": 4.5
+  },
+  "decisions/homes.yaml#options.a.label": {
+   "text": "Build council homes",
+   "grade": 0.9
+  },
+  "decisions/homes.yaml#options.a.price": {
+   "text": "Costs a lot of money now.",
+   "grade": 0.9
+  },
+  "decisions/homes.yaml#options.a.backers": {
+   "text": "housing groups and young families",
+   "grade": 5.2
+  },
+  "decisions/homes.yaml#options.a.case": {
+   "text": "The city builds homes people can pay for, and keeps the rents low.",
+   "grade": 3.6
+  },
+  "decisions/homes.yaml#options.a.outcomes.success.headline": {
+   "text": "Council homes go up",
+   "grade": 1.3
+  },
+  "decisions/homes.yaml#options.a.outcomes.success.story": {
+   "text": "Cranes rise on old car parks. Two hundred families move into homes with fair rents. The bill is large, and the budget feels it.",
+   "grade": 2.9
+  },
+  "decisions/homes.yaml#options.a.outcomes.success.legacy": {
+   "text": "In year 1 the council built homes with fair rents.",
+   "grade": 0.1
+  },
+  "decisions/homes.yaml#options.a.outcomes.success.effects.City money": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/homes.yaml#options.a.outcomes.success.effects.Homes people can afford": {
+   "text": "up a lot",
+   "grade": -2.7
+  },
+  "decisions/homes.yaml#options.a.outcomes.success.effects.Trust in the council": {
+   "text": "up a little",
+   "grade": 0.9
+  },
+  "decisions/homes.yaml#options.b.label": {
+   "text": "Give builders faster permits",
+   "grade": 7.2
+  },
+  "decisions/homes.yaml#options.b.price": {
+   "text": "Some green space is lost.",
+   "grade": -1.9
+  },
+  "decisions/homes.yaml#options.b.backers": {
+   "text": "builders and some councillors",
+   "grade": 7.2
+  },
+  "decisions/homes.yaml#options.b.case": {
+   "text": "Builders can start sooner, so more homes come faster.",
+   "grade": 3.3
+  },
+  "decisions/homes.yaml#options.b.outcomes.success.headline": {
+   "text": "Builders get to work sooner",
+   "grade": 2.9
+  },
+  "decisions/homes.yaml#options.b.outcomes.success.story": {
+   "text": "Permits come in weeks, not months. New flats go up on the edge of town. A few parks lose their grass.",
+   "grade": -1.2
+  },
+  "decisions/homes.yaml#options.b.outcomes.success.legacy": {
+   "text": "In year 1 faster permits let builders put up more flats.",
+   "grade": 2.9
+  },
+  "decisions/homes.yaml#options.b.outcomes.success.effects.Homes people can afford": {
+   "text": "up some",
+   "grade": -3.1
+  },
+  "decisions/homes.yaml#options.b.outcomes.success.effects.Clean air and parks": {
+   "text": "down a little",
+   "grade": 0.9
+  },
+  "decisions/homes.yaml#options.c.label": {
+   "text": "Leave it to the market",
+   "grade": 0.5
+  },
+  "decisions/homes.yaml#options.c.price": {
+   "text": "Rents keep climbing.",
+   "grade": 0.9
+  },
+  "decisions/homes.yaml#options.c.backers": {
+   "text": "landlords and some business owners",
+   "grade": 5.2
+  },
+  "decisions/homes.yaml#options.c.case": {
+   "text": "The council saves its money and lets builders decide.",
+   "grade": 4.4
+  },
+  "decisions/homes.yaml#options.c.outcomes.success.headline": {
+   "text": "Rents keep climbing",
+   "grade": 0.9
+  },
+  "decisions/homes.yaml#options.c.outcomes.success.story": {
+   "text": "The council stays out of it. Rents go up again, and some families move away. The budget looks a little better.",
+   "grade": 3.7
+  },
+  "decisions/homes.yaml#options.c.outcomes.success.legacy": {
+   "text": "In year 1 the council left homes to the market, and rents kept rising.",
+   "grade": 2.9
+  },
+  "decisions/homes.yaml#options.c.outcomes.success.effects.City money": {
+   "text": "up a little",
+   "grade": 0.9
+  },
+  "decisions/homes.yaml#options.c.outcomes.success.effects.Homes people can afford": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/homes.yaml#options.c.outcomes.success.effects.Trust in the council": {
+   "text": "down a little",
+   "grade": 0.9
+  },
+  "decisions/voice.yaml#ask": {
+   "text": "Many people feel the council does not listen. What should it do?",
+   "grade": 2.1
+  },
+  "decisions/voice.yaml#why": {
+   "text": "Giving people a say takes time and money. Ignoring them makes trust fall.",
+   "grade": 3.5
+  },
+  "decisions/voice.yaml#options.a.label": {
+   "text": "Let residents vote on part of the budget",
+   "grade": 4.1
+  },
+  "decisions/voice.yaml#options.a.price": {
+   "text": "It takes time and some money.",
+   "grade": 0.9
+  },
+  "decisions/voice.yaml#options.a.backers": {
+   "text": "community groups and young people",
+   "grade": 7.6
+  },
+  "decisions/voice.yaml#options.a.case": {
+   "text": "When people choose how money is spent, they trust the council more.",
+   "grade": 4.4
+  },
+  "decisions/voice.yaml#options.a.outcomes.success.headline": {
+   "text": "Residents vote on the budget",
+   "grade": 5.2
+  },
+  "decisions/voice.yaml#options.a.outcomes.success.story": {
+   "text": "Every street can put forward ideas, and residents vote on them. A play area and a bus shelter win. People feel heard.",
+   "grade": 3.8
+  },
+  "decisions/voice.yaml#options.a.outcomes.success.legacy": {
+   "text": "In year 3 residents voted on part of the budget.",
+   "grade": 3.7
+  },
+  "decisions/voice.yaml#options.a.outcomes.success.effects.City money": {
+   "text": "down a little",
+   "grade": 0.9
+  },
+  "decisions/voice.yaml#options.a.outcomes.success.effects.Trust in the council": {
+   "text": "up a lot",
+   "grade": -2.7
+  },
+  "decisions/voice.yaml#options.b.label": {
+   "text": "Hold open meetings each month",
+   "grade": 2.9
+  },
+  "decisions/voice.yaml#options.b.price": {
+   "text": "Only some people come.",
+   "grade": 3.7
+  },
+  "decisions/voice.yaml#options.b.backers": {
+   "text": "councillors and local papers",
+   "grade": 9.6
+  },
+  "decisions/voice.yaml#options.b.case": {
+   "text": "Monthly meetings let people speak to the council face to face.",
+   "grade": 5.2
+  },
+  "decisions/voice.yaml#options.b.outcomes.success.headline": {
+   "text": "Monthly meetings begin",
+   "grade": 9.2
+  },
+  "decisions/voice.yaml#options.b.outcomes.success.story": {
+   "text": "The council hall opens once a month for anyone to speak. The same voices come most often. Some new faces appear.",
+   "grade": 3.7
+  },
+  "decisions/voice.yaml#options.b.outcomes.success.legacy": {
+   "text": "In year 3 the council began monthly open meetings.",
+   "grade": 4.4
+  },
+  "decisions/voice.yaml#options.b.outcomes.success.effects.Trust in the council": {
+   "text": "up some",
+   "grade": -3.1
+  },
+  "decisions/voice.yaml#options.c.label": {
+   "text": "Put on a big summer festival",
+   "grade": 4.5
+  },
+  "decisions/voice.yaml#options.c.price": {
+   "text": "Costs money, and changes little.",
+   "grade": 5.2
+  },
+  "decisions/voice.yaml#options.c.backers": {
+   "text": "shops and event firms",
+   "grade": 1.3
+  },
+  "decisions/voice.yaml#options.c.case": {
+   "text": "A festival lifts the mood and brings people into town.",
+   "grade": 4.8
+  },
+  "decisions/voice.yaml#options.c.outcomes.success.headline": {
+   "text": "A big festival fills the park",
+   "grade": 2.1
+  },
+  "decisions/voice.yaml#options.c.outcomes.success.story": {
+   "text": "Music fills the park for a weekend. Shops do well. A week later, people still feel the council does not listen.",
+   "grade": 2.5
+  },
+  "decisions/voice.yaml#options.c.outcomes.success.legacy": {
+   "text": "In year 3 the city put on a big summer festival.",
+   "grade": 4
+  },
+  "decisions/voice.yaml#options.c.outcomes.success.effects.City money": {
+   "text": "down some",
+   "grade": -3.1
+  },
+  "decisions/voice.yaml#options.c.outcomes.success.effects.Trust in the council": {
+   "text": "up a little",
+   "grade": 0.9
+  },
+  "dials.yaml#dials.1.name": {
+   "text": "City money",
+   "grade": 8.8
+  },
+  "dials.yaml#dials.1.text": {
+   "text": "How well the city can pay its bills.",
+   "grade": 0.5
+  },
+  "dials.yaml#dials.1.low": {
+   "text": "Broke",
+   "grade": -3.5
+  },
+  "dials.yaml#dials.1.mid": {
+   "text": "Tight",
+   "grade": -3.5
+  },
+  "dials.yaml#dials.1.high": {
+   "text": "Healthy",
+   "grade": 8.4
+  },
+  "dials.yaml#dials.2.name": {
+   "text": "Homes people can afford",
+   "grade": 3.7
+  },
+  "dials.yaml#dials.2.text": {
+   "text": "How easy it is to find a home you can pay for.",
+   "grade": 2.1
+  },
+  "dials.yaml#dials.2.low": {
+   "text": "Out of reach",
+   "grade": -2.7
+  },
+  "dials.yaml#dials.2.mid": {
+   "text": "Hard to find",
+   "grade": -2.7
+  },
+  "dials.yaml#dials.2.high": {
+   "text": "Within reach",
+   "grade": 2.9
+  },
+  "dials.yaml#dials.3.name": {
+   "text": "Getting around",
+   "grade": 8.8
+  },
+  "dials.yaml#dials.3.text": {
+   "text": "How easy it is to get to work and school.",
+   "grade": 1.3
+  },
+  "dials.yaml#dials.3.low": {
+   "text": "Jammed",
+   "grade": -3.5
+  },
+  "dials.yaml#dials.3.mid": {
+   "text": "Slow",
+   "grade": -3.5
+  },
+  "dials.yaml#dials.3.high": {
+   "text": "Easy",
+   "grade": 8.4
+  },
+  "dials.yaml#dials.4.name": {
+   "text": "Clean air and parks",
+   "grade": -2.3
+  },
+  "dials.yaml#dials.4.text": {
+   "text": "How clean and green the city is.",
+   "grade": 0.1
+  },
+  "dials.yaml#dials.4.low": {
+   "text": "Grey",
+   "grade": -3.5
+  },
+  "dials.yaml#dials.4.mid": {
+   "text": "Patchy",
+   "grade": 8.4
+  },
+  "dials.yaml#dials.4.high": {
+   "text": "Green",
+   "grade": -3.5
+  },
+  "dials.yaml#dials.5.name": {
+   "text": "Schools and clinics",
+   "grade": 0.9
+  },
+  "dials.yaml#dials.5.text": {
+   "text": "How well schools, clinics and help desks work.",
+   "grade": 0.5
+  },
+  "dials.yaml#dials.5.low": {
+   "text": "Failing",
+   "grade": 8.4
+  },
+  "dials.yaml#dials.5.mid": {
+   "text": "Coping",
+   "grade": 8.4
+  },
+  "dials.yaml#dials.5.high": {
+   "text": "Strong",
+   "grade": -3.5
+  },
+  "dials.yaml#dials.6.name": {
+   "text": "Trust in the council",
+   "grade": 1.3
+  },
+  "dials.yaml#dials.6.text": {
+   "text": "How much people believe the council works for them.",
+   "grade": 3.3
+  },
+  "dials.yaml#dials.6.low": {
+   "text": "Angry",
+   "grade": 8.4
+  },
+  "dials.yaml#dials.6.mid": {
+   "text": "Unsure",
+   "grade": 8.4
+  },
+  "dials.yaml#dials.6.high": {
+   "text": "On side",
+   "grade": -3.1
+  },
+  "ending.yaml#ending.nearest": {
+   "text": "Closest to {name}",
+   "grade": 0.9
+  },
+  "ending.yaml#ending.clearly": {
+   "text": "You ended up clearly in {name}.",
+   "grade": 2.1
+  },
+  "ending.yaml#ending.between": {
+   "text": "You ended up between {a} and {b}.",
+   "grade": 2.5
+  },
+  "ending.yaml#ending.leaning": {
+   "text": "You are closest to {name}, but not clearly there.",
+   "grade": 2.1
+  },
+  "ending.yaml#ending.luck": {
+   "text": "You won {w} of your {n} rolls. {tail}",
+   "grade": -0.8
+  },
+  "ending.yaml#ending.luck_tails.low": {
+   "text": "You had bad luck, and bad luck matters.",
+   "grade": 0.5
+  },
+  "ending.yaml#ending.luck_tails.mid": {
+   "text": "You had about the luck anyone would.",
+   "grade": 3.7
+  },
+  "ending.yaml#ending.luck_tails.high": {
+   "text": "You had good luck.",
+   "grade": -2.3
+  },
+  "ending.yaml#ending.note": {
+   "text": "This is a game, not a forecast. The effects are estimates, and real life is messier.",
+   "grade": 4.1
+  },
+  "ending.yaml#ending.replay": {
+   "text": "Play again",
+   "grade": 2.9
+  },
+  "ending.yaml#ending.share": {
+   "text": "My Riverton ended up as {name}. What would yours be?",
+   "grade": 1.7
+  },
+  "ending.yaml#ending.story.lost.heading": {
+   "text": "The autopilot years",
+   "grade": 9.2
+  },
+  "ending.yaml#ending.story.lost.one": {
+   "text": "After you lost your seat, others made one decision, and they chose the careful answer.",
+   "grade": 6.8
+  },
+  "ending.yaml#ending.story.lost.many": {
+   "text": "After you lost your seat, others made {n} decisions. They chose the careful answer each time.",
+   "grade": 4.1
+  },
+  "ending.yaml#ending.story.lost.rose": {
+   "text": "Over those years, {list} rose.",
+   "grade": 0.5
+  },
+  "ending.yaml#ending.story.lost.fell": {
+   "text": "Over those years, {list} fell.",
+   "grade": 0.5
+  },
+  "ending.yaml#ending.story.lost.both": {
+   "text": "Over those years, {rise} rose, while {fall} fell.",
+   "grade": 0.5
+  },
+  "ending.yaml#ending.story.lost.flat": {
+   "text": "Over those years, little changed.",
+   "grade": 2.9
+  },
+  "ending.yaml#ending.story.turningHeading": {
+   "text": "Turning points",
+   "grade": 2.9
+  },
+  "ending.yaml#ending.story.momentum.heading": {
+   "text": "Where it is heading",
+   "grade": 1.3
+  },
+  "ending.yaml#ending.story.momentum.note": {
+   "text": "This is momentum, not a forecast. It shows what three more years of drift would do if no one decided anything.",
+   "grade": 3.8
+  },
+  "ending.yaml#ending.story.momentum.rise": {
+   "text": "{list} would rise.",
+   "grade": -2.7
+  },
+  "ending.yaml#ending.story.momentum.fall": {
+   "text": "{list} would fall.",
+   "grade": -2.7
+  },
+  "ending.yaml#ending.story.momentum.flat": {
+   "text": "Little would change.",
+   "grade": 0.9
+  },
+  "ending.yaml#ending.story.momentum.toward": {
+   "text": "Things would drift toward {name}.",
+   "grade": 0.5
+  },
+  "ending.yaml#ending.story.momentum.stay": {
+   "text": "Things would stay closest to {name}.",
+   "grade": 0.9
+  },
+  "ending.yaml#ending.story.momentum.changeHigh": {
+   "text": "The mood is good, so it would keep lifting things. A shock that breaks it would change this.",
+   "grade": 0.9
+  },
+  "ending.yaml#ending.story.momentum.changeLow": {
+   "text": "The mood is low, so it would keep dragging things down. Rebuilding it would change this.",
+   "grade": 1.7
+  },
+  "ending.yaml#ending.story.momentum.changeMid": {
+   "text": "The mood is in the middle, so slow drift decides. A better mood would tip things upward.",
+   "grade": 1.9
+  },
+  "ending.yaml#ending.story.Thriving.clearly.headline": {
+   "text": "Riverton works",
+   "grade": 8.8
+  },
+  "ending.yaml#ending.story.Thriving.clearly.text": {
+   "text": "Three years on, most people can find a home and get to work with ease. Clinics are busy but cope. The council pays its way, and people feel heard.",
+   "grade": 2.4
+  },
+  "ending.yaml#ending.story.Thriving.leaning.headline": {
+   "text": "Riverton is getting there",
+   "grade": 7.2
+  },
+  "ending.yaml#ending.story.Thriving.leaning.text": {
+   "text": "Three years on, the city is moving the right way. Some rents are still too high, and some buses still crawl. Most people think the council is trying.",
+   "grade": 2.2
+  },
+  "ending.yaml#ending.story.Thriving.between.headline": {
+   "text": "Between {name} and {other}",
+   "grade": 1.3
+  },
+  "ending.yaml#ending.story.Thriving.between.text": {
+   "text": "Riverton has parts of both. Some streets thrive, while others look more like {other}. The next budget will decide which way it goes.",
+   "grade": 1.6
+  },
+  "ending.yaml#ending.story.Cuts.clearly.headline": {
+   "text": "Money saved, life harder",
+   "grade": 3.7
+  },
+  "ending.yaml#ending.story.Cuts.clearly.text": {
+   "text": "Three years on, the council has money in the bank. Rents have climbed, buses run late and clinics have long waits. Many people feel left behind.",
+   "grade": 3.1
+  },
+  "ending.yaml#ending.story.Cuts.leaning.headline": {
+   "text": "Saving more than living",
+   "grade": 3.7
+  },
+  "ending.yaml#ending.story.Cuts.leaning.text": {
+   "text": "Three years on, the books look good. Life on the street is getting harder, and people are starting to notice.",
+   "grade": 3.7
+  },
+  "ending.yaml#ending.story.Cuts.between.headline": {
+   "text": "Between {name} and {other}",
+   "grade": 1.3
+  },
+  "ending.yaml#ending.story.Cuts.between.text": {
+   "text": "Riverton has parts of both. The books are tight in some places, while others look more like {other}. The next budget will decide which way it goes.",
+   "grade": 2.1
+  },
+  "ending.yaml#ending.story.Debt.clearly.headline": {
+   "text": "Shiny and in debt",
+   "grade": 1.3
+  },
+  "ending.yaml#ending.story.Debt.clearly.text": {
+   "text": "Three years on, there are new homes and fast buses. The city owes a lot of money, and next year looks hard. People enjoy the new things but fear the bill.",
+   "grade": 2.6
+  },
+  "ending.yaml#ending.story.Debt.leaning.headline": {
+   "text": "Spending ahead of itself",
+   "grade": 7.2
+  },
+  "ending.yaml#ending.story.Debt.leaning.text": {
+   "text": "Three years on, the city has built a lot. The debts are growing faster than the money coming in.",
+   "grade": 3.5
+  },
+  "ending.yaml#ending.story.Debt.between.headline": {
+   "text": "Between {name} and {other}",
+   "grade": 1.3
+  },
+  "ending.yaml#ending.story.Debt.between.text": {
+   "text": "Riverton has parts of both. New projects shine in some places, while others look more like {other}. The next budget will decide which way it goes.",
+   "grade": 3.1
+  },
+  "eras.yaml#moods.O.name": {
+   "text": "Good mood",
+   "grade": -3.1
+  },
+  "eras.yaml#moods.O.text": {
+   "text": "People are calm and trust each other, so deals are easier.",
+   "grade": 5.2
+  },
+  "eras.yaml#moods.S.name": {
+   "text": "Tense mood",
+   "grade": -3.1
+  },
+  "eras.yaml#moods.S.text": {
+   "text": "People are tense and distrustful, so deals are harder.",
+   "grade": 4.4
+  },
+  "eras.yaml#eras.0.years": {
+   "text": "Year 1",
+   "grade": -9
+  },
+  "eras.yaml#eras.0.intro": {
+   "text": "Rents are rising and buses are slow. The first choices are about homes and getting around.",
+   "grade": 4.1
+  },
+  "eras.yaml#eras.1.years": {
+   "text": "Year 2",
+   "grade": -9
+  },
+  "eras.yaml#eras.1.intro": {
+   "text": "The city is short of money, and the air is getting worse. Hard choices are on the table.",
+   "grade": 3.3
+  },
+  "eras.yaml#eras.2.years": {
+   "text": "Year 3",
+   "grade": -9
+  },
+  "eras.yaml#eras.2.intro": {
+   "text": "People want better clinics, and many feel the council does not listen. These are the last choices.",
+   "grade": 4.2
+  },
+  "futures.yaml#futures.Thriving.name": {
+   "text": "A city that works",
+   "grade": 1.3
+  },
+  "futures.yaml#futures.Thriving.tagline": {
+   "text": "Fair, green and paying its way.",
+   "grade": 0.9
+  },
+  "futures.yaml#futures.Thriving.text": {
+   "text": "Homes, buses and clinics work for most people, and the books still balance.",
+   "grade": 4.8
+  },
+  "futures.yaml#futures.Thriving.feel.0": {
+   "text": "Most people can find a home they can pay for.",
+   "grade": 1.3
+  },
+  "futures.yaml#futures.Thriving.feel.1": {
+   "text": "Buses are quick and the air is clean.",
+   "grade": 0.5
+  },
+  "futures.yaml#futures.Thriving.feel.2": {
+   "text": "People trust the council to listen.",
+   "grade": 4.5
+  },
+  "futures.yaml#futures.Cuts.name": {
+   "text": "Tight and tired",
+   "grade": -2.7
+  },
+  "futures.yaml#futures.Cuts.tagline": {
+   "text": "The books balance, but life is harder.",
+   "grade": 2.5
+  },
+  "futures.yaml#futures.Cuts.text": {
+   "text": "The city has money in the bank, but homes, buses and clinics have been left to slide.",
+   "grade": 5.2
+  },
+  "futures.yaml#futures.Cuts.feel.0": {
+   "text": "The council has money, but spends little.",
+   "grade": 3.7
+  },
+  "futures.yaml#futures.Cuts.feel.1": {
+   "text": "Rents are high and buses are slow.",
+   "grade": 0.1
+  },
+  "futures.yaml#futures.Cuts.feel.2": {
+   "text": "People feel the city has given up on them.",
+   "grade": 3.3
+  },
+  "futures.yaml#futures.Debt.name": {
+   "text": "Shiny but broke",
+   "grade": 0.9
+  },
+  "futures.yaml#futures.Debt.tagline": {
+   "text": "Big projects, big debts.",
+   "grade": 1.3
+  },
+  "futures.yaml#futures.Debt.text": {
+   "text": "New buses and homes went up fast, but the city borrowed too much to pay for them.",
+   "grade": 5.2
+  },
+  "futures.yaml#futures.Debt.feel.0": {
+   "text": "New homes and fast buses came quickly.",
+   "grade": 2.5
+  },
+  "futures.yaml#futures.Debt.feel.1": {
+   "text": "The city owes more than it can pay.",
+   "grade": 2.9
+  },
+  "futures.yaml#futures.Debt.feel.2": {
+   "text": "People wonder who will pay the bill.",
+   "grade": 2.5
+  },
+  "story.yaml#panels.0.text": {
+   "text": "It is the start of the year in Riverton. The council has a hard budget to set, and people want more than it can pay for.",
+   "grade": 3.6
+  },
+  "story.yaml#panels.1.text": {
+   "text": "Three years of choices start now.",
+   "grade": 0.9
+  },
+  "trends.yaml#heading": {
+   "text": "What is shaping things",
+   "grade": 1.3
+  },
+  "ui.yaml#title": {
+   "text": "City Budget: Riverton",
+   "grade": 12.7
+  },
+  "ui.yaml#subtitle": {
+   "text": "Run a city for three years. Every choice has a price.",
+   "grade": 0.7
+  },
+  "ui.yaml#welcome.heading": {
+   "text": "You run the city council",
+   "grade": 2.9
+  },
+  "ui.yaml#welcome.body.0": {
+   "text": "Riverton is a small city by a river. Rents are high, buses are slow and money is tight.",
+   "grade": 3.3
+  },
+  "ui.yaml#welcome.body.1": {
+   "text": "You will make six choices over three years. Each one changes the city.",
+   "grade": 2.3
+  },
+  "ui.yaml#welcome.body.2": {
+   "text": "This is a game, not advice. The effects are rough guesses.",
+   "grade": 0.7
+  },
+  "ui.yaml#outcomeHeads.success": {
+   "text": "It worked",
+   "grade": -3.1
+  },
+  "ui.yaml#outcomeHeads.partial": {
+   "text": "Half a win",
+   "grade": -2.7
+  },
+  "ui.yaml#outcomeHeads.failure": {
+   "text": "It failed",
+   "grade": -3.1
+  },
+  "ui.yaml#facilitator.title": {
+   "text": "Facilitator view",
+   "grade": 20.6
+  },
+  "ui.yaml#facilitator.endings": {
+   "text": "How close each ending is",
+   "grade": 0.5
+  },
+  "ui.yaml#facilitator.nearest": {
+   "text": "Nearest",
+   "grade": 8.4
+  },
+  "ui.yaml#facilitator.clearly": {
+   "text": "Clearly there",
+   "grade": 2.9
+  },
+  "ui.yaml#facilitator.chance": {
+   "text": "{pct}% chance to work ({word})",
+   "grade": -1.9
+  },
+  "ui.yaml#facilitator.certain": {
+   "text": "No dice. It turns out as its success.",
+   "grade": 0.5
+  },
+  "ui.yaml#facilitator.effects": {
+   "text": "What it would change now",
+   "grade": -1.9
+  },
+  "ui.yaml#facilitator.noChange": {
+   "text": "No change",
+   "grade": -3.1
+  },
+  "ui.yaml#oddsWords.0.label": {
+   "text": "Long shot",
+   "grade": -3.1
+  },
+  "ui.yaml#oddsWords.1.label": {
+   "text": "Unlikely",
+   "grade": 20.2
+  },
+  "ui.yaml#oddsWords.2.label": {
+   "text": "Even",
+   "grade": 8.4
+  },
+  "ui.yaml#oddsWords.3.label": {
+   "text": "Likely",
+   "grade": 8.4
+  },
+  "ui.yaml#oddsWords.4.label": {
+   "text": "Very likely",
+   "grade": 8.8
+  },
+  "ui.yaml#labels.aboutTime": {
+   "text": "About 5 minutes. Nothing you do here leaves your device.",
+   "grade": 1.7
+  },
+  "ui.yaml#labels.begin": {
+   "text": "Begin",
+   "grade": 8.4
+  },
+  "ui.yaml#labels.back": {
+   "text": "Back",
+   "grade": -3.5
+  },
+  "ui.yaml#labels.next": {
+   "text": "Next",
+   "grade": -3.5
+  },
+  "ui.yaml#labels.takeSeat": {
+   "text": "Start",
+   "grade": -3.5
+  },
+  "ui.yaml#labels.firstEraHeading": {
+   "text": "Your first year",
+   "grade": -2.7
+  },
+  "ui.yaml#labels.newEraHeading": {
+   "text": "A new round begins",
+   "grade": 1.3
+  },
+  "ui.yaml#labels.debatesThisEra": {
+   "text": "{n} decisions this round.",
+   "grade": 3.7
+  },
+  "ui.yaml#labels.openFirstDebate": {
+   "text": "Open the first decision",
+   "grade": 7.2
+  },
+  "ui.yaml#labels.chooseAnswer": {
+   "text": "Choose an answer",
+   "grade": 0.9
+  },
+  "ui.yaml#labels.decide": {
+   "text": "Decide",
+   "grade": 8.4
+  },
+  "ui.yaml#labels.inTheNews": {
+   "text": "In the news",
+   "grade": -2.7
+  },
+  "ui.yaml#labels.thinEvidence": {
+   "text": "The evidence here is thin.",
+   "grade": 2.9
+  },
+  "ui.yaml#labels.debateTag": {
+   "text": "Decision",
+   "grade": 20.2
+  },
+  "ui.yaml#labels.yourChoices": {
+   "text": "Your choices",
+   "grade": 2.9
+  },
+  "ui.yaml#labels.howRespond": {
+   "text": "How do you respond?",
+   "grade": 1.3
+  },
+  "ui.yaml#labels.rollTag": {
+   "text": "The roll",
+   "grade": -3.1
+  },
+  "ui.yaml#labels.rollHelp": {
+   "text": "The bar shows the odds. The marker lands where the dice fall.",
+   "grade": -0.4
+  },
+  "ui.yaml#labels.rollSuccess": {
+   "text": "It works",
+   "grade": -3.1
+  },
+  "ui.yaml#labels.rollPartial": {
+   "text": "Half a win",
+   "grade": -2.7
+  },
+  "ui.yaml#labels.rollFailure": {
+   "text": "It fails",
+   "grade": -3.1
+  },
+  "ui.yaml#labels.whatChanged": {
+   "text": "What changed",
+   "grade": -3.1
+  },
+  "ui.yaml#labels.continue": {
+   "text": "Continue",
+   "grade": 20.2
+  },
+  "ui.yaml#labels.seatLostTag": {
+   "text": "Seat lost",
+   "grade": -3.1
+  },
+  "ui.yaml#labels.seeWhereWorldEnded": {
+   "text": "See where things ended up",
+   "grade": 0.5
+  },
+  "ui.yaml#labels.eraOver": {
+   "text": "{years} is over",
+   "grade": 0.9
+  },
+  "ui.yaml#labels.lastDecisions": {
+   "text": "The last decisions are made",
+   "grade": 2.9
+  },
+  "ui.yaml#labels.whereWorldStands": {
+   "text": "Where things stand",
+   "grade": -2.7
+  },
+  "ui.yaml#labels.eraRecapNote": {
+   "text": "Here is how things stand after this round.",
+   "grade": 0.5
+  },
+  "ui.yaml#labels.seeWorld2042": {
+   "text": "See where you ended up",
+   "grade": 0.5
+  },
+  "ui.yaml#labels.startNextEra": {
+   "text": "Start the next round",
+   "grade": -2.3
+  },
+  "ui.yaml#labels.decisionCount": {
+   "text": "Decision {n} of {total}",
+   "grade": 3.7
+  },
+  "ui.yaml#labels.capital": {
+   "text": "Capital",
+   "grade": 20.2
+  },
+  "ui.yaml#labels.capitalAria": {
+   "text": "Capital {cap} of 8",
+   "grade": 1.3
+  },
+  "ui.yaml#labels.stateOfWorld": {
+   "text": "How things stand",
+   "grade": -2.7
+  },
+  "ui.yaml#labels.showDetail": {
+   "text": "Show detail",
+   "grade": 2.9
+  },
+  "ui.yaml#labels.hideDetail": {
+   "text": "Hide detail",
+   "grade": 2.9
+  },
+  "ui.yaml#labels.rose": {
+   "text": "rose",
+   "grade": -3.5
+  },
+  "ui.yaml#labels.fell": {
+   "text": "fell",
+   "grade": -3.5
+  },
+  "ui.yaml#labels.steady": {
+   "text": "steady",
+   "grade": 8.4
+  },
+  "ui.yaml#labels.endTag": {
+   "text": "Three years on",
+   "grade": -2.7
+  },
+  "ui.yaml#labels.seatLostAutopilot": {
+   "text": "Seat lost, then autopilot",
+   "grade": 7.2
+  },
+  "ui.yaml#labels.onAutopilot": {
+   "text": ", on autopilot",
+   "grade": 14.7
+  },
+  "ui.yaml#labels.yourDecisions": {
+   "text": "Your decisions",
+   "grade": 8.8
+  },
+  "ui.yaml#labels.dialByDial": {
+   "text": "Where things ended up, one by one",
+   "grade": 0.1
+  },
+  "ui.yaml#labels.howCloseEach": {
+   "text": "How close each ending is",
+   "grade": 0.5
+  },
+  "ui.yaml#labels.gameNumber": {
+   "text": "Game number {seed}.",
+   "grade": 0.9
+  },
+  "ui.yaml#labels.copyResult": {
+   "text": "Copy result",
+   "grade": 8.8
+  },
+  "ui.yaml#labels.copied": {
+   "text": "Copied",
+   "grade": 8.4
+  },
+  "ui.yaml#labels.howCloseToEach": {
+   "text": "How close to each ending",
+   "grade": 0.5
+  },
+  "ui.yaml#labels.skipStory": {
+   "text": "Skip the story",
+   "grade": 0.9
+  },
+  "ui.yaml#labels.newGame": {
+   "text": "Start a new game",
+   "grade": -2.3
+  },
+  "ui.yaml#labels.restartConfirm": {
+   "text": "Start a new game? Your saved game will be lost.",
+   "grade": -1.9
+  },
+  "ui.yaml#labels.restartYes": {
+   "text": "Start again",
+   "grade": 2.9
+  },
+  "ui.yaml#labels.restartNo": {
+   "text": "Keep my game",
+   "grade": -2.7
+  },
+  "ui.yaml#labels.saveCleared": {
+   "text": "Your saved game came from an older version, so it was cleared.",
+   "grade": 3.3
+  },
+  "ui.yaml#labels.backedBy": {
+   "text": "Backed by {backers}",
+   "grade": 0.9
+  },
+  "ui.yaml#labels.missingOne": {
+   "text": "One topic never came up: {list}. Another game may bring it.",
+   "grade": 3.1
+  },
+  "ui.yaml#labels.missingMany": {
+   "text": "{n} topics never came up: {list}. Another game may bring them.",
+   "grade": 3.1
+  },
+  "ui.yaml#labels.listAnd": {
+   "text": "and",
+   "grade": -3.5
+  },
+  "ui.yaml#hints.firstAnswer": {
+   "text": "Every answer has a price. Read it before you choose.",
+   "grade": 1.7
+  },
+  "ui.yaml#hints.firstRoll": {
+   "text": "The marker lands at random. Where it stops decides how your choice turns out.",
+   "grade": 1.3
+  },
+  "ui.yaml#hints.firstCapital": {
+   "text": "Capital is how much room you have to take risks. If it runs out, you lose your seat.",
+   "grade": 0.9
+  },
+  "ui.yaml#outcome.changeFromTo": {
+   "text": "{dial}: {from} to {to}",
+   "grade": -2.3
+  },
+  "ui.yaml#outcome.changeSameUp": {
+   "text": "{dial}: up a little (still {word})",
+   "grade": 0.9
+  },
+  "ui.yaml#outcome.changeSameDown": {
+   "text": "{dial}: down a little (still {word})",
+   "grade": 0.9
+  },
+  "ui.yaml#outcome.nothingChanged": {
+   "text": "Nothing moved much.",
+   "grade": 0.9
+  },
+  "ui.yaml#outcome.whyHeading": {
+   "text": "Why it went this way",
+   "grade": -1.9
+  },
+  "ui.yaml#outcome.whyOdds": {
+   "text": "The odds were {word} ({pct}%).",
+   "grade": -1.9
+  },
+  "ui.yaml#outcome.rollWell": {
+   "text": "You rolled well.",
+   "grade": -2.7
+  },
+  "ui.yaml#outcome.rollBadly": {
+   "text": "You rolled badly.",
+   "grade": 0.9
+  },
+  "ui.yaml#outcome.rollExpected": {
+   "text": "The roll went about as expected.",
+   "grade": 4.5
+  },
+  "ui.yaml#outcome.moodLow": {
+   "text": "The mood was low, which made it harder.",
+   "grade": 0.5
+  },
+  "ui.yaml#outcome.moodHigh": {
+   "text": "The mood was high, which made it easier.",
+   "grade": 2.9
+  },
+  "ui.yaml#outcome.instLow": {
+   "text": "Weak institutions made it harder.",
+   "grade": 7.6
+  },
+  "ui.yaml#outcome.instHigh": {
+   "text": "Strong institutions made it easier.",
+   "grade": 10
+  },
+  "ui.yaml#outcome.earlierHelped": {
+   "text": "An earlier decision made it easier.",
+   "grade": 10.4
+  },
+  "ui.yaml#outcome.earlierHurt": {
+   "text": "An earlier decision made it harder.",
+   "grade": 8
+  },
+  "ui.yaml#outcome.gainsShrank": {
+   "text": "A tense mood made the gains smaller.",
+   "grade": 0.1
+  },
+  "ui.yaml#outcome.gainsGrew": {
+   "text": "A good mood made the gains bigger.",
+   "grade": 0.1
+  },
+  "ui.yaml#outcome.conditionCut": {
+   "text": "{dial} was low, which cut the gains.",
+   "grade": -1.2
+  },
+  "ui.yaml#outcome.setsUpHeading": {
+   "text": "What it sets up",
+   "grade": -2.3
+  },
+  "ui.yaml#outcome.setsUp": {
+   "text": "This will shape a later decision: {ask}",
+   "grade": 3.7
+  },
+  "ui.yaml#outcome.setsUpEasier": {
+   "text": "A bold answer there will be easier.",
+   "grade": 3.7
+  },
+  "ui.yaml#outcome.setsUpHarder": {
+   "text": "A bold answer there will be harder.",
+   "grade": 2.5
+  },
+  "ui.yaml#outcome.setsUpSame": {
+   "text": "Neither answer there gets easier.",
+   "grade": 7.6
+  }
+ }
+}

@@ -1,0 +1,211 @@
+# Where each item came from (sources) and how far its review has got (draft, discussed or agreed).
+# Written by npm run templates:import.
+
+sources:
+  W1:
+    session: Proof workshop
+    date: 2026-12-01
+    group: Claude
+    notes: Made up to show the templates work. Not real workshop input.
+items:
+  game title:
+    status: draft
+    sources: [ W1 ]
+  game subtitle:
+    status: draft
+    sources: [ W1 ]
+  game welcome heading:
+    status: draft
+    sources: [ W1 ]
+  game welcome text:
+    status: draft
+    sources: [ W1 ]
+  game about time:
+    status: draft
+    sources: [ W1 ]
+  game opening story:
+    status: draft
+    sources: [ W1 ]
+  game closing line:
+    status: draft
+    sources: [ W1 ]
+  game first round heading:
+    status: draft
+    sources: [ W1 ]
+  game end heading:
+    status: draft
+    sources: [ W1 ]
+  game share line:
+    status: draft
+    sources: [ W1 ]
+  category money:
+    status: draft
+    sources: [ W1 ]
+  category homes:
+    status: draft
+    sources: [ W1 ]
+  category transport:
+    status: draft
+    sources: [ W1 ]
+  category green:
+    status: draft
+    sources: [ W1 ]
+  category services:
+    status: draft
+    sources: [ W1 ]
+  category trust:
+    status: draft
+    sources: [ W1 ]
+  group money:
+    status: draft
+    sources: [ W1 ]
+  group life:
+    status: draft
+    sources: [ W1 ]
+  group air:
+    status: draft
+    sources: [ W1 ]
+  ending Thriving:
+    status: draft
+    sources: [ W1 ]
+  ending Cuts:
+    status: draft
+    sources: [ W1 ]
+  ending Debt:
+    status: draft
+    sources: [ W1 ]
+  round 1:
+    status: draft
+    sources: [ W1 ]
+  round 2:
+    status: draft
+    sources: [ W1 ]
+  round 3:
+    status: draft
+    sources: [ W1 ]
+  decision homes:
+    status: draft
+    sources: [ W1 ]
+  decision buses:
+    status: draft
+    sources: [ W1 ]
+  decision budget:
+    status: draft
+    sources: [ W1 ]
+  decision air:
+    status: draft
+    sources: [ W1 ]
+  decision clinics:
+    status: draft
+    sources: [ W1 ]
+  decision voice:
+    status: draft
+    sources: [ W1 ]
+  option homes.a:
+    status: draft
+    sources: [ W1 ]
+  option homes.b:
+    status: draft
+    sources: [ W1 ]
+  option homes.c:
+    status: draft
+    sources: [ W1 ]
+  option buses.a:
+    status: draft
+    sources: [ W1 ]
+  option buses.b:
+    status: draft
+    sources: [ W1 ]
+  option buses.c:
+    status: draft
+    sources: [ W1 ]
+  option budget.a:
+    status: draft
+    sources: [ W1 ]
+  option budget.b:
+    status: draft
+    sources: [ W1 ]
+  option budget.c:
+    status: draft
+    sources: [ W1 ]
+  option air.a:
+    status: draft
+    sources: [ W1 ]
+  option air.b:
+    status: draft
+    sources: [ W1 ]
+  option air.c:
+    status: draft
+    sources: [ W1 ]
+  option clinics.a:
+    status: draft
+    sources: [ W1 ]
+  option clinics.b:
+    status: draft
+    sources: [ W1 ]
+  option clinics.c:
+    status: draft
+    sources: [ W1 ]
+  option voice.a:
+    status: draft
+    sources: [ W1 ]
+  option voice.b:
+    status: draft
+    sources: [ W1 ]
+  option voice.c:
+    status: draft
+    sources: [ W1 ]
+  outcome homes.a.success:
+    status: draft
+    sources: [ W1 ]
+  outcome homes.b.success:
+    status: draft
+    sources: [ W1 ]
+  outcome homes.c.success:
+    status: draft
+    sources: [ W1 ]
+  outcome buses.a.success:
+    status: draft
+    sources: [ W1 ]
+  outcome buses.b.success:
+    status: draft
+    sources: [ W1 ]
+  outcome buses.c.success:
+    status: draft
+    sources: [ W1 ]
+  outcome budget.a.success:
+    status: draft
+    sources: [ W1 ]
+  outcome budget.b.success:
+    status: draft
+    sources: [ W1 ]
+  outcome budget.c.success:
+    status: draft
+    sources: [ W1 ]
+  outcome air.a.success:
+    status: draft
+    sources: [ W1 ]
+  outcome air.b.success:
+    status: draft
+    sources: [ W1 ]
+  outcome air.c.success:
+    status: draft
+    sources: [ W1 ]
+  outcome clinics.a.success:
+    status: draft
+    sources: [ W1 ]
+  outcome clinics.b.success:
+    status: draft
+    sources: [ W1 ]
+  outcome clinics.c.success:
+    status: draft
+    sources: [ W1 ]
+  outcome voice.a.success:
+    status: draft
+    sources: [ W1 ]
+  outcome voice.b.success:
+    status: draft
+    sources: [ W1 ]
+  outcome voice.c.success:
+    status: draft
+    sources: [ W1 ]

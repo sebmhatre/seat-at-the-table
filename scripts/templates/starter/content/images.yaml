@@ -1,0 +1,3 @@
+# Picture slots (optional): alt text and caption, and either draw: <id> (a built-in drawing) or file: assets/art/<name>.
+# A game with no pictures leaves this empty and switches off checks.pictures in model/rules.yaml.
+slots: {}

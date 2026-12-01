@@ -1,0 +1,51 @@
+# Debate clinics: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: clinics
+type: debate
+era: 3
+ask: Clinics have long waits. What should the council do?
+why: New clinics cost a lot. Long waits leave people sick for longer.
+options:
+  a:
+    label: Open two new clinics
+    role: bold
+    price: Costs a lot of money.
+    backers: nurses and patient groups
+    case: New clinics cut waits for good.
+    outcomes:
+      success:
+        headline: Two new clinics open
+        story: Two clinics open in the busiest parts of town. Waits drop from weeks to days. The budget takes a big hit.
+        legacy: In year 3 the city opened two new clinics.
+        effects:
+          City money: down some
+          Schools and clinics: up a lot
+          Trust in the council: up some
+  b:
+    label: Keep clinics open longer
+    role: steady
+    price: A modest cost, and staff get tired.
+    backers: some doctors and working parents
+    case: Longer hours help people who work in the day.
+    outcomes:
+      success:
+        headline: Clinics stay open later
+        story: Clinics now open in the evening and on Saturdays. Waits get a little shorter. Staff work long days.
+        legacy: In year 3 clinics stayed open longer.
+        effects:
+          City money: down a little
+          Schools and clinics: up some
+  c:
+    label: Ask charities to help
+    role: alone
+    price: Help is patchy.
+    backers: charities and some councillors
+    case: Charities can help for little cost to the city.
+    outcomes:
+      success:
+        headline: Charities step in
+        story: Charities run a few drop-in sessions. Some people get help sooner. Others are not sure where to go.
+        legacy: In year 3 charities helped with the clinic waits.
+        effects:
+          Schools and clinics: up a little
+          Trust in the council: down a little

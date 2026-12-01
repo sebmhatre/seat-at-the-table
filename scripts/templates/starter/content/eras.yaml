@@ -1,0 +1,10 @@
+# Rounds: their labels and briefings (from the "rounds" tab of the templates). The moods are used only when the rules
+# give mood categories (roles.mood in model/rules.yaml).
+moods:
+  O:
+    name: Good mood
+    text: People are calm and trust each other, so deals are easier.
+  S:
+    name: Tense mood
+    text: People are tense and distrustful, so deals are harder.
+eras: []

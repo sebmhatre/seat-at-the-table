@@ -31,7 +31,7 @@ const group = [
 
 describe('the game as templates', () => {
   it('has a tab for each kind of item, with one row per item', () => {
-    expect(Object.keys(tabs)).toEqual(['categories', 'groups', 'endings', 'rounds', 'decisions', 'events', 'options', 'outcomes', 'sources']);
+    expect(Object.keys(tabs)).toEqual(['game', 'categories', 'groups', 'endings', 'rounds', 'decisions', 'events', 'options', 'outcomes', 'sources']);
     const rows = (k: string) => parseCsv(tabs[k]).length - 1;
     expect([rows('categories'), rows('endings'), rows('rounds'), rows('decisions'), rows('events')]).toEqual([16, 4, 5, 21, 16]);
     expect(parseCsv(tabs.outcomes)[0].slice(0, 7)).toEqual(['decision', 'option', 'outcome', 'headline', 'story', 'legacy', 'sets']);

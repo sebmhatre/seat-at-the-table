@@ -1,0 +1,53 @@
+# How the game plays: its rounds, the rules and their numbers (the starter for a new game, npm run game:new).
+# Categories are named by their ids in content/dials.yaml. docs/how-to-edit.md explains each part.
+
+# dice: every option rolls for success, half a win or failure. certain: no dice; every choice turns out as its success.
+uncertainty: certain
+
+# Rounds: the decisions of each round, in order (from the "rounds" tab of the templates).
+rounds:
+  schedule:
+    "1": [ homes, buses ]
+    "2": [ budget, air ]
+    "3": [ clinics, voice ]
+  moodThreshold: 2.5
+
+# Which categories the rules below use. None: the rules that need them do nothing.
+roles: {}
+
+# The rules each option role carries. A role not listed plays plain. autopilot: the option taken after a lost seat.
+optionRoles:
+  bold: {}
+  steady: { autopilot: true }
+  alone: {}
+
+chance:
+  partialShare: 0.4
+
+ending:
+  betweenGap: 0.03
+  luckMargin: 1.2
+
+# Words that templates and decision files may use in place of numbers.
+scales:
+  effects: { down a lot: -1.0, down some: -0.5, down a little: -0.2, up a little: 0.2, up some: 0.5, up a lot: 1.0 }
+  chances: { Long shot: 0.25, Unlikely: 0.4, Even: 0.5, Likely: 0.7, Very likely: 0.85 }
+
+# Checks that only some games need (npm run check:content): trends, pictures and the opening story.
+checks:
+  trends: false
+  pictures: false
+  story: false
+
+# Each rule can be switched on with on: true and its numbers (see games/seat-2042/model/rules.yaml for all of them).
+rules:
+  capital: { on: false }
+  moodGains: { on: false }
+  conditions: { on: false }
+  trustFeedback: { on: false }
+  failPenalty: { on: false }
+  lowTrustCaps: { on: false }
+  roundFeedback: { on: false }
+  drift: { on: false }
+  secondLooks: { on: false }
+  events: { on: false }

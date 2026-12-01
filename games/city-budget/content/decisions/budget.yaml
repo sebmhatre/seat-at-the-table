@@ -1,0 +1,51 @@
+# Debate budget: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: budget
+type: debate
+era: 2
+ask: The city is short of money this year. How should it fill the gap?
+why: Every way to find money hurts someone. Doing nothing means bills go unpaid.
+options:
+  a:
+    label: Raise council tax
+    role: bold
+    price: People pay more, and many are angry.
+    backers: council staff and service users
+    case: More tax keeps every service open.
+    outcomes:
+      success:
+        headline: Council tax goes up
+        story: Bills land on every doormat with a higher number. The budget gap closes. Some people write angry letters to the paper.
+        legacy: In year 2 the council raised the tax to close the gap.
+        effects:
+          City money: up a lot
+          Trust in the council: down some
+  b:
+    label: Trim spending on parks and libraries
+    role: steady
+    price: Parks and libraries open less.
+    backers: some councillors and business owners
+    case: Small cuts spread the pain and keep tax the same.
+    outcomes:
+      success:
+        headline: Parks and libraries open less
+        story: Libraries close two days a week, and park staff are cut. The budget gap shrinks. Families miss their weekend visits.
+        legacy: In year 2 parks and libraries opened less to save money.
+        effects:
+          City money: up some
+          Clean air and parks: down a little
+          Schools and clinics: down some
+  c:
+    label: Borrow the money
+    role: alone
+    price: The debt must be paid back later.
+    backers: some councillors and banks
+    case: Borrowing keeps services going and puts off the hard choice.
+    outcomes:
+      success:
+        headline: The city borrows to get by
+        story: A bank lends the city what it needs. Nothing closes this year. The loan must be paid back with interest.
+        legacy: In year 2 the city borrowed to fill the gap.
+        effects:
+          City money: down some
+          Schools and clinics: up a little

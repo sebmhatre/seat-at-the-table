@@ -1,0 +1,13 @@
+field,text,source,status
+title,City Budget: Riverton,W1,draft
+subtitle,Run a city for three years. Every choice has a price.,W1,draft
+welcome heading,You run the city council,W1,draft
+welcome text,"Riverton is a small city by a river. Rents are high, buses are slow and money is tight.
+You will make six choices over three years. Each one changes the city.
+This is a game, not advice. The effects are rough guesses.",W1,draft
+about time,About 5 minutes. Nothing you do here leaves your device.,W1,draft
+opening story,"It is the start of the year in Riverton. The council has a hard budget to set, and people want more than it can pay for.",W1,draft
+closing line,Three years of choices start now.,W1,draft
+first round heading,Your first year,W1,draft
+end heading,Three years on,W1,draft
+share line,My Riverton ended up as {name}. What would yours be?,W1,draft

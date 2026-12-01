@@ -1,0 +1,52 @@
+# Debate homes: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: homes
+type: debate
+era: 1
+ask: Rents are rising fast. What should the council do about homes?
+why: New homes take years and cost money. Doing nothing pushes families out.
+options:
+  a:
+    label: Build council homes
+    role: bold
+    price: Costs a lot of money now.
+    backers: housing groups and young families
+    case: The city builds homes people can pay for, and keeps the rents low.
+    outcomes:
+      success:
+        headline: Council homes go up
+        story: Cranes rise on old car parks. Two hundred families move into homes with fair rents. The bill is large, and the budget feels it.
+        legacy: In year 1 the council built homes with fair rents.
+        effects:
+          City money: down some
+          Homes people can afford: up a lot
+          Trust in the council: up a little
+  b:
+    label: Give builders faster permits
+    role: steady
+    price: Some green space is lost.
+    backers: builders and some councillors
+    case: Builders can start sooner, so more homes come faster.
+    outcomes:
+      success:
+        headline: Builders get to work sooner
+        story: Permits come in weeks, not months. New flats go up on the edge of town. A few parks lose their grass.
+        legacy: In year 1 faster permits let builders put up more flats.
+        effects:
+          Homes people can afford: up some
+          Clean air and parks: down a little
+  c:
+    label: Leave it to the market
+    role: alone
+    price: Rents keep climbing.
+    backers: landlords and some business owners
+    case: The council saves its money and lets builders decide.
+    outcomes:
+      success:
+        headline: Rents keep climbing
+        story: The council stays out of it. Rents go up again, and some families move away. The budget looks a little better.
+        legacy: In year 1 the council left homes to the market, and rents kept rising.
+        effects:
+          City money: up a little
+          Homes people can afford: down some
+          Trust in the council: down a little
