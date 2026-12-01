@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-city/
+dist-public/
 test-results/
 playwright-report/
 .DS_Store

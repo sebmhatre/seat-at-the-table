@@ -112,6 +112,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
   - **Error screen added:** "Something went wrong", "The game hit a problem. Your saved game is still on this device.", with "Try again" and "Start a new game". Approved and recorded for both games.
 
 ### The state of the project
+- **Ready to publish:** `npm run build:public` builds the game alone (no developer or smoke pages) with its title, a link preview and a share picture (a round table, one gold seat free). Netlify and GitHub Pages setups are ready; the guide is `docs/publish.md`. Still needed: a GitHub repository and a host account (the owner), and a check on real phones.
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
 - **Pictures:** 55 picture slots, all drawn, all with approved alt text.
 - **Tests:** 65 unit tests (engine, parity with the prototype, calibration for ten players, replay, content rules, components) and 19 browser tests (full runs, lost seat, resume, the futures never shown early, odds words, backers, storage, copy, screenshots, accessibility in light and dark, a keyboard-only game, older browsers).
@@ -142,5 +143,5 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 2. **Bold play:** decided December 2026: a half win costs nothing (43% lost seats for always-bold play).
 3. **Commissioned art:** whether to commission or generate images for the most visible slots (story panels and ending scenes), and in what style.
 4. **The welcome text:** decided December 2026: removed.
-5. **Hosting:** which static host, and whether the game needs its own address.
+5. **Hosting:** ready for Netlify (recommended) or GitHub Pages (`docs/publish.md`); the owner chooses and makes the accounts.
 6. **Error screen wording:** decided December 2026: approved and built.
