@@ -101,8 +101,8 @@ options:
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.27
-          Cutting emissions: +0.55
-          Who shares the gains: +0.22
+          Cutting emissions: +0.88
+          Who shares the gains: +0.352
         sets: [ clean_industry ]
       partial:
         headline: One clean mill runs as others wait
@@ -111,8 +111,8 @@ options:
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.27
-          Cutting emissions: +0.275
-          Who shares the gains: +0.11
+          Cutting emissions: +0.44
+          Who shares the gains: +0.176
       failure:
         headline: Subsidy race leaves mills unfinished
         story: Rivals raise their subsidies in turn, and builders move on to the next offer. Half-built mills bring no cuts. Trade barriers rise, and partners trade angry words.

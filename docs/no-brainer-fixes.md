@@ -1,4 +1,4 @@
-# Fixes for N2S, C3 and C5 (proposed, not applied)
+# Fixes for N2S, C3 and C5 (approved by the owner and applied)
 
 Since option c started to roll (Stage B), one option has been the best choice for a steered world in nearly every world state in N2S, C3 and C5 (`scripts/analysis/c-fixes.ts`, random games; the share of world states where each option is best, a/b/c).
 

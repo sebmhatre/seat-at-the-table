@@ -99,8 +99,8 @@ options:
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.432
-          Who shares the gains: +0.22
-          Shock resistance: +0.66
+          Who shares the gains: +0.264
+          Shock resistance: +0.792
       partial:
         headline: Mines open, but refineries lag
         story: Mines at home start work, while the refineries run late. Ore piles up for part of the year. Some towns gain jobs, and trade partners answer with tariffs.
@@ -108,8 +108,8 @@ options:
         effects:
           Calm between big powers: -0.162
           Open trade and travel: -0.432
-          Who shares the gains: +0.11
-          Shock resistance: +0.33
+          Who shares the gains: +0.132
+          Shock resistance: +0.396
       failure:
         headline: Home mines are stuck in court
         story: Local people fight the new mines in court, and the work stops. Tariffs meant to protect them stay in place. Factories pay more for metals and gain no new supply.

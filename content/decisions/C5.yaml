@@ -94,7 +94,7 @@ options:
         legacy: In 2040 trusted partners guarded AI, and others fell behind.
         effects:
           Open trade and travel: -0.162
-          Rules for AI: +0.22
+          Rules for AI: +0.308
           Who shares the gains: -0.27
           Trust: -0.258
           Power not concentrated: -0.108
@@ -104,7 +104,7 @@ options:
         legacy: In 2040 partners guarded some AI and let some leak.
         effects:
           Open trade and travel: -0.162
-          Rules for AI: +0.11
+          Rules for AI: +0.154
           Who shares the gains: -0.27
           Trust: -0.258
           Power not concentrated: -0.108

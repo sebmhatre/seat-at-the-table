@@ -38,7 +38,7 @@ A single-player, mobile-first web game about steering the world from 2027 to 204
 - The first event is held until after the first decision. Later eras open with an event; a second event (25% chance) comes before the third debate.
 - Six trends (T1, T2, T4, T6, T7, T8; T3 merged into T2 and T5 into T4 in session 3). Every debate and event names its trend (`trend:` in its decision file).
 - Three options per debate and event: a ambitious, b step by step, c a principled alternative. Every option has `backers` and `case`, a `chance` and a `partial_share`, and success, partial and failure outcomes. Nothing is certain (session 6, Stage B): every option rolls, and `check:content` fails for a written chance at or above 0.95 or at or below 0.05. The 35 options c that were certain now have their old result as success, half the gain and the full cost as half a win, and the cost alone as failure; their chance is 0.8 (balance Set 1, chosen by the owner; `docs/balance-proposal.md`).
-- Balance (session 3, Set 2, and session 5, `docs/archive/balance-proposal-session3.md`; session 5 adjusted nine options to cut no-brainers; N1, N3O and N4O remain). Since session 6 the per-outcome scaling (half wins, boldWin, eventAScale, option c's gain and cost scales, price scaling, the fall-back of a failed bold option, and the trust cost of cuts to fairness or information) is multiplied out into each outcome's explicit effects.
+- Balance (session 3, Set 2, and session 5, `docs/archive/balance-proposal-session3.md`; session 5 adjusted nine options to cut no-brainers; N1, N3O and N4O remain; session 6 Stage C raised option c's gains in N2S, C3 and C5, `docs/no-brainer-fixes.md`). Since session 6 the per-outcome scaling (half wins, boldWin, eventAScale, option c's gain and cost scales, price scaling, the fall-back of a failed bold option, and the trust cost of cuts to fairness or information) is multiplied out into each outcome's explicit effects.
 
 ## Rules on the explicit effects (model/params.json; `src/engine/engine.ts`)
 These act on the numbers in the decision files, in this order. Everything else an outcome does is written in its effects.
@@ -88,7 +88,7 @@ The story (`content/story.yaml`) is an opening panel, the eight trends, then a h
 5. Polish and hardening (done except the phone playtest, the Safari and Firefox runs, and an error screen, which needs wording).
 6. Content review and release.
 
-Session 6 (owner's brief, four stages, stopping after each): A, one file per decision and review tools (done); B, nothing certain, every option rolls, rebalance (done, Set 1); C, story outcomes in batches; D, new outcome screen and story ending.
+Session 6 (owner's brief, four stages, stopping after each): A, one file per decision and review tools (done); B, nothing certain, every option rolls, rebalance (done, Set 1); C, story outcomes in batches (done: all 333 outcomes approved); D, new outcome screen and story ending.
 
 Changes from the prototype: all text in YAML under `content/`; mechanics in `model/`; no "How a game works" screen (three one-time hints instead: first answer, first roll, first capital change); an illustrated story intro of about ten panels with line-by-line text transitions; no futures named or described until the ending, and no mid-game futures gauge. Hosting: local first (dev and preview with `--host`), then a free static host; the build is a static folder with a relative base path.
 
