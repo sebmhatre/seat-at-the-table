@@ -40,9 +40,10 @@ export const eventsOf = (files: Files) => Object.fromEntries(Object.entries(deci
 // The engine's model, built from the decision files and model/ as the game builds it. Throws a plain-English
 // error if a decision names a dial that does not exist.
 export function loadModel(files: Files = loadContent().files, dir = MODEL_DIR): Model {
-  const read = (f: string) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
-  return buildModel(decisionsOf(files), files['dials.yaml']?.dials ?? {}, read('dials.json'), read('params.json'));
+  return buildModel(decisionsOf(files), files['dials.yaml']?.dials ?? {}, files['futures.yaml']?.futures ?? {}, loadParams(dir));
 }
+// The game's rules file (model/params.json), as written (categories by id).
+export const loadParams = (dir = MODEL_DIR) => JSON.parse(readFileSync(join(dir, 'params.json'), 'utf8'));
 
 // Keys whose string values are ids, settings or file names, not text shown to players.
 const NOT_TEXT = new Set(['id', 'kind', 'file', 'transition', 'image', 'debates', 'trend', 'draw', 'style', 'settings',

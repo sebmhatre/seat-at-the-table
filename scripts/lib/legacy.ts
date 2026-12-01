@@ -52,6 +52,12 @@ export function convertOptions(item: any, isEvent: boolean, P: LegacyParams): Op
     option(o, o.label === 'a' ? (isEvent ? 0.45 : item.base) : o.label === 'b' ? 0.85 : o.rollBase ?? 1, isEvent, P));
 }
 
+// The roles and round feedback the engine had built in before they became data (session 6, engine stage 3).
+export const LEGACY_WORLD = {
+  roles: { mood: [1, 12], institutions: 14, trust: 12, tension: [1, 3, 12] },
+  feedback: { up: [1, 2, 3, 12, 14], down: [1, 2, 3, 12] },
+};
+
 // The old parameters, with the folded ones removed and the rules named.
 export function convertParams(P: LegacyParams, eventPool: string[]): Params {
   const { boldWin, failBack, eventAScale, neg_scale, oddsMood, odds_shift, optionC, ...rest } = P;
@@ -69,6 +75,8 @@ export function convertParams(P: LegacyParams, eventPool: string[]): Params {
     trustFeedback: { dials: [10, 13], share: 0.3 },
     lowTrust: { atOrBelow: 2.0, caps: [4, 15], max: 3.5 },
     eventPool,
+    roles: (rest as any).roles ?? LEGACY_WORLD.roles,
+    feedback: (rest as any).feedback ?? LEGACY_WORLD.feedback,
   };
 }
 
@@ -79,5 +87,6 @@ export function convertModel(old: { dials: any; cards: Record<string, any>; even
     cards[id] = { era: c.era, options: convertOptions(c, false, old.params), ...(c.secondLook ? { secondLook: c.secondLook } : {}) };
   for (const [id, e] of Object.entries(old.events))
     events[id] = { kind: e.kind, resilienceDial: e.resilienceDial, shock: e.shock, weight: e.weight, options: convertOptions(e, true, old.params) };
-  return { dials: old.dials, cards, events, params: convertParams(old.params, Object.keys(old.events)) };
+  const dials = { ...old.dials, radius: old.dials.radius ?? old.params.endingRadius, ids: old.dials.ids ?? old.dials.start.map((_: number, i: number) => String(i + 1)) };
+  return { dials, cards, events, params: convertParams(old.params, Object.keys(old.events)) };
 }

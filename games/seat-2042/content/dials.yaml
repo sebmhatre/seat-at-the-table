@@ -1,98 +1,148 @@
-# 16 dials: name, meaning, low, mid and high wording.
+# The risk categories (dials): an id (used in files), the name and words players see, the starting level (1 to 5)
+# and the weight in how close the world is to each ending. Their order is the order on screen.
+
 dials:
   "1":
+    id: calm
     name: Calm between big powers
     text: How well rivalries are kept from boiling over.
     low: On the brink
     mid: An uneasy peace
     high: Real calm
+    start: 2
+    weight: 2
   "2":
+    id: trade
     name: Open trade and travel
     text: How freely goods, money, people and ideas cross borders.
     low: Walls up
     mid: Partly open
     high: Wide open
+    start: 3
+    weight: 1
   "3":
+    id: wars
     name: Wars contained
     text: How well conflicts are stopped from spreading or lasting.
     low: Wars spreading
     mid: Wars simmering
     high: Wars contained
+    start: 2
+    weight: 1
   "4":
+    id: ai_rules
     name: Rules for AI
     text: How well advanced AI is governed.
     low: No real rules
     mid: Patchy rules
     high: Strong rules
+    start: 2
+    weight: 2
   "5":
+    id: ai_speed
     name: Speed AI spreads
     text: How fast AI moves into the economy.
     low: Slow
     mid: Steady
     high: Very fast
+    start: 5
+    weight: 1
   "6":
+    id: energy
     name: Access to energy
     text: How many people have reliable, affordable power.
     low: Many in the dark
     mid: Gaps remain
     high: Power for most
+    start: 1.5
+    weight: 2
   "7":
+    id: emissions
     name: Cutting emissions
     text: How fast the world moves off fossil fuels.
     low: Barely moving
     mid: Moving slowly
     high: Moving fast
+    start: 1.5
+    weight: 1
   "8":
+    id: climate
     name: Climate stability
     text: How stable the climate is.
     low: Unstable
     mid: Strained
     high: Stable
+    start: 3
+    weight: 1
   "9":
+    id: coping
     name: Coping with climate harm
     text: How well societies adapt to floods, heat and drought.
     low: Exposed
     mid: Coping unevenly
     high: Well prepared
+    start: 2
+    weight: 1
   "10":
+    id: fairness
     name: Who shares the gains
     text: How widely the benefits of growth are spread.
     low: A few take most
     mid: Uneven
     high: Widely shared
+    start: 2
+    weight: 1
   "11":
+    id: migration
     name: Ageing and migration
     text: How well societies handle ageing populations and movement of workers.
     low: Shortages and strain
     mid: Muddling through
     high: Balanced
+    start: 2.5
+    weight: 1
   "12":
+    id: trust
     name: Trust
     text: How far people trust each other, institutions and other countries.
     low: Deep distrust
     mid: Wary
     high: High trust
+    start: 2
+    weight: 2
   "13":
+    id: information
     name: Reliable information
     text: How far people can tell true from false online.
     low: Lies spread freely
     mid: Mixed
     high: Trusted sources
+    start: 2
+    weight: 1
   "14":
+    id: institutions
     name: Institutions able to act
     text: How capable governments and international bodies are.
     low: Gridlock
     mid: Slow but working
     high: Capable
+    start: 2.5
+    weight: 1
   "15":
+    id: resilience
     name: Shock resistance
     text: How well the world absorbs wars, pandemics and supply cuts.
     low: Brittle
     mid: Holding up
     high: Resilient
+    start: 1.5
+    weight: 2
   "16":
+    id: power
     name: Power not concentrated
     text: How far wealth and influence are spread rather than held by a few.
     low: A few hold it all
     mid: Concentrated
     high: Spread out
+    start: 2
+    weight: 2

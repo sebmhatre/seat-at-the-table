@@ -34,16 +34,18 @@ export const PLAYERS: Record<'random' | 'typical' | 'bold' | 'modest', (rng: Rng
 };
 
 export function makePlayers(model: Model): Record<string, (rng: Rng) => Player> {
+  // Test players aim for the game's first ending (2042: Steered); seekers aim for one ending each.
+  const [goal, ...others] = Object.keys(model.dials.scenarios);
   const expert = (t: FutureId): Player => (s, e) => bestFor(e!, model, s, t);
-  const thoughtful = (q: number, t: FutureId = 'Steered') => (rng: Rng): Player => (s, e) => (rng() < q ? expert(t)(s, e) : rand(rng));
+  const thoughtful = (q: number, t: FutureId = goal) => (rng: Rng): Player => (s, e) => (rng() < q ? expert(t)(s, e) : rand(rng));
+  const seekers = Object.fromEntries(others.map((f) => [`${f.charAt(0).toLowerCase()}${f.slice(1)}Seeker70`, thoughtful(0.7, f)]));
   return {
     ...PLAYERS, // typical: 30% bold, 50% modest, 20% option c
     readsOdds: () => (s) => (s.options.find((o) => o.lab === 'a')!.p > 0.6 ? 'a' : 'b'), // bold when "Likely" or "Very likely"
     thoughtful50: thoughtful(0.5),
     thoughtful70: thoughtful(0.7),
-    expert: () => expert('Steered'),
-    fortressSeeker70: thoughtful(0.7, 'Fortress'),
-    hollowSeeker70: thoughtful(0.7, 'Hollow'),
+    expert: () => expert(goal),
+    ...seekers, // 2042: fortressSeeker70, hollowSeeker70, crisisSeeker70
   };
 }
 

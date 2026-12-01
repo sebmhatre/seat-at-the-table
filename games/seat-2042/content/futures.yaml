@@ -1,4 +1,6 @@
-# The four futures. Shown only at the ending.
+# The endings. Shown only at the ending. Each has a target level for every category (content/dials.yaml) and a
+# radius: how close (0 to 1) counts as clearly there. Test players aim for the first ending.
+
 futures:
   Steered:
     name: Steered Transition
@@ -8,6 +10,8 @@ futures:
       - Rival powers talk and keep their promises.
       - AI is governed and its gains reach many people.
       - Climate harm is real, but the world is coping and cutting emissions.
+    radius: 0.175
+    target: { calm: 4, trade: 4, wars: 4, ai_rules: 5, ai_speed: 4, energy: 4, emissions: 4, climate: 2, coping: 4, fairness: 3, migration: 4, trust: 4, information: 4, institutions: 5, resilience: 4, power: 4 }
   Fortress:
     name: Fortress Blocs
     tagline: Rival camps, each protecting itself.
@@ -16,6 +20,8 @@ futures:
       - Trade flows inside blocs, not between them.
       - AI develops in separate camps with separate rules.
       - Peace holds, but nobody feels safe.
+    radius: 0.175
+    target: { calm: 2, trade: 2, wars: 2, ai_rules: 3, ai_speed: 4, energy: 2, emissions: 2, climate: 2, coping: 2, fairness: 2, migration: 2, trust: 4, information: 3, institutions: 3, resilience: 3, power: 3 }
   Hollow:
     name: Hollow Abundance
     tagline: Fast wealth, weak foundations.
@@ -24,6 +30,8 @@ futures:
       - Goods and money flow freely across borders.
       - A few firms and people hold most of the wealth and power.
       - Prosperity looks fine on paper but feels unfair and fragile.
+    radius: 0.18
+    target: { calm: 4, trade: 5, wars: 3, ai_rules: 1, ai_speed: 5, energy: 5, emissions: 3, climate: 2, coping: 2, fairness: 1, migration: 2, trust: 1, information: 2, institutions: 2, resilience: 1, power: 1 }
   Crisis:
     name: Compounding Crisis
     tagline: Shocks pile up and nobody can respond.
@@ -32,3 +40,5 @@ futures:
       - Wars last longer and spread wider.
       - Poor countries and poor people bear most of the damage.
       - Each new shock finds the world less able to cope.
+    radius: 0.18
+    target: { calm: 1, trade: 1, wars: 1, ai_rules: 1, ai_speed: 2, energy: 1, emissions: 1, climate: 2, coping: 1, fairness: 1, migration: 1, trust: 1, information: 1, institutions: 1, resilience: 1, power: 2 }

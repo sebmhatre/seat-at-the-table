@@ -1,12 +1,27 @@
 {
   "drift": {
-    "6": 0.15,
-    "7": 0.15,
-    "8": -0.3,
-    "16": -0.15
+    "energy": 0.15,
+    "emissions": 0.15,
+    "climate": -0.3,
+    "power": -0.15
   },
   "fb_up": 0.35,
   "fb_dn": 0.3,
+  "feedback": {
+    "up": [
+      "calm",
+      "trade",
+      "wars",
+      "trust",
+      "institutions"
+    ],
+    "down": [
+      "calm",
+      "trade",
+      "wars",
+      "trust"
+    ]
+  },
   "effect_scale": 1,
   "shock_scale": 0.7,
   "event_extra": 0.25,
@@ -67,12 +82,6 @@
   },
   "moodThreshold": 2.5,
   "partialShare": 0.4,
-  "endingRadius": {
-    "Steered": 0.175,
-    "Fortress": 0.175,
-    "Hollow": 0.18,
-    "Crisis": 0.18
-  },
   "betweenGap": 0.03,
   "luckMargin": 1.2,
   "odds": {
@@ -107,27 +116,27 @@
     "moodFree": true
   },
   "conditions": {
-    "1": {
+    "calm": {
       "below": 2.5,
       "scale": 0.6
     },
-    "14": {
+    "institutions": {
       "below": 2.5,
       "scale": 0.7
     }
   },
   "trustFeedback": {
     "dials": [
-      10,
-      13
+      "fairness",
+      "information"
     ],
     "share": 0.3
   },
   "lowTrust": {
     "atOrBelow": 2,
     "caps": [
-      4,
-      15
+      "ai_rules",
+      "resilience"
     ],
     "max": 3.5
   },
@@ -149,5 +158,18 @@
     "reformwave",
     "rejoin"
   ],
-  "secondLookBy": "outcome"
+  "secondLookBy": "outcome",
+  "roles": {
+    "mood": [
+      "calm",
+      "trust"
+    ],
+    "institutions": "institutions",
+    "trust": "trust",
+    "tension": [
+      "calm",
+      "wars",
+      "trust"
+    ]
+  }
 }

@@ -4,18 +4,21 @@
 // Add --quiet to hide the list of warnings and show only their count.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, loadContent, loadModel } from './lib/content.ts';
-import { MODEL_DIR } from './lib/game.ts';
+import { ROOT, loadContent, loadModel, loadParams } from './lib/content.ts';
+import { buildWorld } from '../src/engine/decisions.ts';
 import { BASELINE_FILE } from './lib/readability.ts';
 import { validate } from './lib/validate.ts';
 
 const { files, errors: loadErrors } = loadContent();
-const read = (f: string) => JSON.parse(readFileSync(join(MODEL_DIR, f), 'utf8'));
-const model = { dials: read('dials.json'), params: read('params.json') };
+// The categories, endings and rules (content/dials.yaml, content/futures.yaml, model/params.json), resolved as the
+// game resolves them. A problem there stops the check before the decisions are read.
+let model: any = null;
+try { model = loadContent().errors.length ? null : buildWorld(files['dials.yaml']?.dials ?? {}, files['futures.yaml']?.futures ?? {}, loadParams()); }
+catch (e) { loadErrors.push((e as Error).message); }
 const baselinePath = join(ROOT, BASELINE_FILE);
 const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null;
 
-const { errors, warnings } = loadErrors.length ? { errors: loadErrors, warnings: [] } : validate(files, model, baseline);
+const { errors, warnings } = loadErrors.length || !model ? { errors: loadErrors, warnings: [] } : validate(files, model, baseline);
 // The game builds its model from the same files; anything it cannot read is a problem too.
 if (!errors.length) try { loadModel(files); } catch (e) { errors.push((e as Error).message); }
 

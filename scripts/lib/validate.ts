@@ -22,7 +22,7 @@ const ENDING_FILES = new Set(['futures.yaml', 'ending.yaml']);
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const hint = (id: string, ids: string[]) => { const c = closest(id, ids); return c ? ` Did you mean "${c}"?` : ''; };
 
-// model: model/dials.json and model/params.json ({ dials, params }); the decisions come from files.
+// model: the categories, endings and resolved rules ({ dials, params }, from buildWorld); the decisions come from files.
 export function validate(files: Files, model: any, baseline: Baseline | null, assetsDir = ASSETS_DIR, approvals: Approvals = loadApprovals()): Report {
   const errors: string[] = [], warnings: string[] = [];
   for (const f of REQUIRED_FILES) if (!files[f]) errors.push(`${CONTENT}/${f} is missing.`);
@@ -131,6 +131,17 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     for (const k of ['a_success', 'a_partial', 'a_failure', 'b', 'b_failure', 'c', ...(look.earlier_choice?.none ? ['none'] : [])])
       if (!d.context?.[k]) errors.push(`Debate ${id} has no context text for an earlier result of "${k}".`);
   }
+
+  // ---- categories: ids (used in files) are unique and simple
+  const seen = new Set<string>();
+  for (const [k, d] of Object.entries<any>(files['dials.yaml'].dials ?? {})) {
+    if (!/^[a-z][a-z0-9_]*$/.test(d?.id ?? '')) errors.push(`${CONTENT}/dials.yaml: category ${k} needs an id of lowercase letters, numbers and _, such as "calm".`);
+    else if (seen.has(d.id)) errors.push(`${CONTENT}/dials.yaml: the id "${d.id}" is used twice. Each category needs its own id.`);
+    seen.add(d?.id);
+    if (!(d?.start >= 1 && d?.start <= 5)) errors.push(`${CONTENT}/dials.yaml: category "${d?.id ?? k}" needs a start level from 1 to 5.`);
+    if (!(d?.weight > 0)) errors.push(`${CONTENT}/dials.yaml: category "${d?.id ?? k}" needs a weight above 0.`);
+  }
+  if (Object.keys(model.dials.scenarios).length < 2) errors.push(`${CONTENT}/futures.yaml needs at least two endings.`);
 
   // ---- clusters, dials, futures
   const dialIds = Object.keys(files['dials.yaml'].dials ?? {});

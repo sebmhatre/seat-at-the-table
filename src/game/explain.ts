@@ -17,7 +17,7 @@ export interface Change { k: number; d: number; line: string }
 // The biggest dial changes (at most n), each as words: "Calm between big powers: An uneasy peace to Real calm".
 export function biggestChanges(before: number[], after: number[], n = 4): Change[] {
   const out: Change[] = [];
-  for (let k = 1; k <= 16; k++) { const d = after[k - 1] - before[k - 1]; if (Math.abs(d) >= 0.05) out.push({ k, d, line: '' }); }
+  for (let k = 1; k <= model.dials.count; k++) { const d = after[k - 1] - before[k - 1]; if (Math.abs(d) >= 0.05) out.push({ k, d, line: '' }); }
   out.sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
   return out.slice(0, n).map((c) => {
     const from = dialWord(c.k, before[c.k - 1]), to = dialWord(c.k, after[c.k - 1]), dial = C.dials[c.k].name;
@@ -45,7 +45,7 @@ export function whyLines(res: ChoiceResult, oddsWordOf: (p: number) => string, s
     const unlucky = (res.out === 'failure' && res.p >= 0.5) || (res.out === 'partial' && res.p >= 0.8);
     lines.push(lucky ? O().rollWell : unlucky ? O().rollBadly : O().rollExpected);
   }
-  const mood = r.mood * (gauge(D) - 2.5), inst = r.institutions * (D[13] - 2.5);
+  const I = P.roles.institutions, mood = r.mood * (gauge(D) - 2.5), inst = I ? r.institutions * (D[I - 1] - 2.5) : 0;
   if (mood <= -0.03) lines.push(O().moodLow); else if (mood >= 0.03) lines.push(O().moodHigh);
   if (inst <= -0.03) lines.push(O().instLow); else if (inst >= 0.03) lines.push(O().instHigh);
   if (shift <= -0.03) lines.push(O().earlierHurt); else if (shift >= 0.03) lines.push(O().earlierHelped);

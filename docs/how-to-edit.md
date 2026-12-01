@@ -44,6 +44,12 @@ options:
 
 Events also have a title, a setup, a shock line, and what the shock does (`shock_effects`, `resilience_dial`, `likelihood`).
 
+## Change a category or an ending
+
+- **Categories** (the dials) are in `games/seat-2042/content/dials.yaml`: each has an `id` (used in files), the `name` and words players see, a `start` level (1 to 5) and a `weight` (how much it counts when matching the world to an ending). Decisions can name a category by its id or its name.
+- **Endings** are in `games/seat-2042/content/futures.yaml`: each has a `target` level for every category and a `radius` (how close, from 0 to 1, counts as "clearly there"). Test players aim for the first ending in the file.
+- **Which categories the rules use** is set under `roles` in `games/seat-2042/model/params.json`: `mood` (averaged into the mood gauge), `institutions`, `trust`, and `tension` (for the review page's tense and cooperative worlds). Remove a role and the rules that use it do nothing.
+
 ## Change a story
 
 Find the option (`a`, `b` or `c`), then the outcome (`success`, `partial` or `failure`), and change `story:`. A story is 2 or 3 sentences, at most 60 words. Long lines must read at grade 7 or below. Then run `npm run check:content` and `npm run wording:accept`.

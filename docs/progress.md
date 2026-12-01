@@ -91,6 +91,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 
 ### Engine work (docs/engine-architecture.md)
 - **Stages 1 and 2 done:** 5,400 games recorded as a guard; 2042 moved into `games/seat-2042/`, chosen with `GAME`. 2042 plays identically.
+- **Stage 3 done:** categories and endings are named in the files, with roles for the rules; any number of categories and endings; events optional. 2042 plays identically.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.

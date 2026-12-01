@@ -1,9 +1,13 @@
-// The engine's model: the game's decision files (content/decisions/, mechanics and words together) plus its
-// model/dials.json and model/params.json (@game: see vite.config.ts), typed for the engine.
-import dials from '@game/model/dials.json';
+// The engine's model, built from the chosen game's files (@game: see vite.config.ts): its categories
+// (content/dials.yaml), endings (content/futures.yaml), rules (model/params.json) and decisions
+// (content/decisions/).
 import params from '@game/model/params.json';
 import { content } from '../content/index.ts';
 import { buildModel } from './decisions.ts';
-import type { DialsModel, Model, Params } from './types.ts';
+import { futuresOf, moodGauge } from './engine.ts';
+import type { Model } from './types.ts';
 
-export const model: Model = buildModel(content.decisions, content.dials, dials as unknown as DialsModel, params as unknown as Params);
+export const model: Model = buildModel(content.decisions, content.dials, content.futures, params);
+// The game's endings in file order, and its mood gauge.
+export const FUTURES = futuresOf(model);
+export const gauge = (D: number[]) => moodGauge(model, D);

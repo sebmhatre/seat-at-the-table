@@ -1,20 +1,60 @@
-// Builds the engine's model from the decision files (content/decisions/*.yaml), the dial names in
-// content/dials.yaml, and model/dials.json and model/params.json. Effects in the files use dial names;
-// the engine uses dial numbers. Throws a plain-English error for a name it does not know.
-import type { CardModel, DialsModel, Effects, EventModel, Label, Line, Model, OptionModel, Outcome, Params, WeightTerm } from './types.ts';
+// Builds the engine's model from a game's files: the categories (content/dials.yaml), the endings
+// (content/futures.yaml), the rules (model/params.json) and the decisions (content/decisions/*.yaml). Files name
+// categories by id or name; the engine numbers them 1..count in file order. Throws a plain-English error for a
+// category or ending it does not know.
+import type { CardModel, DialsModel, Effects, EventModel, Label, Line, Model, OptionModel, Outcome, Params, Roles, WeightTerm } from './types.ts';
 
-export type DialNames = Record<string, { name: string }>; // content/dials.yaml: "1" -> { name: "Calm between big powers" }
-export type EffectsText = Record<string, number | number[]>; // dial name -> change (a list for a gain and a cost)
+// content/dials.yaml: "1" -> { id: calm, name: "Calm between big powers", start: 2, weight: 2, ... }
+export type DialNames = Record<string, { name: string; id?: string; start?: number; weight?: number }>;
+export type EffectsText = Record<string, number | number[]>; // category id or name -> change (a list for a gain and a cost)
+export type FuturesText = Record<string, { target?: Record<string, number>; radius?: number }>;
 
 const OUTS: Outcome[] = ['success', 'partial', 'failure'];
 
+// A category by id, name or number (1..count).
 export function dialLookup(names: DialNames) {
-  const byName = new Map(Object.entries(names).map(([k, d]) => [d.name, Number(k)]));
+  const keys = Object.keys(names).sort((x, y) => Number(x) - Number(y));
+  const by = new Map<string, number>();
+  keys.forEach((k, i) => { by.set(names[k].name, i + 1); if (names[k].id) by.set(names[k].id!, i + 1); by.set(String(i + 1), i + 1); });
   return (name: unknown, where: string): number => {
-    const k = byName.get(String(name));
-    if (k === undefined) throw new Error(`${where}: there is no dial called "${name}". Dial names are in content/dials.yaml.`);
+    const k = by.get(String(name));
+    if (k === undefined) throw new Error(`${where}: there is no category (dial) called "${name}". Categories are in content/dials.yaml.`);
     return k;
   };
+}
+
+// The categories and endings, and the rules with their categories resolved to numbers.
+export function buildWorld(names: DialNames, futures: FuturesText, file: Record<string, any>): { dials: DialsModel; params: Params } {
+  const keys = Object.keys(names).sort((x, y) => Number(x) - Number(y));
+  const dial = dialLookup(names);
+  const ids = keys.map((k) => names[k].id ?? k);
+  const num = (v: unknown, where: string) => { if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`${where} must be a number.`); return v; };
+  const start = keys.map((k) => num(names[k].start, `content/dials.yaml: category "${ids[keys.indexOf(k)]}" start`));
+  const weights = keys.map((k) => num(names[k].weight, `content/dials.yaml: category "${ids[keys.indexOf(k)]}" weight`));
+  const scenarios: DialsModel['scenarios'] = {}, radius: DialsModel['radius'] = {};
+  for (const [f, x] of Object.entries(futures)) {
+    const t: number[] = Array(keys.length).fill(NaN);
+    for (const [k, v] of Object.entries(x.target ?? {})) t[dial(k, `content/futures.yaml: ending "${f}" target`) - 1] = num(v, `Ending "${f}" target for "${k}"`);
+    const gap = t.findIndex((v) => Number.isNaN(v));
+    if (gap >= 0) throw new Error(`content/futures.yaml: ending "${f}" has no target for the category "${ids[gap]}".`);
+    scenarios[f] = t; radius[f] = num(x.radius, `content/futures.yaml: ending "${f}" radius`);
+  }
+  const at = (where: string) => (v: unknown) => dial(v, `model/params.json: ${where}`);
+  const byKey = (o: Record<string, any> | undefined, where: string) => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [String(at(where)(k)), v]));
+  const r = file.roles ?? {};
+  const roles: Roles = {
+    mood: (r.mood ?? []).map(at('roles.mood')), institutions: r.institutions ? at('roles.institutions')(r.institutions) : null,
+    trust: r.trust ? at('roles.trust')(r.trust) : null, tension: (r.tension ?? r.mood ?? []).map(at('roles.tension')),
+  };
+  const params = {
+    ...file,
+    drift: byKey(file.drift, 'drift'), conditions: byKey(file.conditions, 'conditions'),
+    trustFeedback: { ...file.trustFeedback, dials: (file.trustFeedback?.dials ?? []).map(at('trustFeedback.dials')) },
+    lowTrust: { ...file.lowTrust, caps: (file.lowTrust?.caps ?? []).map(at('lowTrust.caps')) },
+    feedback: { up: (file.feedback?.up ?? []).map(at('feedback.up')), down: (file.feedback?.down ?? []).map(at('feedback.down')) },
+    roles,
+  } as Params;
+  return { dials: { count: keys.length, ids, start, weights, scenarios, radius }, params };
 }
 
 export function linesOf(effects: EffectsText | null | undefined, dial: (n: unknown, w: string) => number, where: string): Line[] {
@@ -42,7 +82,14 @@ function options(id: string, d: any, dial: ReturnType<typeof dialLookup>): Optio
   });
 }
 
-export function buildModel(decisions: Record<string, any>, names: DialNames, dials: DialsModel, params: Params): Model {
+// The whole model, from a game's files.
+export function buildModel(decisions: Record<string, any>, names: DialNames, futures: FuturesText, paramsFile: Record<string, any>): Model {
+  const { dials, params } = buildWorld(names, futures, paramsFile);
+  return assembleModel(decisions, names, dials, params);
+}
+
+// The decisions, on a world already built (also used to rebuild models from older layouts, in tests).
+export function assembleModel(decisions: Record<string, any>, names: DialNames, dials: DialsModel, params: Params): Model {
   const dial = dialLookup(names);
   const cards: Record<string, CardModel> = {}, events: Record<string, EventModel> = {};
   for (const [id, d] of Object.entries(decisions)) {

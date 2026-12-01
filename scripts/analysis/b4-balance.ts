@@ -1,12 +1,13 @@
 // ANALYSIS ONLY (session 6, Stage B). Every option rolls: balance on the live engine and decision files.
 // Run: node scripts/analysis/b4-balance.ts [set names...]   (sets are defined in SETS below)
 import { loadModel } from '../lib/content.ts';
-import { makeEngine, FUTURES } from '../../src/engine/engine.ts';
+import { makeEngine, futuresOf } from '../../src/engine/engine.ts';
 import { bestFor, makePlayers, playerSeed } from '../../src/engine/play.ts';
 import { mulberry32 } from '../../src/engine/rng.ts';
 import type { Label, Line, Model, OptionModel } from '../../src/engine/types.ts';
 
 export const BASE = loadModel();
+const FUTURES = futuresOf(BASE);
 export const WHO = ['random', 'typical', 'bold', 'modest', 'readsOdds', 'thoughtful50', 'thoughtful70', 'expert', 'fortressSeeker70', 'hollowSeeker70'];
 
 // A certain option made to roll: its result is the success; half a win keeps half the gains and the full

@@ -85,7 +85,7 @@ function Season({ era }: { era: number }) {
   return <g>{dots(24, (i) => <circle key={i} cx={(i * 89) % 400} cy={(i * 41) % 70} r="1.2" fill="#fff" />)}<path d="M120 150 Q200 136 300 150" stroke={C.ink} stroke-width="1" fill="none" />{dots(9, (i) => <circle key={i} cx={124 + i * 22} cy={150 - Math.sin((i / 8) * Math.PI) * 12} r="2.5" fill={C.light} />)}</g>;
 }
 
-const scenario = (id: 'Steered' | 'Fortress' | 'Hollow' | 'Crisis') => model.dials.scenarios[id];
+const scenario = (id: string) => model.dials.scenarios[id]; // 2042's endings (these scenes are drawn for 2042)
 
 export const SCENES: Record<string, Draw> = {
   'story-p01': () => <TopTable pulled={false} />,

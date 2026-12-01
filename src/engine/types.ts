@@ -4,16 +4,29 @@
 export type Label = 'a' | 'b' | 'c';
 export type Mood = 'O' | 'S';
 export type Outcome = 'success' | 'partial' | 'failure';
-export type FutureId = 'Steered' | 'Fortress' | 'Hollow' | 'Crisis';
+// An ending's id, as listed in the game's content/futures.yaml (2042: Steered, Fortress, Hollow, Crisis).
+export type FutureId = string;
 export type Effects = Record<number, number>; // dial number (1-16) -> change
 // One effect of an outcome: [dial number (1-16), change]. A dial can appear twice: a gain and a fixed cost.
 export type Line = [number, number];
 
+// The categories (dials) and endings, from content/dials.yaml and content/futures.yaml. Arrays are in category
+// order; the engine numbers categories 1..count in that order.
 export interface DialsModel {
   count: number;
+  ids: string[];                         // category ids, in order (calm, trade, ...)
   start: number[];
   weights: number[];
-  scenarios: Record<FutureId, number[]>;
+  scenarios: Record<FutureId, number[]>; // each ending's target level per category; the key order is the endings' order
+  radius: Record<FutureId, number>;      // how close (0..1) counts as clearly there
+}
+
+// Which categories the rules use (params.roles). A rule whose role is missing does nothing.
+export interface Roles {
+  mood: number[];             // averaged into the mood gauge (2042: calm and trust)
+  institutions: number | null; // moves bold odds (2042: institutions able to act)
+  trust: number | null;        // takes trust feedback, the failure penalty and the low-trust caps (2042: trust)
+  tension: number[];           // set low or high for the review page's tense and cooperative worlds
 }
 
 export interface OptionModel {
@@ -73,6 +86,9 @@ export interface Params {
   trustFeedback: { dials: number[]; share: number };
   // When trust is at or below atOrBelow, these dials cannot go above max.
   lowTrust: { atOrBelow: number; caps: number[]; max: number };
+  // Round end: a calm world lifts the `up` categories by fb_up, a tense one drops the `down` ones by fb_dn.
+  feedback: { up: number[]; down: number[] };
+  roles: Roles;
   // Political capital rules. capitalSetting picks one; D is the game's setting, C is an easier one.
   capitalSetting: CapitalSettingId;
   capitalSettings: Record<CapitalSettingId, CapitalSetting>;
@@ -84,7 +100,6 @@ export interface Params {
   partialShare: number;
   // Second looks read the earlier option alone, or the option and how it turned out (default: option).
   secondLookBy?: 'option' | 'outcome';
-  endingRadius: Record<FutureId, number>;
   betweenGap: number;
   luckMargin: number;
 }

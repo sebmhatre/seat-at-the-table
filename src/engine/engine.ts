@@ -5,11 +5,16 @@ import type {
   CapitalSettingId, ChoiceResult, Ending, EventModel, FutureId, HistoryEntry, Label, Line, Model, Mood, Option, OptionModel, Outcome, Step,
 } from './types.ts';
 
-export const FUTURES: FutureId[] = ['Steered', 'Fortress', 'Hollow', 'Crisis'];
 export const clip = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 
-// Mood gauge: average of calm between big powers (dial 1) and trust (dial 12).
-export const gauge = (D: number[]) => (D[0] + D[11]) / 2;
+// The endings of a game, in the order its files list them.
+export const futuresOf = (M: Model): FutureId[] => Object.keys(M.dials.scenarios);
+// The mood gauge: the average of the mood categories (params.roles.mood; 2042: calm and trust). With no mood
+// role it stays at a neutral 2.5, so the rules that use it do nothing.
+export const moodGauge = (M: Model, D: number[]) => {
+  const m = M.params.roles.mood;
+  return m.length ? m.reduce((s, k) => s + D[k - 1], 0) / m.length : 2.5;
+};
 export const OUTCOMES: Outcome[] = ['success', 'partial', 'failure'];
 
 // How an earlier choice is remembered for a second look: option a by outcome, option b failed or not, option c.
@@ -41,7 +46,10 @@ export interface EngineState {
 export interface EngineOptions { capitalSetting?: CapitalSettingId }
 
 export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
-  const P = M.params, W = M.dials.weights;
+  const P = M.params, W = M.dials.weights, R = P.roles, FUTURES = futuresOf(M);
+  // Rounds (eras) are the schedule's entries; a game with no events in its pool has no event steps.
+  const ROUNDS = Object.keys(P.schedule).length, EVENTS = P.eventPool.length > 0;
+  const gauge = (D: number[]) => moodGauge(M, D);
   const CAP = P.capitalSettings[opts.capitalSetting ?? P.capitalSetting];
   const rng = mulberry32(seed);
   const priorIds = new Set(Object.values(M.cards).flatMap((c) => (c.secondLook ? [c.secondLook.after] : [])));
@@ -62,12 +70,13 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
   function oddsFor(D: number[], chance: number, label: Label, shift = 0): number {
     if (chance >= 1) return 1;
     const r = P.odds[label];
-    return clip(chance + r.mood * (gauge(D) - 2.5) + r.institutions * (D[13] - 2.5) + shift + r.bonus, r.min, r.max);
+    const inst = R.institutions ? D[R.institutions - 1] - 2.5 : 0;
+    return clip(chance + r.mood * (gauge(D) - 2.5) + r.institutions * inst + shift + r.bonus, r.min, r.max);
   }
 
-  // When trust is very low, AI rules and shock resistance cannot be high (params.lowTrust).
+  // When trust is very low, some categories cannot be high (params.lowTrust; 2042: AI rules and shock resistance).
   function lowTrustCap(D: number[]) {
-    if (D[11] <= P.lowTrust.atOrBelow + 1e-9) for (const k of P.lowTrust.caps) D[k - 1] = Math.min(D[k - 1], P.lowTrust.max);
+    if (R.trust && D[R.trust - 1] <= P.lowTrust.atOrBelow + 1e-9) for (const k of P.lowTrust.caps) D[k - 1] = Math.min(D[k - 1], P.lowTrust.max);
   }
 
   // Applies an outcome's explicit effects. The rules that act on them (CLAUDE.md, "Rules on the explicit effects"):
@@ -86,16 +95,16 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
       D[k - 1] += v > 0 ? v * pos : v;
       if (v > 0 && P.trustFeedback.dials.includes(k)) s += v;
     }
-    if (s > 0) D[11] += P.trustFeedback.share * s * pos;
-    if (label === 'a' && out === 'failure') D[11] -= P.fail_trust;
+    if (R.trust && s > 0) D[R.trust - 1] += P.trustFeedback.share * s * pos;
+    if (R.trust && label === 'a' && out === 'failure') D[R.trust - 1] -= P.fail_trust;
     lowTrustCap(D);
     return D.map((x) => clip(x, 1, 5));
   }
 
   function eraEnd(D0: number[]): number[] {
     const D = D0.slice(), gg = gauge(D);
-    if (gg >= 3.0) for (const k of [1, 2, 3, 12, 14]) D[k - 1] += P.fb_up;
-    else if (gg < 2.0) for (const k of [1, 2, 3, 12]) D[k - 1] -= P.fb_dn;
+    if (gg >= 3.0) for (const k of P.feedback.up) D[k - 1] += P.fb_up;
+    else if (gg < 2.0) for (const k of P.feedback.down) D[k - 1] -= P.fb_dn;
     for (const k in P.drift) D[+k - 1] += P.drift[k];
     lowTrustCap(D);
     return D.map((x) => clip(x, 1, 5));
@@ -162,12 +171,13 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
       steps.push({ t: 'brief' });
       for (let i = 0; i < nCards; i++) {
         // The first event is held until after the first decision.
-        if (i === (P.eventsAfterFirstDecision ? 1 : 0)) steps.push({ t: 'event', slot: 'first' });
+        if (EVENTS && i === (P.eventsAfterFirstDecision ? 1 : 0)) steps.push({ t: 'event', slot: 'first' });
         steps.push({ t: 'card', i });
       }
     } else {
-      steps.push({ t: 'event', slot: 'open' }); steps.push({ t: 'brief' });
-      for (let i = 0; i < nCards; i++) { if (nEv === 2 && i === 2) steps.push({ t: 'event', slot: 'mid' }); steps.push({ t: 'card', i }); }
+      if (EVENTS) steps.push({ t: 'event', slot: 'open' });
+      steps.push({ t: 'brief' });
+      for (let i = 0; i < nCards; i++) { if (EVENTS && nEv === 2 && i === 2) steps.push({ t: 'event', slot: 'mid' }); steps.push({ t: 'card', i }); }
     }
     steps.push({ t: 'recap' });
     st.steps = steps; st.si = 0;
@@ -252,7 +262,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     st.lostNow = false; st.outcome = null;
     const step = st.steps[st.si];
     st.si++;
-    if (step && step.t === 'recap' && st.era < 5) startEra(st.era + 1);
+    if (step && step.t === 'recap' && st.era < ROUNDS) startEra(st.era + 1);
   }
 
   // After the seat is lost, the rest of the game plays itself with modest choices.
@@ -271,7 +281,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     for (const n of FUTURES) ds[n] = dist(st.D, M.dials.scenarios[n]);
     const order = FUTURES.slice().sort((a, b) => ds[a] - ds[b]);
     const nearest = order[0], second = order[1];
-    const inside = FUTURES.filter((n) => ds[n] <= P.endingRadius[n]);
+    const inside = FUTURES.filter((n) => ds[n] <= M.dials.radius[n]);
     let kind: Ending['kind'] = 'leaning';
     if (inside.length === 1 && inside[0] === nearest) kind = 'clearly';
     else if (ds[second] - ds[nearest] < P.betweenGap) kind = 'between';

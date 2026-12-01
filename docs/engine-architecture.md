@@ -80,7 +80,7 @@ An exact number is always allowed, for fine-tuning.
 
 1. **Record and guard** (done): 5,400 games of 2042 in `tests/fixtures/parity-engine.json`.
 2. **Game folder** (done): 2042 is in `games/seat-2042/`; the game is chosen with `GAME` (the `@game` alias for the build, `scripts/lib/game.ts` for scripts).
-3. **Named categories and endings:** world and endings files, roles, any number of categories, groups and endings.
+3. **Named categories and endings** (done): ids, start levels and weights in `content/dials.yaml`; targets and radii in `content/futures.yaml`; `roles` and the rule lists by id in `model/params.json`; any number of categories and endings; games without events or with fewer rounds play. (The file names stay as they were; the separate world and endings files of the design can come with the importer.)
 4. **Rounds and option roles:** any number of rounds; option roles replace letter rules; the game's own words for era, debate and event.
 5. **Rules as a list,** each switched on and tuned in the game file.
 6. **Certain mode,** with optional fixed capital costs.

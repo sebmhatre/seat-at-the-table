@@ -10,7 +10,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { buildModel, makeEngine, makePlayers, mulberry32 } from '../../src/engine/index.ts';
+import { assembleModel, makeEngine, makePlayers, mulberry32 } from '../../src/engine/index.ts';
+import { LEGACY_WORLD } from '../../scripts/lib/legacy.ts';
 import { playerSeed } from '../../src/engine/play.ts';
 
 const fx = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'fixtures', 'parity-traces.json'), 'utf8'));
@@ -19,7 +20,10 @@ const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encodi
 const show = (path: string) => git('show', `${STAGE_A}:${path}`);
 const decisions = Object.fromEntries(git('ls-tree', '--name-only', STAGE_A, 'content/decisions/').trim().split('\n')
   .map((f) => parse(show(f))).map((d) => [d.id, d]));
-const model = buildModel(decisions, parse(show('content/dials.yaml')).dials, JSON.parse(show('model/dials.json')), JSON.parse(show('model/params.json')));
+// Stage A's layout had no category ids, roles or ending radii in its files: add 2042's original ones.
+const oldDials = JSON.parse(show('model/dials.json')), oldParams = JSON.parse(show('model/params.json'));
+const model = assembleModel(decisions, parse(show('content/dials.yaml')).dials,
+  { ...oldDials, ids: oldDials.start.map((_: number, i: number) => String(i + 1)), radius: oldParams.endingRadius }, { ...oldParams, ...LEGACY_WORLD });
 const q = (x: number) => Math.floor(x * 1e6 + 0.3141);
 const P = makePlayers(model);
 

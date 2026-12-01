@@ -3,10 +3,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadModel } from '../lib/content.ts';
-import { FUTURES } from '../../src/engine/engine.ts';
+import { futuresOf } from '../../src/engine/engine.ts';
 import { playMany } from '../../src/engine/play.ts';
 
-const model = loadModel(), file = join(ROOT, 'reference', 'calibration.md');
+const model = loadModel(), FUTURES = futuresOf(model), file = join(ROOT, 'reference', 'calibration.md');
 const NAMES: Record<string, string> = {
   random: 'random', typical: 'typical', 'always bold': 'bold', 'always modest': 'modest', 'reads the odds': 'readsOdds', 'thoughtful 50%': 'thoughtful50',
   'thoughtful 70%': 'thoughtful70', expert: 'expert', 'Fortress seeker 70%': 'fortressSeeker70', 'Hollow seeker 70%': 'hollowSeeker70',
