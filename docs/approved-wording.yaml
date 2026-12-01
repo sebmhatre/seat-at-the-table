@@ -446,6 +446,189 @@ added:
   - file: decisions/R5.yaml
     path: context.b_failure
     text: Exemptions drained the border taxes in 2034. Raising targets now starts from a weak base.
+  - file: ending.yaml
+    path: ending.story.Steered.clearly.headline
+    text: The world steered through
+  - file: ending.yaml
+    path: ending.story.Steered.clearly.text
+    text: By 2042 the big powers still compete, but they talk and keep their promises. Rules for AI hold, and many people share its gains. Floods and heat still hit hard, and countries cope and keep cutting emissions.
+  - file: ending.yaml
+    path: ending.story.Steered.leaning.headline
+    text: A steered world within reach
+  - file: ending.yaml
+    path: ending.story.Steered.leaning.text
+    text: By 2042 much of the world works together, and many rules hold. Some gaps remain. A few hard shocks could still undo what was built.
+  - file: ending.yaml
+    path: ending.story.Steered.between.headline
+    text: Between {name} and {other}
+  - file: ending.yaml
+    path: ending.story.Steered.between.text
+    text: Your world has parts of both. Countries work together in some places, while others look more like {other}. The next few years will decide which way it goes.
+  - file: ending.yaml
+    path: ending.story.Fortress.clearly.headline
+    text: A world of walls
+  - file: ending.yaml
+    path: ending.story.Fortress.clearly.text
+    text: By 2042 the world has split into camps. Trade and trust flow inside each bloc and stop at its edge. Peace holds, though every bloc builds its own rules and weapons.
+  - file: ending.yaml
+    path: ending.story.Fortress.leaning.headline
+    text: Walls going up
+  - file: ending.yaml
+    path: ending.story.Fortress.leaning.text
+    text: By 2042 the camps are taking shape. Some trade still crosses between them, while fences rise along the borders. Each side watches the other.
+  - file: ending.yaml
+    path: ending.story.Fortress.between.text
+    text: Your world has parts of both. Blocs guard their own in some places, while others look more like {other}. The next few years will decide which way it goes.
+  - file: ending.yaml
+    path: ending.story.Hollow.clearly.headline
+    text: Rich, fast and fragile
+  - file: ending.yaml
+    path: ending.story.Hollow.clearly.text
+    text: By 2042 AI and cheap power have made the world richer. A few firms and people hold most of the wealth, and the rules are weak. Life looks good on paper, though many feel cheated and unsafe.
+  - file: ending.yaml
+    path: ending.story.Hollow.leaning.headline
+    text: Riches on thin ice
+  - file: ending.yaml
+    path: ending.story.Hollow.leaning.text
+    text: By 2042 the world is getting richer, and the gains gather at the top. Rules lag behind. One bad shock could show how thin the base is.
+  - file: ending.yaml
+    path: ending.story.Hollow.between.text
+    text: Your world has parts of both. Fast growth drives some places, while others look more like {other}. The next few years will decide which way it goes.
+  - file: ending.yaml
+    path: ending.story.Crisis.clearly.headline
+    text: Shocks that never stopped
+  - file: ending.yaml
+    path: ending.story.Crisis.clearly.text
+    text: By 2042 wars, floods and failing rules feed on each other. Trust has gone, and global bodies cannot act. Each new shock finds the world less able to cope.
+  - file: ending.yaml
+    path: ending.story.Crisis.leaning.headline
+    text: A world close to the edge
+  - file: ending.yaml
+    path: ending.story.Crisis.leaning.text
+    text: By 2042 the shocks are piling up. Some defences still hold, and many are wearing thin. One more blow could tip the world over.
+  - file: ending.yaml
+    path: ending.story.Crisis.between.text
+    text: Your world has parts of both. Shocks pile up in some places, while others look more like {other}. The next few years will decide which way it goes.
+  - file: ending.yaml
+    path: ending.story.lost.heading
+    text: The autopilot years
+  - file: ending.yaml
+    path: ending.story.lost.one
+    text: After you lost your seat, others made one decision, and they chose the careful answer.
+  - file: ending.yaml
+    path: ending.story.lost.many
+    text: After you lost your seat, others made {n} decisions. They chose the careful answer each time.
+  - file: ending.yaml
+    path: ending.story.lost.rose
+    text: Over those years, {list} rose.
+  - file: ending.yaml
+    path: ending.story.lost.fell
+    text: Over those years, {list} fell.
+  - file: ending.yaml
+    path: ending.story.lost.both
+    text: Over those years, {rise} rose, while {fall} fell.
+  - file: ending.yaml
+    path: ending.story.lost.flat
+    text: Over those years, little changed.
+  - file: ending.yaml
+    path: ending.story.turningHeading
+    text: Turning points
+  - file: ending.yaml
+    path: ending.story.momentum.heading
+    text: Where it is heading
+  - file: ending.yaml
+    path: ending.story.momentum.note
+    text: This is momentum, not a forecast. It shows what three more years of drift would do if no one decided anything.
+  - file: ending.yaml
+    path: ending.story.momentum.rise
+    text: "{list} would rise."
+  - file: ending.yaml
+    path: ending.story.momentum.fall
+    text: "{list} would fall."
+  - file: ending.yaml
+    path: ending.story.momentum.flat
+    text: Little would change.
+  - file: ending.yaml
+    path: ending.story.momentum.toward
+    text: The world would drift toward {name}.
+  - file: ending.yaml
+    path: ending.story.momentum.stay
+    text: The world would stay closest to {name}.
+  - file: ending.yaml
+    path: ending.story.momentum.changeHigh
+    text: Calm and trust are high, so they would keep lifting the world. A shock that breaks them would change this.
+  - file: ending.yaml
+    path: ending.story.momentum.changeLow
+    text: Calm and trust are low, so they would keep dragging the world down. Rebuilding them would change this.
+  - file: ending.yaml
+    path: ending.story.momentum.changeMid
+    text: Calm and trust are in the middle, so slow drift decides. Raising them would tip the world upward.
+  - file: ui.yaml
+    path: outcome.changeSameUp
+    text: "{dial}: up a little (still {word})"
+  - file: ui.yaml
+    path: outcome.changeSameDown
+    text: "{dial}: down a little (still {word})"
+  - file: ui.yaml
+    path: outcome.nothingChanged
+    text: Nothing moved much.
+  - file: ui.yaml
+    path: outcome.whyHeading
+    text: Why it went this way
+  - file: ui.yaml
+    path: outcome.whyOdds
+    text: The odds were {word} ({pct}%).
+  - file: ui.yaml
+    path: outcome.rollWell
+    text: You rolled well.
+  - file: ui.yaml
+    path: outcome.rollBadly
+    text: You rolled badly.
+  - file: ui.yaml
+    path: outcome.rollExpected
+    text: The roll went about as expected.
+  - file: ui.yaml
+    path: outcome.moodLow
+    text: Calm and trust were low, which made it harder.
+  - file: ui.yaml
+    path: outcome.moodHigh
+    text: Calm and trust were high, which made it easier.
+  - file: ui.yaml
+    path: outcome.instLow
+    text: Weak institutions made it harder.
+  - file: ui.yaml
+    path: outcome.instHigh
+    text: Strong institutions made it easier.
+  - file: ui.yaml
+    path: outcome.earlierHelped
+    text: An earlier debate made it easier.
+  - file: ui.yaml
+    path: outcome.earlierHurt
+    text: An earlier debate made it harder.
+  - file: ui.yaml
+    path: outcome.gainsShrank
+    text: A tense world made the gains smaller.
+  - file: ui.yaml
+    path: outcome.gainsGrew
+    text: A calm world made the gains bigger.
+  - file: ui.yaml
+    path: outcome.conditionCut
+    text: "{dial} was low, which cut the gains."
+  - file: ui.yaml
+    path: outcome.setsUpHeading
+    text: What it sets up
+  - file: ui.yaml
+    path: outcome.setsUp
+    text: "This will shape a later debate: {ask}"
+  - file: ui.yaml
+    path: outcome.setsUpEasier
+    text: A bold answer there will be easier.
+  - file: ui.yaml
+    path: outcome.setsUpHarder
+    text: A bold answer there will be harder.
+  - file: ui.yaml
+    path: outcome.setsUpSame
+    text: Neither answer there gets easier.
 
 removed:
   - { path: intro.how, reason: '"How a game works" screen removed (PLAN.md)' }

@@ -1,4 +1,4 @@
-# Where we are (session 6, Stage D built, waiting for review)
+# Where we are (session 6, Stage D built; phone check next)
 
 The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is done except for the parts that need you: a playtest on a real phone, the Safari and Firefox test runs on your Mac, and the wording for an error screen. What is left after that is the content review and release.
 
@@ -84,10 +84,10 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 
 - **No-brainer fixes (applied):** `docs/no-brainer-fixes.md`: bigger option c gains in N2S, C3 and C5 bring the always-best options back to three.
 
-### Session 6, Stage D: new outcome screen and story ending (built, not yet approved)
+### Session 6, Stage D: new outcome screen and story ending (built; wording approved)
 - **Outcome screen:** headline, story, what changed (in words, with the five cluster bars), why it went this way, what it sets up, capital. A spotlight marks the changed cues in the world scene.
 - **Story ending:** the future's story in three versions, turning points with legacy lines, momentum, the closest futures; an epilogue for a lost seat.
-- **Not yet done:** the owner's approval of 64 new lines; browser tests and screenshots (Playwright browsers outside the project need the owner's permission); the phone check.
+- **Done:** wording approved; phone-sized browser tests pass on the owner's Mac; screenshots in `docs/art-review/stage-d-*.png`. **Not yet done:** the phone check; Firefox was not run.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.

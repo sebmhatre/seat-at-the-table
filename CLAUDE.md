@@ -88,7 +88,7 @@ The story (`content/story.yaml`) is an opening panel, the eight trends, then a h
 5. Polish and hardening (done except the phone playtest, the Safari and Firefox runs, and an error screen, which needs wording).
 6. Content review and release.
 
-Session 6 (owner's brief, four stages, stopping after each): A, one file per decision and review tools (done); B, nothing certain, every option rolls, rebalance (done, Set 1); C, story outcomes in batches (done: all 333 outcomes approved); D, new outcome screen and story ending (built; its wording awaits the owner's approval, and its browser tests and screenshots have not been run).
+Session 6 (owner's brief, four stages, stopping after each): A, one file per decision and review tools (done); B, nothing certain, every option rolls, rebalance (done, Set 1); C, story outcomes in batches (done: all 333 outcomes approved); D, new outcome screen and story ending (built and approved; phone-sized browser tests pass; the owner's phone check remains).
 
 Changes from the prototype: all text in YAML under `content/`; mechanics in `model/`; no "How a game works" screen (three one-time hints instead: first answer, first roll, first capital change); an illustrated story intro of about ten panels with line-by-line text transitions; no futures named or described until the ending, and no mid-game futures gauge. Hosting: local first (dev and preview with `--host`), then a free static host; the build is a static folder with a relative base path.
 
