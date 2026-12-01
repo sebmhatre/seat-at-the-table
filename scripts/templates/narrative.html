@@ -11,18 +11,19 @@
   --accent: #2347E0; --gold: #B07A12;
   --k-secondLook: #B07A12; --k-flag: #7A3FD6; --k-earlier: #0E7C86; --k-mood: #2347E0; --k-condition: #C2410C; --k-event: #64748B;
   --up: #1F6FD1; --down: #C23B3B;
+  --e0: #1F8A5B; --e1: #5B6B8C; --e2: #B07A12; --e3: #C23B3B; --e4: #7A3FD6;
   --f-display: "Bricolage Grotesque", system-ui, sans-serif; --f-body: "Newsreader", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0D1520; --surface: #162331; --surface2: #1D2D3E; --ink: #E8EEF4; --ink2: #9DADBE; --line: #2B3C4F;
   --accent: #8AA0FF; --gold: #F0BB4C;
   --k-secondLook: #F0BB4C; --k-flag: #B79CFF; --k-earlier: #4FD1C5; --k-mood: #8AA0FF; --k-condition: #FB923C; --k-event: #94A3B8;
-  --up: #6FA8FF; --down: #FF7B7B; color-scheme: dark } }
+  --up: #6FA8FF; --down: #FF7B7B; --e0: #4CC795; --e1: #9AAAC8; --e2: #F0BB4C; --e3: #FF7B7B; --e4: #B79CFF; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0D1520; --surface: #162331; --surface2: #1D2D3E; --ink: #E8EEF4; --ink2: #9DADBE; --line: #2B3C4F;
   --accent: #8AA0FF; --gold: #F0BB4C;
   --k-secondLook: #F0BB4C; --k-flag: #B79CFF; --k-earlier: #4FD1C5; --k-mood: #8AA0FF; --k-condition: #FB923C; --k-event: #94A3B8;
-  --up: #6FA8FF; --down: #FF7B7B; color-scheme: dark }
+  --up: #6FA8FF; --down: #FF7B7B; --e0: #4CC795; --e1: #9AAAC8; --e2: #F0BB4C; --e3: #FF7B7B; --e4: #B79CFF; color-scheme: dark }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.45;
@@ -103,6 +104,49 @@ path.e.hot { stroke-width: 2.6; }
 .dots { display: flex; gap: 10px; flex-wrap: wrap; }
 .dots span { font: 12px var(--f-display); color: var(--ink2); white-space: nowrap; }
 .dots b { display: inline-block; min-width: 1.4em; text-align: center; border-radius: 4px; padding: 0 3px; color: var(--ink); background: color-mix(in srgb, var(--accent) calc(var(--l) * 18%), var(--surface)); }
+/* ---- the flows */
+.sankey text { font: 12px var(--f-display); fill: var(--ink); }
+.sankey .sub { fill: var(--ink2); }
+.sankey .band { transition: opacity .15s; }
+.sankey .band.dim { opacity: .08; }
+.shares { display: flex; height: 14px; border-radius: 7px; overflow: hidden; border: 1px solid var(--line); min-width: 120px; }
+.shares i { display: block; height: 100%; }
+.keyrow { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 13px var(--f-display); color: var(--ink2); }
+.keyrow span { display: inline-flex; align-items: center; gap: 6px; }
+.keyrow b { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.ce { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ce td, .ce th { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.ce th { font: 600 12px var(--f-display); color: var(--ink2); text-transform: uppercase; letter-spacing: .05em; }
+.ce td.num { font: 13px var(--f-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ce tr.base td { font-weight: 600; background: var(--surface2); }
+.ce .lab { font: 600 13px var(--f-display); }
+
+/* ---- the tracer */
+.tracer { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .tracer { grid-template-columns: minmax(0, 1fr); } }
+.choice { display: grid; gap: 8px; }
+.choice button.opt { text-align: left; display: grid; gap: 3px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); cursor: pointer; font: 15px var(--f-body); }
+.choice button.opt:hover { border-color: var(--accent); }
+.choice .ol { font: 600 15px var(--f-display); display: flex; justify-content: space-between; gap: 8px; }
+.result { border-left: 4px solid var(--c); padding: 6px 0 6px 12px; display: grid; gap: 2px; }
+.result .ol { font: 600 14px var(--f-display); }
+.cats { display: grid; gap: 10px; }
+.cats .g { font: 600 12px var(--f-display); color: var(--ink2); text-transform: uppercase; letter-spacing: .05em; }
+.cat { display: grid; grid-template-columns: minmax(0, 11em) 1fr 4.2em; gap: 8px; align-items: center; font: 13px var(--f-display); }
+.cat .bar { position: relative; height: 10px; border-radius: 5px; background: var(--surface2); border: 1px solid var(--line); }
+.cat .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--accent); }
+.cat .bar u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink2); }
+.cat .v { font-variant-numeric: tabular-nums; text-align: right; }
+.cat .v small { display: block; font-size: 11px; }
+.up { color: var(--up); } .down { color: var(--down); }
+.hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.hist li { display: grid; gap: 1px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.hist .ol { font: 600 13px var(--f-display); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { font: 600 14px var(--f-display); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn:disabled { opacity: .45; cursor: default; }
+input[type=number] { font: 500 14px var(--f-display); width: 8em; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
@@ -115,6 +159,8 @@ path.e.hot { stroke-width: 2.6; }
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-map" aria-controls="view-map">Decision map</button>
     <button class="tab" role="tab" id="tab-matrix" aria-controls="view-matrix">Influence matrix</button>
+    <button class="tab" role="tab" id="tab-flows" aria-controls="view-flows">Flows</button>
+    <button class="tab" role="tab" id="tab-tracer" aria-controls="view-tracer">Game tracer</button>
   </div>
 
   <section id="view-map" role="tabpanel" aria-labelledby="tab-map" class="wrap">
@@ -140,8 +186,42 @@ path.e.hot { stroke-width: 2.6; }
       <div class="scroll"><table class="feeds" id="feeds"></table></div>
     </div>
   </section>
+  <section id="view-flows" role="tabpanel" aria-labelledby="tab-flows" class="wrap" hidden>
+    <div class="panel controls">
+      <span class="label">Player</span><select id="player" aria-label="Which simulated player"></select>
+      <span class="notes" id="flow-summary"></span>
+    </div>
+    <div class="panel">
+      <h2>From round to round, to an ending</h2>
+      <p class="notes" style="margin:4px 0 10px">Each column is the mood at the start of a round; the last is where the game ended. Bands are coloured by the ending those games reached. Hover an ending to follow only its games.</p>
+      <div class="keyrow" id="flow-key"></div>
+      <div class="scroll" style="margin-top:8px"><svg class="sankey" id="sankey" role="img" aria-label="Flows of simulated games from round to round to an ending"></svg></div>
+    </div>
+    <div class="panel">
+      <h2>Choices and endings</h2>
+      <p class="notes" style="margin:4px 0 10px">For one decision: how often each option and outcome happened in these games, and where those games ended, against all games (the first row).</p>
+      <div class="controls" style="margin-bottom:8px"><span class="label">Decision</span><select id="ce-dec" aria-label="Which decision"></select></div>
+      <div class="scroll"><table class="ce" id="ce"></table></div>
+    </div>
+  </section>
+
+  <section id="view-tracer" role="tabpanel" aria-labelledby="tab-tracer" class="wrap" hidden>
+    <div class="panel controls">
+      <span class="label">Game number</span><input type="number" id="seed" min="1" step="1" aria-label="Game number (the seed for the dice)">
+      <div class="btnrow"><button class="btn" id="t-new">New game</button><button class="btn" id="t-undo">Undo last choice</button><button class="btn" id="t-restart">Start again</button></div>
+      <span class="notes">The real game engine: the same game number and choices always give the same rolls.</span>
+    </div>
+    <div class="tracer">
+      <div class="wrap" style="gap:16px">
+        <div class="panel" id="t-step"></div>
+        <div class="panel"><h3>So far</h3><ul class="hist" id="t-hist"></ul></div>
+      </div>
+      <div class="panel" id="t-world"></div>
+    </div>
+  </section>
 </div>
 
+<script>/*ENGINE*/</script>
 <script>
 const DATA = /*DATA*/null;
 const $ = (s) => document.querySelector(s);
@@ -164,13 +244,13 @@ const pct = (p) => `${Math.round(p * 100)}%`;
 $('#h1').textContent = `${DATA.title}: narrative map`;
 $('#made').textContent = `Made ${DATA.made} from the game's files · ${items.length} decisions and surprises · ${DATA.links.length} links`;
 
-// ---------------------------------------------------------------- tabs (#map, #matrix)
+// ---------------------------------------------------------------- tabs (#map, #matrix, #flows, #tracer)
+const VIEWS = ['map', 'matrix', 'flows', 'tracer'];
 function show(view) {
-  for (const v of ['map', 'matrix']) { $(`#view-${v}`).hidden = v !== view; $(`#tab-${v}`).setAttribute('aria-selected', String(v === view)); }
+  for (const v of VIEWS) { $(`#view-${v}`).hidden = v !== view; $(`#tab-${v}`).setAttribute('aria-selected', String(v === view)); }
   try { localStorage.setItem('narrative-view', view); } catch {}
 }
-$('#tab-map').onclick = () => show('map');
-$('#tab-matrix').onclick = () => show('matrix');
+for (const v of VIEWS) $(`#tab-${v}`).onclick = () => show(v);
 
 // ---------------------------------------------------------------- the map
 const on = Object.fromEntries(KINDS.map((k) => [k.id, k.on]));
@@ -360,8 +440,138 @@ $('#feeds').innerHTML = `<thead><tr><th>Category</th><th>What its level feeds la
     <td><div class="dots">${DATA.endings.map((e) => `<span>${esc(e.name)} <b style="--l:${f.targets[e.id]}">${cat.start}→${f.targets[e.id]}</b></span>`).join('')}</div></td></tr>`;
 }).join('')}</tbody>`;
 
+// ---------------------------------------------------------------- the flows
+const END = DATA.endings.map((e) => e.id), endName = Object.fromEntries(DATA.endings.map((e) => [e.id, e.name]));
+const endColor = (id) => `var(--e${END.indexOf(id) % 5})`;
+const STATE = { O: DATA.moods.O?.name ?? 'Cooperative', S: DATA.moods.S?.name ?? 'Tense', A: 'Seat lost (autopilot)', '-': 'No round' };
+for (const s of DATA.sim) $('#player').insertAdjacentHTML('beforeend', `<option value="${s.id}">${esc(s.label)}</option>`);
+$('#flow-key').innerHTML = DATA.endings.map((e) => `<span><b style="background:${endColor(e.id)}"></b>${esc(e.name)}</span>`).join('');
+for (const x of order.filter((y) => y.type !== 'event').concat(events)) $('#ce-dec').insertAdjacentHTML('beforeend', `<option value="${x.id}">${esc(x.id)}: ${esc(x.title)}</option>`);
+let focusEnd = null;
+const shareBar = (counts, n) => `<div class="shares" role="img" aria-label="${END.map((e, i) => `${endName[e]} ${Math.round((100 * counts[i]) / Math.max(n, 1))}%`).join(', ')}">${END.map((e, i) => counts[i] ? `<i style="width:${(100 * counts[i]) / n}%;background:${endColor(e)}" title="${esc(endName[e])}: ${Math.round((100 * counts[i]) / n)}%"></i>` : '').join('')}</div>`;
+function flows() {
+  const S = DATA.sim.find((s) => s.id === $('#player').value) ?? DATA.sim[0];
+  const R = DATA.rounds.length, cols = [...DATA.rounds.map((r) => `Round ${r.n}`), 'Ending'];
+  const paths = Object.entries(S.paths).map(([k, n]) => ({ st: k.split('|'), n }));
+  const endTotals = END.map((e) => paths.filter((p) => p.st[R] === e).reduce((a, p) => a + p.n, 0));
+  $('#flow-summary').innerHTML = `${S.n.toLocaleString()} games · seat lost in ${Math.round((100 * S.lost) / S.n)}% · ${END.map((e, i) => `${esc(endName[e])} ${Math.round((100 * endTotals[i]) / S.n)}%`).join(' · ')}`;
+  const W = 1000, H = 430, PADT = 34, GAP = 14, NW = 14, colX = (i) => 40 + i * ((W - 200) / R);
+  const states = cols.map((_, i) => (i < R ? ['O', 'S', 'A'] : END));
+  const nodes = {}, scale = (H - PADT - 20 - GAP * 3) / S.n;
+  states.forEach((list, i) => { let y = PADT; for (const st of list) { const n = paths.filter((p) => p.st[i] === st).reduce((a, p) => a + p.n, 0); if (!n) continue; nodes[`${i}:${st}`] = { x: colX(i), y, h: n * scale, n, out: y, in: y }; y += n * scale + GAP; } });
+  let out = cols.map((c, i) => `<text x="${colX(i)}" y="16">${esc(c)}</text>`).join('');
+  // Bands: one per pair of states and final ending, stacked in a fixed order at both ends.
+  for (let i = 0; i < R; i++) {
+    const groups = {};
+    for (const p of paths) { const k = `${p.st[i]}>${p.st[i + 1]}>${p.st[R]}`; groups[k] = (groups[k] ?? 0) + p.n; }
+    const keys = Object.keys(groups).sort((a, b) => { const [, ta, ea] = a.split('>'), [, tb, eb] = b.split('>'); return states[i + 1].indexOf(ta) - states[i + 1].indexOf(tb) || END.indexOf(ea) - END.indexOf(eb); });
+    for (const k of keys) {
+      const [f, t, e] = k.split('>'), A = nodes[`${i}:${f}`], B = nodes[`${i + 1}:${t}`], h = groups[k] * scale;
+      if (!A || !B) continue;
+      const x0 = A.x + NW, x1 = B.x, y0 = A.out, y1 = B.in, mx = (x0 + x1) / 2;
+      out += `<path class="band" data-e="${e}" fill="${endColor(e)}" fill-opacity=".5" d="M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1} L${x1},${y1 + h} C${mx},${y1 + h} ${mx},${y0 + h} ${x0},${y0 + h} Z"><title>${esc(STATE[f] ?? f)} to ${esc(i + 1 < R ? STATE[t] : endName[t])}, ending ${esc(endName[e])}: ${groups[k]} games</title></path>`;
+      A.out += h; B.in += h;
+    }
+  }
+  for (const [k, nd] of Object.entries(nodes)) {
+    const [i, st] = k.split(':'), last = Number(i) === R;
+    out += `<rect x="${nd.x}" y="${nd.y}" width="${NW}" height="${Math.max(nd.h, 1)}" rx="3" fill="${last ? endColor(st) : 'var(--ink2)'}" ${last ? `data-end="${st}" style="cursor:pointer"` : ''}></rect>`;
+    if (nd.h > 12) out += `<text x="${nd.x + NW + 6}" y="${nd.y + Math.min(nd.h / 2, 14) + 4}">${esc(last ? endName[st] : STATE[st])}</text><text class="sub" x="${nd.x + NW + 6}" y="${nd.y + Math.min(nd.h / 2, 14) + 18}">${Math.round((100 * nd.n) / S.n)}%</text>`;
+  }
+  const svgEl = $('#sankey');
+  svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`); svgEl.setAttribute('width', W); svgEl.setAttribute('height', H);
+  svgEl.innerHTML = out;
+  const hl = () => { for (const b of svgEl.querySelectorAll('.band')) b.classList.toggle('dim', !!focusEnd && b.dataset.e !== focusEnd); };
+  for (const r of svgEl.querySelectorAll('rect[data-end]')) { r.onmouseenter = () => { focusEnd = r.dataset.end; hl(); }; r.onmouseleave = () => { focusEnd = null; hl(); }; r.onclick = () => { focusEnd = focusEnd === r.dataset.end ? null : r.dataset.end; hl(); }; }
+  choiceEndings(S, endTotals);
+}
+function choiceEndings(S, endTotals) {
+  const id = $('#ce-dec').value, x = byId[id], rows = S.choice[id] ?? {};
+  const met = Object.values(rows).reduce((a, r) => a + r[0], 0);
+  let html = `<thead><tr><th>Option and outcome</th><th>Games</th><th style="width:45%">Where they ended</th></tr></thead><tbody>
+    <tr class="base"><td>All ${S.n.toLocaleString()} games</td><td class="num">100%</td><td>${shareBar(endTotals, S.n)}</td></tr>`;
+  if (!met) html += `<tr><td colspan="3" class="none">${esc(id)} never came up for this player${x.type !== 'event' && /O$|S$/.test(id) ? ' (it needs the other mood)' : ''}.</td></tr>`;
+  for (const o of x.options) for (const out of ['success', 'partial', 'failure']) {
+    const r = rows[`${o.lab}.${out}`]; if (!r) continue;
+    html += `<tr><td><span class="lab">${esc(o.lab)}. ${esc(o.label)}</span><br><span class="notes">${OUT_NAMES[out]}: ${esc(o.outcomes[out]?.headline ?? '')}</span></td><td class="num">${Math.round((100 * r[0]) / S.n)}%<br><span class="notes">${r[0]}</span></td><td>${shareBar(r.slice(1), r[0])}</td></tr>`;
+  }
+  $('#ce').innerHTML = html + '</tbody>';
+}
+$('#player').onchange = flows; $('#ce-dec').onchange = () => flows();
+flows();
+
+// ---------------------------------------------------------------- the tracer
+const M = DATA.model;
+let seed = 7, picks = [];
+try { const s = JSON.parse(localStorage.getItem('narrative-trace') ?? 'null'); if (s) { seed = s.seed; picks = s.picks; } } catch {}
+function replay() {
+  const e = Engine.makeEngine(M, seed), results = [], briefs = {};
+  e.startEra(1);
+  let i = 0, pending = null;
+  for (let g = 0; g < 400; g++) {
+    const c = e.current();
+    if (c.t === 'end') break;
+    if (c.t === 'brief') { briefs[c.era] = c.mood; e.advance(); continue; }
+    if (c.t === 'card' || c.t === 'event') {
+      if (i >= picks.length) { pending = c; break; }
+      const r = e.choose(picks[i++]); results.push({ r, era: c.era, ctxKey: c.ctxKey ?? null }); e.advance();
+      if (r.lostNow) { e.autoFinish(); for (const h of e.st.hist.slice(results.length)) results.push({ r: { ...h, auto: true }, era: null }); break; }
+      continue;
+    }
+    e.advance();
+  }
+  if (i < picks.length) picks = picks.slice(0, i);
+  return { e, results, briefs, pending };
+}
+const fmtD = (v) => (v > 0 ? '+' : '') + v.toFixed(2);
+const changes = (before, after, n = 4) => after.map((v, k) => [k, v - before[k]]).filter(([, d]) => Math.abs(d) >= 0.01).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, n)
+  .map(([k, d]) => `<span class="${d > 0 ? 'up' : 'down'}">${esc(cats[k].name)} ${fmtD(d)}</span>`).join(', ');
+function tracer() {
+  try { localStorage.setItem('narrative-trace', JSON.stringify({ seed, picks })); } catch {}
+  $('#seed').value = seed;
+  const { e, results, briefs, pending } = replay(), st = e.st, D = st.D;
+  $('#t-undo').disabled = !picks.length;
+  const last = results.filter((x) => !x.r.auto).at(-1);
+  const lastHtml = last ? (() => {
+    const r = last.r, x = byId[r.id], o = x.options.find((y) => y.lab === r.lab), t = o.outcomes[r.out] ?? {};
+    const c = r.out === 'success' ? 'var(--e0)' : r.out === 'partial' ? 'var(--e2)' : 'var(--e3)';
+    return `<div class="result" style="--c:${c}"><span class="meta">Last choice: ${esc(r.id)}, option ${esc(r.lab)}</span><span class="ol">${DATA.certain ? '' : `${OUT_NAMES[r.out]}: `}${esc(t.headline ?? '')}</span>
+      ${r.u !== null && r.u !== undefined ? `<span class="notes">Chance ${pct(r.p)}; the roll was ${Math.round(r.u * 100)}.</span>` : ''}<span class="notes">${changes(r.before, r.after) || 'Nothing moved much.'}</span>
+      ${r.capDelta ? `<span class="notes">Capital ${r.capDelta > 0 ? '+' : ''}${r.capDelta}.</span>` : ''}${r.lostNow ? '<span class="notes"><b>The seat is lost.</b> The autopilot plays the rest.</span>' : ''}</div>` })() : '';
+  if (pending) {
+    const x = byId[pending.id], ctx = pending.ctxKey && x.secondLook ? x.secondLook.rows.find((rw) => rw.key === pending.ctxKey) : null;
+    const mood = DATA.moodCats.length ? ` · ${esc(STATE[briefs[pending.era]] ?? '')}` : '';
+    $('#t-step').innerHTML = `${lastHtml}<div class="choice" style="margin-top:${last ? 14 : 0}px"><span class="meta">Round ${pending.era}${mood} · ${pending.t === 'event' ? 'Surprise' : 'Decision'} ${esc(x.id)}</span><h2>${esc(x.title)}</h2>
+      ${ctx?.context ? `<p class="notes">${esc(ctx.context)} <span class="tag">second look: ${esc(ctx.key)}</span></p>` : ''}
+      ${pending.options.map((o) => { const w = x.options.find((y) => y.lab === o.lab); const eff = Object.entries(w.outcomes.success?.effects ?? {}).map(([c, v]) => `${catName[c]} ${fmt(v)}`).join(', ');
+        return `<button class="opt" data-lab="${esc(o.lab)}"><span class="ol"><span>${esc(o.lab)}. ${esc(w.label)}</span><span class="tag">${o.rolls ? `${pct(o.p)} to work` : 'certain'}</span></span><span class="notes">${esc(w.role)}${w.price ? ` · ${esc(w.price)}` : ''}</span><span class="notes">If it works: ${esc(eff || 'no change')}</span></button>`; }).join('')}</div>`;
+    for (const b of document.querySelectorAll('#t-step .opt')) b.onclick = () => { picks.push(b.dataset.lab); tracer(); };
+  } else {
+    const en = e.ending();
+    $('#t-step').innerHTML = `${lastHtml}<div style="margin-top:14px"><span class="meta">The end${st.lost ? ' · seat lost' : ''}</span><h2>${esc(endName[en.nearest])}, ${en.kind === 'clearly' ? 'clearly' : en.kind === 'between' ? `between it and ${esc(endName[en.second])}` : 'leaning'}</h2>
+      <p class="notes">${en.rolls ? `${en.wins} of ${en.rolls} rolls succeeded.` : ''} Change a choice with "Undo last choice", or try another game number.</p></div>`;
+  }
+  $('#t-hist').innerHTML = results.length ? results.map(({ r, era }) => { const x = byId[r.id], o = x.options.find((y) => y.lab === r.lab);
+    return `<li><span class="ol">${esc(r.id)} ${esc(r.lab)}. ${esc(o.label)}${r.auto ? ' <span class="tag">autopilot</span>' : ''}</span><span class="notes">${DATA.certain ? '' : OUT_NAMES[r.out] + ': '}${esc(o.outcomes[r.out]?.headline ?? '')}</span></li>`; }).reverse().join('') : '<li class="none">No choices yet.</li>';
+  // The world: mood, capital, how close each ending is, and every category.
+  const en = e.ending(), mood = DATA.moodCats.length ? e.posture(D) : null;
+  const delta = last ? last.r.after.map((v, k) => v - last.r.before[k]) : D.map(() => 0);
+  $('#t-world').innerHTML = `<h3>The world now</h3>
+    <p class="notes">${mood ? `Mood: <b>${esc(STATE[mood])}</b>. ` : ''}${DATA.capitalOn ? `Capital: <b>${st.cap}</b>. ` : ''}Decisions made: ${st.nDec}.</p>
+    <h3 style="margin-top:10px">How close each ending is</h3>
+    <div class="cats">${en.order.map((id) => `<div class="cat"><span>${esc(endName[id])}${id === en.nearest ? ' <span class="tag">nearest</span>' : ''}</span><span class="bar"><i style="width:${Math.max(0, 100 * (1 - en.ds[id]))}%;background:${endColor(id)}"></i></span><span class="v">${Math.round(100 * (1 - en.ds[id]))}%</span></div>`).join('')}</div>
+    <h3 style="margin-top:14px">Categories (1 to 5; the tick is the start)</h3>
+    <div class="cats">${DATA.groups.map((g) => `<div class="g">${esc(g.name)}</div>${g.cats.map((c) => { const k = cats.findIndex((y) => y.id === c), v = D[k], d = delta[k];
+      return `<div class="cat"><span>${esc(cats[k].name)}</span><span class="bar"><i style="width:${((v - 1) / 4) * 100}%"></i><u style="left:${((cats[k].start - 1) / 4) * 100}%"></u></span><span class="v">${v.toFixed(2)}${Math.abs(d) >= 0.01 ? `<small class="${d > 0 ? 'up' : 'down'}">${fmtD(d)}</small>` : ''}</span></div>`; }).join('')}`).join('')}</div>`;
+}
+$('#seed').onchange = () => { const v = Math.max(1, Math.floor(Number($('#seed').value) || 1)); seed = v; picks = []; tracer(); };
+$('#t-new').onclick = () => { seed = 1 + Math.floor(Math.random() * 99999); picks = []; tracer(); };
+$('#t-undo').onclick = () => { picks.pop(); tracer(); };
+$('#t-restart').onclick = () => { picks = []; tracer(); };
+tracer();
+
 let start = 'map';
 try { start = localStorage.getItem('narrative-view') || 'map'; } catch {}
-if (location.hash === '#matrix' || location.hash === '#map') start = location.hash.slice(1);
+if (VIEWS.includes(location.hash.slice(1))) start = location.hash.slice(1);
 show(start);
 </script>

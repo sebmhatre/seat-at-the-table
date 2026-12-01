@@ -1,14 +1,20 @@
 // npm run explore:narrative
 // Writes review/narrative.html (for another game, review/<game>/narrative.html): an explorer of how the game's
-// choices reach forward. The decision map shows every link from one decision to a later one (second looks, story
-// flags, extra lines about an earlier choice, the mood that picks the next debate, conditions and event odds); the
-// influence matrix shows what every option does to every category, and what each category feeds later. Everything
-// is read from the game's files, so run it again after any content change. The page is
+// choices reach forward, in four views. The decision map shows every link from one decision to a later one (second
+// looks, story flags, extra lines about an earlier choice, the mood that picks the next debate, conditions and event
+// odds); the influence matrix shows what every option does to every category, and what each category feeds later;
+// the flows show how 2,000 simulated games per player type travel from round to round to an ending, and which
+// choices and outcomes go with which ending; the tracer plays one game step by step with the real engine (bundled
+// into the page). Everything is read from the game's files, so run it again after any content change. The page is
 // scripts/templates/narrative.html with the data put in.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { ROOT, decisionsOf, loadContent, loadModel } from './lib/content.ts';
 import { GAME } from './lib/game.ts';
+import { build } from 'vite';
+import { makeEngine } from '../src/engine/engine.ts';
+import { makePlayers } from '../src/engine/play.ts';
+import { mulberry32 } from '../src/engine/rng.ts';
 
 const { files } = loadContent();
 const M = loadModel(files), P = M.params as any;
@@ -108,11 +114,49 @@ const feeds = categories.map((c) => {
 // Story flags that an outcome sets but no later line reads.
 const used = new Set(items.flatMap((x) => x.options.flatMap((o: any) => Object.values<any>(o.outcomes).flatMap((t) => t.extra.map((e: any) => e.when?.flag).filter(Boolean)))));
 const unusedFlags = items.flatMap((x) => x.options.flatMap((o: any) => Object.entries<any>(o.outcomes).flatMap(([out, t]) => t.sets.filter((f: string) => !used.has(f)).map((f: string) => ({ flag: f, by: `${x.id} option ${o.lab} ${out}` })))));
+// ---- simulated games: the mood at the start of each round, each choice and how it turned out, and the ending
+const GAMES = 2000, FIRST = Object.keys(M.dials.scenarios)[0];
+const PLAYER_TYPES: [string, string][] = [['typical', 'Typical player (30% bold, 50% steady, 20% alone)'], ['random', 'Random choices'],
+  ['bold', 'Always bold'], ['modest', 'Always steady'], ['expert', `Expert, aiming for ${files['futures.yaml'].futures[FIRST]?.name ?? FIRST}`]];
+const P_ = makePlayers(M);
+const sim = PLAYER_TYPES.map(([kind, label]) => {
+  const paths: Record<string, number> = {}, choice: Record<string, Record<string, number[]>> = {}, endIdx = Object.keys(M.dials.scenarios);
+  let lost = 0;
+  for (let i = 0; i < GAMES; i++) {
+    const e = makeEngine(M, i + 1), pl = P_[kind](mulberry32(1_000_000 + i)), moods: string[] = [], made: [string, string][] = [];
+    e.startEra(1);
+    for (let g = 0; g < 400; g++) {
+      const c = e.current();
+      if (c.t === 'end') break;
+      if (c.t === 'brief') { moods[c.era - 1] = c.mood; e.advance(); continue; }
+      if (c.t === 'card' || c.t === 'event') {
+        const r = e.choose(pl(c, e)); e.advance();
+        made.push([r.id, `${r.lab}.${r.out}`]);
+        if (r.lostNow) { e.autoFinish(); break; }
+      } else e.advance();
+    }
+    const end = e.ending(), k = endIdx.indexOf(end.nearest);
+    if (e.st.lost) lost++;
+    // Rounds after a lost seat are played by the autopilot (A).
+    const key = [...Array.from({ length: rounds.length }, (_, r) => moods[r] ?? 'A'), end.nearest].join('|');
+    paths[key] = (paths[key] ?? 0) + 1;
+    // Per decision and option.outcome: how many games, then how many ended at each ending.
+    for (const [id, lo] of made) { const row = ((choice[id] ??= {})[lo] ??= Array(endIdx.length + 1).fill(0)); row[0]++; row[k + 1]++; }
+  }
+  return { id: kind, label, n: GAMES, lost, paths, choice };
+});
+
+// ---- the engine, bundled for the page's tracer (it needs only the model below)
+const bundle: any = await build({ configFile: false, logLevel: 'silent', root: ROOT,
+  build: { write: false, minify: true, lib: { entry: join(ROOT, 'src', 'engine', 'engine.ts'), formats: ['iife'], name: 'Engine' } } });
+const engineCode: string = (Array.isArray(bundle) ? bundle[0] : bundle).output[0].code;
+
 const endings = Object.keys(M.dials.scenarios).map((e) => ({ id: e, name: files['futures.yaml'].futures[e]?.name ?? e }));
-const data = { game: GAME, title: files['ui.yaml'].title, made: new Date().toISOString().slice(0, 10), categories, groups, rounds, items, links: [...merged.values()], feeds, endings, moodCats, unusedFlags, certain: P.certain === true };
+const data = { game: GAME, title: files['ui.yaml'].title, made: new Date().toISOString().slice(0, 10), categories, groups, rounds, items, links: [...merged.values()], feeds, endings, moodCats, unusedFlags, sim, model: M, moods: files['eras.yaml'].moods ?? {}, capitalOn: P.capitalOn !== false, certain: P.certain === true };
 
 const page = readFileSync(join(ROOT, 'scripts', 'templates', 'narrative.html'), 'utf8').replace('/*DATA*/null', JSON.stringify(data))
-  .replace('/*TITLE*/', `${String(data.title).split(' - ')[0]} Narrative Map`);
+  .replace('/*TITLE*/', `${String(data.title).split(' - ')[0]} Narrative Map`)
+  .replace('/*ENGINE*/', () => engineCode.replace(/<\/script/gi, '<\\/script'));
 // Two copies: narrative.html opens on its own in a browser; narrative.page.html is the same page without the document
 // wrapper, for publishing as a shared page (the publisher adds the wrapper).
 const out = join(ROOT, 'review', ...(GAME === 'seat-2042' ? [] : [GAME]), 'narrative.html');
