@@ -216,3 +216,16 @@ textarea.copybox { width: 100%; font: 16px/1.4 var(--f-body); background: var(--
 .strip.mini .cl-top { font-size: 11px; }
 .ending .turns { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .ending .momentum-note { font-size: 13px; color: var(--ink2); }
+
+/* The facilitator view (?facilitator): a plain panel under the screen, for a workshop host. */
+.facilitator { margin: 24px 0 8px; padding: 12px 14px; border: 1px dashed var(--line, #999); border-radius: 12px; font-size: 14px; }
+.facilitator h2 { font-size: 16px; margin: 0 0 8px; }
+.facilitator h3 { font-size: 14px; margin: 10px 0 4px; }
+.facilitator ul { margin: 2px 0; padding-left: 18px; }
+.fac-endings { list-style: none; padding: 0 !important; }
+.fac-endings li { display: grid; grid-template-columns: minmax(0, 10em) 1fr 6em; gap: 8px; align-items: center; margin: 2px 0; }
+.fac-bar { height: 8px; border-radius: 4px; background: color-mix(in srgb, currentColor 15%, transparent); overflow: hidden; }
+.fac-bar span { display: block; height: 100%; background: currentColor; opacity: .6; }
+.fac-note { font-size: 12px; }
+.fac-option { border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); margin-top: 8px; }
+.fac-out { margin: 4px 0; } .fac-head { font-weight: 600; margin: 2px 0; }

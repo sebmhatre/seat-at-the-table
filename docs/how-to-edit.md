@@ -173,6 +173,14 @@ The workshop templates (next section) do this and more. This older sheet is kept
 
 The `review/` folder is not saved in git. Export a fresh sheet before each round of edits.
 
+## Balance, comparing versions and the facilitator view
+
+- `npm run check:balance` plays 1,000 games with random choices, and games that always aim for each ending. It lists warnings in plain words: an ending no path leads to or that is hard to reach, an option that is the best choice almost every time (or almost never) whatever ending a player aims for, a decision that never comes up, and how often the seat is lost. Warnings stop nothing; they are for discussion. The limits are at the top of `scripts/lib/balance.ts`.
+- `npm run review:sheet` shows the same findings at the top of the review page, with how far the review has got (from `review/sources.yaml`), and a "To discuss" list on each decision. Edit the questions in `scripts/templates/prompts.yaml`.
+- `npm run compare -- <commit, branch or tag>` (or a copy of the game folder) lists what changed since then: item changes in plain words, items removed, and every other change by its place in the file (for example `rounds.moodThreshold: 2.7 → 2.5`). Add `-- --balance` to see how the balance moved, and `-- --out <file>` to save the report. For "what did Tuesday's workshop change?", commit before the import and compare with that commit afterwards.
+- The facilitator view: add `?facilitator` to the game's address (for example `http://localhost:5173/?facilitator`). Under each screen it shows how close the world is to each ending and, on a decision, each option's chance and what each outcome would change now. It names the endings, so use it with a group, not for players on their own. Its words are under `facilitator` in `content/ui.yaml`.
+- Checks only some games need are in `checks` in `model/rules.yaml`: `trends`, `pictures` and `story`. Switch one to `false` and `npm run check:content` skips it.
+
 ## Workshop templates
 
 The templates are the whole game as a workbook, for co-creation: workshop groups fill in tabs, and you import them. Nobody in the room edits game files.

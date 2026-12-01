@@ -19,6 +19,16 @@ outcomeHeads:
   success: It worked
   partial: Half a win
   failure: It failed
+# The facilitator view (?facilitator in the address), for a workshop host. Drafted for the owner's approval.
+facilitator:
+  title: Facilitator view
+  endings: How close each ending is
+  nearest: Nearest
+  clearly: Clearly there
+  chance: "{pct}% chance to work ({word})"
+  certain: No dice. It turns out as its success.
+  effects: What it would change now
+  noChange: No change
 oddsWords:
   - max: 0.3
     label: Long shot

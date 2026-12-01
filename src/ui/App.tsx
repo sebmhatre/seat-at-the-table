@@ -6,6 +6,7 @@ import { checkSave, clearSave, newSeed, resume, seedFromHash, Session } from '..
 import { reducedMotion } from '../game/format.ts';
 import { Hud, StatusStrip } from './parts.tsx';
 import { WorldView } from './visuals.tsx';
+import { FACILITATOR, Facilitator } from './facilitator.tsx';
 import { biggestChanges } from '../game/explain.ts';
 import { Brief, Debate, Ending, EventCard, Lost, Outcome, Recap, Roll, Story, Title } from './screens.tsx';
 
@@ -105,7 +106,8 @@ export function App() {
           focus={phase === 'outcome' && res ? biggestChanges(res.before, res.after, 2).map((c) => c.k) : undefined} />}
         {showHud && <StatusStrip D={D} refD={eng!.st.eraStartD.length ? eng!.st.eraStartD : D} era={eng!.st.era} />}
       </header>
-      <main id="stage" data-key={`${phase}:${eng?.st.era ?? 0}:${eng?.st.si ?? 0}:${eng?.st.hist.length ?? 0}`}>{screen}</main>
+      <main id="stage" data-key={`${phase}:${eng?.st.era ?? 0}:${eng?.st.si ?? 0}:${eng?.st.hist.length ?? 0}`}>{screen}
+        {FACILITATOR && eng && phase !== 'story' && phase !== 'end' && <Facilitator engine={eng} step={curStep} />}</main>
     </div>
   );
 }
