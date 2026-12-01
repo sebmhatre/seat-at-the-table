@@ -39,16 +39,19 @@ export function clusterMoves(before: number[], after: number[]): ClusterMove[] {
 // The odds, the roll, and the world conditions that moved the chance or the size of the gains.
 export function whyLines(res: ChoiceResult, oddsWordOf: (p: number) => string, shift = 0, cond: number | null = null): string[] {
   const P = model.params, role = P.optionRoles[res.role] ?? {}, r = role.odds ?? { mood: 0, institutions: 0 }, D = res.before, lines: string[] = [];
-  lines.push(fill(O().whyOdds, { word: oddsWordOf(res.p), pct: Math.round(res.p * 100) }));
+  // Certain mode: no odds or roll to explain, only what shaped the gains.
+  if (!P.certain) lines.push(fill(O().whyOdds, { word: oddsWordOf(res.p), pct: Math.round(res.p * 100) }));
   if (res.u !== null) {
     const lucky = (res.out === 'success' && res.p < 0.5) || (res.out !== 'failure' && res.p < 0.3);
     const unlucky = (res.out === 'failure' && res.p >= 0.5) || (res.out === 'partial' && res.p >= 0.8);
     lines.push(lucky ? O().rollWell : unlucky ? O().rollBadly : O().rollExpected);
   }
   const I = P.roles.institutions, mood = r.mood * (gauge(D) - 2.5), inst = I ? r.institutions * (D[I - 1] - 2.5) : 0;
-  if (mood <= -0.03) lines.push(O().moodLow); else if (mood >= 0.03) lines.push(O().moodHigh);
-  if (inst <= -0.03) lines.push(O().instLow); else if (inst >= 0.03) lines.push(O().instHigh);
-  if (shift <= -0.03) lines.push(O().earlierHurt); else if (shift >= 0.03) lines.push(O().earlierHelped);
+  if (!P.certain) {
+    if (mood <= -0.03) lines.push(O().moodLow); else if (mood >= 0.03) lines.push(O().moodHigh);
+    if (inst <= -0.03) lines.push(O().instLow); else if (inst >= 0.03) lines.push(O().instHigh);
+    if (shift <= -0.03) lines.push(O().earlierHurt); else if (shift >= 0.03) lines.push(O().earlierHelped);
+  }
   // Gains (not option c's, which do not depend on the mood) grow or shrink with the mood; a condition can cut them.
   if (res.out !== 'failure') {
     const G = P.moodGain, m = Math.min(G.max, Math.max(G.min, G.perGauge * gauge(D))) * P.effect_scale;

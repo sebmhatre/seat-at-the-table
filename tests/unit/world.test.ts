@@ -77,6 +77,35 @@ describe('options of any id and number, with roles', () => {
   });
 });
 
+describe('certain mode and fixed costs', () => {
+  // The made-up game with no dice, capital on (start 3), and an option that costs 2.
+  const sure = (label: string, effects: Record<string, number>, cost?: number) => ({ label, role: label === 'Spend' ? 'bold' : 'steady', ...(cost ? { cost } : {}), outcomes: { success: { story: 'x', effects } } });
+  const d = (id: string) => ({ id, type: 'debate', era: 1, options: { spend: sure('Spend', { air: 1 }, 2), save: sure('Save', { budget: 0.5 }) } });
+  const file = { ...params, uncertainty: 'certain', rounds: { schedule: { 1: ['D1', 'D2'] } },
+    rules: { ...params.rules, capital: { on: true, setting: 'D', settings: { D: { start: 3, fail: 2, partial: 1, win: 1, era: 1, winFor: [] } } } } };
+  const M = buildModel({ D1: d('D1'), D2: d('D2') }, dials, futures, file);
+  it('offers every option at a chance of 1, with no roll, and it turns out as its success', () => {
+    const e = makeEngine(M, 1); e.startEra(1); e.current(); e.advance();
+    const s = e.current();
+    expect(s.t === 'card' && s.options.map((o) => [o.p, o.rolls])).toEqual([[1, false], [1, false]]);
+    const r = e.choose('spend');
+    expect([r.out, r.u, r.after[0] - r.before[0] > 0]).toEqual(['success', null, true]);
+  });
+  it('charges a fixed cost, and the seat is lost when capital runs out', () => {
+    const e = makeEngine(M, 1); e.startEra(1); e.current(); e.advance();
+    expect(e.choose('spend').capDelta).toBe(-2); e.advance();
+    const r = e.choose('spend');
+    expect([r.capAfter, r.lostNow]).toEqual([0, true]);
+  });
+  it('needs only a success outcome and no chance, in the check', () => {
+    const f = structuredClone(loadContent().files);
+    delete f['decisions/N1.yaml'].options.c.outcomes.partial; delete f['decisions/N1.yaml'].options.c.chance;
+    const r = validate(f, { ...model, params: { ...model.params, certain: true } }, null);
+    expect(r.errors.join('\n')).not.toMatch(/N1, option c/);
+    expect(r.warnings.join('\n')).toMatch(/Debate N1, option b, has a "partial" outcome, which certain mode never uses/);
+  });
+});
+
 describe('2042 by roles', () => {
   it('has five rounds, and each option a, b and c carries the role bold, steady or alone', () => {
     expect(ROUNDS).toBe(5);

@@ -1,6 +1,9 @@
 # How the game plays: its rounds, the rules and their numbers. Categories are named by their ids in
 # content/dials.yaml; option roles are set in each decision file. docs/how-to-edit.md explains each part.
 
+# dice: every option rolls for success, half a win or failure. certain: no dice; every choice turns out as its success.
+uncertainty: dice
+
 # Rounds (2042: eras). schedule: the debates of each round, in order; N2* picks N2O or N2S by the mood. decisions: how many
 # the player makes. moodThreshold: a mood gauge at or above this counts as cooperative.
 rounds:

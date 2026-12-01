@@ -49,6 +49,7 @@ for (let i = 0; i < GAMES; i++) {
 const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 const word = (p: number) => (p >= 1 ? 'certain, no roll' : oddsWords.find((o) => p <= o.max)!.label);
+const CERTAIN = M.params.certain === true; // certain mode: no chances to show or warn about
 const size = (x: number) => (Math.abs(x) < 0.25 ? ' a little' : Math.abs(x) >= 0.75 ? ' a lot' : '');
 const said = (k: number, v: number) => `${dials[k].name} ${v > 0 ? 'rises' : 'falls'}${size(v)} (${v > 0 ? '+' : ''}${fmt(Math.round(v * 100) / 100)})`;
 const missing = (what: string) => `<span class="miss">No ${what} yet</span>`;
@@ -69,7 +70,7 @@ for (const d of order) {
   const opts = (labs as Label[]).map((lab) => {
     const o = d.options[lab];
     const chances = (['start', 'tense', 'cooperative'] as const).map((w) => [w, E.oddsFor(W[w], o.chance, o.role)] as const);
-    for (const [w, p] of chances) {
+    if (!CERTAIN) for (const [w, p] of chances) {
       if (p >= 1) { warns.push(`Option ${lab} is certain (no roll).`); break; }
       if (p < 0.1 || p > 0.9) warns.push(`Option ${lab} has a ${pct(p)} chance in the ${w} world.`);
     }
@@ -96,7 +97,7 @@ for (const d of order) {
     return `<div class="opt">
       <h3><span class="lab">${lab}</span> ${esc(o.label)}</h3>
       <p class="small">Backed by ${esc(o.backers)}. ${esc(o.case)}${o.price ? ` <em>Price: ${esc(o.price)}</em>` : ''}</p>
-      <p class="chances">${chances.map(([w, p]) => `<span><b>${w}</b> ${pct(p)} · ${word(p)}</span>`).join('')}
+      <p class="chances">${CERTAIN ? '<span>Certain mode: no dice; it turns out as its success.</span>' : chances.map(([w, p]) => `<span><b>${w}</b> ${pct(p)} · ${word(p)}</span>`).join('')}
         <span class="small">written chance ${fmt(o.chance)}, half win share ${fmt(o.partial_share ?? 0.4)}${o.condition ? `, gains weaker when ${esc(o.condition)} is low` : ''}</span></p>
       ${share ? `<p class="small">Best choice for reaching ${esc(goalName)} in ${pct(share[lab])} of world states met.</p>` : ''}
       <div class="outs">${outs}</div>

@@ -147,7 +147,9 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
   }
 
   const toOption = (o: OptionModel, outcomes: Option['outcomes'], shift: number): Omit<Option, 'p'> & { chance: number } =>
-    ({ lab: o.label, role: o.role, outcomes, cond: o.cond, shift, rolls: o.chance < 1, ps: o.partialShare ?? P.partialShare, chance: o.chance });
+    // Certain mode: no dice, so every option has a chance of 1 and turns out as its success.
+    ({ lab: o.label, role: o.role, outcomes, cond: o.cond, shift, rolls: !P.certain && o.chance < 1, ps: o.partialShare ?? P.partialShare,
+      chance: P.certain ? 1 : o.chance, cost: o.cost ?? 0 });
 
   // Second look (R3-R5): after the earlier debate, option a's effects on the dials its success raises are
   // multiplied by mod[0] and its chance moves by mod[2]; option c's costs are multiplied by mod[1].
@@ -196,12 +198,14 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
 
   // Political capital (setting D): failure -2, partial -1, a success +1 (up to the cap) for the options in
   // winFor (default: option a). Lost at 0.
-  function capCharge(out: Outcome, role: string): number {
+  // An option's fixed cost (cost:) is charged on top, in any mode.
+  function capCharge(out: Outcome, role: string, cost = 0): number {
     if (st.lost || !CAPITAL) return 0;
     let d = 0;
     if (out === 'failure') d = 0 - CAP.fail;
     else if (out === 'partial') d = 0 - CAP.partial; // 0 - x avoids -0 when partial costs nothing
     else if (out === 'success' && (CAP.winFor ?? []).includes(role)) d = Math.min(CAP.start, st.cap + CAP.win) - st.cap;
+    if (cost) d -= cost;
     st.cap += d;
     if (st.cap <= 0) { st.cap = 0; st.lost = true; st.lostNow = true; }
     return d;
@@ -258,7 +262,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
     st.D = applyEffects(st.D, o.outcomes[out]!, o.cond, o.role, out);
     if (cur.t === 'card') { if (priorIds.has(cur.id)) st.prior[cur.id] = P.secondLookBy === 'outcome' ? lookKey(lab, out, o.role) : lab; st.nDec++; }
     const capBefore = st.cap;
-    const capDelta = auto ? 0 : capCharge(out, o.role);
+    const capDelta = auto ? 0 : capCharge(out, o.role, o.cost);
     const res: ChoiceResult = {
       kind: cur.t, id: cur.id, lab, role: o.role, out, p: o.p, ps: o.ps, u, before: D0, after: st.D.slice(),
       capDelta, capBefore, capAfter: st.cap, lostNow: st.lostNow, auto,

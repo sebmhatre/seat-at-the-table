@@ -37,7 +37,8 @@ function offer(id: string, world: number[], earlier: string) {
   if (d.type === 'event') {
     const ev = model.events[id];
     const before = e.applyShock(world, ev);
-    const options: Option[] = ev.options.map((o) => ({ lab: o.label, role: o.role, outcomes: o.outcomes, cond: o.cond, shift: 0, rolls: o.chance < 1, ps: o.partialShare ?? model.params.partialShare, p: e.oddsFor(before, o.chance, o.role) }));
+    const certain = model.params.certain === true;
+    const options: Option[] = ev.options.map((o) => ({ lab: o.label, role: o.role, outcomes: o.outcomes, cond: o.cond, shift: 0, rolls: !certain && o.chance < 1, ps: o.partialShare ?? model.params.partialShare, cost: o.cost ?? 0, p: certain ? 1 : e.oddsFor(before, o.chance, o.role) }));
     return { e, before, options, era: 2 };
   }
   const look = model.cards[id].secondLook;

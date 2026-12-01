@@ -36,6 +36,7 @@ export interface OptionModel {
   role: OptionRole;
   chance: number;        // base chance of full success; 1 means certain (no roll)
   partialShare?: number; // share of the rest of the chance that is a half win (default params.partialShare)
+  cost?: number;         // capital charged when it is chosen, whatever happens (optional; any mode)
   cond: number | null;   // a dial whose low level weakens the gains (params.conditions)
   // Explicit effects of each outcome. success always; partial and failure when the option rolls.
   outcomes: Partial<Record<Outcome, Line[]>>;
@@ -104,6 +105,7 @@ export interface Params {
   roles: Roles;
   // Rules switched off in the game's rules file (model/rules.yaml). Missing means on.
   capitalOn?: boolean;
+  certain?: boolean; // uncertainty: certain. No dice: every option turns out as its success outcome.
   secondLooks?: boolean;
   eventsOn?: boolean;
   // Political capital rules. capitalSetting picks one; D is the game's setting, C is an easier one.
@@ -137,6 +139,7 @@ export interface Option {
   rolls: boolean; // false for a certain option
   p: number;      // chance of full success (1 for an option that is not rolled)
   ps: number;     // share of the rest that is a half win
+  cost: number;   // capital charged when chosen
 }
 
 export type Step =

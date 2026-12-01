@@ -50,6 +50,12 @@ Events also have a title, a setup, a shock line, and what the shock does (`shock
 - **Endings** are in `games/seat-2042/content/futures.yaml`: each has a `target` level for every category and a `radius` (how close, from 0 to 1, counts as "clearly there"). Test players aim for the first ending in the file.
 - **Which categories the rules use** is set under `roles` in `games/seat-2042/model/rules.yaml`: `mood` (averaged into the mood gauge), `institutions`, `trust`, and `tension` (for the review page's tense and cooperative worlds). Remove a role and the rules that use it do nothing.
 
+## Dice or certain
+
+At the top of `model/rules.yaml`, `uncertainty: dice` (2042) means every option rolls for success, half a win or failure. `uncertainty: certain` means no dice: every choice turns out as its `success` outcome, so an option needs only that outcome and no `chance`. The screens then leave out the odds words, the roll, the outcome word and the luck line.
+
+In either mode an option can carry a fixed capital `cost` (for example `cost: 2`), charged when it is chosen. If any option has a cost, `content/ui.yaml` needs a label `costsCapital`, such as "Costs {n} capital".
+
 ## Switch a rule on or off
 
 `games/seat-2042/model/rules.yaml` holds how the game plays. Each part starts with a comment saying what it does:

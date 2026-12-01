@@ -34,7 +34,7 @@ export function flatRules(file: Record<string, any>): Record<string, any> {
   const cap = body('capital'), mg = body('moodGains'), rf = body('roundFeedback'), ev = body('events');
   const schedule = file.rounds?.schedule ?? {};
   return {
-    schedule, moodThreshold: file.rounds?.moodThreshold ?? 2.5,
+    certain: file.uncertainty === 'certain', schedule, moodThreshold: file.rounds?.moodThreshold ?? 2.5,
     totalDecisions: file.rounds?.decisions ?? Object.values<string[]>(schedule).reduce((n, l) => n + l.length, 0),
     roles: file.roles, optionRoles: file.optionRoles ?? {},
     partialShare: file.chance?.partialShare ?? 0.4, betweenGap: file.ending?.betweenGap ?? 0.03, luckMargin: file.ending?.luckMargin ?? 1.2,
@@ -110,7 +110,7 @@ function options(id: string, d: any, dial: ReturnType<typeof dialLookup>): Optio
     const outcomes: OptionModel['outcomes'] = {};
     for (const out of OUTS) if (o.outcomes?.[out]) outcomes[out] = linesOf(o.outcomes[out].effects, dial, `Decision ${id}, option ${label}, ${out}`);
     return {
-      label, role: o.role ?? '', chance: o.chance, partialShare: o.partial_share, outcomes,
+      label, role: o.role ?? '', chance: o.chance ?? 1, partialShare: o.partial_share, cost: o.cost, outcomes,
       cond: o.condition ? dial(o.condition, `Decision ${id}, option ${label}, condition`) : null,
     };
   });

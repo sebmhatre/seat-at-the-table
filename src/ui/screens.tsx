@@ -20,6 +20,8 @@ function StoryPicture({ slot, worsens, k }: { slot: string; worsens: boolean; k:
 
 const C = content;
 const CAP = model.params.capitalSettings[model.params.capitalSetting];
+// Certain mode (model/rules.yaml, uncertainty: certain): no odds, no roll, no outcome word, no luck line.
+const CERTAIN = model.params.certain === true;
 type CardStep = Extract<Step, { t: 'card' }>;
 type EventStep = Extract<Step, { t: 'event' }>;
 
@@ -118,9 +120,11 @@ function Options({ step, data, onDecide }: { step: CardStep | EventStep; data: a
             <button type="button" class="opt" key={l} data-lab={l} aria-pressed={sel === l} onClick={() => setSel(l)}>
               <div class="opt-top">
                 <span class="opt-label">{d.label}</span>
-                <span class={`odds ${oddsClass(o.p)}`} data-odds>{oddsWord(o.p)}</span>
+                {/* Certain mode has no odds: the word is left out. */}
+                {o.rolls && <span class={`odds ${oddsClass(o.p)}`} data-odds>{oddsWord(o.p)}</span>}
               </div>
               <span class="opt-backed" data-backers>{label('backedBy', { backers: d.backers })}</span>
+              {o.cost > 0 && C.ui.labels.costsCapital && <span class="opt-cost" data-cost>{label('costsCapital', { n: o.cost })}</span>}
               {d.price && <span class="opt-price">{d.price}</span>}
               {sel === l && <span class="opt-case" data-case>{d.case}</span>}
             </button>
@@ -219,12 +223,12 @@ export function Outcome({ res, engine, onNext, opt }: { res: ChoiceResult; engin
   const lowWarn = !res.lostNow && engine.st.cap <= CAP.fail && engine.st.cap > 0;
   return (
     <section class="card" data-outcome={res.out}>
-      <Picture slot={`${res.kind === 'card' ? 'debate' : 'event'}-${res.id}`} outcome={res.out} alone={res.role === 'alone'} />
+      <Picture slot={`${res.kind === 'card' ? 'debate' : 'event'}-${res.id}`} outcome={CERTAIN ? null : res.out} alone={res.role === 'alone'} />
       <div class="meta">
         <span class="tag">{res.kind === 'card' ? (trendTitleOf[res.id] ?? label('debateTag')) : data.kindLabel}</span>
         <span>{o.label}</span>
       </div>
-      <div class={`out-head out-${res.out}`} role="status">{C.ui.outcomeHeads[res.out]}</div>
+      {!CERTAIN && <div class={`out-head out-${res.out}`} role="status">{C.ui.outcomeHeads[res.out]}</div>}
       {told.headline && <h2 class="out-headline">{told.headline}</h2>}
       {told.story && <p class="lede">{told.story}</p>}
       {extra && <p class="lede extra">{extra}</p>}
@@ -386,7 +390,7 @@ export function Ending({ engine, seed, onAgain }: { engine: Engine; seed: number
           ))}
         </div>
       </details>
-      <p>{luck}</p>
+      {en.rolls > 0 && <p>{luck}</p>}
       <p class="note">{E.note} <span data-seed={seed}>{label('gameNumber', { seed })}</span></p>
       {showBox && <textarea class="copybox" id="share-text" rows={3} readOnly ref={box} aria-label={label('copyResult')} value={share} />}
       <Dock>

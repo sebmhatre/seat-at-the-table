@@ -101,16 +101,23 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
       if (!o.label?.trim?.()) errors.push(`${at}, has no label.`);
       if (!o.backers?.trim?.()) errors.push(`${at}, has no "backers" (who supports it).`);
       if (!o.case?.trim?.()) errors.push(`${at}, has no "case" (their best argument).`);
-      // Nothing is certain (session 6): every option rolls, with a chance above 5% and below 95%.
-      if (typeof o.chance !== 'number' || !(o.chance > 0.05 && o.chance < 0.95)) errors.push(`${at}, needs a "chance" above 0.05 and below 0.95. Every option rolls; none is certain.`);
+      // With dice, nothing is certain (session 6): every option rolls, with a chance above 5% and below 95%.
+      // In certain mode (uncertainty: certain) there are no chances.
+      if (!P.certain && (typeof o.chance !== 'number' || !(o.chance > 0.05 && o.chance < 0.95))) errors.push(`${at}, needs a "chance" above 0.05 and below 0.95. Every option rolls; none is certain.`);
+      if (o.cost !== undefined) {
+        if (typeof o.cost !== 'number' || o.cost < 0) errors.push(`${at}, has a "cost" that is not a number of 0 or more.`);
+        else if (o.cost > 0 && P.capitalOn === false) warnings.push(`${at}, has a capital cost, but capital is switched off in model/rules.yaml, so it is not charged.`);
+        else if (o.cost > 0 && !files['ui.yaml'].labels?.costsCapital) errors.push(`${at}, has a capital cost, so ${CONTENT}/ui.yaml needs a label "costsCapital" (for example "Costs {n} capital").`);
+      }
       if (o.partial_share !== undefined && (typeof o.partial_share !== 'number' || o.partial_share < 0 || o.partial_share > 1)) errors.push(`${at}, has a "partial_share" that is not between 0 and 1.`);
       if (o.condition !== undefined && dialOk(`${at}, condition,`, o.condition)) {
         const k = dialNames.indexOf(o.condition) + 1 || dialIdsAll.indexOf(o.condition) + 1;
         if (!P.conditions?.[k]) errors.push(`${at}, has the condition "${o.condition}", but model/rules.yaml has no rule for it under "conditions".`);
       }
-      // Every option needs success, partial and failure.
+      // Every option needs success, partial and failure (in certain mode, only success).
       const outs = o.outcomes ?? {};
-      for (const out of ['success', 'partial', 'failure']) if (!outs[out]) errors.push(`${at}, has no "${out}" outcome.`);
+      for (const out of P.certain ? ['success'] : ['success', 'partial', 'failure']) if (!outs[out]) errors.push(`${at}, has no "${out}" outcome.`);
+      if (P.certain) for (const out of ['partial', 'failure']) if (outs[out]) warnings.push(`${at}, has a "${out}" outcome, which certain mode never uses.`);
       for (const k of Object.keys(outs)) if (!['success', 'partial', 'failure'].includes(k)) errors.push(`${at}, has an unknown outcome "${k}". Outcomes are success, partial and failure.`);
       for (const [out, t] of Object.entries<any>(outs)) {
         const w = `${at}, ${out}`;
