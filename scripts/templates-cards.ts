@@ -7,7 +7,7 @@ import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parse } from 'yaml';
 import { GAME_DIR, REVIEW_DIR, ROOT } from './lib/game.ts';
-import { fmt } from './lib/sheet.ts';
+import { fmt } from './lib/csv.ts';
 import { applyChanges, categories, decisionFile, decisionIds, gameTexts, OUTS, parsed, planImport, readInputs } from './lib/templates.ts';
 
 const args = process.argv.slice(2);

@@ -58,7 +58,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 ### Session 6, Stage A: one file per decision, and review tools
 - **One file per decision:** each of the 21 debates and 16 events now keeps its words and its mechanics together in `content/decisions/<id>.yaml`, with dial names instead of numbers. Every option has a chance, a half-win share, and explicit success, partial and failure effects. Each outcome has room for a headline, a story, a legacy line, story flags and extra lines (`docs/how-to-edit.md`).
 - **The game plays exactly as before:** 5,100 games recorded before the change replay with the same rolls, outcomes, endings and dials. The wording check output is unchanged.
-- **Review tools:** `npm run review:sheet` (a page of every decision, with chances in three worlds and warnings), `npm run sheet:export` and `npm run sheet:import` (edit in a spreadsheet; a dry run lists the changes in plain English), and the `/dev/outcomes/` page.
+- **Review tools:** `npm run review:sheet` (a page of every decision, with chances in three worlds and warnings), the spreadsheet tools (since replaced by the workshop templates), and the `/dev/outcomes/` page.
 
 ### Session 6, Stage B: nothing is certain
 - **Every option rolls:** the 35 options that were certain (all but two options c) now roll. Their old result is the success; half a win keeps half the gain and the full cost; failure keeps the cost. Their stories for half a win and failure come in Stage C.
@@ -100,6 +100,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Stage 9 done:** balance warnings (`check:balance`), a review page for any game with review status and prompts to discuss, a comparison report (`compare`), a facilitator view (`?facilitator`, its 8 lines of wording await approval), and checks a game can switch off. 2042 plays identically.
 - **Stage 10 done:** `games/city-budget/`, a second game made only from the starter and filled templates (6 categories, 3 endings, 3 rounds, 6 decisions, certain mode, no events, capital or pictures), played start to finish in the browser; `npm run game:new`; `docs/make-a-game.md`. The owner approved its 415 lines of wording. 2042 plays identically.
 - **Browser tests after stage 10** (owner's Mac, phone-360): 22 passed, 8 skipped, the same as after stage 5. 2042's screens are unchanged by the engine work.
+- **Quick fixes after the review:** one-column layout on wide screens for a game with no world picture; capital pips follow the game's starting capital; a browser test that plays the city game through, on a phone and a wide screen (`city-360`, `city-wide`, part of `npm run test:e2e`); the old `sheet:export` and `sheet:import` removed.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.

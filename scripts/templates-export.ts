@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { GAME, GAME_DIR, ROOT } from './lib/game.ts';
 import { context, exportTabs, gameTexts, headerOf, parsed, TABS } from './lib/templates.ts';
-import { fmt, parseCsv } from './lib/sheet.ts';
+import { fmt, parseCsv } from './lib/csv.ts';
 
 const args = process.argv.slice(2);
 const at = args.indexOf('--out');

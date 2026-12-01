@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { buildModel } from '../../src/engine/decisions.ts';
 import { ROOT, decisionsOf } from '../../scripts/lib/content.ts';
 import { GAME_DIR } from '../../scripts/lib/game.ts';
-import { parseCsv } from '../../scripts/lib/sheet.ts';
+import { parseCsv } from '../../scripts/lib/csv.ts';
 import { applyChanges, context, contentOf, exportTabs, gameTexts, parsed, planImport, tabOf, type Input } from '../../scripts/lib/templates.ts';
 
 const texts = gameTexts(GAME_DIR), docs = parsed(texts), rules = docs['model/rules.yaml'];

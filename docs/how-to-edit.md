@@ -59,7 +59,7 @@ Anywhere an effect or a chance goes, you can write a word in place of a number. 
 
 For example, `Trust: up a lot` or `chance: Likely`. Case and extra spaces do not matter. Change the numbers in `scales` and every word changes with them. Numbers still work everywhere, for fine-tuning.
 
-A chance word is the chance in a neutral world. The game still moves it with the world, so a "Likely" option can show as "Very likely" in a calm world. The spreadsheet takes words too. `npm run sheet:import` names any word that is not in the scales before it writes anything, and the content check does the same for the files.
+A chance word is the chance in a neutral world. The game still moves it with the world, so a "Likely" option can show as "Very likely" in a calm world. The templates take words too. `npm run templates:import` names any word that is not in the scales before it writes anything, and the content check does the same for the files.
 
 ## Dice or certain
 
@@ -162,16 +162,7 @@ To see one outcome exactly as a player does, run `npm run dev -- --host` and ope
 
 ## Edit in a spreadsheet
 
-The workshop templates (next section) do this and more. This older sheet is kept for now.
-
-
-1. Run `npm run sheet:export`. It writes `review/decisions.csv`, with one row per option and outcome and one column per dial.
-2. Open it in a spreadsheet, edit it, and save it as CSV (UTF-8). Keep the first row as it is. Leave a dial's cell empty for no change. Write two numbers as `0.19; -0.06`. The chance and half-win share must be the same on every row of an option.
-3. Run `npm run sheet:import review/decisions.csv`. It lists every change in plain English and changes nothing.
-4. If the list is right, run `npm run sheet:import review/decisions.csv -- --apply`. It writes the changes into the decision files, keeping their comments, and runs the content check.
-5. If you changed any words, run `npm run wording:accept`.
-
-The `review/` folder is not saved in git. Export a fresh sheet before each round of edits.
+Use the workshop templates (below): `npm run templates:export` writes the whole game as spreadsheet tabs, and `npm run templates:import` reads them back. They replace the older `sheet:export` and `sheet:import`, which were removed.
 
 ## Balance, comparing versions and the facilitator view
 

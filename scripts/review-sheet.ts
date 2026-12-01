@@ -15,7 +15,7 @@ import { makeEngine } from '../src/engine/engine.ts';
 import type { Label, Outcome } from '../src/engine/types.ts';
 import { linesOf, dialLookup } from '../src/engine/decisions.ts';
 import { reviewWorlds } from '../src/engine/worlds.ts';
-import { fmt, OUTS } from './lib/sheet.ts';
+import { fmt, OUTS } from './lib/csv.ts';
 
 const GAMES = 1000; // random games used to find options that are best in nearly every world
 const { files, errors } = loadContent();

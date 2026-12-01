@@ -21,10 +21,12 @@ export function Btn(props: { id?: string; onClick: () => void; ghost?: boolean; 
 // The sticky bottom bar that holds the main button(s).
 export const Dock = ({ children }: { children: ComponentChildren }) => <div class="dock"><div class="btn-row">{children}</div></div>;
 
+// One pip per point of capital, up to the game's starting capital (the most a player can hold).
 export function Pips({ cap }: { cap: number }) {
+  const max = model.params.capitalSettings[model.params.capitalSetting]?.start ?? 8;
   return (
-    <span class="pips" role="img" aria-label={label('capitalAria', { cap })}>
-      {Array.from({ length: 8 }, (_, i) => <b key={i} class={i < cap ? 'on' : ''} />)}
+    <span class="pips" role="img" aria-label={label('capitalAria', { cap, max })}>
+      {Array.from({ length: max }, (_, i) => <b key={i} class={i < cap ? 'on' : ''} />)}
     </span>
   );
 }

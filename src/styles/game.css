@@ -11,6 +11,9 @@ h1, h2, h3, p { margin: 0; }
 @media (min-width: 940px) {
   #layout { max-width: 1080px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: 28px; padding-top: 24px; }
   #left { position: sticky; top: 24px; }
+  /* A game with no world picture: one column, as on a phone, with the status bars above the screen. */
+  #layout.no-world { max-width: 560px; grid-template-columns: minmax(0, 1fr); }
+  #layout.no-world #left { position: static; }
 }
 
 /* HUD */

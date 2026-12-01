@@ -10,7 +10,7 @@ import { buildModel } from '../src/engine/decisions.ts';
 import { decisionsOf } from './lib/content.ts';
 import { GAME, GAME_DIR, ROOT } from './lib/game.ts';
 import { balance } from './lib/balance.ts';
-import { fmt, parseCsv } from './lib/sheet.ts';
+import { fmt, parseCsv } from './lib/csv.ts';
 import { applyChanges, context, contentOf, exportTabs, gameTexts, parsed, planImport, RECORD, TABS } from './lib/templates.ts';
 
 const args = process.argv.slice(2);

@@ -96,7 +96,7 @@ export function App() {
   }
 
   return (
-    <div id="layout" data-phase={phase}>
+    <div id="layout" data-phase={phase} class={content.images?.['world-scene'] ? undefined : 'no-world'}>
       <header id="left">
         {phase !== 'title' && <h1 class="sr-only">{content.ui.title}</h1>}
         {showHud && <Hud engine={eng!} />}

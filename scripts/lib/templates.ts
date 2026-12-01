@@ -7,7 +7,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { Document, isMap, isScalar, parse, parseDocument } from 'yaml';
 import { closest } from './content.ts';
-import { fmt, parseCsv, plusSigns, toCsvLine } from './sheet.ts';
+import { fmt, parseCsv, plusSigns, toCsvLine } from './csv.ts';
 
 export type Row = Record<string, string>;
 type Path = (string | number)[];
