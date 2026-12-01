@@ -87,7 +87,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 ### Session 6, Stage D: new outcome screen and story ending (built; wording approved)
 - **Outcome screen:** headline, story, what changed (in words, with the five cluster bars), why it went this way, what it sets up, capital. A spotlight marks the changed cues in the world scene.
 - **Story ending:** the future's story in three versions, turning points with legacy lines, momentum, the closest futures; an epilogue for a lost seat.
-- **Done:** wording approved; phone-sized browser tests pass on the owner's Mac; screenshots in `docs/art-review/stage-d-*.png`. **Not yet done:** the phone check; Firefox was not run.
+- **Done:** wording approved; phone-sized browser tests pass on the owner's Mac; screenshots in `docs/art-review/stage-d-*.png`. **Not yet done:** the phone check. **Firefox:** all 15 Firefox tests failed on the owner's Mac (cause not yet known; probably the browser is not installed). Left for later by the owner.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
