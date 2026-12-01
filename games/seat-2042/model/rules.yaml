@@ -1,0 +1,132 @@
+# How the game plays: its rounds, the rules and their numbers. Categories are named by their ids in
+# content/dials.yaml; option roles are set in each decision file. docs/how-to-edit.md explains each part.
+
+# Rounds (2042: eras). schedule: the debates of each round, in order; N2* picks N2O or N2S by the mood. decisions: how many
+# the player makes. moodThreshold: a mood gauge at or above this counts as cooperative.
+rounds:
+  schedule:
+    "1": [ N1, C1, I1 ]
+    "2": [ N2*, C2, I2 ]
+    "3": [ N3*, C3, R3 ]
+    "4": [ N4*, C4, R4, I3 ]
+    "5": [ N5*, C5, R5, I4 ]
+  decisions: 17
+  moodThreshold: 2.5
+
+# Which categories (content/dials.yaml) the rules below use. mood: averaged into the mood gauge. institutions: moves bold
+# odds. trust: takes trust feedback, the failure penalty and the low-trust caps. tension: the review page's tense world.
+# Remove a role and the rules that use it do nothing.
+roles:
+  mood: [ calm, trust ]
+  institutions: institutions
+  trust: trust
+  tension: [ calm, wars, trust ]
+
+# The rules each option role carries (an option's role is set in its decision file). odds: how its chance moves with
+# the world (mood x (gauge - 2.5) + institutions x (level - 2.5) + bonus, kept between min and max). moodFree: its gains
+# ignore the mood. failPenalty: a failure costs trust (rules.failPenalty). secondLook: a second look boosts its gains
+# or changes its costs. autopilot: the option taken after a lost seat. A role not listed plays plain.
+optionRoles:
+  bold:
+    odds: { mood: 0.11, institutions: 0.05, bonus: 0.05, min: 0.08, max: 0.9 }
+    failPenalty: true
+    secondLook: gains
+  steady:
+    odds: { mood: 0.05, institutions: 0, bonus: 0, min: 0.6, max: 0.95 }
+    autopilot: true
+  alone:
+    odds: { mood: 0.05, institutions: 0, bonus: 0, min: 0.3, max: 0.95 }
+    moodFree: true
+    secondLook: costs
+
+# partialShare: the share of the rest of an option's chance that is half a win (an option can set its own).
+chance:
+  partialShare: 0.4
+
+# betweenGap: two endings this close count as "between". luckMargin: how far wins can stray from the odds before
+# the ending calls the luck good or bad.
+ending:
+  betweenGap: 0.03
+  luckMargin: 1.2
+
+# Each rule can be switched off with on: false. The numbers are what 2042 uses.
+rules:
+  # Political capital: start, what a failure and half a win cost, what a success of the winFor roles and each new round
+  # give back. At 0 the seat is lost. Off: no capital, no lost seat. setting picks one of settings.
+  capital:
+    on: true
+    setting: D
+    settings:
+      D: { start: 8, fail: 2, partial: 1, win: 1, era: 1, winFor: [ bold, alone ] }
+      C: { start: 8, fail: 2, partial: 0, win: 1, era: 1, winFor: [ bold ] }
+
+  # Gains grow or shrink with the mood: x (perGauge x gauge), kept between min and max, then x scale.
+  moodGains:
+    on: true
+    perGauge: 0.35
+    min: 0.5
+    max: 1.4
+    scale: 1
+
+  # An option's condition (a category) cuts its gains to scale x when that category is below `below`.
+  conditions:
+    on: true
+    calm:
+      below: 2.5
+      scale: 0.6
+    institutions:
+      below: 2.5
+      scale: 0.7
+
+  # Gains to these categories also raise the trust role by share x the gain.
+  trustFeedback:
+    on: true
+    from: [ fairness, information ]
+    share: 0.3
+
+  # When an option whose role has failPenalty fails, the trust role falls by amount.
+  failPenalty:
+    on: true
+    amount: 0.8
+
+  # When trust is at or below atOrBelow, these categories cannot go above max.
+  lowTrustCaps:
+    on: true
+    atOrBelow: 2
+    caps: [ ai_rules, resilience ]
+    max: 3.5
+
+  # At the end of each round: a mood gauge at or above calmAtOrAbove lifts `lifts` by up; below tenseBelow drops `drops`
+  # by down.
+  roundFeedback:
+    on: true
+    calmAtOrAbove: 3
+    tenseBelow: 2
+    up: 0.35
+    down: 0.3
+    lifts: [ calm, trade, wars, trust, institutions ]
+    drops: [ calm, trade, wars, trust ]
+
+  # At the end of each round these categories drift by these amounts.
+  drift:
+    on: true
+    energy: 0.15
+    emissions: 0.15
+    climate: -0.3
+    power: -0.15
+
+  # Debates with a second_look (2042: R3, R4, R5) change with an earlier choice; by: option, or outcome (option and result).
+  secondLooks:
+    on: true
+    by: outcome
+
+  # Events: pool (in draw order), the chance of a second event in a round, whether the first comes after the first
+  # decision, and how hard shocks hit (shockScale for harm, luckScale for help, negativeBias for harmful events).
+  events:
+    on: true
+    pool: [ pandemic, crash, aiincident, climatedisaster, energyspike, flareup, leak, tariffs, exportban, ailawdelay, mediapurchase, cleanbreakthrough, thaw, audittools, reformwave, rejoin ]
+    secondEventChance: 0.25
+    firstAfterFirstDecision: true
+    shockScale: 0.7
+    luckScale: 0.7
+    negativeBias: 1

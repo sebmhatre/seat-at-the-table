@@ -1,5 +1,5 @@
 // Builds the engine's model from a game's files: the categories (content/dials.yaml), the endings
-// (content/futures.yaml), the rules (model/params.json) and the decisions (content/decisions/*.yaml). Files name
+// (content/futures.yaml), the rules (model/rules.yaml) and the decisions (content/decisions/*.yaml). Files name
 // categories by id or name; the engine numbers them 1..count in file order. Throws a plain-English error for a
 // category or ending it does not know.
 import type { CardModel, DialsModel, Effects, EventModel, Label, Line, Model, OptionModel, Outcome, Params, Roles, WeightTerm } from './types.ts';
@@ -23,8 +23,42 @@ export function dialLookup(names: DialNames) {
   };
 }
 
-// The categories and endings, and the rules with their categories resolved to numbers.
-export function buildWorld(names: DialNames, futures: FuturesText, file: Record<string, any>): { dials: DialsModel; params: Params } {
+// A game's rules file (model/rules.yaml: rounds, roles, optionRoles, chance, ending and a rules block where each rule
+// has on: true or false) in the engine's flat form. A rule switched off becomes its "does nothing" setting.
+export const RULES = ['capital', 'moodGains', 'conditions', 'trustFeedback', 'failPenalty', 'lowTrustCaps', 'roundFeedback', 'drift', 'secondLooks', 'events'];
+export function flatRules(file: Record<string, any>): Record<string, any> {
+  const R = file.rules ?? {}, on = (k: string) => R[k] !== undefined && R[k].on !== false;
+  const body = (k: string) => { const { on: _on, ...rest } = R[k] ?? {}; void _on; return rest; };
+  const unknown = Object.keys(R).filter((k) => !RULES.includes(k));
+  if (unknown.length) throw new Error(`model/rules.yaml: rules has an unknown rule "${unknown[0]}". The rules are ${RULES.join(', ')}.`);
+  const cap = body('capital'), mg = body('moodGains'), rf = body('roundFeedback'), ev = body('events');
+  const schedule = file.rounds?.schedule ?? {};
+  return {
+    schedule, moodThreshold: file.rounds?.moodThreshold ?? 2.5,
+    totalDecisions: file.rounds?.decisions ?? Object.values<string[]>(schedule).reduce((n, l) => n + l.length, 0),
+    roles: file.roles, optionRoles: file.optionRoles ?? {},
+    partialShare: file.chance?.partialShare ?? 0.4, betweenGap: file.ending?.betweenGap ?? 0.03, luckMargin: file.ending?.luckMargin ?? 1.2,
+    capitalOn: on('capital'), capitalSetting: cap.setting ?? 'D',
+    capitalSettings: on('capital') ? cap.settings : { D: { start: 8, fail: 0, partial: 0, win: 0, era: 0 } },
+    moodGain: on('moodGains') ? { perGauge: mg.perGauge, min: mg.min, max: mg.max } : { perGauge: 0, min: 1, max: 1 },
+    effect_scale: on('moodGains') ? mg.scale ?? 1 : 1,
+    conditions: on('conditions') ? body('conditions') : {},
+    trustFeedback: on('trustFeedback') ? { dials: body('trustFeedback').from ?? [], share: body('trustFeedback').share ?? 0 } : { dials: [], share: 0 },
+    fail_trust: on('failPenalty') ? body('failPenalty').amount ?? 0 : 0,
+    lowTrust: on('lowTrustCaps') ? body('lowTrustCaps') : { atOrBelow: -1, caps: [], max: 5 },
+    fb_up: rf.up ?? 0, fb_dn: rf.down ?? 0, feedbackCalm: rf.calmAtOrAbove ?? 3.0, feedbackTense: rf.tenseBelow ?? 2.0,
+    feedback: on('roundFeedback') ? { up: rf.lifts ?? [], down: rf.drops ?? [] } : { up: [], down: [] },
+    drift: on('drift') ? body('drift') : {},
+    secondLooks: on('secondLooks'), secondLookBy: body('secondLooks').by ?? 'option',
+    eventsOn: on('events'), eventPool: on('events') ? ev.pool ?? [] : [], event_extra: ev.secondEventChance ?? 0,
+    eventsAfterFirstDecision: ev.firstAfterFirstDecision ?? true, shock_scale: ev.shockScale ?? 1, luckScale: ev.luckScale ?? 1, neg_event_bias: ev.negativeBias ?? 1,
+  };
+}
+
+// The categories and endings, and the rules with their categories resolved to numbers. `file` is the rules file
+// (model/rules.yaml); a file already in flat form (as older layouts and tests build) is taken as it is.
+export function buildWorld(names: DialNames, futures: FuturesText, rulesFile: Record<string, any>): { dials: DialsModel; params: Params } {
+  const file = rulesFile.rules || rulesFile.rounds ? flatRules(rulesFile) : rulesFile;
   const keys = Object.keys(names).sort((x, y) => Number(x) - Number(y));
   const dial = dialLookup(names);
   const ids = keys.map((k) => names[k].id ?? k);
@@ -39,7 +73,7 @@ export function buildWorld(names: DialNames, futures: FuturesText, file: Record<
     if (gap >= 0) throw new Error(`content/futures.yaml: ending "${f}" has no target for the category "${ids[gap]}".`);
     scenarios[f] = t; radius[f] = num(x.radius, `content/futures.yaml: ending "${f}" radius`);
   }
-  const at = (where: string) => (v: unknown) => dial(v, `model/params.json: ${where}`);
+  const at = (where: string) => (v: unknown) => dial(v, `model/rules.yaml: ${where}`);
   const byKey = (o: Record<string, any> | undefined, where: string) => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [String(at(where)(k)), v]));
   const r = file.roles ?? {};
   const roles: Roles = {

@@ -42,8 +42,8 @@ export const eventsOf = (files: Files) => Object.fromEntries(Object.entries(deci
 export function loadModel(files: Files = loadContent().files, dir = MODEL_DIR): Model {
   return buildModel(decisionsOf(files), files['dials.yaml']?.dials ?? {}, files['futures.yaml']?.futures ?? {}, loadParams(dir));
 }
-// The game's rules file (model/params.json), as written (categories by id).
-export const loadParams = (dir = MODEL_DIR) => JSON.parse(readFileSync(join(dir, 'params.json'), 'utf8'));
+// The game's rules file (model/rules.yaml), as written (categories by id, rules with on: true or false).
+export const loadParams = (dir = MODEL_DIR) => parse(readFileSync(join(dir, 'rules.yaml'), 'utf8'));
 
 // Keys whose string values are ids, settings or file names, not text shown to players.
 const NOT_TEXT = new Set(['id', 'kind', 'file', 'transition', 'image', 'debates', 'trend', 'draw', 'style', 'settings',

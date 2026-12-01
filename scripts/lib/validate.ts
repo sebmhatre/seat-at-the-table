@@ -53,12 +53,13 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     for (const slot of list)
       for (const id of slot.includes('*') ? [slot.replace('*', 'O'), slot.replace('*', 'S')] : [slot]) {
         scheduled.add(id);
-        if (!debates[id]) errors.push(`${MODEL}/params.json schedules debate ${id} in era ${era}, but there is no debate with that id in content/decisions/.${hint(id, debateIds)}`);
-        else if (debates[id].era !== Number(era)) errors.push(`Debate ${id} says era ${debates[id].era}, but model/params.json schedules it in era ${era}.`);
+        if (!debates[id]) errors.push(`${MODEL}/rules.yaml schedules debate ${id} in era ${era}, but there is no debate with that id in content/decisions/.${hint(id, debateIds)}`);
+        else if (debates[id].era !== Number(era)) errors.push(`Debate ${id} says era ${debates[id].era}, but model/rules.yaml schedules it in era ${era}.`);
       }
-  for (const id of debateIds) if (!scheduled.has(id)) errors.push(`Debate ${id} is never scheduled. Add it to "schedule" in model/params.json.`);
-  for (const id of P.eventPool ?? []) if (!events[id]) errors.push(`${MODEL}/params.json lists event ${id} in "eventPool", but there is no event with that id in content/decisions/.${hint(id, eventIds)}`);
-  for (const id of eventIds) if (!(P.eventPool ?? []).includes(id)) errors.push(`Event ${id} is not in "eventPool" in model/params.json, so it can never happen.`);
+  for (const id of debateIds) if (!scheduled.has(id)) errors.push(`Debate ${id} is never scheduled. Add it to "schedule" in model/rules.yaml.`);
+  if (P.eventsOn === false && eventIds.length) warnings.push(`Events are switched off in model/rules.yaml, so the ${eventIds.length} event file(s) in ${CONTENT}/decisions/ are not used.`);
+  for (const id of P.eventPool ?? []) if (!events[id]) errors.push(`${MODEL}/rules.yaml lists event ${id} in "eventPool", but there is no event with that id in content/decisions/.${hint(id, eventIds)}`);
+  if (P.eventsOn !== false) for (const id of eventIds) if (!(P.eventPool ?? []).includes(id)) errors.push(`Event ${id} is not in "eventPool" in model/rules.yaml, so it can never happen.`);
 
   // ---- trends: every trend reaches the table through at least one debate
   for (const t of files['trends.yaml'].trends ?? [])
@@ -96,7 +97,7 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
       if (!/^[a-z][a-z0-9_]*$/.test(lab)) errors.push(`${kind} ${id} has an option called "${lab}". Option ids are lowercase letters, numbers and _.`);
       if (!o || typeof o !== 'object') { errors.push(`${at}, is empty.`); continue; }
       if (!o.role) errors.push(`${at}, has no "role". Roles are ${Object.keys(P.optionRoles ?? {}).join(', ')}.`);
-      else if (!P.optionRoles?.[o.role]) warnings.push(`${at}, has the role "${o.role}", which has no rules in model/params.json (optionRoles), so it plays plain.`);
+      else if (!P.optionRoles?.[o.role]) warnings.push(`${at}, has the role "${o.role}", which has no rules in model/rules.yaml (optionRoles), so it plays plain.`);
       if (!o.label?.trim?.()) errors.push(`${at}, has no label.`);
       if (!o.backers?.trim?.()) errors.push(`${at}, has no "backers" (who supports it).`);
       if (!o.case?.trim?.()) errors.push(`${at}, has no "case" (their best argument).`);
@@ -105,7 +106,7 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
       if (o.partial_share !== undefined && (typeof o.partial_share !== 'number' || o.partial_share < 0 || o.partial_share > 1)) errors.push(`${at}, has a "partial_share" that is not between 0 and 1.`);
       if (o.condition !== undefined && dialOk(`${at}, condition,`, o.condition)) {
         const k = dialNames.indexOf(o.condition) + 1 || dialIdsAll.indexOf(o.condition) + 1;
-        if (!P.conditions?.[k]) errors.push(`${at}, has the condition "${o.condition}", but model/params.json has no rule for it under "conditions".`);
+        if (!P.conditions?.[k]) errors.push(`${at}, has the condition "${o.condition}", but model/rules.yaml has no rule for it under "conditions".`);
       }
       // Every option needs success, partial and failure.
       const outs = o.outcomes ?? {};

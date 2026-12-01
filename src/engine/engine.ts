@@ -60,6 +60,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
   const ROUNDS = Object.keys(P.schedule).length, EVENTS = P.eventPool.length > 0;
   const gauge = (D: number[]) => moodGauge(M, D);
   const CAP = P.capitalSettings[opts.capitalSetting ?? P.capitalSetting];
+  const CAPITAL = P.capitalOn !== false; // capital switched off: no charges and no lost seat
   const rng = mulberry32(seed);
   const priorIds = new Set(Object.values(M.cards).flatMap((c) => (c.secondLook ? [c.secondLook.after] : [])));
 
@@ -112,8 +113,8 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
 
   function eraEnd(D0: number[]): number[] {
     const D = D0.slice(), gg = gauge(D);
-    if (gg >= 3.0) for (const k of P.feedback.up) D[k - 1] += P.fb_up;
-    else if (gg < 2.0) for (const k of P.feedback.down) D[k - 1] -= P.fb_dn;
+    if (gg >= (P.feedbackCalm ?? 3.0)) for (const k of P.feedback.up) D[k - 1] += P.fb_up;
+    else if (gg < (P.feedbackTense ?? 2.0)) for (const k of P.feedback.down) D[k - 1] -= P.fb_dn;
     for (const k in P.drift) D[+k - 1] += P.drift[k];
     lowTrustCap(D);
     return D.map((x) => clip(x, 1, 5));
@@ -153,7 +154,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
   function cardOptions(cid: string) {
     const card = M.cards[cid];
     let mod: [number, number, number] | undefined;
-    if (card.secondLook) {
+    if (card.secondLook && P.secondLooks !== false) {
       const was = st.prior[card.secondLook.after] || 'none', key = lookRow(M.cards[card.secondLook.after], card.secondLook.mod, was);
       mod = card.secondLook.mod[card.secondLook.mod[key] ? key : 'none'];
     }
@@ -196,7 +197,7 @@ export function makeEngine(M: Model, seed: number, opts: EngineOptions = {}) {
   // Political capital (setting D): failure -2, partial -1, a success +1 (up to the cap) for the options in
   // winFor (default: option a). Lost at 0.
   function capCharge(out: Outcome, role: string): number {
-    if (st.lost) return 0;
+    if (st.lost || !CAPITAL) return 0;
     let d = 0;
     if (out === 'failure') d = 0 - CAP.fail;
     else if (out === 'partial') d = 0 - CAP.partial; // 0 - x avoids -0 when partial costs nothing

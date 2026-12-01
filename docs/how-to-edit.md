@@ -48,11 +48,29 @@ Events also have a title, a setup, a shock line, and what the shock does (`shock
 
 - **Categories** (the dials) are in `games/seat-2042/content/dials.yaml`: each has an `id` (used in files), the `name` and words players see, a `start` level (1 to 5) and a `weight` (how much it counts when matching the world to an ending). Decisions can name a category by its id or its name.
 - **Endings** are in `games/seat-2042/content/futures.yaml`: each has a `target` level for every category and a `radius` (how close, from 0 to 1, counts as "clearly there"). Test players aim for the first ending in the file.
-- **Which categories the rules use** is set under `roles` in `games/seat-2042/model/params.json`: `mood` (averaged into the mood gauge), `institutions`, `trust`, and `tension` (for the review page's tense and cooperative worlds). Remove a role and the rules that use it do nothing.
+- **Which categories the rules use** is set under `roles` in `games/seat-2042/model/rules.yaml`: `mood` (averaged into the mood gauge), `institutions`, `trust`, and `tension` (for the review page's tense and cooperative worlds). Remove a role and the rules that use it do nothing.
+
+## Switch a rule on or off
+
+`games/seat-2042/model/rules.yaml` holds how the game plays. Each part starts with a comment saying what it does:
+
+- `rounds`: the schedule of debates in each round, how many decisions the player makes, and the mood threshold.
+- `roles`: which categories the rules use (mood, institutions, trust, tension).
+- `optionRoles`: the rules each option role carries (see below).
+- `chance` and `ending`: the half-win share, and how the ending is judged.
+- `rules`: one block per rule, each with `on: true` or `on: false` and its numbers. The rules are **capital**, **moodGains**, **conditions**, **trustFeedback**, **failPenalty**, **lowTrustCaps**, **roundFeedback**, **drift**, **secondLooks** and **events**.
+
+Switching a rule off makes it do nothing:
+
+- **capital off:** no capital is shown or charged, and the seat is never lost;
+- **events off:** no events happen, and event files are not used;
+- **secondLooks off:** R3, R4 and R5 play as ordinary debates.
+
+The check (`npm run check:content`) names any rule it does not know.
 
 ## Options and their roles
 
-Each option has an id (2042 uses `a`, `b` and `c`) and a `role`. The role carries the rules, set under `optionRoles` in `model/params.json`:
+Each option has an id (2042 uses `a`, `b` and `c`) and a `role`. The role carries the rules, set under `optionRoles` in `model/rules.yaml`:
 
 - **bold:** its chance moves with the mood and institutions; a failure also costs trust; a second look boosts it; its success earns capital back.
 - **steady:** the autopilot takes it after a lost seat.
@@ -68,7 +86,7 @@ Find the option (`a`, `b` or `c`), then the outcome (`success`, `partial` or `fa
 
 ## Change a chance
 
-Change `chance:`, a number between 0.05 and 0.95. For example, 0.4 means a 40% chance of full success in a neutral world. The game then moves it with the world, using the rules for the option's `role` in `games/seat-2042/model/params.json` under `optionRoles`:
+Change `chance:`, a number between 0.05 and 0.95. For example, 0.4 means a 40% chance of full success in a neutral world. The game then moves it with the world, using the rules for the option's `role` in `games/seat-2042/model/rules.yaml` under `optionRoles`:
 
 - **bold** (option a in 2042): better when the mood is calm and when institutions are strong. It always stays between 8% and 90%.
 - **steady** and **alone** (options b and c): a little better in a calm mood. Steady stays between 60% and 95%; alone between 30% and 95%.
@@ -81,7 +99,7 @@ Nothing is certain: every option rolls, and the check fails for a chance at or a
 
 Under `effects:`, each line is a dial and a change. The dial names must match `games/seat-2042/content/dials.yaml` exactly. A plus sign raises the dial and a minus sign lowers it. Dials run from 1 to 5, so +1 is a big change and +0.1 a small one.
 
-The numbers are what the outcome does before a few rules that the game applies everywhere (in `games/seat-2042/model/params.json`):
+The numbers are what the outcome does before a few rules that the game applies everywhere (in `games/seat-2042/model/rules.yaml`):
 
 - **Gains (plus numbers) grow or shrink with the world's mood,** from ×0.5 in a very tense world to ×1.4 in a very calm one. The gains of an option with the role `alone` do not depend on the mood, because a country can make that choice alone.
 - **Costs (minus numbers) apply as written.**

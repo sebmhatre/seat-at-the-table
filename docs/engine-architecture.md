@@ -80,9 +80,9 @@ An exact number is always allowed, for fine-tuning.
 
 1. **Record and guard** (done): 5,400 games of 2042 in `tests/fixtures/parity-engine.json`.
 2. **Game folder** (done): 2042 is in `games/seat-2042/`; the game is chosen with `GAME` (the `@game` alias for the build, `scripts/lib/game.ts` for scripts).
-3. **Named categories and endings** (done): ids, start levels and weights in `content/dials.yaml`; targets and radii in `content/futures.yaml`; `roles` and the rule lists by id in `model/params.json`; any number of categories and endings; games without events or with fewer rounds play. (The file names stay as they were; the separate world and endings files of the design can come with the importer.)
-4. **Rounds and option roles** (done): every option has a `role`; the rules that hung on letters are `optionRoles` in `model/params.json`; two to four options of any id; any number of rounds (the schedule's entries), with pips and the last recap following it. The words for era, debate and event were already in `content/ui.yaml`.
-5. **Rules as a list,** each switched on and tuned in the game file.
+3. **Named categories and endings** (done): ids, start levels and weights in `content/dials.yaml`; targets and radii in `content/futures.yaml`; `roles` and the rule lists by id in `model/rules.yaml`; any number of categories and endings; games without events or with fewer rounds play. (The file names stay as they were; the separate world and endings files of the design can come with the importer.)
+4. **Rounds and option roles** (done): every option has a `role`; the rules that hung on letters are `optionRoles` in `model/rules.yaml`; two to four options of any id; any number of rounds (the schedule's entries), with pips and the last recap following it. The words for era, debate and event were already in `content/ui.yaml`.
+5. **Rules as a list** (done): `model/rules.yaml`, with comments, has rounds, roles, option roles, chance and ending settings, and a `rules` block of ten rules, each with `on` and its numbers. Off means it does nothing: capital off means no capital and no lost seat; events off means no events; second looks off means plain debates. The round-feedback thresholds moved from the code into the file.
 6. **Certain mode,** with optional fixed capital costs.
 7. **Scales:** effect and chance words turned into numbers.
 8. **The template workbook and importer:** CSV tabs, validation, dry run, merge, sources, review status; printable cards.

@@ -99,7 +99,13 @@ export interface Params {
   lowTrust: { atOrBelow: number; caps: number[]; max: number };
   // Round end: a calm world lifts the `up` categories by fb_up, a tense one drops the `down` ones by fb_dn.
   feedback: { up: number[]; down: number[] };
+  feedbackCalm?: number;  // round feedback lifts at a gauge at or above this (default 3.0)
+  feedbackTense?: number; // and drops below this (default 2.0)
   roles: Roles;
+  // Rules switched off in the game's rules file (model/rules.yaml). Missing means on.
+  capitalOn?: boolean;
+  secondLooks?: boolean;
+  eventsOn?: boolean;
   // Political capital rules. capitalSetting picks one; D is the game's setting, C is an easier one.
   capitalSetting: CapitalSettingId;
   capitalSettings: Record<CapitalSettingId, CapitalSetting>;

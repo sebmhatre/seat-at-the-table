@@ -250,7 +250,7 @@ export function Outcome({ res, engine, onNext, opt }: { res: ChoiceResult; engin
           <p>{fill(U.setsUp, { ask: sets.ask })} {sets.line}</p>
         </section>
       )}
-      {capTxt && <div class="capline"><span>{capTxt}</span><Pips cap={engine.st.cap} /></div>}
+      {capTxt && model.params.capitalOn !== false && <div class="capline"><span>{capTxt}</span><Pips cap={engine.st.cap} /></div>}
       <Hint id="firstCapital" when={res.capDelta !== 0} />
       {lowWarn && <p class="warnbox">{K.low}</p>}
       <Dock><Btn id="cont" onClick={onNext}>{res.lostNow ? label('continue') : label('next')}</Btn></Dock>

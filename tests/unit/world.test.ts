@@ -2,7 +2,7 @@
 // the rules find categories by role, and a rule whose role is missing does nothing.
 import { describe, expect, it } from 'vitest';
 import { buildModel, buildWorld, futuresOf, makeEngine, model, moodGauge, mulberry32, playGame, PLAYERS, ROUNDS } from '../../src/engine/index.ts';
-import { loadContent, loadParams } from '../../scripts/lib/content.ts';
+import { loadContent } from '../../scripts/lib/content.ts';
 import { validate } from '../../scripts/lib/validate.ts';
 
 // A made-up game: three categories, two endings, one round of two decisions, no roles.
@@ -17,9 +17,14 @@ const option = (label: string, effects: Record<string, number>) => ({
   outcomes: { success: { story: 'x', effects }, partial: { story: 'x', effects: {} }, failure: { story: 'x', effects: {} } },
 });
 const decision = (id: string) => ({ id, type: 'debate', era: 1, options: { a: option('a', { air: 1 }), b: option('b', { jobs: 0.5 }), c: option('c', { budget: 0.5, air: -0.3 }) } });
+// Its rules file: one round, no events, no capital, and every rule but mood gains switched off.
 const params = {
-  ...loadParams(), schedule: { 1: ['D1', 'D2'] }, eventPool: [], event_extra: 0, eventsAfterFirstDecision: false,
-  drift: {}, conditions: {}, trustFeedback: { dials: [], share: 0 }, lowTrust: { atOrBelow: 0, caps: [], max: 5 }, feedback: { up: [], down: [] }, roles: {},
+  rounds: { schedule: { 1: ['D1', 'D2'] } }, roles: {}, optionRoles: {},
+  rules: {
+    capital: { on: false }, moodGains: { on: true, perGauge: 0.35, min: 0.5, max: 1.4 }, conditions: { on: false },
+    trustFeedback: { on: false }, failPenalty: { on: false }, lowTrustCaps: { on: false }, roundFeedback: { on: false },
+    drift: { on: false }, secondLooks: { on: false }, events: { on: false },
+  },
 };
 
 describe('a game of any size, with no roles', () => {
@@ -35,12 +40,21 @@ describe('a game of any size, with no roles', () => {
     expect(r.decisions).toBe(2);
     expect(['green', 'grey']).toContain(r.ending.nearest);
   });
+  it('with capital off, charges nothing and never loses the seat', () => {
+    expect(M.params.capitalOn).toBe(false);
+    for (let s = 1; s <= 50; s++) { const r = playGame(M, s, PLAYERS.bold(mulberry32(s))); expect(r.lost).toBe(false); expect(r.hist.every((h) => !h.auto)).toBe(true); }
+  });
+  it('turns each switched-off rule into its "does nothing" setting', () => {
+    const P = M.params;
+    expect([P.fail_trust, P.trustFeedback.dials, P.lowTrust.caps, P.feedback.up, P.drift, P.conditions, P.eventPool, P.secondLooks]).toEqual([0, [], [], [], {}, {}, [], false]);
+  });
 });
 
 describe('options of any id and number, with roles', () => {
   // One decision with two options, "spend" and "save"; a made-up role with its own rules; a role with none.
   const two = { id: 'D1', type: 'debate', era: 1, options: { spend: { ...option('Spend', { air: 1 }), role: 'bold' }, save: { ...option('Save', { budget: 0.5 }), role: 'careful' } } };
-  const p2 = { ...params, schedule: { 1: ['D1'] }, roles: { mood: ['air'], trust: 'jobs' }, fail_trust: 0.5,
+  const p2 = { ...params, rounds: { schedule: { 1: ['D1'] } }, roles: { mood: ['air'], trust: 'jobs' },
+    rules: { ...params.rules, failPenalty: { on: true, amount: 0.5 } },
     optionRoles: { bold: { odds: { mood: 0, institutions: 0, bonus: 0, min: 0.1, max: 0.9 }, failPenalty: true }, careful: { autopilot: true } } };
   const M = buildModel({ D1: two }, dials, futures, p2);
   const e = makeEngine(M, 3); e.startEra(1); e.current(); e.advance();
@@ -82,7 +96,8 @@ describe('plain-English problems in the world files', () => {
   it('names an ending with a missing target, and a role or rule that names no category', () => {
     expect(() => buildWorld(dials, { green: { target: { air: 5, jobs: 3 }, radius: 0.2 } }, params)).toThrow(/ending "green" has no target for the category "budget"/);
     expect(() => buildWorld(dials, futures, { ...params, roles: { mood: ['air', 'happiness'] } })).toThrow(/roles\.mood: there is no category .* "happiness"/);
-    expect(() => buildWorld(dials, futures, { ...params, drift: { smog: 0.1 } })).toThrow(/drift: there is no category .* "smog"/);
+    expect(() => buildWorld(dials, futures, { ...params, rules: { ...params.rules, drift: { on: true, smog: 0.1 } } })).toThrow(/drift: there is no category .* "smog"/);
+    expect(() => buildWorld(dials, futures, { ...params, rules: { ...params.rules, weather: { on: true } } })).toThrow(/unknown rule "weather"/);
   });
   it('catches a category id used twice, a start level out of range, and a single ending', () => {
     const f = structuredClone(loadContent().files);

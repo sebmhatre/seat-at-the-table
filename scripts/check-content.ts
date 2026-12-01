@@ -10,7 +10,7 @@ import { BASELINE_FILE } from './lib/readability.ts';
 import { validate } from './lib/validate.ts';
 
 const { files, errors: loadErrors } = loadContent();
-// The categories, endings and rules (content/dials.yaml, content/futures.yaml, model/params.json), resolved as the
+// The categories, endings and rules (content/dials.yaml, content/futures.yaml, model/rules.yaml), resolved as the
 // game resolves them. A problem there stops the check before the decisions are read.
 let model: any = null;
 try { model = loadContent().errors.length ? null : buildWorld(files['dials.yaml']?.dials ?? {}, files['futures.yaml']?.futures ?? {}, loadParams()); }

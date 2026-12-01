@@ -41,7 +41,7 @@ export function Hud({ engine }: { engine: Engine }) {
         </div>
         <div class="hud-right">
           <span class={`chip ${m}`}><i />{C.eras.moods[m].name}</span>
-          <span class="cap"><span class="cap-lab">{label('capital')}</span><Pips cap={st.cap} /></span>
+          {model.params.capitalOn !== false && <span class="cap"><span class="cap-lab">{label('capital')}</span><Pips cap={st.cap} /></span>}
         </div>
       </div>
       <div class="eras" aria-hidden="true">
