@@ -50,6 +50,17 @@ Events also have a title, a setup, a shock line, and what the shock does (`shock
 - **Endings** are in `games/seat-2042/content/futures.yaml`: each has a `target` level for every category and a `radius` (how close, from 0 to 1, counts as "clearly there"). Test players aim for the first ending in the file.
 - **Which categories the rules use** is set under `roles` in `games/seat-2042/model/rules.yaml`: `mood` (averaged into the mood gauge), `institutions`, `trust`, and `tension` (for the review page's tense and cooperative worlds). Remove a role and the rules that use it do nothing.
 
+## Words instead of numbers
+
+Anywhere an effect or a chance goes, you can write a word in place of a number. The words and their numbers are set under `scales` in `model/rules.yaml`. For 2042:
+
+- **Effects:** down a lot (-1.0), down some (-0.5), down a little (-0.2), up a little (+0.2), up some (+0.5), up a lot (+1.0).
+- **Chances:** Long shot (0.25), Unlikely (0.4), Even (0.5), Likely (0.7), Very likely (0.85).
+
+For example, `Trust: up a lot` or `chance: Likely`. Case and extra spaces do not matter. Change the numbers in `scales` and every word changes with them. Numbers still work everywhere, for fine-tuning.
+
+A chance word is the chance in a neutral world. The game still moves it with the world, so a "Likely" option can show as "Very likely" in a calm world. The spreadsheet takes words too. `npm run sheet:import` names any word that is not in the scales before it writes anything, and the content check does the same for the files.
+
 ## Dice or certain
 
 At the top of `model/rules.yaml`, `uncertainty: dice` (2042) means every option rolls for success, half a win or failure. `uncertainty: certain` means no dice: every choice turns out as its `success` outcome, so an option needs only that outcome and no `chance`. The screens then leave out the odds words, the roll, the outcome word and the luck line.

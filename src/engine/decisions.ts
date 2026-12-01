@@ -6,7 +6,7 @@ import type { CardModel, DialsModel, Effects, EventModel, Label, Line, Model, Op
 
 // content/dials.yaml: "1" -> { id: calm, name: "Calm between big powers", start: 2, weight: 2, ... }
 export type DialNames = Record<string, { name: string; id?: string; start?: number; weight?: number }>;
-export type EffectsText = Record<string, number | number[]>; // category id or name -> change (a list for a gain and a cost)
+export type EffectsText = Record<string, number | string | (number | string)[]>; // category id or name -> change or effect word (a list for a gain and a cost)
 export type FuturesText = Record<string, { target?: Record<string, number>; radius?: number }>;
 
 const OUTS: Outcome[] = ['success', 'partial', 'failure'];
@@ -34,7 +34,7 @@ export function flatRules(file: Record<string, any>): Record<string, any> {
   const cap = body('capital'), mg = body('moodGains'), rf = body('roundFeedback'), ev = body('events');
   const schedule = file.rounds?.schedule ?? {};
   return {
-    certain: file.uncertainty === 'certain', schedule, moodThreshold: file.rounds?.moodThreshold ?? 2.5,
+    certain: file.uncertainty === 'certain', scales: { effects: file.scales?.effects ?? {}, chances: file.scales?.chances ?? {} }, schedule, moodThreshold: file.rounds?.moodThreshold ?? 2.5,
     totalDecisions: file.rounds?.decisions ?? Object.values<string[]>(schedule).reduce((n, l) => n + l.length, 0),
     roles: file.roles, optionRoles: file.optionRoles ?? {},
     partialShare: file.chance?.partialShare ?? 0.4, betweenGap: file.ending?.betweenGap ?? 0.03, luckMargin: file.ending?.luckMargin ?? 1.2,
@@ -91,26 +91,39 @@ export function buildWorld(names: DialNames, futures: FuturesText, rulesFile: Re
   return { dials: { count: keys.length, ids, start, weights, scenarios, radius }, params };
 }
 
-export function linesOf(effects: EffectsText | null | undefined, dial: (n: unknown, w: string) => number, where: string): Line[] {
+// A word from a scale (case and spaces ignored) as its number; a number as it is.
+export type Scale = Record<string, number> | undefined;
+const norm = (w: string) => w.trim().toLowerCase().replace(/\s+/g, ' ');
+export function fromScale(v: unknown, scale: Scale, what: string, where: string): number {
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  if (typeof v === 'string') {
+    const hit = Object.entries(scale ?? {}).find(([k]) => norm(k) === norm(v));
+    if (hit) return hit[1];
+    const words = Object.keys(scale ?? {});
+    throw new Error(`${where}: "${v}" is not a number${words.length ? ` or one of the ${what} words (${words.join(', ')})` : ` (model/rules.yaml has no ${what} words under scales)`}.`);
+  }
+  throw new Error(`${where}: "${v}" must be a number${scale ? ` or a ${what} word` : ''}.`);
+}
+
+// An outcome's effects as lines. A change can be a number or an effect word (scales.effects).
+export function linesOf(effects: EffectsText | null | undefined, dial: (n: unknown, w: string) => number, where: string, words?: Scale): Line[] {
   const out: Line[] = [];
   for (const [name, v] of Object.entries(effects ?? {})) {
     const k = dial(name, where);
-    for (const x of Array.isArray(v) ? v : [v]) {
-      if (typeof x !== 'number' || !Number.isFinite(x)) throw new Error(`${where}: the change for "${name}" must be a number, not "${x}".`);
-      out.push([k, x]);
-    }
+    for (const x of Array.isArray(v) ? v : [v]) out.push([k, fromScale(x, words, 'effect', `${where}, ${name}`)]);
   }
   return out;
 }
 
-function options(id: string, d: any, dial: ReturnType<typeof dialLookup>): OptionModel[] {
+function options(id: string, d: any, dial: ReturnType<typeof dialLookup>, scales: Params['scales']): OptionModel[] {
   // Options in file order, of any id (2042: a, b, c), each with a role (params.optionRoles).
   return (Object.keys(d.options ?? {}) as Label[]).map((label) => {
     const o = d.options[label];
     const outcomes: OptionModel['outcomes'] = {};
-    for (const out of OUTS) if (o.outcomes?.[out]) outcomes[out] = linesOf(o.outcomes[out].effects, dial, `Decision ${id}, option ${label}, ${out}`);
+    for (const out of OUTS) if (o.outcomes?.[out]) outcomes[out] = linesOf(o.outcomes[out].effects, dial, `Decision ${id}, option ${label}, ${out}`, scales?.effects);
     return {
-      label, role: o.role ?? '', chance: o.chance ?? 1, partialShare: o.partial_share, cost: o.cost, outcomes,
+      label, role: o.role ?? '', chance: o.chance === undefined ? 1 : fromScale(o.chance, scales?.chances, 'chance', `Decision ${id}, option ${label}, chance`),
+      partialShare: o.partial_share, cost: o.cost, outcomes,
       cond: o.condition ? dial(o.condition, `Decision ${id}, option ${label}, condition`) : null,
     };
   });
@@ -130,13 +143,13 @@ export function assembleModel(decisions: Record<string, any>, names: DialNames, 
     if (d.type === 'event') {
       const terms: WeightTerm[] = (d.likelihood?.terms ?? []).map((t: any) => ({ ...t, dial: dial(t.dial, `Event ${id}, likelihood`) }));
       const shock: Effects = {};
-      for (const [k, v] of linesOf(d.shock_effects, dial, `Event ${id}, shock_effects`)) shock[k] = v;
+      for (const [k, v] of linesOf(d.shock_effects, dial, `Event ${id}, shock_effects`, params.scales?.effects)) shock[k] = v;
       events[id] = {
         kind: d.kind, resilienceDial: dial(d.resilience_dial, `Event ${id}, resilience_dial`), shock,
-        weight: { base: d.likelihood?.base ?? 1, terms }, options: options(id, d, dial),
+        weight: { base: d.likelihood?.base ?? 1, terms }, options: options(id, d, dial, params.scales),
       };
     } else {
-      const card: CardModel = { era: d.era, options: options(id, d, dial) };
+      const card: CardModel = { era: d.era, options: options(id, d, dial, params.scales) };
       const look = d.second_look;
       if (look) {
         const mod: Record<string, [number, number, number]> = {};

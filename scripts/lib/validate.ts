@@ -7,6 +7,7 @@ import { LIMIT, grade, type Baseline } from './readability.ts';
 import { lineApproved, loadApprovals, type Approvals } from './approvals.ts';
 import { DRAW_IDS } from '../../src/art/registry.ts';
 import { lookKey } from '../../src/engine/engine.ts';
+import { fromScale } from '../../src/engine/decisions.ts';
 
 export interface Report { errors: string[]; warnings: string[] }
 
@@ -103,7 +104,11 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
       if (!o.case?.trim?.()) errors.push(`${at}, has no "case" (their best argument).`);
       // With dice, nothing is certain (session 6): every option rolls, with a chance above 5% and below 95%.
       // In certain mode (uncertainty: certain) there are no chances.
-      if (!P.certain && (typeof o.chance !== 'number' || !(o.chance > 0.05 && o.chance < 0.95))) errors.push(`${at}, needs a "chance" above 0.05 and below 0.95. Every option rolls; none is certain.`);
+      // A chance can be a number or a chance word (rules.yaml scales.chances).
+      let chance: number | null = null;
+      try { chance = o.chance === undefined ? null : fromScale(o.chance, P.scales?.chances, 'chance', `${at}, chance`); } catch (e) { errors.push((e as Error).message); }
+      if (!P.certain && o.chance !== undefined && chance === null) { /* reported above */ }
+      else if (!P.certain && (chance === null || !(chance > 0.05 && chance < 0.95))) errors.push(`${at}, needs a "chance" above 0.05 and below 0.95. Every option rolls; none is certain.`);
       if (o.cost !== undefined) {
         if (typeof o.cost !== 'number' || o.cost < 0) errors.push(`${at}, has a "cost" that is not a number of 0 or more.`);
         else if (o.cost > 0 && P.capitalOn === false) warnings.push(`${at}, has a capital cost, but capital is switched off in model/rules.yaml, so it is not charged.`);
@@ -125,8 +130,10 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
         if (!t?.story?.trim?.()) warnings.push(`${w}, has no story yet.`);
         for (const n of Object.keys(t?.effects ?? {})) {
           if (!dialOk(`${w}, effects,`, n)) continue;
-          const v = t.effects[n];
-          if (!(Array.isArray(v) ? v : [v]).every((x: unknown) => typeof x === 'number' && Number.isFinite(x))) errors.push(`${w}, effects: the change for "${n}" must be a number.`);
+          // A change can be a number or an effect word (rules.yaml scales.effects).
+          for (const x of Array.isArray(t.effects[n]) ? t.effects[n] : [t.effects[n]]) {
+            try { fromScale(x, P.scales?.effects, 'effect', `${w}, effects, ${n}`); } catch (e) { errors.push((e as Error).message); }
+          }
         }
         for (const f of t?.sets ?? []) if (!FLAG.test(f)) errors.push(`${w}, sets a flag "${f}". Flags are lowercase words joined by _.`);
         for (const x of t?.extra ?? []) { whenOk(`${w}`, x?.when); if (!x?.text?.trim?.()) errors.push(`${w}, has an extra line with no text.`); }

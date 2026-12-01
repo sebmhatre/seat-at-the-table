@@ -106,6 +106,24 @@ describe('certain mode and fixed costs', () => {
   });
 });
 
+describe('effect and chance words', () => {
+  const words = { ...params, scales: { effects: { 'down some': -0.5, 'up a lot': 1 }, chances: { Likely: 0.7 } } };
+  const worded = { id: 'D1', type: 'debate', era: 1, options: {
+    a: { ...option('a', {}), chance: 'Likely', outcomes: { success: { story: 'x', effects: { air: 'up a lot', budget: 'Down  Some' } }, partial: { story: 'x', effects: {} }, failure: { story: 'x', effects: {} } } },
+    b: option('b', { jobs: 0.5 }) } };
+  it('turns words into the numbers of the scales, ignoring case and spaces', () => {
+    const M = buildModel({ D1: worded }, dials, futures, { ...words, rounds: { schedule: { 1: ['D1'] } } });
+    expect(M.cards.D1.options[0].chance).toBe(0.7);
+    expect(M.cards.D1.options[0].outcomes.success).toEqual([[1, 1], [3, -0.5]]);
+  });
+  it('names a word the game does not know, with the words it does', () => {
+    const bad = structuredClone(worded); (bad.options.a.outcomes.success.effects as any).air = 'up loads';
+    expect(() => buildModel({ D1: bad }, dials, futures, { ...words, rounds: { schedule: { 1: ['D1'] } } })).toThrow(/"up loads" is not a number or one of the effect words \(down some, up a lot\)/);
+    const f = structuredClone(loadContent().files); f['decisions/N1.yaml'].options.a.chance = 'Maybe';
+    expect(validate(f, model, null).errors.join('\n')).toMatch(/Debate N1, option a, chance: "Maybe" is not a number or one of the chance words \(Long shot, /);
+  });
+});
+
 describe('2042 by roles', () => {
   it('has five rounds, and each option a, b and c carries the role bold, steady or alone', () => {
     expect(ROUNDS).toBe(5);

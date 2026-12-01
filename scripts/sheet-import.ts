@@ -5,7 +5,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { ROOT, decisionsOf, loadContent } from './lib/content.ts';
+import { ROOT, decisionsOf, loadContent, loadParams } from './lib/content.ts';
 import { CONTENT, CONTENT_DIR } from './lib/game.ts';
 import { applyToText, compareSheet, type Change } from './lib/sheet.ts';
 
@@ -17,7 +17,7 @@ if (!file) { console.error('Usage: npm run sheet:import review/decisions.csv [--
 const { files, errors: loadErrors } = loadContent();
 if (loadErrors.length) { console.error(loadErrors.join('\n')); process.exit(1); }
 const dialNames = Object.values<any>(files['dials.yaml'].dials).map((d) => d.name);
-const { changes, errors, notes } = compareSheet(decisionsOf(files), dialNames, readFileSync(resolve(file), 'utf8'));
+const { changes, errors, notes } = compareSheet(decisionsOf(files), dialNames, readFileSync(resolve(file), 'utf8'), loadParams().scales);
 
 for (const n of notes) console.log(`note: ${n}`);
 if (errors.length) {

@@ -95,6 +95,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Stage 4 done:** options carry roles (bold, steady, alone) and the rules follow the role; two to four options of any id; any number of rounds on screen. 2042 plays identically.
 - **Stage 5 done:** the rules file is `model/rules.yaml`, with a comment on each part and ten rules that switch on or off; capital, events and second looks can be switched off entirely. 2042 plays identically.
 - **Stage 6 done:** certain mode (no dice: every choice turns out as its success) and fixed capital costs per option. 2042 still rolls dice and plays identically.
+- **Stage 7 done:** word scales: effects and chances can be written as words ("up a lot", "Likely") that the game turns into numbers set in `rules.yaml`. 2042 keeps its numbers and plays identically.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.

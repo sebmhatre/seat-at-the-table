@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { ROOT, decisionsOf, loadContent } from '../../scripts/lib/content.ts';
+import { ROOT, decisionsOf, loadContent, loadParams } from '../../scripts/lib/content.ts';
 import { CONTENT_DIR } from '../../scripts/lib/game.ts';
 import { applyToText, compareSheet, exportCsv, parseCsv, toCsvLine } from '../../scripts/lib/sheet.ts';
 
@@ -47,6 +47,16 @@ describe('the decision sheet', () => {
     expect(out).toContain('        effects:\n          Trust: -0.1\n'); // written one dial per line
     expect(out.split('\n').length).toBe(text.split('\n').length + 1); // only that line is added
   });
+  it('takes effect and chance words from the scales of the game, and writes them into the file', () => {
+    let s = edit('N1', 'b', 'failure', 'Trust', 'down a little');
+    s = parseCsv(s).map((r) => (r[0] === 'N1' && r[1] === 'b' ? (r[3] = 'Likely', r) : r)).map(toCsvLine).join('\n');
+    const { changes, errors } = compareSheet(decisions, dialNames, s, loadParams().scales);
+    expect(errors).toEqual([]);
+    expect(changes.map((c) => c.say)).toEqual(['N1 option b: chance 0.9 → Likely', 'N1 option b, failure: adds Trust down a little']);
+    const out = applyToText(readFileSync(join(CONTENT_DIR, 'decisions', 'N1.yaml'), 'utf8'), changes, dialNames);
+    expect(parse(out).options.b.chance).toBe('Likely');
+    expect(parse(out).options.b.outcomes.failure.effects).toEqual({ Trust: 'down a little' });
+  });
   it('keeps a gain and a cost on the same dial as two numbers', () => {
     const pair = Object.entries(decisions).flatMap(([id, d]) => ['a', 'b', 'c'].flatMap((l) => Object.entries<any>(d.options[l].outcomes)
       .filter(([, t]) => Object.values(t.effects ?? {}).some(Array.isArray)).map(([o]) => [id, l, o])));
@@ -57,7 +67,7 @@ describe('the decision sheet', () => {
   });
   it('stops on a number it cannot read, and on an option whose rows disagree', () => {
     const s = edit('N1', 'a', 'success', 'Trust', 'lots');
-    expect(compareSheet(decisions, dialNames, s).errors.join('\n')).toMatch(/"lots" in column "Trust" is not a number/);
+    expect(compareSheet(decisions, dialNames, s, loadParams().scales).errors.join('\n')).toMatch(/"lots" in column "Trust" is not a number or an effect word \(down a lot, /);
     const t = parseCsv(csv).map((r) => (r[0] === 'N1' && r[1] === 'a' && r[2] === 'partial' ? (r[3] = '0.5', r) : r)).map(toCsvLine).join('\n');
     expect(compareSheet(decisions, dialNames, t).errors.join('\n')).toMatch(/N1 option a: rows \d+ and \d+ give different chances/);
   });

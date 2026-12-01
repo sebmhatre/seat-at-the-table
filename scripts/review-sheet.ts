@@ -77,7 +77,7 @@ for (const d of order) {
     const outs = (OUTS as readonly Outcome[]).filter((out) => o.outcomes?.[out]).map((out) => {
       const t = o.outcomes[out];
       for (const k of ['headline', 'story', 'legacy']) if (!t[k]?.trim?.()) missingLines++;
-      const lines = linesOf(t.effects, dial, `${id} ${lab} ${out}`);
+      const lines = linesOf(t.effects, dial, `${id} ${lab} ${out}`, M.params.scales?.effects);
       const cond = o.condition ? dial(o.condition, id) : null;
       const after = E.applyEffects(W.start, lines, cond, o.role, out);
       const applied = after.map((x, i) => [i + 1, x - W.start[i]] as [number, number]).filter(([, v]) => Math.abs(v) >= 0.005);

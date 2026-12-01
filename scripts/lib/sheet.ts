@@ -9,7 +9,7 @@ export const TEXT_COLS = ['headline', 'story', 'legacy'] as const;
 export const FIXED = ['decision', 'option', 'outcome', 'chance', 'partial share', 'headline', 'story', 'legacy', 'sets'];
 
 export type Row = Record<string, string>;
-type Value = number | number[];
+type Value = number | string | (number | string)[];
 
 // ---------------------------------------------------------------- CSV
 const cell = (v: string) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
@@ -39,21 +39,25 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-// ---------------------------------------------------------------- numbers
-export const fmt = (x: number) => String(Math.round(x * 1e10) / 1e10);
+// ---------------------------------------------------------------- numbers and words
+// A cell holds a number or a word from the game's scales ("up a lot", "Likely"); the content check judges the words.
+type One = number | string;
+export const fmt = (x: One) => (typeof x === 'string' ? x : String(Math.round(x * 1e10) / 1e10));
 const fmtValue = (v: Value | undefined) => (v === undefined ? '' : Array.isArray(v) ? v.map(fmt).join('; ') : fmt(v));
-const signed = (x: number) => (x > 0 ? `+${fmt(x)}` : fmt(x));
+const signed = (x: One) => (typeof x === 'number' && x > 0 ? `+${fmt(x)}` : fmt(x));
 export const showValue = (v: Value) => (Array.isArray(v) ? v.map(signed).join(' and ') : signed(v));
+const one = (x: string): One => { const n = Number(x.replace(/^\+/, '')); return x !== '' && Number.isFinite(n) ? n : x.replace(/\s+/g, ' '); };
 function parseValue(s: string): Value | undefined | 'bad' {
   const t = s.trim();
   if (!t) return undefined;
-  const parts = t.split(';').map((x) => x.trim()).filter(Boolean).map((x) => Number(x.replace(/^\+/, '')));
-  if (!parts.length || parts.some((x) => !Number.isFinite(x))) return 'bad';
+  const parts = t.split(';').map((x) => x.trim()).filter(Boolean).map(one);
+  if (!parts.length) return 'bad';
   return parts.length === 1 ? parts[0] : parts;
 }
+const same1 = (x: One, y: One) => (typeof x === 'number' && typeof y === 'number' ? Math.abs(x - y) < 1e-9 : String(x).toLowerCase() === String(y).toLowerCase());
 const sameValue = (a: Value | undefined, b: Value | undefined) => {
   const A = a === undefined ? [] : Array.isArray(a) ? a : [a], B = b === undefined ? [] : Array.isArray(b) ? b : [b];
-  return A.length === B.length && A.every((x, i) => Math.abs(x - B[i]) < 1e-9);
+  return A.length === B.length && A.every((x, i) => same1(x, B[i]));
 };
 
 // ---------------------------------------------------------------- export
@@ -66,7 +70,7 @@ export function exportCsv(decisions: Record<string, any>, dialNames: string[]): 
       const t = o.outcomes?.[out];
       if (!t) continue;
       lines.push(toCsvLine([
-        id, lab, out, fmt(o.chance), fmt(o.partial_share ?? 0.4), t.headline ?? '', t.story ?? '', t.legacy ?? '', (t.sets ?? []).join('; '),
+        id, lab, out, o.chance === undefined ? '' : fmt(o.chance), fmt(o.partial_share ?? 0.4), t.headline ?? '', t.story ?? '', t.legacy ?? '', (t.sets ?? []).join('; '),
         ...dialNames.map((n) => fmtValue(t.effects?.[n])),
       ]));
     }
@@ -77,7 +81,9 @@ export function exportCsv(decisions: Record<string, any>, dialNames: string[]): 
 // ---------------------------------------------------------------- compare
 export interface Change { file: string; path: (string | number)[]; value: unknown; say: string }
 
-export function compareSheet(decisions: Record<string, any>, dialNames: string[], text: string): { changes: Change[]; errors: string[]; notes: string[] } {
+// scales: the game's word scales (rules.yaml scales), so a word the game does not know is caught before anything is written.
+export function compareSheet(decisions: Record<string, any>, dialNames: string[], text: string, scales?: { effects?: Record<string, number>; chances?: Record<string, number> }): { changes: Change[]; errors: string[]; notes: string[] } {
+  const known = (v: Value | undefined, words?: Record<string, number>) => (v === undefined ? [] : Array.isArray(v) ? v : [v]).filter((x) => typeof x === 'string' && !Object.keys(words ?? {}).some((k) => k.toLowerCase() === x.toLowerCase()));
   const changes: Change[] = [], errors: string[] = [], notes: string[] = [];
   const rows = parseCsv(text);
   const head = rows.shift() ?? [];
@@ -105,10 +111,12 @@ export function compareSheet(decisions: Record<string, any>, dialNames: string[]
     if (prev && (prev.chance !== ov.chance || prev.share !== ov.share)) errors.push(`${at}: rows ${prev.line} and ${line} give different chances or partial shares. They must match.`);
     if (!prev) {
       optionVals.set(`${id}.${lab}`, ov);
+      // The chance can be a number or a chance word; the half-win share a number. Both may be empty in certain mode.
       for (const [c, k, now] of [[ov.chance, 'chance', o.chance], [ov.share, 'partial_share', o.partial_share ?? 0.4]] as const) {
-        const n = Number(c);
-        if (c === '' || !Number.isFinite(n)) errors.push(`${where}: "${k.replace('_', ' ')}" must be a number, not "${c}".`);
-        else if (Math.abs(n - now) > 1e-9) changes.push({ file, path: ['options', lab, k], value: n, say: `${at}: ${k.replace('_', ' ')} ${fmt(now)} → ${fmt(n)}` });
+        if (c === '' && now === undefined) continue;
+        const v = c === '' ? '' : one(c);
+        if (v === '' || (k === 'partial_share' && typeof v !== 'number') || (k === 'chance' && known(v, scales?.chances).length)) errors.push(`${where}: "${k.replace('_', ' ')}" must be a number${k === 'chance' ? ' or a chance word' : ''}, not "${c}".`);
+        else if (!same1(v, now)) changes.push({ file, path: ['options', lab, k], value: v, say: `${at}: ${k.replace('_', ' ')} ${fmt(now)} → ${fmt(v)}` });
       }
     }
     const t = o.outcomes?.[out];
@@ -122,7 +130,7 @@ export function compareSheet(decisions: Record<string, any>, dialNames: string[]
     if (sets.join(';') !== nowSets.join(';')) changes.push({ file, path: [...base, 'sets'], value: sets, say: `${at}, ${out}: flags set ${nowSets.join(', ') || '(none)'} → ${sets.join(', ') || '(none)'}` });
     for (const n of dialNames) {
       const next = parseValue(col(r, n)), now = t?.effects?.[n] as Value | undefined;
-      if (next === 'bad') { errors.push(`${where}: "${col(r, n)}" in column "${n}" is not a number (two numbers are written "0.2; -0.06").`); continue; }
+      if (next === 'bad' || known(next, scales?.effects).length) { errors.push(`${where}: "${col(r, n)}" in column "${n}" is not a number or an effect word (${Object.keys(scales?.effects ?? {}).join(', ') || 'none'}). Two numbers are written "0.2; -0.06".`); continue; }
       if (sameValue(now, next)) continue;
       const say = next === undefined ? `removes ${n} (was ${showValue(now!)})` : now === undefined ? `adds ${n} ${showValue(next)}` : `${n} ${showValue(now)} → ${showValue(next)}`;
       changes.push({ file, path: [...base, 'effects', n], value: next, say: `${at}, ${out}: ${say}` });
