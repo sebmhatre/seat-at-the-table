@@ -8,6 +8,8 @@ import { avg, dialWord, distances, label } from './format.ts';
 const C = content;
 const O = () => C.ui.outcome;
 const E = () => C.ending.story;
+// The start of a line in capitals (lists of cluster names can open a sentence).
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${label('listAnd')} ${xs[xs.length - 1]}`);
 
 // ---------------------------------------------------------------- what changed
@@ -88,15 +90,19 @@ export function turningPoints(hist: HistoryEntry[], n = 3) {
 export function momentum(engine: Engine) {
   const D = engine.st.D, next = engine.eraEnd(D), M = E().momentum;
   const moves = clusterMoves(D, next);
-  const names = (dir: string) => moves.filter((m) => m.dir === dir).map((m) => C.clusters.clusters.find((c: any) => c.id === m.id).name.toLowerCase());
+  // Clusters by their short names (Peace, Planet...), which list cleanly.
+  const names = (dir: string) => moves.filter((m) => m.dir === dir).map((m) => m.short);
   const rise = names('up'), fall = names('down');
   const lines: string[] = [];
-  if (rise.length) lines.push(fill(M.rise, { list: list(rise) }));
-  if (fall.length) lines.push(fill(M.fall, { list: list(fall) }));
+  if (rise.length) lines.push(cap(fill(M.rise, { list: list(rise) })));
+  if (fall.length) lines.push(cap(fill(M.fall, { list: list(fall) })));
   if (!rise.length && !fall.length) lines.push(M.flat);
   const now = distances(D), then = distances(next);
-  const toward = (Object.keys(now) as FutureId[]).sort((a, b) => (then[a] - now[a]) - (then[b] - now[b]))[0];
-  lines.push(fill(M.toward, { name: C.futures[toward].name }));
+  // If the closest future stays the same, say so; otherwise name the one the world moves toward most.
+  const nearest = (d: Record<FutureId, number>) => (Object.keys(d) as FutureId[]).sort((a, b) => d[a] - d[b])[0];
+  const stays = nearest(now) === nearest(then);
+  const toward = stays ? nearest(then) : (Object.keys(now) as FutureId[]).sort((a, b) => (then[a] - now[a]) - (then[b] - now[b]))[0];
+  lines.push(fill(stays ? M.stay : M.toward, { name: C.futures[toward].name }));
   const g = gauge(D);
   const change = g >= 3.0 ? M.changeHigh : g < 2.0 ? M.changeLow : M.changeMid;
   return { lines, change, toward };
@@ -107,7 +113,7 @@ export function epilogue(engine: Engine): string[] | null {
   const st = engine.st;
   if (!st.lost || !st.lostD) return null;
   const n = st.hist.filter((h) => h.auto).length, L = E().lost, moves = clusterMoves(st.lostD, st.D);
-  const names = (dir: string) => moves.filter((m) => m.dir === dir).map((m) => C.clusters.clusters.find((c: any) => c.id === m.id).name.toLowerCase());
+  const names = (dir: string) => moves.filter((m) => m.dir === dir).map((m) => m.short);
   const rise = names('up'), fall = names('down');
   const lines = [fill(n === 1 ? L.one : L.many, { n })];
   lines.push(rise.length && fall.length ? fill(L.both, { rise: list(rise), fall: list(fall) }) : rise.length ? fill(L.rose, { list: list(rise) }) : fall.length ? fill(L.fell, { list: list(fall) }) : L.flat);

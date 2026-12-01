@@ -101,8 +101,8 @@ hints:
 # Session 6 (Stage D): the outcome screen. Drafted for the owner's approval.
 outcome:
   changeFromTo: "{dial}: {from} to {to}"
-  changeSameUp: "{dial}: still {word}, a little higher"
-  changeSameDown: "{dial}: still {word}, a little lower"
+  changeSameUp: "{dial}: up a little (still {word})"
+  changeSameDown: "{dial}: down a little (still {word})"
   nothingChanged: Nothing moved much.
   whyHeading: Why it went this way
   whyOdds: "The odds were {word} ({pct}%)."

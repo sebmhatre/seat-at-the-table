@@ -90,6 +90,11 @@ describe('the story ending', () => {
     const idx = t.map((x) => e.st.hist.findIndex((h) => h.id === x.id));
     expect(idx).toEqual([...idx].sort((a, b) => a - b));
   });
+  it('says the world stays closest to its future when drift does not change which is nearest', () => {
+    const m = momentum(forcedEnding('Steered', 'clearly'));
+    expect(m.lines.at(-1)).toBe(fill(content.ending.story.momentum.stay, { name: content.futures.Steered.name }));
+    for (const l of m.lines) expect(l[0]).toBe(l[0].toUpperCase());
+  });
   it('reports momentum as one more era of drift, toward a named future', () => {
     const e = forcedEnding('Crisis', 'clearly');
     const m = momentum(e);

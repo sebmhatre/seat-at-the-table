@@ -70,6 +70,7 @@ ending:
       fall: "{list} would fall."
       flat: Little would change.
       toward: "The world would drift toward {name}."
+      stay: "The world would stay closest to {name}."
       changeHigh: Calm and trust are high, so they would keep lifting the world. A shock that breaks them would change this.
       changeLow: Calm and trust are low, so they would keep dragging the world down. Rebuilding them would change this.
       changeMid: Calm and trust are in the middle, so slow drift decides. Raising them would tip the world upward.
