@@ -27,31 +27,31 @@ options:
         story: Lenders accept one set of rules, and payments stop while deals are made. Countries reopen schools and clinics. New loans cost more, and some investors stay away.
         legacy: In 2031 fast debt relief paid for schools and clinics.
         effects:
-          Open trade and travel: -0.12
-          Who shares the gains: +0.57
-          Trust: +0.19
-          Institutions able to act: +0.285
-          Shock resistance: +0.57
+          trade: -0.12
+          fairness: +0.57
+          trust: +0.19
+          institutions: +0.285
+          resilience: +0.57
       partial:
         headline: Governments give relief, private lenders wait
         story: Government lenders grant quick relief, and private lenders hold back. Some borrowers can pay nurses on time again. Others remain in talks, and new loans cost more.
         legacy: In 2031 governments sped up debt relief, while private lenders waited.
         effects:
-          Open trade and travel: -0.12
-          Who shares the gains: +0.285
-          Trust: +0.095
-          Institutions able to act: +0.1425
-          Shock resistance: +0.285
+          trade: -0.12
+          fairness: +0.285
+          trust: +0.095
+          institutions: +0.1425
+          resilience: +0.285
       failure:
         headline: Lenders reject the payment pause
         story: Big lenders refuse the new rules, and the pauses end early. Borrowers that had counted on relief must cut their budgets. New lending dries up.
         legacy: In 2031 lenders rejected fast debt relief.
         effects:
-          Open trade and travel: -0.12
-          Who shares the gains: -0.12
-          Trust: -0.04
-          Institutions able to act: -0.06
-          Shock resistance: -0.12
+          trade: -0.12
+          fairness: -0.12
+          trust: -0.04
+          institutions: -0.06
+          resilience: -0.12
 
   b:
     label: Case by case, a bit quicker
@@ -67,15 +67,15 @@ options:
         story: Each case still has its own talks, with firm dates for each step. Borrowers settle sooner and keep some money for storms and droughts. Lenders stay willing to lend.
         legacy: In 2031 debt deals moved faster, one case at a time.
         effects:
-          Who shares the gains: +0.24
-          Shock resistance: +0.24
+          fairness: +0.24
+          resilience: +0.24
       partial:
         headline: Two borrowers leave the queue
         story: Two countries settle their debts under the new dates. They can plan their budgets again. The other borrowers wait for lenders to share their records.
         legacy: In 2031 two countries settled their debts, while others waited.
         effects:
-          Who shares the gains: +0.12
-          Shock resistance: +0.12
+          fairness: +0.12
+          resilience: +0.12
       failure:
         headline: The debt queue stops moving
         story: Lenders argue over whose claims come first, and the new dates are missed. Borrowers stay in the queue. Budgets look the same as the year before.
@@ -96,26 +96,26 @@ options:
         story: Borrowers publish their accounts and fix weak tax offices. Lenders return, and trade picks up. Cuts to schools and clinics hurt poor families, and anger at lenders grows.
         legacy: In 2031 strict loans fixed budgets and cut public services.
         effects:
-          Open trade and travel: +0.33
-          Who shares the gains: -0.324
-          Ageing and migration: -0.054
-          Trust: -0.342
-          Institutions able to act: +0.22
+          trade: +0.33
+          fairness: -0.324
+          migration: -0.054
+          trust: -0.342
+          institutions: +0.22
       partial:
         headline: Accounts improve while services are cut
         story: Budget offices get better tools, and a few lenders return. Cuts to clinics come sooner than new money. Crowds march against the loan terms.
         legacy: In 2031 loan terms improved some accounts, while services were cut.
         effects:
-          Open trade and travel: +0.165
-          Who shares the gains: -0.324
-          Ageing and migration: -0.054
-          Trust: -0.342
-          Institutions able to act: +0.11
+          trade: +0.165
+          fairness: -0.324
+          migration: -0.054
+          trust: -0.342
+          institutions: +0.11
       failure:
         headline: Cuts bring protests and no new loans
         story: Schools and clinics close to meet the loan terms. Protests spread, and lenders fear they will not be paid. Young workers leave to look for jobs abroad.
         legacy: In 2031 strict loan terms brought cuts and protests.
         effects:
-          Who shares the gains: -0.324
-          Ageing and migration: -0.054
-          Trust: -0.342
+          fairness: -0.324
+          migration: -0.054
+          trust: -0.342

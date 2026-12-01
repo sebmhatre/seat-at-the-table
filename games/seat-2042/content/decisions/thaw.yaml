@@ -9,13 +9,13 @@ title: An unexpected thaw between rivals
 setup: Two rival powers unexpectedly agree to talk. Leaders hint at a new start.
 shock: Tension eases and talks open.
 shock_effects:
-  Calm between big powers: +0.4
-  Trust: +0.2
-resilience_dial: Shock resistance
+  calm: +0.4
+  trust: +0.2
+resilience_dial: resilience
 likelihood:
   base: 0.6
   terms:
-    - { dial: Calm between big powers, coef: 0.15, from: 2, dir: up }
+    - { dial: calm, coef: 0.15, from: 2, dir: up }
 
 options:
   a:
@@ -31,28 +31,28 @@ options:
         story: The rivals sign a deal with inspections. Troops pull back from the border. Neighbours trade more freely.
         legacy: In a thaw between rivals, a checkable deal brought calm.
         effects:
-          Calm between big powers: +0.646
-          Wars contained: +0.323
-          Trust: +0.323
-          Institutions able to act: +0.1615
+          calm: +0.646
+          wars: +0.323
+          trust: +0.323
+          institutions: +0.1615
       partial:
         headline: A weaker deal is struck
         story: The rivals sign a limited deal. Some troops pull back. Tension eases a little.
         legacy: In a thaw between rivals, a weaker deal was struck.
         effects:
-          Calm between big powers: +0.323
-          Wars contained: +0.1615
-          Trust: +0.1615
-          Institutions able to act: +0.08075
+          calm: +0.323
+          wars: +0.1615
+          trust: +0.1615
+          institutions: +0.08075
       failure:
         headline: Talks collapse over details
         story: The rivals argue over inspections, and talks collapse. The thaw ends. Both sides blame each other.
         legacy: In a thaw between rivals, talks collapsed.
         effects:
-          Calm between big powers: -0.16
-          Wars contained: -0.08
-          Trust: -0.08
-          Institutions able to act: -0.04
+          calm: -0.16
+          wars: -0.08
+          trust: -0.08
+          institutions: -0.04
 
   b:
     label: Welcome it and build slowly
@@ -67,15 +67,15 @@ options:
         story: Diplomats meet often and agree small steps. Visits start again. Trust grows slowly.
         legacy: In a thaw between rivals, talks built step by step.
         effects:
-          Calm between big powers: +0.3
-          Trust: +0.1
+          calm: +0.3
+          trust: +0.1
       partial:
         headline: Talks continue without results
         story: Diplomats keep meeting, though nothing is agreed. The channel stays open. Tension eases a little.
         legacy: In a thaw between rivals, talks continued without results.
         effects:
-          Calm between big powers: +0.15
-          Trust: +0.05
+          calm: +0.15
+          trust: +0.05
       failure:
         headline: The thaw ends
         story: A small incident ends the talks. Diplomats go home. Tension returns.
@@ -96,18 +96,18 @@ options:
         story: The rivals talk, but defences stay on alert. Nothing is risked. The chance for calm passes.
         legacy: In a thaw between rivals, defences stayed up.
         effects:
-          Calm between big powers: -0.108
-          Shock resistance: +0.22
+          calm: -0.108
+          resilience: +0.22
       partial:
         headline: Wary talks make little headway
         story: The rivals meet, but neither lowers its guard. A few contacts are made. The moment fades.
         legacy: In a thaw between rivals, wary talks made little headway.
         effects:
-          Calm between big powers: -0.108
-          Shock resistance: +0.11
+          calm: -0.108
+          resilience: +0.11
       failure:
         headline: Suspicion ends the thaw
         story: Each side reads the other's caution as a threat. Talks stop. Tension rises.
         legacy: In a thaw between rivals, suspicion ended the thaw.
         effects:
-          Calm between big powers: -0.108
+          calm: -0.108

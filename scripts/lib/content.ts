@@ -48,6 +48,8 @@ export const loadParams = (dir = MODEL_DIR) => parse(readFileSync(join(dir, 'rul
 // Keys whose string values are ids, settings or file names, not text shown to players.
 const NOT_TEXT = new Set(['id', 'kind', 'file', 'transition', 'image', 'debates', 'trend', 'draw', 'style', 'settings',
   'type', 'condition', 'second_look', 'resilience_dial', 'likelihood', 'sets', 'when', 'role']);
+// In decision files, effects hold numbers or effect words from the scales ("up some"), not text shown to players.
+const NOT_TEXT_IN_DECISIONS = new Set(['effects', 'shock_effects']);
 
 export interface TextLine {
   file: string; // e.g. decisions/N1.yaml
@@ -63,7 +65,7 @@ export function textLines(files: Files): TextLine[] {
       if (!skip && v.trim()) out.push({ file, path: path.join('.'), text: v, key: path[path.length - 1] ?? '' });
     } else if (Array.isArray(v)) v.forEach((x, i) => walk(file, x, [...path, String(i)], skip));
     else if (v && typeof v === 'object')
-      for (const [k, x] of Object.entries(v)) walk(file, x, [...path, k], skip || NOT_TEXT.has(k));
+      for (const [k, x] of Object.entries(v)) walk(file, x, [...path, k], skip || NOT_TEXT.has(k) || (file.startsWith('decisions/') && NOT_TEXT_IN_DECISIONS.has(k)));
   };
   for (const [file, data] of Object.entries(files)) walk(file, data, [], false);
   return out;

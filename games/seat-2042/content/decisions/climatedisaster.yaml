@@ -9,15 +9,15 @@ title: A climate disaster hits several countries
 setup: Floods, heat and drought hit several countries at once. Millions lose homes and crops.
 shock: Harm from the climate grows, and poorer countries are hit hardest.
 shock_effects:
-  Access to energy: -0.2
-  Coping with climate harm: -0.3
-  Who shares the gains: -0.2
-  Trust: -0.1
-resilience_dial: Coping with climate harm
+  energy: -0.2
+  coping: -0.3
+  fairness: -0.2
+  trust: -0.1
+resilience_dial: coping
 likelihood:
   base: 1.2
   terms:
-    - { dial: Climate stability, coef: 0.3, from: 3, dir: down }
+    - { dial: climate, coef: 0.3, from: 3, dir: down }
 
 options:
   a:
@@ -33,28 +33,28 @@ options:
         story: A new fund pays for rescue teams, seed and new homes. Families return to rebuilt villages. Countries that gave money agree to cut emissions faster.
         legacy: After a climate disaster, a joint fund paid to rebuild.
         effects:
-          Cutting emissions: +0.1615
-          Coping with climate harm: +0.4845
-          Who shares the gains: +0.24225
-          Trust: +0.24225
+          emissions: +0.1615
+          coping: +0.4845
+          fairness: +0.24225
+          trust: +0.24225
       partial:
         headline: A small fund rebuilds the worst-hit towns
         story: The fund opens with less money than needed. The worst-hit towns rebuild. Farmers elsewhere wait for seed.
         legacy: After a climate disaster, a small fund helped the worst-hit towns.
         effects:
-          Cutting emissions: +0.08075
-          Coping with climate harm: +0.24225
-          Who shares the gains: +0.121125
-          Trust: +0.121125
+          emissions: +0.08075
+          coping: +0.24225
+          fairness: +0.121125
+          trust: +0.121125
       failure:
         headline: Donors argue while families wait
         story: Donors argue over who caused the harm, and the money does not come. Families stay in camps. Poorer countries feel abandoned.
         legacy: After a climate disaster, donors failed to pay for rebuilding.
         effects:
-          Cutting emissions: -0.04
-          Coping with climate harm: -0.12
-          Who shares the gains: -0.06
-          Trust: -0.06
+          emissions: -0.04
+          coping: -0.12
+          fairness: -0.06
+          trust: -0.06
 
   b:
     label: Each country handles its own relief
@@ -69,13 +69,13 @@ options:
         story: Each government sends crews and supplies. The worst of the damage is fixed. Poorer countries manage less.
         legacy: After a climate disaster, each country rebuilt on its own.
         effects:
-          Coping with climate harm: +0.3
+          coping: +0.3
       partial:
         headline: Relief reaches some places
         story: Relief arrives in the cities first. Villages wait for weeks. Some crops are lost that could have been saved.
         legacy: After a climate disaster, relief reached some places.
         effects:
-          Coping with climate harm: +0.15
+          coping: +0.15
       failure:
         headline: Relief comes too late
         story: Crews arrive after the water has gone down. Crops are lost, and families leave for the cities. The damage stays.
@@ -96,23 +96,23 @@ options:
         story: Insurers pay quickly where people had cover. Those towns rebuild within months, and trade resumes. The poorest had no cover and are left behind.
         legacy: After a climate disaster, insurers rebuilt those who had cover.
         effects:
-          Open trade and travel: +0.11
-          Coping with climate harm: +0.33
-          Who shares the gains: -0.216
-          Trust: -0.174
+          trade: +0.11
+          coping: +0.33
+          fairness: -0.216
+          trust: -0.174
       partial:
         headline: Insurers pay for some and refuse others
         story: Insurers pay for some homes and refuse others over small print. Business districts reopen. Many families rebuild by hand.
         legacy: After a climate disaster, insurers paid for some and not others.
         effects:
-          Open trade and travel: +0.055
-          Coping with climate harm: +0.165
-          Who shares the gains: -0.216
-          Trust: -0.174
+          trade: +0.055
+          coping: +0.165
+          fairness: -0.216
+          trust: -0.174
       failure:
         headline: Insurers pull out of the hardest-hit areas
         story: Insurers stop selling cover where the floods hit hardest. Little is rebuilt there. Families who could not pay for cover feel left out.
         legacy: After a climate disaster, insurers pulled out.
         effects:
-          Who shares the gains: -0.216
-          Trust: -0.174
+          fairness: -0.216
+          trust: -0.174

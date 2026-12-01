@@ -40,10 +40,10 @@ options:
         story: The powers agree that a person must approve any strike by AI. They ban attacks in space, and inspectors test the first systems. Planners fear a surprise attack less.
         legacy: In 2035 arms rules grew to cover AI, space and cyber.
         effects:
-          Calm between big powers: +0.76
-          Wars contained: +0.285
-          Rules for AI: +0.285
-          Trust: +0.19
+          calm: +0.76
+          wars: +0.285
+          ai_rules: +0.285
+          trust: +0.19
         extra:
           - when:
               flag: treaty_signed
@@ -53,19 +53,19 @@ options:
         story: The powers agree rules for satellites and cyberattacks. They promise to share test data on AI arms and put off limits. Space crews and power grids face less danger.
         legacy: In 2035 arms rules covered space and cyber, with AI left out.
         effects:
-          Calm between big powers: +0.38
-          Wars contained: +0.1425
-          Rules for AI: +0.1425
-          Trust: +0.095
+          calm: +0.38
+          wars: +0.1425
+          ai_rules: +0.1425
+          trust: +0.095
       failure:
         headline: Rivals refuse to show their new weapons
         story: Rivals refuse to let inspectors see their AI arms, and the talks stall. A warning exercise is mistaken for a threat. Each side leaves with less trust in the other.
         legacy: In 2035 talks on new weapons stalled over inspections.
         effects:
-          Calm between big powers: -0.16
-          Wars contained: -0.06
-          Rules for AI: -0.06
-          Trust: -0.04
+          calm: -0.16
+          wars: -0.06
+          ai_rules: -0.06
+          trust: -0.04
         extra:
           - when:
               earlier: N1
@@ -87,13 +87,13 @@ options:
         story: The powers renew the arms rules already in place, and officers stay in contact. Planned missile tests pass without alarm. The rules leave out newer weapons.
         legacy: In 2035 the powers renewed the arms rules they had.
         effects:
-          Calm between big powers: +0.3
+          calm: +0.3
       partial:
         headline: A short extension buys time
         story: The powers extend their old rules for a short while. Officers keep talking as the end date nears. Planners on each side prepare for both renewal and collapse.
         legacy: In 2035 the powers extended their old arms rules for a while.
         effects:
-          Calm between big powers: +0.15
+          calm: +0.15
       failure:
         headline: The old arms rules run out
         story: The powers miss the date for renewal. Officers still use private contacts, so daily life at the bases changes little. The formal rules are gone.
@@ -114,10 +114,10 @@ options:
         story: The powers build missile shields and spread out their bases. Planners no longer see an easy first strike. Each side fears what the other will build next.
         legacy: In 2035 new defences made attack harder and rivals more wary.
         effects:
-          Calm between big powers: -0.378
-          Wars contained: +0.22
-          Trust: -0.162
-          Shock resistance: +0.33
+          calm: -0.378
+          wars: +0.22
+          trust: -0.162
+          resilience: +0.33
         extra:
           - when:
               flag: arms_build_up
@@ -127,14 +127,14 @@ options:
         story: Missile shields cover some capitals and command posts. Other cities stay exposed, and rivals test ways around them. Crews spend more time on alert.
         legacy: In 2035 new defences covered some places and raised fears.
         effects:
-          Calm between big powers: -0.378
-          Wars contained: +0.11
-          Trust: -0.162
-          Shock resistance: +0.165
+          calm: -0.378
+          wars: +0.11
+          trust: -0.162
+          resilience: +0.165
       failure:
         headline: New shields fail their tests
         story: The shields miss their targets in tests. Rivals still build more missiles in case later models work. Old contacts between commanders go quiet.
         legacy: In 2035 new defences failed, and rivals built more missiles.
         effects:
-          Calm between big powers: -0.378
-          Trust: -0.162
+          calm: -0.378
+          trust: -0.162

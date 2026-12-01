@@ -9,15 +9,15 @@ title: A clash between great powers
 setup: Warships and aircraft from two great powers come close in a disputed sea. One accident could start a war.
 shock: Calm between the powers cracks and neighbouring countries brace.
 shock_effects:
-  Calm between big powers: -0.4
-  Open trade and travel: -0.2
-  Wars contained: -0.4
-  Trust: -0.1
-resilience_dial: Shock resistance
+  calm: -0.4
+  trade: -0.2
+  wars: -0.4
+  trust: -0.1
+resilience_dial: resilience
 likelihood:
   base: 0.8
   terms:
-    - { dial: Calm between big powers, coef: 0.5, from: 3, dir: down }
+    - { dial: calm, coef: 0.5, from: 3, dir: down }
 
 options:
   a:
@@ -33,25 +33,25 @@ options:
         story: Leaders meet within days and agree how ships and aircraft keep their distance. A hotline links the two commands. Neighbours lower their alert.
         legacy: After a clash at sea, a summit agreed new rules.
         effects:
-          Calm between big powers: +0.56525
-          Wars contained: +0.323
-          Trust: +0.1615
+          calm: +0.56525
+          wars: +0.323
+          trust: +0.1615
       partial:
         headline: The standoff ends with no agreement
         story: The leaders meet and the ships pull back. They agree nothing new. The next close encounter is only a matter of time.
         legacy: After a clash at sea, a summit ended the standoff.
         effects:
-          Calm between big powers: +0.282625
-          Wars contained: +0.1615
-          Trust: +0.08075
+          calm: +0.282625
+          wars: +0.1615
+          trust: +0.08075
       failure:
         headline: The summit fails and both sides dig in
         story: The summit ends early, and each side blames the other. More ships patrol the sea. Neighbours prepare for the worst.
         legacy: After a clash at sea, a summit failed.
         effects:
-          Calm between big powers: -0.14
-          Wars contained: -0.08
-          Trust: -0.04
+          calm: -0.14
+          wars: -0.08
+          trust: -0.04
 
   b:
     label: Quiet diplomacy, and reassure allies
@@ -66,15 +66,15 @@ options:
         story: Diplomats meet in private, and both sides step back without losing face. Allies are told in confidence. The sea grows quieter.
         legacy: After a clash at sea, quiet talks calmed the moment.
         effects:
-          Calm between big powers: +0.3
-          Wars contained: +0.1
+          calm: +0.3
+          wars: +0.1
       partial:
         headline: Calm returns slowly
         story: Private talks continue for weeks. Patrols thin out little by little. Neighbours stay on watch.
         legacy: After a clash at sea, calm returned slowly.
         effects:
-          Calm between big powers: +0.15
-          Wars contained: +0.05
+          calm: +0.15
+          wars: +0.05
       failure:
         headline: Allies read quiet talks as weakness
         story: Allies see quiet diplomacy as backing down. The rival keeps sending ships. Nothing changes at sea.
@@ -95,20 +95,20 @@ options:
         story: Allied ships and aircraft move into the area, and the rival pulls back. Neighbours feel safer. Tension between the powers stays high.
         legacy: After a clash at sea, a show of strength made the rival pull back.
         effects:
-          Calm between big powers: -0.216
-          Wars contained: +0.44
-          Shock resistance: +0.22
+          calm: -0.216
+          wars: +0.44
+          resilience: +0.22
       partial:
         headline: Both fleets hold their ground
         story: Both sides send more ships and hold their positions. The standoff cools after weeks. Neither side gives way.
         legacy: After a clash at sea, both fleets held their ground.
         effects:
-          Calm between big powers: -0.216
-          Wars contained: +0.22
-          Shock resistance: +0.11
+          calm: -0.216
+          wars: +0.22
+          resilience: +0.11
       failure:
         headline: Fleets crowd a dangerous sea
         story: The rival answers with more ships and aircraft. The sea becomes crowded, and the risk of war grows. Neighbours call for talks.
         legacy: After a clash at sea, the fleets crowded in.
         effects:
-          Calm between big powers: -0.216
+          calm: -0.216

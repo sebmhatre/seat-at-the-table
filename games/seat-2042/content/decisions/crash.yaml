@@ -9,16 +9,16 @@ title: A financial crash
 setup: A big bank fails and markets tumble. Credit dries up around the world.
 shock: Jobs vanish, trade falls and trust in the system wobbles.
 shock_effects:
-  Open trade and travel: -0.3
-  Who shares the gains: -0.4
-  Trust: -0.2
-  Shock resistance: -0.3
-resilience_dial: Shock resistance
+  trade: -0.3
+  fairness: -0.4
+  trust: -0.2
+  resilience: -0.3
+resilience_dial: resilience
 likelihood:
   base: 1
   terms:
-    - { dial: Who shares the gains, coef: 0.3, from: 3, dir: down }
-    - { dial: Shock resistance, coef: 0.2, from: 3, dir: down }
+    - { dial: fairness, coef: 0.3, from: 3, dir: down }
+    - { dial: resilience, coef: 0.2, from: 3, dir: down }
 
 options:
   a:
@@ -34,28 +34,28 @@ options:
         story: Central banks and governments act together, and credit flows again. Workers keep their jobs, and firms keep their loans. The help reaches more than the banks.
         legacy: In the crash, a joint rescue stopped the panic.
         effects:
-          Who shares the gains: +0.323
-          Trust: +0.1615
-          Institutions able to act: +0.1615
-          Shock resistance: +0.24225
+          fairness: +0.323
+          trust: +0.1615
+          institutions: +0.1615
+          resilience: +0.24225
       partial:
         headline: Rescue arrives after the layoffs
         story: The backstop works, though it comes late. Many people lose their jobs before credit returns. Recovery starts slowly.
         legacy: In the crash, a late rescue followed many layoffs.
         effects:
-          Who shares the gains: +0.1615
-          Trust: +0.08075
-          Institutions able to act: +0.08075
-          Shock resistance: +0.121125
+          fairness: +0.1615
+          trust: +0.08075
+          institutions: +0.08075
+          resilience: +0.121125
       failure:
         headline: Governments argue as markets fall
         story: Governments cannot agree who pays, and markets keep falling. Banks stop lending. People lose faith in the system.
         legacy: In the crash, governments failed to act together.
         effects:
-          Who shares the gains: -0.08
-          Trust: -0.04
-          Institutions able to act: -0.04
-          Shock resistance: -0.06
+          fairness: -0.08
+          trust: -0.04
+          institutions: -0.04
+          resilience: -0.06
 
   b:
     label: Support the banks and workers who need it most
@@ -70,15 +70,15 @@ options:
         story: Support goes to small banks and the workers who lose their jobs. Shops stay open, and families keep their homes. The wider system steadies.
         legacy: In the crash, targeted help steadied the system.
         effects:
-          Who shares the gains: +0.2
-          Shock resistance: +0.1
+          fairness: +0.2
+          resilience: +0.1
       partial:
         headline: Help reaches a few
         story: Support reaches some workers and small banks. Others fall through the gaps. Recovery is slow.
         legacy: In the crash, targeted help reached a few.
         effects:
-          Who shares the gains: +0.1
-          Shock resistance: +0.05
+          fairness: +0.1
+          resilience: +0.05
       failure:
         headline: Help misses most people
         story: The forms are hard to fill in, and the money goes unclaimed. Workers lose jobs. The system stays shaky.
@@ -99,21 +99,21 @@ options:
         story: Governments cut spending, and lenders stop panicking. Borrowing costs fall. Public services shrink, and the poorest are hit hardest.
         legacy: In the crash, spending cuts calmed the lenders.
         effects:
-          Who shares the gains: -0.216
-          Trust: -0.228
-          Shock resistance: +0.33
+          fairness: -0.216
+          trust: -0.228
+          resilience: +0.33
       partial:
         headline: Cuts calm some lenders, and pain spreads
         story: Governments cut spending, and some lenders return. Public jobs and services are lost. The recovery is slow.
         legacy: In the crash, spending cuts brought slow recovery.
         effects:
-          Who shares the gains: -0.216
-          Trust: -0.228
-          Shock resistance: +0.165
+          fairness: -0.216
+          trust: -0.228
+          resilience: +0.165
       failure:
         headline: Cuts deepen the slump
         story: Spending cuts take money out of the economy, and the slump deepens. Lenders stay away. The poorest lose the most.
         legacy: In the crash, spending cuts deepened the slump.
         effects:
-          Who shares the gains: -0.216
-          Trust: -0.228
+          fairness: -0.216
+          trust: -0.228

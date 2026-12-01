@@ -60,9 +60,12 @@ describe('check:content rules', () => {
     for (const l of ['a', 'b', 'c']) expect(e).toMatch(new RegExp(`Debate N1, option ${l}, needs a "chance" above 0.05 and below 0.95`));
     expect(e).toMatch(/61 words long/);
   });
-  it('catches an unknown dial name, with a suggestion', () => {
-    const f = fresh(); D(f, 'N1').options.a.outcomes.success.effects = { 'Calm between big power': 1 };
-    expect(errorsFor(f).join('\n')).toMatch(/names a dial "Calm between big power".*Did you mean "Calm between big powers"/);
+  it('catches an unknown category, with a suggestion, and a category named by its name instead of its id', () => {
+    const f = fresh(); D(f, 'N1').options.a.outcomes.success.effects = { 'Calm between big power': 1, clam: 1, Trust: 1 };
+    const e = errorsFor(f).join('\n');
+    expect(e).toMatch(/names a category "Calm between big power".*Did you mean "calm" \(Calm between big powers\)\?/);
+    expect(e).toMatch(/names a category "clam".*Did you mean "calm"/);
+    expect(e).toMatch(/names the category "Trust" by its name\. Use its id, trust, so that renaming the category is safe\./);
   });
   it('catches an extra line with a rule it does not understand', () => {
     const f = fresh(); D(f, 'N1').options.a.outcomes.success.extra = [{ when: { mood: 'angry' }, text: 'x' }, { when: { weather: 'rain' }, text: 'y' }];

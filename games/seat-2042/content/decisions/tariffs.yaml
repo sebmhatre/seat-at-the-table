@@ -9,14 +9,14 @@ title: A big economy slaps on sweeping tariffs
 setup: One big economy imposes sweeping tariffs on its trading partners, without asking anyone.
 shock: Trade slows, prices rise and rivals bristle.
 shock_effects:
-  Calm between big powers: -0.2
-  Open trade and travel: -0.5
-  Who shares the gains: -0.1
-resilience_dial: Shock resistance
+  calm: -0.2
+  trade: -0.5
+  fairness: -0.1
+resilience_dial: resilience
 likelihood:
   base: 1
   terms:
-    - { dial: Calm between big powers, coef: 0.3, from: 3, dir: down }
+    - { dial: calm, coef: 0.3, from: 3, dir: down }
 
 options:
   a:
@@ -32,25 +32,25 @@ options:
         story: Trading partners answer together, and the big economy cuts some of its tariffs. Trade picks up again. The partners learn they are stronger as a group.
         legacy: When a big economy imposed tariffs, a coalition softened them.
         effects:
-          Calm between big powers: +0.1615
-          Open trade and travel: +0.40375
-          Trust: +0.1615
+          calm: +0.1615
+          trade: +0.40375
+          trust: +0.1615
       partial:
         headline: A small coalition forms, and the tariffs stay
         story: A few partners join forces. The tariffs stay. Some trade shifts to new markets.
         legacy: When a big economy imposed tariffs, a small coalition formed.
         effects:
-          Calm between big powers: +0.08075
-          Open trade and travel: +0.201875
-          Trust: +0.08075
+          calm: +0.08075
+          trade: +0.201875
+          trust: +0.08075
       failure:
         headline: Partners split and cut their own deals
         story: Partners cannot agree a joint response. Each strikes its own deal. The big economy keeps its tariffs.
         legacy: When a big economy imposed tariffs, partners split.
         effects:
-          Calm between big powers: -0.04
-          Open trade and travel: -0.1
-          Trust: -0.04
+          calm: -0.04
+          trade: -0.1
+          trust: -0.04
 
   b:
     label: Negotiate quietly and seek exemptions
@@ -65,13 +65,13 @@ options:
         story: Quiet talks win exemptions for some goods. Exporters keep their markets. Trade flows a little more freely.
         legacy: When a big economy imposed tariffs, quiet talks won exemptions.
         effects:
-          Open trade and travel: +0.2
+          trade: +0.2
       partial:
         headline: A few exemptions are won
         story: A few goods are exempted. Most still face tariffs. Exporters look for new markets.
         legacy: When a big economy imposed tariffs, a few exemptions were won.
         effects:
-          Open trade and travel: +0.1
+          trade: +0.1
       failure:
         headline: The tariff talks go nowhere
         story: The big economy refuses exemptions. Exporters pay the tariffs. Trade slows.
@@ -92,23 +92,23 @@ options:
         story: Tariffs are matched, and industries at home are shielded. Prices rise for shoppers. Trade between the blocs shrinks.
         legacy: When a big economy imposed tariffs, partners matched them.
         effects:
-          Calm between big powers: -0.162
-          Open trade and travel: -0.216
-          Who shares the gains: +0.11
-          Shock resistance: +0.22
+          calm: -0.162
+          trade: -0.216
+          fairness: +0.11
+          resilience: +0.22
       partial:
         headline: Matching tariffs shield some jobs
         story: Some industries at home are shielded. Others lose export markets. Prices rise.
         legacy: When a big economy imposed tariffs, matching them shielded some jobs.
         effects:
-          Calm between big powers: -0.162
-          Open trade and travel: -0.216
-          Who shares the gains: +0.055
-          Shock resistance: +0.11
+          calm: -0.162
+          trade: -0.216
+          fairness: +0.055
+          resilience: +0.11
       failure:
         headline: A trade war hurts both sides
         story: Matching tariffs start a trade war. Prices rise, and factories on both sides lose orders. Tension between the powers grows.
         legacy: When a big economy imposed tariffs, a trade war followed.
         effects:
-          Calm between big powers: -0.162
-          Open trade and travel: -0.216
+          calm: -0.162
+          trade: -0.216

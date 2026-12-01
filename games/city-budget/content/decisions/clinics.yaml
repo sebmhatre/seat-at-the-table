@@ -18,9 +18,9 @@ options:
         story: Two clinics open in the busiest parts of town. Waits drop from weeks to days. The budget takes a big hit.
         legacy: In year 3 the city opened two new clinics.
         effects:
-          City money: down some
-          Schools and clinics: up a lot
-          Trust in the council: up some
+          money: down some
+          services: up a lot
+          trust: up some
   b:
     label: Keep clinics open longer
     role: steady
@@ -33,8 +33,8 @@ options:
         story: Clinics now open in the evening and on Saturdays. Waits get a little shorter. Staff work long days.
         legacy: In year 3 clinics stayed open longer.
         effects:
-          City money: down a little
-          Schools and clinics: up some
+          money: down a little
+          services: up some
   c:
     label: Ask charities to help
     role: alone
@@ -47,5 +47,5 @@ options:
         story: Charities run a few drop-in sessions. Some people get help sooner. Others are not sure where to go.
         legacy: In year 3 charities helped with the clinic waits.
         effects:
-          Schools and clinics: up a little
-          Trust in the council: down a little
+          services: up a little
+          trust: down a little

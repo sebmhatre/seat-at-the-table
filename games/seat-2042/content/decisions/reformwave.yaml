@@ -9,10 +9,10 @@ title: A wave of public demand for reform sweeps several democracies
 setup: A wave of public demand for cleaner, fairer politics sweeps several democracies.
 shock: Trust and the appetite for reform both rise.
 shock_effects:
-  Trust: +0.3
-  Institutions able to act: +0.2
-  Power not concentrated: +0.2
-resilience_dial: Institutions able to act
+  trust: +0.3
+  institutions: +0.2
+  power: +0.2
+resilience_dial: institutions
 likelihood:
   base: 0.8
   terms: []
@@ -31,28 +31,28 @@ options:
         story: Parliaments pass laws on money in politics, who owns the news and fair taxes. Power is shared more widely. Voters see their anger turn into change.
         legacy: In a wave of public demand, lasting reforms passed.
         effects:
-          Who shares the gains: +0.24225
-          Trust: +0.323
-          Institutions able to act: +0.323
-          Power not concentrated: +0.646
+          fairness: +0.24225
+          trust: +0.323
+          institutions: +0.323
+          power: +0.646
       partial:
         headline: Some reforms pass before the wave fades
         story: A few laws pass before public attention moves on. Others are dropped. Some change sticks.
         legacy: In a wave of public demand, some reforms passed.
         effects:
-          Who shares the gains: +0.121125
-          Trust: +0.1615
-          Institutions able to act: +0.1615
-          Power not concentrated: +0.323
+          fairness: +0.121125
+          trust: +0.1615
+          institutions: +0.1615
+          power: +0.323
       failure:
         headline: The wave fades and no laws pass
         story: Parliaments debate for months and pass nothing. Public attention moves on. Voters feel let down.
         legacy: In a wave of public demand, no reforms passed.
         effects:
-          Who shares the gains: -0.06
-          Trust: -0.08
-          Institutions able to act: -0.08
-          Power not concentrated: -0.16
+          fairness: -0.06
+          trust: -0.08
+          institutions: -0.08
+          power: -0.16
 
   b:
     label: Back a few visible reforms
@@ -67,15 +67,15 @@ options:
         story: The main parties pass a few clear reforms. Voters see change, and trust rises. Bigger changes wait.
         legacy: In a wave of public demand, a few visible reforms passed.
         effects:
-          Trust: +0.2
-          Power not concentrated: +0.3
+          trust: +0.2
+          power: +0.3
       partial:
         headline: One reform passes
         story: One reform passes into law. It is a start. The rest waits.
         legacy: In a wave of public demand, one reform passed.
         effects:
-          Trust: +0.1
-          Power not concentrated: +0.15
+          trust: +0.1
+          power: +0.15
       failure:
         headline: Nothing passes
         story: The parties argue over which reform comes first, and nothing passes. The moment slips away. Voters notice.
@@ -96,21 +96,21 @@ options:
         story: Leaders set up a careful review and pass no rushed laws. Officials work steadily. Voters lose faith that change is possible.
         legacy: In a wave of public demand, leaders chose a careful review.
         effects:
-          Trust: -0.108
-          Institutions able to act: +0.22
-          Power not concentrated: -0.054
+          trust: -0.108
+          institutions: +0.22
+          power: -0.054
       partial:
         headline: The review moves slowly
         story: The review meets and reports some ideas. Nothing becomes law. Voters lose interest.
         legacy: In a wave of public demand, a slow review produced ideas only.
         effects:
-          Trust: -0.108
-          Institutions able to act: +0.11
-          Power not concentrated: -0.054
+          trust: -0.108
+          institutions: +0.11
+          power: -0.054
       failure:
         headline: The review is quietly shelved
         story: The review is shelved when attention moves on. Nothing changes. Voters feel ignored.
         legacy: In a wave of public demand, the review was shelved.
         effects:
-          Trust: -0.108
-          Power not concentrated: -0.054
+          trust: -0.108
+          power: -0.054

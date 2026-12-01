@@ -18,8 +18,8 @@ options:
         story: Every street can put forward ideas, and residents vote on them. A play area and a bus shelter win. People feel heard.
         legacy: In year 3 residents voted on part of the budget.
         effects:
-          City money: down a little
-          Trust in the council: up a lot
+          money: down a little
+          trust: up a lot
   b:
     label: Hold open meetings each month
     role: steady
@@ -32,7 +32,7 @@ options:
         story: The council hall opens once a month for anyone to speak. The same voices come most often. Some new faces appear.
         legacy: In year 3 the council began monthly open meetings.
         effects:
-          Trust in the council: up some
+          trust: up some
   c:
     label: Put on a big summer festival
     role: alone
@@ -45,5 +45,5 @@ options:
         story: Music fills the park for a weekend. Shops do well. A week later, people still feel the council does not listen.
         legacy: In year 3 the city put on a big summer festival.
         effects:
-          City money: down some
-          Trust in the council: up a little
+          money: down some
+          trust: up a little

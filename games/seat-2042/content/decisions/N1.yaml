@@ -27,26 +27,26 @@ options:
         story: The United States, Russia and China sign limits on their warheads. Inspectors return to missile bases, and crews step back from high alert. People in all three countries see rivals keep a promise.
         legacy: In 2028 the three powers signed a nuclear treaty with inspections.
         effects:
-          Calm between big powers: +1.425
-          Wars contained: +0.475
-          Trust: +0.285
+          calm: +1.425
+          wars: +0.475
+          trust: +0.285
         sets: [ treaty_signed ]
       partial:
         headline: Two powers sign while China watches
         story: The United States and Russia bring back limits and inspections. China sends observers and signs nothing. Planners in all three countries still prepare for a race, at a slower pace.
         legacy: In 2028 Washington and Moscow brought back limits, while China stayed outside.
         effects:
-          Calm between big powers: +0.7125
-          Wars contained: +0.2375
-          Trust: +0.1425
+          calm: +0.7125
+          wars: +0.2375
+          trust: +0.1425
       failure:
         headline: Treaty talks break down over inspections
         story: One side turns inspectors away from a missile base, and the talks end in a row. Delegations fly home and blame each other. Allies ask what a promise is now worth.
         legacy: In 2028 the treaty talks broke down over inspections.
         effects:
-          Calm between big powers: -0.3
-          Wars contained: -0.1
-          Trust: -0.06
+          calm: -0.3
+          wars: -0.1
+          trust: -0.06
 
   b:
     label: Only hotlines and risk-reduction steps
@@ -62,15 +62,15 @@ options:
         story: Rival commands open hotlines and warn each other before missile tests. A false radar alarm is cleared up with one call. Arsenals keep growing, since no limits were agreed.
         legacy: In 2028 rival powers opened hotlines, while their arsenals kept growing.
         effects:
-          Calm between big powers: +0.7
-          Wars contained: +0.2
+          calm: +0.7
+          wars: +0.2
       partial:
         headline: Test warnings agreed, hotlines left waiting
         story: The powers agree to announce missile tests ahead of time. The hotlines stay on paper, since no one settles who will answer them. Ships and aircraft face fewer surprises.
         legacy: In 2028 rival powers agreed to warn each other of missile tests.
         effects:
-          Calm between big powers: +0.35
-          Wars contained: +0.1
+          calm: +0.35
+          wars: +0.1
       failure:
         headline: Military talks end with no deal
         story: Officers meet twice and cannot agree which tests to report. The talks end quietly, and every command keeps its old rules. The risk of a mistake is the same as before.
@@ -91,24 +91,24 @@ options:
         story: The nuclear powers field new missiles and harden their bases. A border crisis cools when both sides see the cost of a fight. Spending climbs, and each side trusts the other less.
         legacy: In 2028 the nuclear powers built up, and attack looked too costly.
         effects:
-          Calm between big powers: -0.432
-          Wars contained: +0.44
-          Trust: -0.162
-          Shock resistance: +0.33
+          calm: -0.432
+          wars: +0.44
+          trust: -0.162
+          resilience: +0.33
         sets: [ arms_build_up ]
       partial:
         headline: The build-up deters some, alarms others
         story: Some rivals back off when the first new forces arrive. Others answer with weapons of their own. Work on hardened bases is only half done.
         legacy: In 2028 an arms build-up held off some rivals and alarmed others.
         effects:
-          Calm between big powers: -0.432
-          Wars contained: +0.22
-          Trust: -0.162
-          Shock resistance: +0.165
+          calm: -0.432
+          wars: +0.22
+          trust: -0.162
+          resilience: +0.165
       failure:
         headline: Rivals match every new missile
         story: Each new missile is soon matched by a rival. Budgets swell, and no country is safer from attack. Arms talks are called off, and allies argue over who should pay.
         legacy: In 2028 an arms race began, and it left no one safer.
         effects:
-          Calm between big powers: -0.432
-          Trust: -0.162
+          calm: -0.432
+          trust: -0.162

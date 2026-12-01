@@ -42,10 +42,10 @@ options:
         story: New rules make labs report serious failures and prove their systems safe. An early report stops a faulty hospital tool from spreading. Releases slow, and some tools stay in their home market.
         legacy: In 2038 AI rules were tightened after a serious failure.
         effects:
-          Open trade and travel: -0.06
-          Rules for AI: +1.14
-          Speed AI spreads: -0.18
-          Reliable information: +0.19
+          trade: -0.06
+          ai_rules: +1.14
+          ai_speed: -0.18
+          information: +0.19
         extra:
           - when:
               flag: ai_treaty
@@ -55,19 +55,19 @@ options:
         story: Some regions pass tougher rules after the incident. Labs there publish failures and delay releases. Other regions keep their old rules, and firms move some work to them.
         legacy: In 2038 some regions tightened their AI rules.
         effects:
-          Open trade and travel: -0.06
-          Rules for AI: +0.57
-          Speed AI spreads: -0.18
-          Reliable information: +0.095
+          trade: -0.06
+          ai_rules: +0.57
+          ai_speed: -0.18
+          information: +0.095
       failure:
         headline: Labs wait out the call for change
         story: Labs lobby until public anger fades, and the new rules are cut. Checks that firms had promised are dropped. Releases had paused during the fight, and some services never return.
         legacy: In 2038 a push for tougher AI rules faded.
         effects:
-          Open trade and travel: -0.06
-          Rules for AI: -0.24
-          Speed AI spreads: -0.18
-          Reliable information: -0.04
+          trade: -0.06
+          ai_rules: -0.24
+          ai_speed: -0.18
+          information: -0.04
 
   b:
     label: Hold the line
@@ -83,13 +83,13 @@ options:
         story: Officials keep the rules they have and start to enforce them in court. Firms learn what is allowed. New kinds of AI are left for another day.
         legacy: In 2038 AI rules held steady, and courts began to use them.
         effects:
-          Rules for AI: +0.2
+          ai_rules: +0.2
       partial:
         headline: AI rules stay, with fewer inspectors
         story: Officials keep the rules and hire fewer people to check them. Big cases are still heard. Small failures wait in a long queue.
         legacy: In 2038 AI rules stayed, with less enforcement.
         effects:
-          Rules for AI: +0.1
+          ai_rules: +0.1
       failure:
         headline: Quiet AI rules change little
         story: Officials say the rules stand, and few people check them. Firms follow the parts that suit them. The limits are much as they were.
@@ -110,11 +110,11 @@ options:
         story: Rules are eased, and labs release new tools at speed. Firms sell them abroad before rivals do. A few owners gain most, and people worry about weaker checks.
         legacy: In 2038 AI rules were eased to keep the lead.
         effects:
-          Open trade and travel: +0.22
-          Rules for AI: -0.432
-          Speed AI spreads: +0.44
-          Who shares the gains: -0.162
-          Trust: -0.09
+          trade: +0.22
+          ai_rules: -0.432
+          ai_speed: +0.44
+          fairness: -0.162
+          trust: -0.09
         extra:
           - when:
               flag: ai_race
@@ -124,16 +124,16 @@ options:
         story: Eased rules help a few labs release faster. Smaller firms cannot afford the chips to follow. A faulty tool is recalled after weak checks, and trust slips.
         legacy: In 2038 eased AI rules helped a few firms.
         effects:
-          Open trade and travel: +0.11
-          Rules for AI: -0.432
-          Speed AI spreads: +0.22
-          Who shares the gains: -0.162
-          Trust: -0.09
+          trade: +0.11
+          ai_rules: -0.432
+          ai_speed: +0.22
+          fairness: -0.162
+          trust: -0.09
       failure:
         headline: Rivals ease AI rules as well
         story: Rivals ease their rules too, so no one gains a lead. Checks are gone on all sides. Large owners keep the savings, and people trust the tools less.
         legacy: In 2038 countries eased AI rules, and no one pulled ahead.
         effects:
-          Rules for AI: -0.432
-          Who shares the gains: -0.162
-          Trust: -0.09
+          ai_rules: -0.432
+          fairness: -0.162
+          trust: -0.09

@@ -27,34 +27,34 @@ options:
         story: A levy on AI profits pays into a fund, and the public holds stakes in the largest firms. Families get a payment, and older people gain care. Some firms pay tax twice and cut services abroad.
         legacy: In 2039 a levy shared AI profits with every country.
         effects:
-          Open trade and travel: -0.06
-          Who shares the gains: +1.33
-          Ageing and migration: +0.285
-          Trust: +0.285
-          Institutions able to act: +0.285
-          Power not concentrated: +0.38
+          trade: -0.06
+          fairness: +1.33
+          migration: +0.285
+          trust: +0.285
+          institutions: +0.285
+          power: +0.38
       partial:
         headline: A low AI levy funds schools first
         story: Countries agree a low rate with many exempt firms. The money pays for some schools and care homes. A few services close while firms argue over which state may tax them.
         legacy: In 2039 a small levy on AI profits paid for some schools.
         effects:
-          Open trade and travel: -0.06
-          Who shares the gains: +0.665
-          Ageing and migration: +0.1425
-          Trust: +0.1425
-          Institutions able to act: +0.1425
-          Power not concentrated: +0.19
+          trade: -0.06
+          fairness: +0.665
+          migration: +0.1425
+          trust: +0.1425
+          institutions: +0.1425
+          power: +0.19
       failure:
         headline: AI levy falls as profits move
         story: The United States and other states refuse the levy, and the talks end. Firms move profits to low-tax states, and some services leave. Care plans that relied on the money are cut.
         legacy: In 2039 a global levy on AI profits failed.
         effects:
-          Open trade and travel: -0.06
-          Who shares the gains: -0.28
-          Ageing and migration: -0.06
-          Trust: -0.06
-          Institutions able to act: -0.06
-          Power not concentrated: -0.08
+          trade: -0.06
+          fairness: -0.28
+          migration: -0.06
+          trust: -0.06
+          institutions: -0.06
+          power: -0.08
 
   b:
     label: Extend the existing minimum tax only
@@ -70,13 +70,13 @@ options:
         story: Countries extend the tax rules they have, and AI firms pay more on profits held abroad. Health and training budgets grow. Some profits still slip away.
         legacy: In 2039 the minimum tax reached more AI firms.
         effects:
-          Who shares the gains: +0.8
+          fairness: +0.8
       partial:
         headline: A few states collect more AI tax
         story: A few states add AI services to their tax rules. Their cities use the money for training. Firms book profits in states that did not join.
         legacy: In 2039 a few states extended their tax to AI firms.
         effects:
-          Who shares the gains: +0.4
+          fairness: +0.4
       failure:
         headline: AI tax talks stick on one word
         story: Countries cannot agree what counts as an AI service. The old rules stay, and firms pay what they paid before. The next meeting has no date.
@@ -97,23 +97,23 @@ options:
         story: Each country taxes AI sales in its own way and spends the money at home. Workers train for new jobs, and voters can see the results. Poorer states collect little, and trade forms pile up.
         legacy: In 2039 countries taxed AI at home and spent it there.
         effects:
-          Open trade and travel: -0.162
-          Who shares the gains: +0.33
-          Trust: +0.22
-          Power not concentrated: -0.108
+          trade: -0.162
+          fairness: +0.33
+          trust: +0.22
+          power: -0.108
       partial:
         headline: Large markets collect, small ones wait
         story: States with large markets collect AI tax and train some workers. Small states fear that firms will leave. The biggest firms move profits, and traders face many sets of rules.
         legacy: In 2039 national AI taxes helped states with large markets.
         effects:
-          Open trade and travel: -0.162
-          Who shares the gains: +0.165
-          Trust: +0.11
-          Power not concentrated: -0.108
+          trade: -0.162
+          fairness: +0.165
+          trust: +0.11
+          power: -0.108
       failure:
         headline: AI firms play one tax office off another
         story: Firms move sales from one state to the next, and little tax is paid. Trade partners charge new fees in reply. The biggest firms grow while tax offices chase them.
         legacy: In 2039 AI firms slipped past national taxes.
         effects:
-          Open trade and travel: -0.162
-          Power not concentrated: -0.108
+          trade: -0.162
+          power: -0.108

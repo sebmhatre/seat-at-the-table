@@ -35,9 +35,9 @@ options:
         story: The treaty is signed. ...
         legacy: ""       # one past-tense line for the ending (to be written)
         effects:
-          Calm between big powers: +1.425
-          Wars contained: +0.475
-          Trust: +0.285
+          calm: +1.425   # categories by id (content/dials.yaml)
+          wars: +0.475
+          trust: +0.285
       partial: ...
       failure: ...
 ```
@@ -46,7 +46,7 @@ Events also have a title, a setup, a shock line, and what the shock does (`shock
 
 ## Change a category or an ending
 
-- **Categories** (the dials) are in `games/seat-2042/content/dials.yaml`: each has an `id` (used in files), the `name` and words players see, a `start` level (1 to 5) and a `weight` (how much it counts when matching the world to an ending). Decisions can name a category by its id or its name.
+- **Categories** (the dials) are in `games/seat-2042/content/dials.yaml`: each has an `id` (used in files), the `name` and words players see, a `start` level (1 to 5) and a `weight` (how much it counts when matching the world to an ending). Decision files name a category by its id (`calm`, `trust`), never its name, so a category can be renamed by changing its `name` alone. The content check says which id to use if a file names a category any other way. The templates use names for their column headings; the import writes ids.
 - **Endings** are in `games/seat-2042/content/futures.yaml`: each has a `target` level for every category and a `radius` (how close, from 0 to 1, counts as "clearly there"). Test players aim for the first ending in the file.
 - **Which categories the rules use** is set under `roles` in `games/seat-2042/model/rules.yaml`: `mood` (averaged into the mood gauge), `institutions`, `trust`, and `tension` (for the review page's tense and cooperative worlds). Remove a role and the rules that use it do nothing.
 
@@ -57,7 +57,7 @@ Anywhere an effect or a chance goes, you can write a word in place of a number. 
 - **Effects:** down a lot (-1.0), down some (-0.5), down a little (-0.2), up a little (+0.2), up some (+0.5), up a lot (+1.0).
 - **Chances:** Long shot (0.25), Unlikely (0.4), Even (0.5), Likely (0.7), Very likely (0.85).
 
-For example, `Trust: up a lot` or `chance: Likely`. Case and extra spaces do not matter. Change the numbers in `scales` and every word changes with them. Numbers still work everywhere, for fine-tuning.
+For example, `trust: up a lot` or `chance: Likely`. Case and extra spaces do not matter. Change the numbers in `scales` and every word changes with them. Numbers still work everywhere, for fine-tuning.
 
 A chance word is the chance in a neutral world. The game still moves it with the world, so a "Likely" option can show as "Very likely" in a calm world. The templates take words too. `npm run templates:import` names any word that is not in the scales before it writes anything, and the content check does the same for the files.
 
@@ -114,18 +114,18 @@ Nothing is certain: every option rolls, and the check fails for a chance at or a
 
 ## Change what an outcome does
 
-Under `effects:`, each line is a dial and a change. The dial names must match `games/seat-2042/content/dials.yaml` exactly. A plus sign raises the dial and a minus sign lowers it. Dials run from 1 to 5, so +1 is a big change and +0.1 a small one.
+Under `effects:`, each line is a category's id and a change. The ids are in `games/seat-2042/content/dials.yaml` (for example `calm` is "Calm between big powers"). A plus sign raises the dial and a minus sign lowers it. Dials run from 1 to 5, so +1 is a big change and +0.1 a small one.
 
 The numbers are what the outcome does before a few rules that the game applies everywhere (in `games/seat-2042/model/rules.yaml`):
 
 - **Gains (plus numbers) grow or shrink with the world's mood,** from ×0.5 in a very tense world to ×1.4 in a very calm one. The gains of an option with the role `alone` do not depend on the mood, because a country can make that choice alone.
 - **Costs (minus numbers) apply as written.**
-- **A condition** (`condition: Institutions able to act`, on a few options) shrinks the gains when that dial is low.
+- **A condition** (`condition: institutions`, on a few options) shrinks the gains when that dial is low.
 - **Gains to "Who shares the gains" or "Reliable information" also raise trust a little.**
 - **A failed bold option also costs trust** (0.8, `fail_trust`).
 - **Second looks** (R3, R4 and R5): an earlier choice makes the bold option's effects bigger or smaller and moves its chance; it also changes the alone option's costs. The numbers are under `second_look:`. A half win of the bold option counts as the steady one, and a failure counts as the alone one. The intro lines are under `context:`, one for each result.
 
-A dial can have two numbers, for example `Trust: [+0.19, -0.06]`: a gain (which grows with the mood) and a fixed cost. Most dials have one.
+A dial can have two numbers, for example `trust: [+0.19, -0.06]`: a gain (which grows with the mood) and a fixed cost. Most dials have one.
 
 ## Story flags and extra lines
 

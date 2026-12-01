@@ -9,15 +9,15 @@ title: A tech billionaire buys a global media network
 setup: A tech billionaire buys a global news network and starts reshaping its coverage.
 shock: Power over information concentrates and trust in the news falls.
 shock_effects:
-  Trust: -0.1
-  Reliable information: -0.3
-  Power not concentrated: -0.4
-resilience_dial: Institutions able to act
+  trust: -0.1
+  information: -0.3
+  power: -0.4
+resilience_dial: institutions
 likelihood:
   base: 0.8
   terms:
-    - { dial: Power not concentrated, coef: 0.35, from: 3, dir: down }
-    - { dial: Speed AI spreads, coef: 0.2, from: 3, dir: up }
+    - { dial: power, coef: 0.35, from: 3, dir: down }
+    - { dial: ai_speed, coef: 0.2, from: 3, dir: up }
 
 options:
   a:
@@ -33,28 +33,28 @@ options:
         story: Allied governments agree rules on who may own a news network and who picks its editors. The new owner must leave editors free. Readers can see who decides what runs.
         legacy: When a rich buyer took over a news network, allied rules held the owner back.
         effects:
-          Trust: +0.1615
-          Reliable information: +0.323
-          Institutions able to act: +0.1615
-          Power not concentrated: +0.56525
+          trust: +0.1615
+          information: +0.323
+          institutions: +0.1615
+          power: +0.56525
       partial:
         headline: Media ownership rules pass in some countries
         story: Some countries pass ownership rules. The network bends its coverage in places without them. Readers learn which version they are getting.
         legacy: When a rich buyer took over a news network, some countries set limits.
         effects:
-          Trust: +0.08075
-          Reliable information: +0.1615
-          Institutions able to act: +0.08075
-          Power not concentrated: +0.282625
+          trust: +0.08075
+          information: +0.1615
+          institutions: +0.08075
+          power: +0.282625
       failure:
         headline: Courts and lobbyists block media rules
         story: Courts strike down the ownership rules, and lobbyists block new ones. The network changes its coverage. Readers trust the news less.
         legacy: When a rich buyer took over a news network, plans to limit the owner failed.
         effects:
-          Trust: -0.04
-          Reliable information: -0.08
-          Institutions able to act: -0.04
-          Power not concentrated: -0.14
+          trust: -0.04
+          information: -0.08
+          institutions: -0.04
+          power: -0.14
 
   b:
     label: Require editorial transparency
@@ -69,15 +69,15 @@ options:
         story: The network must publish who decides what runs. Readers can see when the owner steps in. Some editors resign rather than take orders.
         legacy: When a rich buyer took over a news network, it had to show who made the calls.
         effects:
-          Reliable information: +0.2
-          Power not concentrated: +0.3
+          information: +0.2
+          power: +0.3
       partial:
         headline: Some outlets show who decides
         story: The rules cover some outlets and not others. Readers learn a little more. The owner shapes the rest.
         legacy: When a rich buyer took over a news network, some of its outlets had to show who made the calls.
         effects:
-          Reliable information: +0.1
-          Power not concentrated: +0.15
+          information: +0.1
+          power: +0.15
       failure:
         headline: The network ignores the new rules
         story: The network ignores the rules, and no one enforces them. The owner shapes the coverage. Readers cannot tell who decides.
@@ -98,24 +98,24 @@ options:
         story: The sale goes ahead, and governments stay out of the newsroom. The network invests in new shows. One owner now has wide sway over the news.
         legacy: When a rich buyer took over a news network, governments stayed out.
         effects:
-          Open trade and travel: +0.22
-          Trust: -0.06
-          Reliable information: -0.108
-          Power not concentrated: -0.162
+          trade: +0.22
+          trust: -0.06
+          information: -0.108
+          power: -0.162
       partial:
         headline: The new owner reshapes some coverage
         story: The sale goes ahead, and some coverage changes. Courts hear a few complaints. One owner holds more sway over the news.
         legacy: When a rich buyer took over a news network, courts heard some complaints.
         effects:
-          Open trade and travel: +0.11
-          Trust: -0.06
-          Reliable information: -0.108
-          Power not concentrated: -0.162
+          trade: +0.11
+          trust: -0.06
+          information: -0.108
+          power: -0.162
       failure:
         headline: The owner reshapes the news unchecked
         story: The sale goes through, and coverage shifts toward the owner's views. Courts find no law broken. Readers trust the news less.
         legacy: When a rich buyer took over a news network, the owner changed it as they liked.
         effects:
-          Trust: -0.06
-          Reliable information: -0.108
-          Power not concentrated: -0.162
+          trust: -0.06
+          information: -0.108
+          power: -0.162

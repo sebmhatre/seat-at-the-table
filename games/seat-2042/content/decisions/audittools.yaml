@@ -9,10 +9,10 @@ title: Cheap, trusted tools to audit AI systems appear
 setup: Cheap, trusted tools appear that let anyone audit the safety of AI systems.
 shock: Checking AI gets easier, and trust in oversight grows.
 shock_effects:
-  Rules for AI: +0.4
-  Reliable information: +0.2
-  Institutions able to act: +0.2
-resilience_dial: Institutions able to act
+  ai_rules: +0.4
+  information: +0.2
+  institutions: +0.2
+resilience_dial: institutions
 likelihood:
   base: 0.9
   terms: []
@@ -31,28 +31,28 @@ options:
         story: Laws require the new tools for every large AI system. Inspectors find faults before release, and labs fix them. Small firms can prove their tools are safe too.
         legacy: When cheap AI audit tools appeared, countries made audits routine.
         effects:
-          Rules for AI: +0.646
-          Trust: +0.24225
-          Institutions able to act: +0.24225
-          Power not concentrated: +0.1615
+          ai_rules: +0.646
+          trust: +0.24225
+          institutions: +0.24225
+          power: +0.1615
       partial:
         headline: Audit laws pass in some places
         story: Some countries write the tools into law. Their inspectors catch a few faults. Firms elsewhere run the tests only when it suits them.
         legacy: When cheap AI audit tools appeared, some countries required them.
         effects:
-          Rules for AI: +0.323
-          Trust: +0.121125
-          Institutions able to act: +0.121125
-          Power not concentrated: +0.08075
+          ai_rules: +0.323
+          trust: +0.121125
+          institutions: +0.121125
+          power: +0.08075
       failure:
         headline: Firms lobby away the audit law
         story: Firms argue the law is rushed, and it is dropped. The tools are still there, and few use them. Officials who pushed for the law lose standing.
         legacy: When cheap AI audit tools appeared, a plan to require them failed.
         effects:
-          Rules for AI: -0.16
-          Trust: -0.06
-          Institutions able to act: -0.06
-          Power not concentrated: -0.04
+          ai_rules: -0.16
+          trust: -0.06
+          institutions: -0.06
+          power: -0.04
 
   b:
     label: Encourage voluntary audits
@@ -67,13 +67,13 @@ options:
         story: Many labs run the tools on their own and publish the results. Faults are fixed faster. Firms that skip the tests stand out.
         legacy: When cheap AI audit tools appeared, many labs chose to use them.
         effects:
-          Rules for AI: +0.3
+          ai_rules: +0.3
       partial:
         headline: A few labs publish audits
         story: A few labs publish their audit results. Buyers start to ask for them. Most labs wait to see if it pays.
         legacy: When cheap AI audit tools appeared, a few labs used them.
         effects:
-          Rules for AI: +0.15
+          ai_rules: +0.15
       failure:
         headline: Audit tools gather dust
         story: Labs say they are too busy to run the tools. No one asks them to. The chance to check systems cheaply passes.
@@ -94,23 +94,23 @@ options:
         story: Government teams use the tools to check the strongest systems. Their checks are strict and secret. Firms and the public must take the results on trust.
         legacy: When cheap AI audit tools appeared, officials kept audits to themselves.
         effects:
-          Rules for AI: +0.33
-          Trust: -0.054
-          Institutions able to act: +0.11
-          Power not concentrated: -0.108
+          ai_rules: +0.33
+          trust: -0.054
+          institutions: +0.11
+          power: -0.108
       partial:
         headline: Official audits begin with a backlog
         story: Government teams start checking, and the work piles up. Some systems are checked. Outsiders cannot see the results.
         legacy: When cheap AI audit tools appeared, officials began slow audits.
         effects:
-          Rules for AI: +0.165
-          Trust: -0.054
-          Institutions able to act: +0.055
-          Power not concentrated: -0.108
+          ai_rules: +0.165
+          trust: -0.054
+          institutions: +0.055
+          power: -0.108
       failure:
         headline: Secret audits catch nothing
         story: Official teams are slow to start, and the tools stay locked away. Nothing is checked. Officials hold the tools, and others cannot use them.
         legacy: When cheap AI audit tools appeared, officials locked them away.
         effects:
-          Trust: -0.054
-          Power not concentrated: -0.108
+          trust: -0.054
+          power: -0.108

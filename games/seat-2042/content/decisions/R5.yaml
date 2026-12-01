@@ -40,10 +40,10 @@ options:
         story: More countries join a shared carbon price and raise their targets. The income builds sea walls and cuts power bills. Imports from outside need more checks.
         legacy: In 2041 more countries raised climate targets together.
         effects:
-          Open trade and travel: -0.06
-          Cutting emissions: +0.855
-          Coping with climate harm: +0.285
-          Trust: +0.19
+          trade: -0.06
+          emissions: +0.855
+          coping: +0.285
+          trust: +0.19
         extra:
           - when:
               flag: carbon_club
@@ -53,19 +53,19 @@ options:
         story: Some countries raise their targets and link their carbon prices. New flood defences open there. Others stay out, and border checks slow trade.
         legacy: In 2041 some countries raised their climate targets.
         effects:
-          Open trade and travel: -0.06
-          Cutting emissions: +0.4275
-          Coping with climate harm: +0.1425
-          Trust: +0.095
+          trade: -0.06
+          emissions: +0.4275
+          coping: +0.1425
+          trust: +0.095
       failure:
         headline: Climate talks end in blame
         story: Countries blame each other for missed goals and refuse higher ones. Some had already set border checks, which slow trade. Plans for storm defences lose funding.
         legacy: In 2041 talks on higher climate targets ended in blame.
         effects:
-          Open trade and travel: -0.06
-          Cutting emissions: -0.18
-          Coping with climate harm: -0.06
-          Trust: -0.04
+          trade: -0.06
+          emissions: -0.18
+          coping: -0.06
+          trust: -0.04
 
   b:
     label: Hold targets where they are
@@ -81,7 +81,7 @@ options:
         story: Countries keep their old targets, and firms finish the work they had planned. Emissions fall a little. Damage from past warming still grows.
         legacy: In 2041 countries held their climate targets.
         effects:
-          Cutting emissions: +0.1
+          emissions: +0.1
         extra:
           - when:
               flag: clean_industry
@@ -91,7 +91,7 @@ options:
         story: Countries keep their targets and check them less. Firms with work under way finish it. Others ask for more time.
         legacy: In 2041 climate targets stayed, with weaker checks.
         effects:
-          Cutting emissions: +0.05
+          emissions: +0.05
       failure:
         headline: Missed targets bring no penalty
         story: Several countries miss their targets, and no one makes them pay. Their plans change little. The same goals are printed again for the next year.
@@ -112,23 +112,23 @@ options:
         story: Countries move their climate dates back, and bills hold steady. More voters back the new plan. Emissions cuts slow, and flood damage grows.
         legacy: In 2041 slower climate targets held down bills.
         effects:
-          Access to energy: +0.33
-          Cutting emissions: -0.324
-          Coping with climate harm: -0.108
-          Trust: +0.22
+          energy: +0.33
+          emissions: -0.324
+          coping: -0.108
+          trust: +0.22
       partial:
         headline: Bills ease while storms cost more
         story: Later dates ease some bills, and part of the public returns to the plan. Storm repairs then take up the savings. Emissions cuts slow.
         legacy: In 2041 later climate dates eased some bills.
         effects:
-          Access to energy: +0.165
-          Cutting emissions: -0.324
-          Coping with climate harm: -0.108
-          Trust: +0.11
+          energy: +0.165
+          emissions: -0.324
+          coping: -0.108
+          trust: +0.11
       failure:
         headline: Later targets bring no cheaper power
         story: Countries move their dates back, yet bills stay high. Clean projects stop, and storm defences wait. Voters see little gain from the delay.
         legacy: In 2041 later climate dates failed to cut bills.
         effects:
-          Cutting emissions: -0.324
-          Coping with climate harm: -0.108
+          emissions: -0.324
+          coping: -0.108

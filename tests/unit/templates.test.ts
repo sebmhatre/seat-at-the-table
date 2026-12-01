@@ -60,7 +60,7 @@ describe('importing a new decision', () => {
     expect(text).toMatch(/^# Debate X1: its words and its mechanics in one file/);
     expect(text).toMatch(/sets: \[ water_plan \]/);
     const d = after['content/decisions/X1.yaml'];
-    expect([d.id, d.type, d.era, d.options.a.role, d.options.a.outcomes.success.effects]).toEqual(['X1', 'debate', 1, 'bold', { Trust: 'up a little', 'Coping with climate harm': 'up some' }]);
+    expect([d.id, d.type, d.era, d.options.a.role, d.options.a.outcomes.success.effects]).toEqual(['X1', 'debate', 1, 'bold', { trust: 'up a little', coping: 'up some' }]);
     const c = contentOf(after);
     const M = buildModel(decisionsOf(c), c['dials.yaml'].dials, c['futures.yaml'].futures, rules);
     expect(M.cards.X1.options[0].chance).toBe(0.4);
@@ -83,8 +83,16 @@ describe('editing the game through templates', () => {
       'N1 option a: chance 0.4 → Even', 'N1 option a, success: removes Wars contained (was +0.475)', 'N1 option a, success: Trust +0.285 → up a little']);
     const before = texts['content/decisions/N1.yaml'], after = applyChanges(texts, p.changes, p.names)['content/decisions/N1.yaml'];
     expect(after.startsWith('# Debate N1: its words and its mechanics in one file.')).toBe(true);
-    expect(after).toContain('Calm between big powers: +1.425');
+    expect(after).toContain('calm: +1.425');
     expect(after.split('\n').length).toBe(before.split('\n').length - 1);
+  });
+  it('renames a category in one place: decision files name it by id, so nothing else changes and the game still checks', () => {
+    const p = plan(csv('categories.csv', ['id,name', 'trust,Public trust']));
+    expect([p.problems, says(p)]).toEqual([[], ['Category trust: name Trust → Public trust']]);
+    const written = applyChanges(texts, p.changes, p.names);
+    expect(Object.keys(written)).toEqual(['content/dials.yaml']);
+    const c = contentOf({ ...docs, ...parsed(written) });
+    expect(() => buildModel(decisionsOf(c), c['dials.yaml'].dials, c['futures.yaml'].futures, rules)).not.toThrow();
   });
   it('adds a category, which outcomes can then use, and a round, which updates the decision count', () => {
     const p = plan(csv('categories.csv', ['id,name,meaning,low,mid,high,start,weight', 'water,Safe water,How many people have safe water.,Dry,Patchy,Safe,2,1']),

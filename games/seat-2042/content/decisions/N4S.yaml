@@ -21,32 +21,32 @@ options:
     case: Binding rules for big platforms cut fakes at the source.
     chance: 0.45
     partial_share: 0.4
-    condition: Institutions able to act
+    condition: institutions
     outcomes:
       success:
         headline: Fake videos are traced across borders
         story: Platforms must label AI-made content and name the source of paid posts. A fake election video is traced and removed in many countries. Some foreign services shut to avoid the rules.
         legacy: In 2036 shared rules helped trace fake content across borders.
         effects:
-          Open trade and travel: -0.12
-          Trust: +0.285
-          Reliable information: +1.425
+          trade: -0.12
+          trust: +0.285
+          information: +1.425
       partial:
         headline: Labels work in some regions
         story: Platforms label AI-made posts in the regions that demand it. Voters there spot more fakes. Elsewhere the same posts appear without a mark, and some services leave the strict regions.
         legacy: In 2036 rules on fake content held in some regions.
         effects:
-          Open trade and travel: -0.12
-          Trust: +0.1425
-          Reliable information: +0.7125
+          trade: -0.12
+          trust: +0.1425
+          information: +0.7125
       failure:
         headline: Courts strike down the content rules
         story: A court finds the rules too vague and strikes them down. Platforms that had blocked foreign services keep them shut. Fakes return, and people doubt the checkers more than before.
         legacy: In 2036 courts struck down shared rules on fake content.
         effects:
-          Open trade and travel: -0.12
-          Trust: -0.06
-          Reliable information: -0.3
+          trade: -0.12
+          trust: -0.06
+          information: -0.3
 
   b:
     label: A voluntary code with a hard deadline
@@ -62,13 +62,13 @@ options:
         story: Most big platforms meet the deadline and label AI-made posts. Editors can check where a clip came from. Small sites outside the code still spread fakes.
         legacy: In 2036 big platforms met a deadline to label fakes.
         effects:
-          Reliable information: +0.6
+          information: +0.6
       partial:
         headline: Video gets labels, voice clips do not
         story: Some platforms label AI-made video. Fake voice clips still pass without a mark. Editors gain one tool and ask for more.
         legacy: In 2036 platforms labelled some fake content.
         effects:
-          Reliable information: +0.3
+          information: +0.3
       failure:
         headline: The labelling deadline passes unseen
         story: The deadline passes, and no platform has finished the work. Nobody has the power to punish them. Fakes spread as they did before.
@@ -89,22 +89,22 @@ options:
         story: Countries write rules that fit their own courts and press. Voters trust local fact checks more. Fakes made abroad still cross borders, and sites face a new form in every country.
         legacy: In 2036 countries wrote their own rules for media.
         effects:
-          Open trade and travel: -0.108
-          Trust: [ 0.22, -0.12 ]
-          Reliable information: -0.216
+          trade: -0.108
+          trust: [ 0.22, -0.12 ]
+          information: -0.216
       partial:
         headline: Strong press states gain, others wobble
         story: Countries with a strong press use the new rules well. In others, officials and editors fight over who decides. Fakes move to the weakest place and come back across the border.
         legacy: In 2036 national media rules worked in some countries.
         effects:
-          Open trade and travel: -0.108
-          Trust: [ 0.11, -0.12 ]
-          Reliable information: -0.216
+          trade: -0.108
+          trust: [ 0.11, -0.12 ]
+          information: -0.216
       failure:
         headline: Leaders use media rules on their critics
         story: In several countries, leaders use the new rules against their critics. Sites close to foreign readers. People trust neither the news nor the warnings on it.
         legacy: In 2036 some leaders used media rules against their critics.
         effects:
-          Open trade and travel: -0.108
-          Trust: -0.12
-          Reliable information: -0.216
+          trade: -0.108
+          trust: -0.12
+          information: -0.216

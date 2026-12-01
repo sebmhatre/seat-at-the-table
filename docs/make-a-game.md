@@ -43,6 +43,8 @@ The tabs, and what a workshop decides in each:
 
 Once the categories tab is filled in, export again (without `--blank`) to get one column per category in the endings, events and outcomes tabs. Or add the columns by hand: head each with the category's id or name.
 
+A category's `id` is its short name in the game files (for example `money`). Keep ids short and never change them; change the `name` instead, as often as you like. Renaming a category changes nothing else.
+
 Write effects as words: down a lot, down some, down a little, up a little, up some, up a lot. Leave a cell empty for no change. Numbers work too.
 
 Print cards for the room with `GAME=my-game npm run templates:cards games/my-game/templates`.

@@ -27,37 +27,37 @@ options:
         story: Countries agree an end date, and rich states fund clean power and flood walls. Villages gain steady power, and storm shelters open. Oil states lose income, and some face unrest at home.
         legacy: In 2033 the world set an end date for fossil fuels.
         effects:
-          Wars contained: -0.12
-          Access to energy: +1.14
-          Cutting emissions: +1.14
-          Coping with climate harm: +1.425
-          Who shares the gains: +0.285
-          Trust: +0.285
-          Shock resistance: +0.57
+          wars: -0.12
+          energy: +1.14
+          emissions: +1.14
+          coping: +1.425
+          fairness: +0.285
+          trust: +0.285
+          resilience: +0.57
       partial:
         headline: Date agreed, but the money is short
         story: Countries agree a date and pay only part of what they promised. Solar farms open on time, while many flood walls wait. Oil states warn of unrest as their income falls.
         legacy: In 2033 countries set a fossil fuel date without all the money.
         effects:
-          Wars contained: -0.12
-          Access to energy: +0.57
-          Cutting emissions: +0.57
-          Coping with climate harm: +0.7125
-          Who shares the gains: +0.1425
-          Trust: +0.1425
-          Shock resistance: +0.285
+          wars: -0.12
+          energy: +0.57
+          emissions: +0.57
+          coping: +0.7125
+          fairness: +0.1425
+          trust: +0.1425
+          resilience: +0.285
       failure:
         headline: Oil producers walk out of the talks
         story: Oil producers walk out over who will pay for their lost income. Banks freeze clean power loans that depended on a deal. Island states go home without money for sea walls, and tempers rise.
         legacy: In 2033 talks on ending fossil fuels failed.
         effects:
-          Wars contained: -0.12
-          Access to energy: -0.24
-          Cutting emissions: -0.24
-          Coping with climate harm: -0.3
-          Who shares the gains: -0.06
-          Trust: -0.06
-          Shock resistance: -0.12
+          wars: -0.12
+          energy: -0.24
+          emissions: -0.24
+          coping: -0.3
+          fairness: -0.06
+          trust: -0.06
+          resilience: -0.12
 
   b:
     label: Only willing countries sign, aid stays flat
@@ -73,15 +73,15 @@ options:
         story: A group of countries sets its own dates, closes coal plants and shares drought plans. Its workers train for new jobs. Other countries keep burning fuel.
         legacy: In 2033 a group of countries began to phase out fossil fuels.
         effects:
-          Cutting emissions: +0.6
-          Coping with climate harm: +0.3
+          emissions: +0.6
+          coping: +0.3
       partial:
         headline: Cities act while most states wait
         story: Only a few states sign, though cities in other countries copy their rules. Some coal plants shut, and some towns plant shade trees. Most fuel use goes on.
         legacy: In 2033 a small group and some cities cut fossil fuels.
         effects:
-          Cutting emissions: +0.3
-          Coping with climate harm: +0.15
+          emissions: +0.3
+          coping: +0.15
       failure:
         headline: Willing states cannot pick a date
         story: The willing states split over which fuels to count. They leave with no date and no shared plan. Work already under way at home goes on as before.
@@ -102,23 +102,23 @@ options:
         story: Fuel stays cheap, and power plants keep their workers. Poor families spend less of their pay on bills. Emissions cuts fall behind, and storm defences get less money.
         legacy: In 2033 cheap fuel kept jobs, and emissions cuts fell behind.
         effects:
-          Access to energy: +0.55
-          Cutting emissions: -0.324
-          Coping with climate harm: -0.108
-          Who shares the gains: +0.22
+          energy: +0.55
+          emissions: -0.324
+          coping: -0.108
+          fairness: +0.22
       partial:
         headline: Low bills last one season
         story: Cheap fuel eases bills for a season, and some plants keep their workers. Prices then climb again. Old plants run longer, and money for storm defences is cut.
         legacy: In 2033 cheap fuel brought short relief and slower cuts.
         effects:
-          Access to energy: +0.275
-          Cutting emissions: -0.324
-          Coping with climate harm: -0.108
-          Who shares the gains: +0.11
+          energy: +0.275
+          emissions: -0.324
+          coping: -0.108
+          fairness: +0.11
       failure:
         headline: Fuel subsidies run out of money
         story: The subsidies cost more than planned, so they end early and bills jump. Old plants are kept open at a loss. Emissions stay high, and flood repairs wait.
         legacy: In 2033 cheap fuel plans failed, and emissions stayed high.
         effects:
-          Cutting emissions: -0.324
-          Coping with climate harm: -0.108
+          emissions: -0.324
+          coping: -0.108

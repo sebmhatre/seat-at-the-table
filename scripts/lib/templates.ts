@@ -15,7 +15,7 @@ export interface Change { file: string; path: Path; value: unknown; say: string;
 
 // What a cell holds. text: words (empty = none); lines: one item per line; list: items split by ";"; number;
 // chance and effect: a number or a word from the game's scales; cats: category ids split by ";" (written as
-// their numbers); cat: one category (written by name).
+// their numbers); cat: one category (written by id, shown by name).
 type Kind = 'text' | 'lines' | 'list' | 'number' | 'chance' | 'effect' | 'cats' | 'cat';
 interface Field { col?: string; file: string; path: Path; kind?: Kind; what: string; value?: unknown; flow?: boolean }
 
@@ -52,7 +52,7 @@ export function categories(docs: Record<string, any>): Cat[] {
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 export const findCat = (cats: Cat[], s: unknown) => cats.find((c) => norm(c.id) === norm(String(s)) || norm(c.name) === norm(String(s)) || c.key === String(s));
 // The key an effects or targets map already uses for a category (its name or its id), or the given default.
-const keyIn = (map: any, c: Cat, fallback: string) => (map && c.name in map ? c.name : map && c.id in map ? c.id : fallback);
+const keyIn = (map: any, c: Cat, fallback: string) => (map && c.id in map ? c.id : map && c.name in map ? c.name : fallback);
 
 export function context(docs: Record<string, any>, rules: any): Ctx {
   const options = new Set<string>();
@@ -96,7 +96,7 @@ function parseCell(raw: string, kind: Kind, ctx: Ctx, problem: (m: string) => vo
       if (!c) problem(`there is no category "${x}"${hint(x, ctx.cats.map((k) => k.id))}`);
       return c ? Number(c.key) : x;
     });
-    case 'cat': { const c = findCat(ctx.cats, s); if (!c) problem(`there is no category "${s}"${hint(s, ctx.cats.map((k) => k.name))}`); return c ? c.name : s; }
+    case 'cat': { const c = findCat(ctx.cats, s); if (!c) problem(`there is no category "${s}"${hint(s, ctx.cats.map((k) => k.name))}`); return c ? c.id : s; }
   }
 }
 const hint = (w: string, options: string[]) => { const c = closest(w, options); return c ? ` (did you mean "${c}"?)` : ''; };
@@ -231,7 +231,7 @@ const EVENTS: Tab = {
     const d = ctx.docs[decisionFile(id)];
     return {
       id, trend: show(d.trend), kind: show(d.kind), 'kind label': show(d.kindLabel), title: show(d.title), setup: show(d.setup), shock: show(d.shock),
-      resilience: show(d.resilience_dial), likelihood: show(d.likelihood?.base),
+      resilience: show(findCat(ctx.cats, d.resilience_dial)?.name ?? d.resilience_dial), likelihood: show(d.likelihood?.base),
       ...Object.fromEntries(ctx.cats.map((c) => [c.name, show(d.shock_effects?.[keyIn(d.shock_effects, c, c.name)])])),
     };
   }),
@@ -240,7 +240,7 @@ const EVENTS: Tab = {
     const f = decisionFile(r.id), d = ctx.docs[f];
     return [...(!d ? [fixed(f, ['id'], r.id, 'a new event'), fixed(f, ['type'], 'event', '')] : []),
       t('trend', f, ['trend']), t('kind', f, ['kind']), t('kind label', f, ['kindLabel'], 'kind label'), t('title', f, ['title']), t('setup', f, ['setup']), t('shock', f, ['shock']),
-      ...ctx.cats.map((c) => t(c.name, f, ['shock_effects', keyIn(d?.shock_effects, c, c.name)], `shock to ${c.name}`, 'effect')),
+      ...ctx.cats.map((c) => t(c.name, f, ['shock_effects', keyIn(d?.shock_effects, c, c.id)], `shock to ${c.name}`, 'effect')),
       t('resilience', f, ['resilience_dial'], 'resilience category', 'cat'), t('likelihood', f, ['likelihood', 'base'], 'likelihood', 'number')];
   },
 };
@@ -250,7 +250,7 @@ const OPTIONS: Tab = {
   columns: () => ['role', 'label', 'backers', 'case', 'price', 'chance', 'partial share', 'cost', 'condition'],
   rows: (ctx) => decisionIds(ctx.docs).flatMap((id) => Object.entries<any>(ctx.docs[decisionFile(id)].options ?? {}).map(([lab, o]) => ({
     decision: id, option: lab, role: show(o?.role), label: show(o?.label), backers: show(o?.backers), case: show(o?.case), price: show(o?.price),
-    chance: show(o?.chance), 'partial share': show(o?.partial_share), cost: show(o?.cost), condition: show(o?.condition),
+    chance: show(o?.chance), 'partial share': show(o?.partial_share), cost: show(o?.cost), condition: show(o?.condition === undefined ? undefined : findCat(ctx.cats, o.condition)?.name ?? o.condition),
   }))),
   item: (r) => `option ${r.decision}.${r.option}`, label: (r) => `${r.decision} option ${r.option}`,
   fields: (r) => {
@@ -279,7 +279,7 @@ const OUTCOMES: Tab = {
     return [...(now ? [] : [fixed(f, b, {}, `adds the ${r.outcome} outcome`)]),
       t('headline', f, [...b, 'headline']), t('story', f, [...b, 'story']), t('legacy', f, [...b, 'legacy']),
       ...(now ? [] : [fixed(f, [...b, 'effects'], {}, '')]),
-      ...ctx.cats.map((c) => t(c.name, f, [...b, 'effects', keyIn(now?.effects, c, c.name)], c.name, 'effect')),
+      ...ctx.cats.map((c) => t(c.name, f, [...b, 'effects', keyIn(now?.effects, c, c.id)], c.name, 'effect')),
       t('sets', f, [...b, 'sets'], 'flags set', 'list', true)];
   },
 };
@@ -346,7 +346,7 @@ export function tabOf(file: string): Tab | undefined {
   return TABS.find((t) => t.name === name);
 }
 
-// names: the category names after the import (new decision files are written with them).
+// names: the category names and ids after the import (for the plus signs on gains in decision files).
 export interface Plan { changes: Change[]; problems: string[]; notes: string[]; counts: Record<string, number>; names: string[] }
 
 export function planImport(docs: Record<string, any>, rules: any, inputs: Input[]): Plan {
@@ -459,7 +459,7 @@ export function planImport(docs: Record<string, any>, rules: any, inputs: Input[
     const n = Object.values<string[]>(schedule).reduce((s, l) => s + l.length, 0);
     if (n !== R.rounds.decisions) changes.push({ file: 'model/rules.yaml', path: ['rounds', 'decisions'], value: n, say: `Rounds: decisions per game ${R.rounds.decisions} → ${n}` });
   }
-  return { changes, problems, notes, counts, names: ctx.cats.map((c) => c.name) };
+  return { changes, problems, notes, counts, names: ctx.cats.flatMap((c) => [c.name, c.id]) };
 }
 
 // ---------------------------------------------------------------- write

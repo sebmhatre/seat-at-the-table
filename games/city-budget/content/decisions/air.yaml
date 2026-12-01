@@ -18,10 +18,10 @@ options:
         story: Cameras go up at the edge of town. Traffic in the centre drops, and the smog clears. Some shop owners say fewer people come.
         legacy: In year 2 cars began to pay to enter the centre.
         effects:
-          City money: up some
-          Getting around: up a little
-          Clean air and parks: up a lot
-          Trust in the council: down some
+          money: up some
+          transport: up a little
+          green: up a lot
+          trust: down some
   b:
     label: Plant trees and add bike lanes
     role: steady
@@ -34,9 +34,9 @@ options:
         story: New trees line the main streets, and bike lanes link the parks. The air gets a little cleaner each month.
         legacy: In year 2 the city planted trees and built bike lanes.
         effects:
-          City money: down a little
-          Getting around: up a little
-          Clean air and parks: up some
+          money: down a little
+          transport: up a little
+          green: up some
   c:
     label: Wait for cleaner cars
     role: alone
@@ -49,4 +49,4 @@ options:
         story: The council waits. On hot days the smog hangs over the river. More children need inhalers.
         legacy: In year 2 the council waited, and the smog stayed.
         effects:
-          Clean air and parks: down a little
+          green: down a little

@@ -27,25 +27,25 @@ options:
         story: Countries agree work visas and check that jobs are fair. Nurses arrive, and care homes open beds that had been closed. Money sent home helps families pay for school.
         legacy: In 2039 work visas kept hospitals and care homes open.
         effects:
-          Who shares the gains: +0.38
-          Ageing and migration: +1.14
-          Trust: +0.228
+          fairness: +0.38
+          migration: +1.14
+          trust: +0.228
       partial:
         headline: Work visas help hospitals first
         story: Countries agree small numbers of visas, and hospitals fill their night shifts. Care homes and farms still wait. Many workers pay high fees to get a place.
         legacy: In 2039 small visa deals helped some hospitals.
         effects:
-          Who shares the gains: +0.19
-          Ageing and migration: +0.57
-          Trust: +0.114
+          fairness: +0.19
+          migration: +0.57
+          trust: +0.114
       failure:
         headline: Voters reject the visa agreements
         story: Voters turn against the agreements, and they are dropped. Workers who sold goods to pay for the move are left in debt. Care homes close beds they had planned to staff.
         legacy: In 2039 voters rejected large work-visa agreements.
         effects:
-          Who shares the gains: -0.08
-          Ageing and migration: -0.24
-          Trust: -0.048
+          fairness: -0.08
+          migration: -0.24
+          trust: -0.048
 
   b:
     label: Regional deals only
@@ -61,13 +61,13 @@ options:
         story: Neighbouring states agree to share nurses and farm workers when each is busy. Wards stay open, and harvests come in. Regions with few young workers still fall short.
         legacy: In 2039 regional deals moved workers where they were needed.
         effects:
-          Ageing and migration: +0.84
+          migration: +0.84
       partial:
         headline: One border opens to nurses
         story: Two neighbours agree that nurses can work on both sides of their border. Clinics there fill more shifts. Other sectors must wait for a deal.
         legacy: In 2039 one regional deal helped nurses cross a border.
         effects:
-          Ageing and migration: +0.42
+          migration: +0.42
       failure:
         headline: Neighbours cannot match work papers
         story: Neighbours cannot agree which skills and papers to accept. The regional deals stall. Employers fill jobs as best they can, as they did before.
@@ -88,23 +88,23 @@ options:
         story: Countries train their own carers, and robots take on the heavy lifting. Pay rises, and more people stay in the work. Wards are short of staff for years, and some services abroad close.
         legacy: In 2039 training and robots raised care workers' pay.
         effects:
-          Open trade and travel: -0.108
-          Speed AI spreads: +0.33
-          Who shares the gains: +0.22
-          Ageing and migration: -0.27
+          trade: -0.108
+          ai_speed: +0.33
+          fairness: +0.22
+          migration: -0.27
       partial:
         headline: Robots lift, but people still wait
         story: Robots help in some care homes, and the first trainees earn more. Too few people join the courses, so wards remain short. Visa limits upset trade partners.
         legacy: In 2039 robots and training filled some care jobs.
         effects:
-          Open trade and travel: -0.108
-          Speed AI spreads: +0.165
-          Who shares the gains: +0.11
-          Ageing and migration: -0.27
+          trade: -0.108
+          ai_speed: +0.165
+          fairness: +0.11
+          migration: -0.27
       failure:
         headline: Courses sit empty and wards close
         story: Few people join the courses, and the first robots break down. Wards close while older people wait. Countries that had sent workers limit trade in reply.
         legacy: In 2039 training and robots failed to fill care jobs.
         effects:
-          Open trade and travel: -0.108
-          Ageing and migration: -0.27
+          trade: -0.108
+          migration: -0.27

@@ -21,45 +21,45 @@ options:
     case: Red lines and audits catch dangers before they spread.
     chance: 0.4
     partial_share: 0.4
-    condition: Institutions able to act
+    condition: institutions
     outcomes:
       success:
         headline: AI treaty draws lines that labs must obey
         story: Countries ban the riskiest uses of AI and send auditors into the biggest labs. One lab must delay a model until it passes. New tools spread more slowly, and some cross-border services close.
         legacy: In 2030 a treaty set red lines for AI, with audits.
         effects:
-          Open trade and travel: -0.12
-          Rules for AI: +2.1375
-          Speed AI spreads: -0.3
-          Trust: +0.2565
-          Reliable information: +0.4275
-          Institutions able to act: +0.4275
-          Power not concentrated: +0.2565
+          trade: -0.12
+          ai_rules: +2.1375
+          ai_speed: -0.3
+          trust: +0.2565
+          information: +0.4275
+          institutions: +0.4275
+          power: +0.2565
         sets: [ ai_treaty ]
       partial:
         headline: Some AI powers sign, others stay outside
         story: Fewer countries sign than hoped, so audits reach only some of the biggest labs. A few labs move work to states outside the treaty. Those inside publish their test results.
         legacy: In 2030 some countries signed an AI treaty, and others stayed out.
         effects:
-          Open trade and travel: -0.12
-          Rules for AI: +1.06875
-          Speed AI spreads: -0.3
-          Trust: +0.12825
-          Reliable information: +0.21375
-          Institutions able to act: +0.21375
-          Power not concentrated: +0.12825
+          trade: -0.12
+          ai_rules: +1.06875
+          ai_speed: -0.3
+          trust: +0.12825
+          information: +0.21375
+          institutions: +0.21375
+          power: +0.12825
       failure:
         headline: A last-round veto sinks the AI treaty
         story: A veto in the last round ends the talks. Labs that had paused for the treaty start to race again. Regulators go home with less sway than they came with.
         legacy: In 2030 a veto sank the AI treaty.
         effects:
-          Open trade and travel: -0.12
-          Rules for AI: -0.45
-          Speed AI spreads: -0.3
-          Trust: -0.054
-          Reliable information: -0.09
-          Institutions able to act: -0.09
-          Power not concentrated: -0.054
+          trade: -0.12
+          ai_rules: -0.45
+          ai_speed: -0.3
+          trust: -0.054
+          information: -0.09
+          institutions: -0.09
+          power: -0.054
 
   b:
     label: Shared standards that firms follow voluntarily
@@ -75,23 +75,23 @@ options:
         story: The main firms adopt one safety test, and shops and hospitals ask for its mark. Products cross borders more easily. No one can force a firm to take part.
         legacy: In 2030 AI firms agreed shared safety tests.
         effects:
-          Open trade and travel: +0.36
-          Rules for AI: +1.44
-          Speed AI spreads: -0.06
+          trade: +0.36
+          ai_rules: +1.44
+          ai_speed: -0.06
       partial:
         headline: Buyers face a patchwork of AI labels
         story: Some firms use the shared test, and others print labels of their own. Hospitals learn which marks to trust. Small firms spend time on forms.
         legacy: In 2030 some AI firms adopted shared safety tests.
         effects:
-          Open trade and travel: +0.18
-          Rules for AI: +0.72
-          Speed AI spreads: -0.06
+          trade: +0.18
+          ai_rules: +0.72
+          ai_speed: -0.06
       failure:
         headline: Rival blocs write rival AI standards
         story: The standards group splits after a fight over test data. Each bloc starts a rule book of its own. Firms must build two versions of the same tool.
         legacy: In 2030 the AI standards group split into rival blocs.
         effects:
-          Speed AI spreads: -0.06
+          ai_speed: -0.06
 
   c:
     label: Let firms move fast under national rules
@@ -107,32 +107,32 @@ options:
         story: Under light national rules, firms release cheap tools for farms, power grids and clinics. Homes get steadier power. A few firms take most of the profit, and safety checks are thin.
         legacy: In 2030 light rules spread cheap AI, and a few firms gained most.
         effects:
-          Open trade and travel: +0.44
-          Rules for AI: -0.54
-          Speed AI spreads: +0.33
-          Access to energy: +0.55
-          Who shares the gains: -0.27
-          Trust: -0.258
-          Power not concentrated: -0.27
+          trade: +0.44
+          ai_rules: -0.54
+          ai_speed: +0.33
+          energy: +0.55
+          fairness: -0.27
+          trust: -0.258
+          power: -0.27
         sets: [ ai_race ]
       partial:
         headline: AI booms in cities and misses the rest
         story: Firms build fast where data centres and buyers already are. Some power grids run better, while many towns see little change. Profits and control settle in a few firms.
         legacy: In 2030 light rules brought AI gains to some places.
         effects:
-          Open trade and travel: +0.22
-          Rules for AI: -0.54
-          Speed AI spreads: +0.165
-          Access to energy: +0.275
-          Who shares the gains: -0.27
-          Trust: -0.258
-          Power not concentrated: -0.27
+          trade: +0.22
+          ai_rules: -0.54
+          ai_speed: +0.165
+          energy: +0.275
+          fairness: -0.27
+          trust: -0.258
+          power: -0.27
       failure:
         headline: Weak rules leave AI tools unused
         story: Untested tools make costly errors, so hospitals and grid firms stop buying. The big firms absorb their smaller rivals. People ask why no one checked.
         legacy: In 2030 weak rules let faulty AI tools onto the market.
         effects:
-          Rules for AI: -0.54
-          Who shares the gains: -0.27
-          Trust: -0.258
-          Power not concentrated: -0.27
+          ai_rules: -0.54
+          fairness: -0.27
+          trust: -0.258
+          power: -0.27

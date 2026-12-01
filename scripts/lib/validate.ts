@@ -35,9 +35,16 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
   const P = model.params;
   const dialNames = Object.values<any>(files['dials.yaml'].dials ?? {}).map((d) => d?.name);
   const dialIdsAll = Object.values<any>(files['dials.yaml'].dials ?? {}).map((d) => d?.id);
+  // Decision files name categories by id (calm), so a category can be renamed without touching them.
   const dialOk = (where: string, name: unknown) => {
-    if (dialNames.includes(name)) return true;
-    errors.push(`${where} names a dial "${name}", which is not in ${CONTENT}/dials.yaml.${hint(String(name), dialNames)}`);
+    if (dialIdsAll.includes(name)) return true;
+    const i = dialNames.indexOf(name);
+    if (i >= 0) errors.push(`${where} names the category "${name}" by its name. Use its id, ${dialIdsAll[i]}, so that renaming the category is safe.`);
+    else {
+      // A near miss of an id or a name: suggest the id.
+      const c = closest(String(name), [...dialIdsAll, ...dialNames]), j = c === null ? -1 : Math.max(dialIdsAll.indexOf(c), dialNames.indexOf(c));
+      errors.push(`${where} names a category "${name}", which is not in ${CONTENT}/dials.yaml.${j >= 0 ? ` Did you mean "${dialIdsAll[j]}" (${dialNames[j]})?` : ''}`);
+    }
     return false;
   };
   const trendIds: string[] = (files['trends.yaml'].trends ?? []).map((t: any) => t.id);
@@ -116,7 +123,7 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
       }
       if (o.partial_share !== undefined && (typeof o.partial_share !== 'number' || o.partial_share < 0 || o.partial_share > 1)) errors.push(`${at}, has a "partial_share" that is not between 0 and 1.`);
       if (o.condition !== undefined && dialOk(`${at}, condition,`, o.condition)) {
-        const k = dialNames.indexOf(o.condition) + 1 || dialIdsAll.indexOf(o.condition) + 1;
+        const k = dialIdsAll.indexOf(o.condition) + 1;
         if (!P.conditions?.[k]) errors.push(`${at}, has the condition "${o.condition}", but model/rules.yaml has no rule for it under "conditions".`);
       }
       // Every option needs success, partial and failure (in certain mode, only success).

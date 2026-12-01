@@ -9,14 +9,14 @@ title: A major power rejoins an international body
 setup: A major power that left an international body announces it will rejoin.
 shock: Institutions regain strength and trust ticks up.
 shock_effects:
-  Calm between big powers: +0.2
-  Trust: +0.3
-  Institutions able to act: +0.4
-resilience_dial: Institutions able to act
+  calm: +0.2
+  trust: +0.3
+  institutions: +0.4
+resilience_dial: institutions
 likelihood:
   base: 0.7
   terms:
-    - { dial: Calm between big powers, coef: 0.1, from: 2, dir: up }
+    - { dial: calm, coef: 0.1, from: 2, dir: up }
 
 options:
   a:
@@ -32,25 +32,25 @@ options:
         story: The power rejoins, and members agree reforms together. The body works better. Rivals sit at the same table again.
         legacy: When a big power came back to a world body, members fixed it together.
         effects:
-          Calm between big powers: +0.1938
-          Trust: +0.2584
-          Institutions able to act: +0.3876
+          calm: +0.1938
+          trust: +0.2584
+          institutions: +0.3876
       partial:
         headline: The power returns, but reforms stall
         story: The power takes its seat again. Reform talks drag on. The body works a little better than before.
         legacy: When a big power came back to a world body, the plans to fix it stalled.
         effects:
-          Calm between big powers: +0.0969
-          Trust: +0.1292
-          Institutions able to act: +0.1938
+          calm: +0.0969
+          trust: +0.1292
+          institutions: +0.1938
       failure:
         headline: Reform talks fail and the power wavers
         story: Members cannot agree on reforms, and the power talks of leaving again. The body is weaker. Rivals blame each other.
         legacy: When a big power came back to a world body, talks to fix it failed.
         effects:
-          Calm between big powers: -0.048
-          Trust: -0.064
-          Institutions able to act: -0.096
+          calm: -0.048
+          trust: -0.064
+          institutions: -0.096
 
   b:
     label: Welcome it back quietly
@@ -65,13 +65,13 @@ options:
         story: Members welcome the power back without fuss. It pays its share and joins the work. The body gains strength.
         legacy: When a big power came back to a world body, it was let back in quietly.
         effects:
-          Institutions able to act: +0.2
+          institutions: +0.2
       partial:
         headline: The power returns half-heartedly
         story: The power returns but sends junior staff. It pays part of its share. The body gains a little.
         legacy: When a big power came back to a world body, it came back only in part.
         effects:
-          Institutions able to act: +0.1
+          institutions: +0.1
       failure:
         headline: The power stays away after all
         story: The power delays its return and then drops it. The body carries on without it. Members are let down.
@@ -92,21 +92,21 @@ options:
         story: Members ask the power to pay its share first, and it agrees. The body is on firmer ground. Relations between the powers cool.
         legacy: When a big power came back to a world body, it first agreed to pay its share.
         effects:
-          Calm between big powers: -0.108
-          Trust: -0.054
-          Institutions able to act: +0.33
+          calm: -0.108
+          trust: -0.054
+          institutions: +0.33
       partial:
         headline: Terms are agreed after a long fight
         story: Members and the power argue over terms for months. The power returns with half its share paid. Relations are strained.
         legacy: When a big power came back to a world body, the terms took months to settle.
         effects:
-          Calm between big powers: -0.108
-          Trust: -0.054
-          Institutions able to act: +0.165
+          calm: -0.108
+          trust: -0.054
+          institutions: +0.165
       failure:
         headline: The power refuses the terms
         story: The power refuses to pay its share up front and stays away. Members who set terms are blamed. Relations cool.
         legacy: When a big power would not accept the terms, it stayed out of a world body.
         effects:
-          Calm between big powers: -0.108
-          Trust: -0.054
+          calm: -0.108
+          trust: -0.054

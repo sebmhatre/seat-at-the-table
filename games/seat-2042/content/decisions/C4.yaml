@@ -27,31 +27,31 @@ options:
         story: Labs share virus samples, and drug makers set doses aside for poorer states. A local outbreak is met with vaccines early. Firms warn about lost income, and some exports slow.
         legacy: In 2037 countries agreed to share virus samples and doses.
         effects:
-          Open trade and travel: -0.06
-          Who shares the gains: +0.228
-          Trust: +0.228
-          Institutions able to act: +0.38
-          Shock resistance: +0.912
+          trade: -0.06
+          fairness: +0.228
+          trust: +0.228
+          institutions: +0.38
+          resilience: +0.912
       partial:
         headline: Samples are shared, doses follow slowly
         story: Labs share samples under the new rules. Drug makers keep most of their doses and lend some plants to poorer states. Doctors spot the next virus sooner.
         legacy: In 2037 countries shared virus samples, and doses followed slowly.
         effects:
-          Open trade and travel: -0.06
-          Who shares the gains: +0.114
-          Trust: +0.114
-          Institutions able to act: +0.19
-          Shock resistance: +0.456
+          trade: -0.06
+          fairness: +0.114
+          trust: +0.114
+          institutions: +0.19
+          resilience: +0.456
       failure:
         headline: Drug makers block the sharing deal
         story: Firms and their home states block the deal. Some poorer countries stop sending samples in return. Exports slow, and health bodies lose a tool they had counted on.
         legacy: In 2037 a deal on samples and vaccine profits was blocked.
         effects:
-          Open trade and travel: -0.06
-          Who shares the gains: -0.048
-          Trust: -0.048
-          Institutions able to act: -0.08
-          Shock resistance: -0.192
+          trade: -0.06
+          fairness: -0.048
+          trust: -0.048
+          institutions: -0.08
+          resilience: -0.192
 
   b:
     label: Voluntary, bilateral deals
@@ -67,13 +67,13 @@ options:
         story: Several countries agree deals with vaccine makers and train local staff. New plants can switch to a fresh vaccine fast. States without a partner are left outside.
         legacy: In 2037 partner deals helped some countries make vaccines.
         effects:
-          Shock resistance: +0.52
+          resilience: +0.52
       partial:
         headline: A few vaccine plants open
         story: A few partner plants open and can fill bottles with vaccine made abroad. They cut the wait for nearby clinics. Other talks go on.
         legacy: In 2037 a few partner plants cut the wait for vaccines.
         effects:
-          Shock resistance: +0.26
+          resilience: +0.26
       failure:
         headline: Vaccine partners cannot agree on cost
         story: Talks break down over who pays for idle plants between outbreaks. No deal is signed. Countries keep the stores and contacts they had.
@@ -94,23 +94,23 @@ options:
         story: Patents hold, and drug makers spend on a new kind of vaccine. Rich states buy it first, and labs trade more freely. Poorer states wait longest and feel shut out.
         legacy: In 2037 patents paid for new vaccines that reached some last.
         effects:
-          Open trade and travel: +0.22
-          Who shares the gains: -0.162
-          Trust: -0.252
-          Shock resistance: +0.22
+          trade: +0.22
+          fairness: -0.162
+          trust: -0.252
+          resilience: +0.22
       partial:
         headline: New vaccines come for rich markets
         story: Drug makers use patent income for illnesses that rich markets pay to treat. One new vaccine helps against future outbreaks. Poorer states wait and lose faith in the system.
         legacy: In 2037 patents paid for some research and left gaps.
         effects:
-          Open trade and travel: +0.11
-          Who shares the gains: -0.162
-          Trust: -0.252
-          Shock resistance: +0.11
+          trade: +0.11
+          fairness: -0.162
+          trust: -0.252
+          resilience: +0.11
       failure:
         headline: Patent income goes to owners
         story: Firms keep their patents and pay more to owners than to labs. No new vaccine appears. Poorer states wait, and trust in drug makers falls.
         legacy: In 2037 patents stayed, and the promised vaccines did not come.
         effects:
-          Who shares the gains: -0.162
-          Trust: -0.252
+          fairness: -0.162
+          trust: -0.252

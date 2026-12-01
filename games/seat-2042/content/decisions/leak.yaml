@@ -9,13 +9,13 @@ title: A leak exposes the offshore wealth of the powerful
 setup: A leak reveals how the powerful hide their wealth abroad. Voters are furious.
 shock: Trust in leaders drops and anger spreads.
 shock_effects:
-  Trust: -0.2
-  Reliable information: -0.1
-resilience_dial: Institutions able to act
+  trust: -0.2
+  information: -0.1
+resilience_dial: institutions
 likelihood:
   base: 0.8
   terms:
-    - { dial: Power not concentrated, below: 2.5, add: 0.2 }
+    - { dial: power, below: 2.5, add: 0.2 }
 
 options:
   a:
@@ -31,28 +31,28 @@ options:
         story: Governments agree tough rules on hidden wealth, and owners must be named. Courts reclaim some money. Voters see that anger can change the law.
         legacy: After a leak on hidden wealth, governments passed open registers.
         effects:
-          Trust: +0.323
-          Reliable information: +0.1615
-          Institutions able to act: +0.1615
-          Power not concentrated: +0.646
+          trust: +0.323
+          information: +0.1615
+          institutions: +0.1615
+          power: +0.646
       partial:
         headline: Some reforms pass before anger fades
         story: A few tough rules pass, and others are watered down. Some hidden owners are named. Voters stay wary.
         legacy: After a leak on hidden wealth, some reforms passed.
         effects:
-          Trust: +0.1615
-          Reliable information: +0.08075
-          Institutions able to act: +0.08075
-          Power not concentrated: +0.323
+          trust: +0.1615
+          information: +0.08075
+          institutions: +0.08075
+          power: +0.323
       failure:
         headline: Secrecy wins, and the anger fades
         story: Those who want to keep wealth secret win the vote. The new rules fail. Voters feel the rich have got away with it again.
         legacy: After a leak on hidden wealth, reform failed.
         effects:
-          Trust: -0.08
-          Reliable information: -0.04
-          Institutions able to act: -0.04
-          Power not concentrated: -0.16
+          trust: -0.08
+          information: -0.04
+          institutions: -0.04
+          power: -0.16
 
   b:
     label: Order investigations and promise reform
@@ -67,15 +67,15 @@ options:
         story: Prosecutors open cases, and some officials quit. Tax is paid on money that had been hidden. Voters see that the law still bites.
         legacy: After a leak on hidden wealth, inquiries exposed wrongdoing.
         effects:
-          Trust: +0.1
-          Power not concentrated: +0.3
+          trust: +0.1
+          power: +0.3
       partial:
         headline: A few cases reach court
         story: Some cases go to court, and most stall. One official resigns. Voters wait for more.
         legacy: After a leak on hidden wealth, a few cases reached court.
         effects:
-          Trust: +0.05
-          Power not concentrated: +0.15
+          trust: +0.05
+          power: +0.15
       failure:
         headline: The inquiry fizzles out
         story: The inquiry finds little that it can prove. No one is charged. The story fades.
@@ -96,21 +96,21 @@ options:
         story: The courts handle the leak case by case, with fair hearings. Some leaked claims prove wrong. Voters see little change and feel shut out.
         legacy: After a leak on hidden wealth, courts handled it quietly.
         effects:
-          Trust: -0.162
-          Institutions able to act: +0.22
-          Power not concentrated: -0.108
+          trust: -0.162
+          institutions: +0.22
+          power: -0.108
       partial:
         headline: Slow cases and silent courts
         story: A few cases go to court, slowly. Some leaked names are cleared. Voters lose patience.
         legacy: After a leak on hidden wealth, slow court cases followed.
         effects:
-          Trust: -0.162
-          Institutions able to act: +0.11
-          Power not concentrated: -0.108
+          trust: -0.162
+          institutions: +0.11
+          power: -0.108
       failure:
         headline: Leaked owners keep their secrets
         story: Courts protect the owners' privacy, and the cases are dropped. The hidden wealth stays hidden. Voters trust leaders less.
         legacy: After a leak on hidden wealth, the owners kept their secrets.
         effects:
-          Trust: -0.162
-          Power not concentrated: -0.108
+          trust: -0.162
+          power: -0.108
