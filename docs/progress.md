@@ -103,6 +103,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Quick fixes after the review:** one-column layout on wide screens for a game with no world picture; capital pips follow the game's starting capital; a browser test that plays the city game through, on a phone and a wide screen (`city-360`, `city-wide`, part of `npm run test:e2e`); the old `sheet:export` and `sheet:import` removed.
 - **Browser tests after the quick fixes** (owner's Mac): 24 passed, 8 skipped, including both city-budget tests (phone and wide screen).
 - **Safe category renames:** both games' decision files now name categories by id (`trust`, not `Trust`), checked to mean exactly the same; the content check requires ids, and the templates write them. Renaming a category is now one change to its name. 2042 plays identically.
+- **Pilot workshop planned:** `docs/pilot-workshop.md` (2 hours, 6 to 8 people, the city game; paper cards and the spreadsheet side by side; observation sheet, feedback form and success measures). Checking its commands found and fixed a bug: exporting a game with a sources tab blanked the source ids.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.

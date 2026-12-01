@@ -325,7 +325,9 @@ export function exportTabs(ctx: Ctx, blank = false): Record<string, string> {
   const out: Record<string, string> = {};
   for (const tab of TABS) {
     const head = headerOf(tab, ctx);
+    // Each row's source and status come from the review record (the sources tab has its own source column).
     const rows = blank ? [] : tab.rows(ctx).map((r) => {
+      if (!hasMeta(tab)) return r;
       const rec = items[tab.item(r)];
       return { ...r, source: show(rec?.sources), status: show(rec?.status) };
     });

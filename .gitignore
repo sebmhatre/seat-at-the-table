@@ -5,3 +5,4 @@ test-results/
 playwright-report/
 .DS_Store
 /review/
+games/*/templates/cards.html

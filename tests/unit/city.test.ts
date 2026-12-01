@@ -34,6 +34,16 @@ describe('the city-budget game', () => {
     expect(built(PROOF)).toEqual(built(CITY));
     for (const f of built(CITY)) expect(readFileSync(join(PROOF, f), 'utf8'), f).toBe(readFileSync(join(CITY, f), 'utf8'));
   });
+  it('exports with its sources and review status, and imports back with no changes', () => {
+    const out = join(PROOF, '..', 'proof-city-export');
+    rmSync(out, { recursive: true, force: true });
+    try {
+      expect(run('city-budget', 'templates-export.ts', '--out', out).status).toBe(0);
+      expect(readFileSync(join(out, 'sources.csv'), 'utf8')).toMatch(/^source,session,date,group,notes\nW1,Proof workshop,/);
+      expect(readFileSync(join(out, 'decisions.csv'), 'utf8')).toMatch(/,W1,draft\n/);
+      expect(run('city-budget', 'templates-import.ts', out).stdout.trim().split('\n').pop()).toBe('No changes: the templates match the game.');
+    } finally { rmSync(out, { recursive: true, force: true }); }
+  });
   it('can reach every ending, in certain mode with no seat to lose', () => {
     const r = run('city-budget', 'check-balance.ts', '--games', '300');
     expect(r.status).toBe(0);
