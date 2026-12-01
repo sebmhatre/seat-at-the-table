@@ -91,8 +91,8 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
     else if (w.flag) { if (!FLAG.test(w.flag)) errors.push(`${where}: the flag "${w.flag}" must be lowercase words joined by _.`); }
     else if (w.earlier) {
       if (!decisions[w.earlier]) errors.push(`${where}: "earlier: ${w.earlier}" names no decision.${hint(w.earlier, allIds)}`);
-      if (w.option && decisions[w.earlier] && !decisions[w.earlier].options?.[w.option]) errors.push(`${where}: "option" must be one of ${w.earlier}'s options (${Object.keys(decisions[w.earlier].options ?? {}).join(', ')}).`);
-      if (w.outcome && !['success', 'partial', 'failure'].includes(w.outcome)) errors.push(`${where}: "outcome" must be success, partial or failure.`);
+      for (const o of [w.option ?? []].flat()) if (decisions[w.earlier] && !decisions[w.earlier].options?.[o]) errors.push(`${where}: "option" must be one of ${w.earlier}'s options (${Object.keys(decisions[w.earlier].options ?? {}).join(', ')}).`);
+      for (const o of [w.outcome ?? []].flat()) if (!['success', 'partial', 'failure'].includes(o)) errors.push(`${where}: "outcome" must be success, partial or failure.`);
     } else errors.push(`${where} has a "when" rule it does not understand. Use mood, dial, flag or earlier (docs/how-to-edit.md).`);
   };
   for (const [id, d] of Object.entries<any>(decisions)) {
@@ -143,10 +143,21 @@ export function validate(files: Files, model: any, baseline: Baseline | null, as
           }
         }
         for (const f of t?.sets ?? []) if (!FLAG.test(f)) errors.push(`${w}, sets a flag "${f}". Flags are lowercase words joined by _.`);
-        for (const x of t?.extra ?? []) { whenOk(`${w}`, x?.when); if (!x?.text?.trim?.()) errors.push(`${w}, has an extra line with no text.`); }
+        for (const x of t?.extra ?? []) { if (x?.when !== undefined) whenOk(`${w}`, x.when); if (!x?.text?.trim?.()) errors.push(`${w}, has an extra line with no text.`); }
       }
     }
   }
+  // Remembered lines in briefings, recaps and cards (src/game/story.ts): each has text, and its rule (if any) is valid.
+  const ruleLines = (where: string, list: any) => { for (const [i, x] of (Array.isArray(list) ? list : []).entries()) {
+    if (!x?.text?.trim?.()) errors.push(`${where}, line ${i + 1}, has no text.`);
+    if (x?.when !== undefined) whenOk(`${where}, line ${i + 1}`, x.when);
+  } };
+  for (const e of files['eras.yaml'].eras ?? []) {
+    for (const [i, g] of (e.brief ?? []).entries()) ruleLines(`${CONTENT}/eras.yaml, round ${e.n} briefing, group ${i + 1}`, g?.lines);
+    ruleLines(`${CONTENT}/eras.yaml, round ${e.n} recap`, e.recap);
+  }
+  for (const [id, d] of Object.entries<any>(decisions)) ruleLines(`${id}, cardLines`, d?.cardLines);
+
   // Second looks: the earlier debate exists, and there is context text for each earlier choice.
   for (const [id, d] of Object.entries<any>(debates)) {
     const look = d.second_look;

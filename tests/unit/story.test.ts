@@ -1,6 +1,6 @@
 // Story continuity: flags set by outcomes, and extra lines with a "when" rule (at most one shown).
 import { describe, expect, it } from 'vitest';
-import { extraLine, flagsFrom } from '../../src/game/story.ts';
+import { extraLine, flagsFrom, linesThatHold } from '../../src/game/story.ts';
 import { model } from '../../src/engine/index.ts';
 import { content } from '../../src/content/index.ts';
 
@@ -29,5 +29,22 @@ describe('extra lines', () => {
       expect([...flagsFrom([{ id: 'N1', lab: 'c', out: 'success' }])]).toEqual(['arms_race']);
       expect(extraLine(outcome, D(2, 2.2), [{ id: 'N1', lab: 'c', out: 'success' }])).toBe('race');
     } finally { delete N1c.sets; }
+  });
+});
+
+describe('remembered lines in briefings, recaps and cards', () => {
+  const D = model.dials.start.slice();
+  const hist = [{ id: 'N1', lab: 'a', out: 'failure' }, { id: 'N2S', lab: 'b', out: 'success' }] as any[];
+  it('shows every line whose rule holds, in order; a line with no rule always shows', () => {
+    const lines = [
+      { when: { earlier: 'N1', option: 'a', outcome: 'success' }, text: 'held' },
+      { when: { earlier: 'N1', option: 'a', outcome: ['partial', 'failure'] }, text: 'did not hold' },
+      { when: { flag: 'metals_store' }, text: 'store' },
+      { text: 'always' },
+    ];
+    expect(linesThatHold(lines as any, D, hist)).toEqual(['did not hold', 'store', 'always']);
+  });
+  it('does not count choices the autopilot made after a lost seat', () => {
+    expect(linesThatHold([{ when: { earlier: 'N1' }, text: 'x' }] as any, D, [{ id: 'N1', lab: 'a', out: 'success', auto: true }] as any)).toEqual([]);
   });
 });

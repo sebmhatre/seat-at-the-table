@@ -1,0 +1,40 @@
+# Story intro: an opening panel, the six trends (T8 last), then a one-line handoff.
+# Trend panels take their title and text from content/trends.yaml by trend id.
+# p01 and p10 are session 2 wording, approved for now.
+panels:
+  - id: p01
+    text: It is January 2027. You speak for a mid-sized country at the world's top table. You cannot force a deal, but your vote can tip one. At home, people are watching.
+    image: story-p01
+    transition: line-by-line
+  - id: lina
+    text: Lina is 19. She lives in a coastal city in your country and wants to be a nurse. You will see her world change with yours.
+    image: story-p01
+    transition: line-by-line
+  - id: p02
+    trend: T1
+    image: story-T1
+    transition: line-by-line
+  - id: p03
+    trend: T2
+    image: story-T2
+    transition: line-by-line
+  - id: p04
+    trend: T4
+    image: story-T4
+    transition: line-by-line
+  - id: p05
+    trend: T6
+    image: story-T6
+    transition: line-by-line
+  - id: p06
+    trend: T7
+    image: story-T7
+    transition: line-by-line
+  - id: p07
+    trend: T8
+    image: story-T8
+    transition: line-by-line
+  - id: p08
+    text: Fifteen years of choices start now.
+    image: story-p08
+    transition: line-by-line

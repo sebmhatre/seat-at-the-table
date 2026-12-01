@@ -1,0 +1,116 @@
+# Debate C4: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: C4
+type: debate
+trend: T8
+era: 4
+ask: Should countries share virus samples and vaccine profits?
+why: Open sharing speeds vaccines for all. Profit-sharing asks drug firms to give up revenue, and they say that slows research.
+news:
+  text: On 1 May 2026 WHO members extended talks on the pathogen-sharing rules. The deadline is the World Health Assembly in May 2027, or a special session in 2026.
+  source: WHO, 1 May 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: "Binding: share samples and profits"
+    role: bold
+    price: Industry resistance slows open trade.
+    backers: poorer countries and global health groups
+    case: Sharing samples and doses fast keeps us all safe.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Shared samples bring early vaccines
+        story: Labs share virus samples, and drug makers set doses aside for poorer states. A local outbreak is met with vaccines early. Firms warn about lost income, and some exports slow.
+        legacy: In 2037 countries agreed to share virus samples and doses.
+        effects:
+          trade: -0.06
+          fairness: +0.228
+          trust: +0.228
+          institutions: +0.38
+          resilience: +0.912
+      partial:
+        headline: Samples are shared, doses follow slowly
+        story: Labs share samples under the new rules. Drug makers keep most of their doses and lend some plants to poorer states. Doctors spot the next virus sooner.
+        legacy: In 2037 countries shared virus samples, and doses followed slowly.
+        effects:
+          trade: -0.06
+          fairness: +0.114
+          trust: +0.114
+          institutions: +0.19
+          resilience: +0.456
+      failure:
+        headline: Drug makers block the sharing deal
+        story: Firms and their home states block the deal. Some poorer countries stop sending samples in return. Exports slow, and health bodies lose a tool they had counted on.
+        legacy: In 2037 a deal on samples and vaccine profits was blocked.
+        effects:
+          trade: -0.06
+          fairness: -0.048
+          trust: -0.048
+          institutions: -0.08
+          resilience: -0.192
+
+  b:
+    label: Voluntary, bilateral deals
+    role: steady
+    price: A small gain.
+    backers: several rich countries with vaccine makers
+    case: Deals between countries can move faster than a treaty.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Vaccine partners train local makers
+        story: Several countries agree deals with vaccine makers and train local staff. New plants can switch to a fresh vaccine fast. States without a partner are left outside.
+        legacy: In 2037 partner deals helped some countries make vaccines.
+        effects:
+          resilience: +0.52
+      partial:
+        headline: A few vaccine plants open
+        story: A few partner plants open and can fill bottles with vaccine made abroad. They cut the wait for nearby clinics. Other talks go on.
+        legacy: In 2037 a few partner plants cut the wait for vaccines.
+        effects:
+          resilience: +0.26
+      failure:
+        headline: Vaccine partners cannot agree on cost
+        story: Talks break down over who pays for idle plants between outbreaks. No deal is signed. Countries keep the stores and contacts they had.
+        legacy: In 2037 vaccine partners failed to agree.
+        effects: {}
+
+  c:
+    label: Protect patents to pay for research
+    role: alone
+    price: Poorer countries wait longer for vaccines.
+    backers: drug makers and the countries that host them
+    case: Profits pay for the next vaccine, so giving them away could slow research.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Patent income pays for a new vaccine
+        story: Patents hold, and drug makers spend on a new kind of vaccine. Rich states buy it first, and labs trade more freely. Poorer states wait longest and feel shut out.
+        legacy: In 2037 patents paid for new vaccines that reached some last.
+        effects:
+          trade: +0.22
+          fairness: -0.162
+          trust: -0.252
+          resilience: +0.22
+      partial:
+        headline: New vaccines come for rich markets
+        story: Drug makers use patent income for illnesses that rich markets pay to treat. One new vaccine helps against future outbreaks. Poorer states wait and lose faith in the system.
+        legacy: In 2037 patents paid for some research and left gaps.
+        effects:
+          trade: +0.11
+          fairness: -0.162
+          trust: -0.252
+          resilience: +0.11
+      failure:
+        headline: Patent income goes to owners
+        story: Firms keep their patents and pay more to owners than to labs. No new vaccine appears. Poorer states wait, and trust in drug makers falls.
+        legacy: In 2037 patents stayed, and the promised vaccines did not come.
+        effects:
+          fairness: -0.162
+          trust: -0.252

@@ -1,0 +1,134 @@
+# Buttons, labels, hints and settings. Text only: no odds or effects here.
+title: 2042 - A Seat at the Table
+subtitle: Steer the world from 2027 to 2042. Every choice has a price, and no choice is guaranteed.
+settings:
+  showFuturesGauge: false
+  # Text reveal on story panels, era briefs and the ending: style rise, fade or none.
+  reveal: { lineDelayMs: 450, style: rise }
+  # Story panels: transition pan or fade; worsenMs is how long a trend picture takes to get worse.
+  story: { transition: pan, worsenMs: 2400 }
+  # World scene: change after a decision, time-lapse on era recaps, crossfade under reduced motion.
+  world: { changeMs: 1500, timelapseMs: 2600, crossfadeMs: 400 }
+# The error screen, shown instead of a blank page if something breaks.
+error:
+  heading: Something went wrong
+  text: The game hit a problem. Your saved game is still on this device.
+  retry: Try again
+outcomeHeads:
+  success: It worked
+  partial: Half a win
+  failure: It failed
+# The facilitator view (?facilitator in the address), for a workshop host. Drafted for the owner's approval.
+facilitator:
+  title: Facilitator view
+  endings: How close each ending is
+  nearest: Nearest
+  clearly: Clearly there
+  chance: "{pct}% chance to work ({word})"
+  certain: No dice. It turns out as its success.
+  effects: What it would change now
+  noChange: No change
+oddsWords:
+  - max: 0.3
+    label: Long shot
+  - max: 0.45
+    label: Unlikely
+  - max: 0.6
+    label: Even
+  - max: 0.8
+    label: Likely
+  - max: 1.01
+    label: Very likely
+labels:
+  aboutTime: About 15 minutes. Nothing you do here leaves your device.
+  begin: Begin
+  back: Back
+  next: Next
+  takeSeat: Take your seat
+  firstEraHeading: January 2027
+  newEraHeading: A new era begins
+  debatesThisEra: "{n} debates this era."
+  openFirstDebate: Open the first debate
+  chooseAnswer: Choose an answer
+  decide: Decide
+  inTheNews: In the news
+  thinEvidence: The evidence here is thin.
+  debateTag: Debate
+  yourChoices: Your choices
+  howRespond: How do you respond?
+  rollTag: The roll
+  rollHelp: The bar shows the odds. The marker lands where the dice fall.
+  rollSuccess: It works
+  rollPartial: Half a win
+  rollFailure: It fails
+  whatChanged: What changed
+  continue: Continue
+  seatLostTag: Seat lost
+  seeWhereWorldEnded: See where the world ended up
+  eraOver: "{years} is over"
+  lastDecisions: The last decisions are made
+  whereWorldStands: Where the world stands
+  eraRecapNote: Over three years the climate keeps warming, and demand for energy keeps growing.
+  seeWorld2042: See the world in 2042
+  startNextEra: Start the next era
+  decisionCount: Decision {n} of {total}
+  capital: Capital
+  capitalAria: Political capital {cap} of 8
+  stateOfWorld: State of the world
+  showDetail: Show detail
+  hideDetail: Hide detail
+  rose: rose
+  fell: fell
+  steady: steady
+  endTag: January 2042
+  seatLostAutopilot: Seat lost, then autopilot
+  onAutopilot: ", on autopilot"
+  yourDecisions: Your decisions
+  dialByDial: The world in 2042, dial by dial
+  howCloseEach: How close each future is
+  gameNumber: Game number {seed}.
+  copyResult: Copy result
+  copied: Copied
+  # Session 2 additions (approved for now; see docs/approved-wording.yaml).
+  howCloseToEach: How close to each future
+  skipStory: Skip the story
+  newGame: Start a new game
+  restartConfirm: Start a new game? Your saved game will be lost.
+  restartYes: Start again
+  restartNo: Keep my game
+  saveCleared: Your saved game came from an older version, so it was cleared.
+  # Session 3 additions.
+  backedBy: Backed by {backers}
+  missingOne: "One trend never reached your table: {list}. Another game may bring it."
+  missingMany: "{n} trends never reached your table: {list}. Another game may bring them."
+  listAnd: and
+# One-time hints. Each shows once per player (approved for now).
+hints:
+  firstAnswer: Bold deals can fail. The word beside each answer shows how likely it is to work. No answer is certain.
+  firstRoll: The marker lands at random. Where it stops decides how your choice turns out.
+  firstCapital: Political capital is how much room you have to take risks. If it runs out, you lose your seat.
+# Session 6 (Stage D): the outcome screen. Drafted for the owner's approval.
+outcome:
+  changeFromTo: "{dial}: {from} to {to}"
+  changeSameUp: "{dial}: up a little (still {word})"
+  changeSameDown: "{dial}: down a little (still {word})"
+  nothingChanged: Nothing moved much.
+  whyHeading: Why it went this way
+  whyOdds: "The odds were {word} ({pct}%)."
+  rollWell: You rolled well.
+  rollBadly: You rolled badly.
+  rollExpected: The roll went about as expected.
+  moodLow: Calm and trust were low, which made it harder.
+  moodHigh: Calm and trust were high, which made it easier.
+  instLow: Weak institutions made it harder.
+  instHigh: Strong institutions made it easier.
+  earlierHelped: An earlier debate made it easier.
+  earlierHurt: An earlier debate made it harder.
+  gainsShrank: A tense world made the gains smaller.
+  gainsGrew: A calm world made the gains bigger.
+  conditionCut: "{dial} was low, which cut the gains."
+  setsUpHeading: What it sets up
+  setsUp: "This will shape a later debate: {ask}"
+  setsUpEasier: A bold answer there will be easier.
+  setsUpHarder: A bold answer there will be harder.
+  setsUpSame: Neither answer there gets easier.

@@ -1,0 +1,119 @@
+# Event crash: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: crash
+type: event
+trend: T8
+kind: surprise
+kindLabel: Surprise
+title: A financial crash
+setup: A big bank fails and markets tumble. Credit dries up around the world.
+shock: Jobs vanish, trade falls and trust in the system wobbles.
+shock_effects:
+  trade: -0.3
+  fairness: -0.4
+  trust: -0.2
+  resilience: -0.3
+resilience_dial: resilience
+likelihood:
+  base: 1
+  terms:
+    - { dial: fairness, coef: 0.3, from: 3, dir: down }
+    - { dial: resilience, coef: 0.2, from: 3, dir: down }
+
+options:
+  a:
+    label: "Coordinate: a joint backstop and stimulus"
+    role: bold
+    backers: central banks and the G20
+    case: When banks and governments act together, the panic stops.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: A joint rescue stops the crash
+        story: Central banks and governments act together, and credit flows again. Workers keep their jobs, and firms keep their loans. The help reaches more than the banks.
+        legacy: In the crash, a joint rescue stopped the panic.
+        effects:
+          fairness: +0.323
+          trust: +0.1615
+          institutions: +0.1615
+          resilience: +0.24225
+      partial:
+        headline: Rescue arrives after the layoffs
+        story: The backstop works, though it comes late. Many people lose their jobs before credit returns. Recovery starts slowly.
+        legacy: In the crash, a late rescue followed many layoffs.
+        effects:
+          fairness: +0.1615
+          trust: +0.08075
+          institutions: +0.08075
+          resilience: +0.121125
+      failure:
+        headline: Governments argue as markets fall
+        story: Governments cannot agree who pays, and markets keep falling. Banks stop lending. People lose faith in the system.
+        legacy: In the crash, governments failed to act together.
+        effects:
+          fairness: -0.08
+          trust: -0.04
+          institutions: -0.04
+          resilience: -0.06
+
+  b:
+    label: Support the banks and workers who need it most
+    role: steady
+    backers: unions and small business groups
+    case: Help aimed at those hit hardest costs less and works faster.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Help goes where it is needed most
+        story: Support goes to small banks and the workers who lose their jobs. Shops stay open, and families keep their homes. The wider system steadies.
+        legacy: In the crash, targeted help steadied the system.
+        effects:
+          fairness: +0.2
+          resilience: +0.1
+      partial:
+        headline: Help reaches a few
+        story: Support reaches some workers and small banks. Others fall through the gaps. Recovery is slow.
+        legacy: In the crash, targeted help reached a few.
+        effects:
+          fairness: +0.1
+          resilience: +0.05
+      failure:
+        headline: Help misses most people
+        story: The forms are hard to fill in, and the money goes unclaimed. Workers lose jobs. The system stays shaky.
+        legacy: In the crash, help missed most people.
+        effects: {}
+
+  c:
+    label: "Austerity: cut spending to restore confidence"
+    role: alone
+    price: A slow recovery, with the poorest hit hardest.
+    backers: finance ministries and bond investors
+    case: Lower debt calms lenders and keeps borrowing costs down.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Spending cuts calm the lenders
+        story: Governments cut spending, and lenders stop panicking. Borrowing costs fall. Public services shrink, and the poorest are hit hardest.
+        legacy: In the crash, spending cuts calmed the lenders.
+        effects:
+          fairness: -0.216
+          trust: -0.228
+          resilience: +0.33
+      partial:
+        headline: Cuts calm some lenders, and pain spreads
+        story: Governments cut spending, and some lenders return. Public jobs and services are lost. The recovery is slow.
+        legacy: In the crash, spending cuts brought slow recovery.
+        effects:
+          fairness: -0.216
+          trust: -0.228
+          resilience: +0.165
+      failure:
+        headline: Cuts deepen the slump
+        story: Spending cuts take money out of the economy, and the slump deepens. Lenders stay away. The poorest lose the most.
+        legacy: In the crash, spending cuts deepened the slump.
+        effects:
+          fairness: -0.216
+          trust: -0.228

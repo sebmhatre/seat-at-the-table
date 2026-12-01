@@ -1,0 +1,139 @@
+# Debate R4: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: R4
+type: debate
+trend: T1
+era: 4
+ask: "AI rules: tighten, hold or relax?"
+why: Rules written years ago may be too weak after a serious accident, or too heavy for a field that keeps moving. Each country fears falling behind.
+news:
+  text: The UN's Global Dialogue on AI meets again in May 2027, and the EU has pushed its high-risk AI obligations back to December 2027 under a provisional agreement from 7 May 2026.
+  source: UN Independent International Scientific Panel on AI; JD Supra
+  asOf: late 2026
+  thin: false
+context:
+  a_success: A treaty set red lines for AI in 2030. Audits are already in place, so tightening is easier.
+  a_partial: Some countries signed an AI treaty in 2030. There is a base to build on, with gaps.
+  a_failure: A veto sank the AI treaty in 2030. Tightening now means starting from nothing.
+  b: Firms agreed shared AI tests in 2030. There is a base to build on, and it rests on goodwill.
+  b_failure: Shared AI standards split apart in 2030. Tightening now means starting from nothing.
+  c: Each country set its own AI rules in 2030. Tightening now means starting from nothing.
+  none: AI rules never came up before. Tightening now means starting from nothing.
+second_look:
+  after: N2O
+  earlier_choice:
+    a: { option_a_gains: 1.2, option_c_costs: 1.3, option_a_chance: +0.15 }
+    b: { option_a_gains: 1, option_c_costs: 1, option_a_chance: +0 }
+    c: { option_a_gains: 0.7, option_c_costs: 0.8, option_a_chance: -0.15 }
+    none: { option_a_gains: 0.7, option_c_costs: 0.8, option_a_chance: -0.15 }
+
+options:
+  a:
+    label: Tighten after a serious incident
+    role: bold
+    price: AI spreads more slowly and openness dips slightly.
+    backers: safety researchers and groups for the people harmed
+    case: A serious incident shows the old rules were too weak.
+    chance: 0.5
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: AI labs must report every serious failure
+        story: New rules make labs report serious failures and prove their systems safe. An early report stops a faulty hospital tool from spreading. Releases slow, and some tools stay in their home market.
+        legacy: In 2038 AI rules were tightened after a serious failure.
+        effects:
+          trade: -0.06
+          ai_rules: +1.14
+          ai_speed: -0.18
+          information: +0.19
+        extra:
+          - when:
+              flag: ai_treaty
+            text: Auditors from the 2030 treaty run the first checks.
+      partial:
+        headline: Tougher AI rules stop at some borders
+        story: Some regions pass tougher rules after the incident. Labs there publish failures and delay releases. Other regions keep their old rules, and firms move some work to them.
+        legacy: In 2038 some regions tightened their AI rules.
+        effects:
+          trade: -0.06
+          ai_rules: +0.57
+          ai_speed: -0.18
+          information: +0.095
+      failure:
+        headline: Labs wait out the call for change
+        story: Labs lobby until public anger fades, and the new rules are cut. Checks that firms had promised are dropped. Releases had paused during the fight, and some services never return.
+        legacy: In 2038 a push for tougher AI rules faded.
+        effects:
+          trade: -0.06
+          ai_rules: -0.24
+          ai_speed: -0.18
+          information: -0.04
+
+  b:
+    label: Hold the line
+    role: steady
+    price: Little gain.
+    backers: regulators and many firms
+    case: Steady rules let firms plan and give the rules time to work.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Steady AI rules give courts time
+        story: Officials keep the rules they have and start to enforce them in court. Firms learn what is allowed. New kinds of AI are left for another day.
+        legacy: In 2038 AI rules held steady, and courts began to use them.
+        effects:
+          ai_rules: +0.2
+      partial:
+        headline: AI rules stay, with fewer inspectors
+        story: Officials keep the rules and hire fewer people to check them. Big cases are still heard. Small failures wait in a long queue.
+        legacy: In 2038 AI rules stayed, with less enforcement.
+        effects:
+          ai_rules: +0.1
+      failure:
+        headline: Quiet AI rules change little
+        story: Officials say the rules stand, and few people check them. Firms follow the parts that suit them. The limits are much as they were.
+        legacy: In 2038 AI rules stood on paper and changed little.
+        effects: {}
+
+  c:
+    label: Ease the rules to keep the lead in AI
+    role: alone
+    price: Weaker rules, and the gains gather in a few firms.
+    backers: AI firms and security officials worried about rivals
+    case: If careful countries slow down, less careful rivals will set the pace.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Eased AI rules speed up new tools
+        story: Rules are eased, and labs release new tools at speed. Firms sell them abroad before rivals do. A few owners gain most, and people worry about weaker checks.
+        legacy: In 2038 AI rules were eased to keep the lead.
+        effects:
+          trade: +0.22
+          ai_rules: -0.432
+          ai_speed: +0.44
+          fairness: -0.162
+          trust: -0.09
+        extra:
+          - when:
+              flag: ai_race
+            text: The firms that gained most in 2030 gain again.
+      partial:
+        headline: Faster AI helps some and unsettles others
+        story: Eased rules help a few labs release faster. Smaller firms cannot afford the chips to follow. A faulty tool is recalled after weak checks, and trust slips.
+        legacy: In 2038 eased AI rules helped a few firms.
+        effects:
+          trade: +0.11
+          ai_rules: -0.432
+          ai_speed: +0.22
+          fairness: -0.162
+          trust: -0.09
+      failure:
+        headline: Rivals ease AI rules as well
+        story: Rivals ease their rules too, so no one gains a lead. Checks are gone on all sides. Large owners keep the savings, and people trust the tools less.
+        legacy: In 2038 countries eased AI rules, and no one pulled ahead.
+        effects:
+          ai_rules: -0.432
+          fairness: -0.162
+          trust: -0.09

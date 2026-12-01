@@ -1,12 +1,12 @@
 // The game's screens. Every word comes from content/ (via content or label()).
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { content, fill } from '../content/index.ts';
-import { model, ROUNDS, type ChoiceResult, type Engine, type Label, type Option, type Step } from '../engine/index.ts';
+import { model, ROUNDS, type ChoiceResult, type Engine, type HistoryEntry, type Label, type Option, type Step } from '../engine/index.ts';
 import {
   avg, clusterState, dialWord, distances, label, missingTrendsLine, oddsClass, oddsWord, pctMatch, reducedMotion, trendOf, trendTitleOf, yearsOf,
 } from '../game/format.ts';
 import { hintSeen } from '../game/storage.ts';
-import { extraLine } from '../game/story.ts';
+import { extraLine, linesThatHold } from '../game/story.ts';
 import { biggestChanges, clusterMoves, endingStory, epilogue, momentum, setsUp, turningPoints, whyLines } from '../game/explain.ts';
 import { Btn, Dock, Hint, Pips } from './parts.tsx';
 import { PanelStage, Reveal, useProgress } from './visuals.tsx';
@@ -92,14 +92,24 @@ export function Story({ onDone }: { onDone: () => void }) {
 }
 
 // ---------------------------------------------------------------- era brief
-export function Brief({ step, D, onGo }: { step: Extract<Step, { t: 'brief' }>; D: number[]; onGo: () => void }) {
+// What the world remembers: lines chosen by the rules in src/game/story.ts, from the world and the choices so far.
+type World = { D: number[]; hist: HistoryEntry[] };
+
+export function Brief({ step, D, world, onGo }: { step: Extract<Step, { t: 'brief' }>; D: number[]; world?: World; onGo: () => void }) {
   const e = C.eras.eras[step.era - 1];
   const mood = C.eras.moods[step.mood];
+  const groups = (e.brief ?? []).map((g: any) => ({ heading: g.heading, lines: world ? linesThatHold(g.lines, world.D, world.hist) : [] })).filter((g: any) => g.lines.length);
   return (
     <section class="card" data-screen="brief">
       <Picture slot={`era-${step.era}`} D={D} />
       <div class="meta"><span class="tag">{yearsOf(step.era)}</span>{MOODS && <span class={`chip ${step.mood}`}><i />{mood.name}</span>}</div>
       <h2>{step.era === 1 ? label('firstEraHeading') : label('newEraHeading')}</h2>
+      {groups.map((g: any, i: number) => (
+        <div class="remember" key={i} data-block="remember">
+          {g.heading && <p class="kicker">{g.heading}</p>}
+          {g.lines.map((t: string, j: number) => <p key={j}>{t}</p>)}
+        </div>
+      ))}
       <Reveal key={step.era} class="lede" text={step.era === 1 ? e.intro : e[step.mood] ?? e.intro} />
       {MOODS && <p class="why">{mood.text}</p>}
       <p class="why">{label('debatesThisEra', { n: step.cards })}</p>
@@ -137,8 +147,9 @@ function Options({ step, data, onDecide }: { step: CardStep | EventStep; data: a
   );
 }
 
-export function Debate({ step, onDecide }: { step: CardStep; onDecide: (l: Label) => void }) {
+export function Debate({ step, world, onDecide }: { step: CardStep; world?: World; onDecide: (l: Label) => void }) {
   const d = C.decisions[step.id], hook = d.news;
+  const notes = world ? linesThatHold(d.cardLines, world.D, world.hist) : [];
   const ctx = d.context && step.ctxKey ? d.context[step.ctxKey] : null;
   return (
     <section class="card" data-debate={step.id}>
@@ -147,6 +158,7 @@ export function Debate({ step, onDecide }: { step: CardStep; onDecide: (l: Label
       <h2>{d.ask}</h2>
       <p class="why">{d.why}</p>
       {ctx && <p class="ctx">{ctx}</p>}
+      {notes.map((t, i) => <p class="ctx" key={i} data-block="remember">{t}</p>)}
       {/* The news line is optional (a game's decisions may have none). */}
       {hook?.text && (
         <div class="news">
@@ -161,8 +173,9 @@ export function Debate({ step, onDecide }: { step: CardStep; onDecide: (l: Label
   );
 }
 
-export function EventCard({ step, onDecide }: { step: EventStep; onDecide: (l: Label) => void }) {
+export function EventCard({ step, world, onDecide }: { step: EventStep; world?: World; onDecide: (l: Label) => void }) {
   const ev = C.decisions[step.id];
+  const notes = world ? linesThatHold(ev.cardLines, world.D, world.hist) : [];
   return (
     <section class="card" data-event={step.id}>
       <Picture slot={`event-${step.id}`} />
@@ -170,6 +183,7 @@ export function EventCard({ step, onDecide }: { step: EventStep; onDecide: (l: L
       <h2>{ev.title}</h2>
       <p>{ev.setup}</p>
       <p class={`shock ${step.kind === 'luck' ? 'luck' : ''}`}>{ev.shock}</p>
+      {notes.map((t, i) => <p class="ctx" key={i} data-block="remember">{t}</p>)}
       <p class="ask-respond">{label('howRespond')}</p>
       <Options key={step.id} step={step} data={ev} onDecide={onDecide} />
     </section>
@@ -223,7 +237,8 @@ export function Outcome({ res, engine, onNext, opt }: { res: ChoiceResult; engin
   const sets = res.kind === 'card' ? setsUp(res.id, res.lab, res.out) : null;
   const U = C.ui.outcome;
   const K = C.capital;
-  const capTxt = res.capDelta <= -CAP.fail ? K.lose_fail : res.capDelta < 0 ? K.lose_partial : res.capDelta > 0 ? K.gain_win : '';
+  // A half win that costs nothing has its own line where the game gives one (capital.hold_partial).
+  const capTxt = res.capDelta <= -CAP.fail ? K.lose_fail : res.capDelta < 0 ? K.lose_partial : res.capDelta > 0 ? K.gain_win : res.out === 'partial' && !res.auto ? K.hold_partial ?? '' : '';
   const lowWarn = !res.lostNow && engine.st.cap <= CAP.fail && engine.st.cap > 0;
   return (
     <section class="card" data-outcome={res.out}>
@@ -282,7 +297,7 @@ export function Lost({ onSee }: { onSee: () => void }) {
 }
 
 // ---------------------------------------------------------------- era recap
-export function Recap({ step, onNext }: { step: Extract<Step, { t: 'recap' }>; onNext: () => void }) {
+export function Recap({ step, world, onNext }: { step: Extract<Step, { t: 'recap' }>; world?: World; onNext: () => void }) {
   const last = step.era === ROUNDS;
   return (
     <section class="card" data-screen="recap">
@@ -298,7 +313,7 @@ export function Recap({ step, onNext }: { step: Extract<Step, { t: 'recap' }>; o
           );
         })}
       </div>
-      <p class="why">{label('eraRecapNote')} {step.refill ? C.capital.gain_era : ''}</p>
+      <p class="why">{(world && linesThatHold(C.eras.eras[step.era - 1]?.recap, world.D, world.hist).join(' ')) || label('eraRecapNote')} {step.refill ? C.capital.gain_era : ''}</p>
       <Dock><Btn id="cont" onClick={onNext}>{last ? label('seeWorld2042') : label('startNextEra')}</Btn></Dock>
     </section>
   );

@@ -1,0 +1,118 @@
+# Event climatedisaster: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: climatedisaster
+type: event
+trend: T4
+kind: surprise
+kindLabel: Surprise
+title: A climate disaster hits several countries
+setup: Floods, heat and drought hit several countries at once. Millions lose homes and crops.
+shock: Harm from the climate grows, and poorer countries are hit hardest.
+shock_effects:
+  energy: -0.2
+  coping: -0.3
+  fairness: -0.2
+  trust: -0.1
+resilience_dial: coping
+likelihood:
+  base: 1.2
+  terms:
+    - { dial: climate, coef: 0.3, from: 3, dir: down }
+
+options:
+  a:
+    label: Agree an emergency loss-and-damage fund
+    role: bold
+    backers: poorer countries and aid groups
+    case: Those who did least to cause the harm should not pay alone.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: A joint fund rebuilds homes and fields
+        story: A new fund pays for rescue teams, seed and new homes. Families return to rebuilt villages. Countries that gave money agree to cut emissions faster.
+        legacy: After a climate disaster, a joint fund paid to rebuild.
+        effects:
+          emissions: +0.1615
+          coping: +0.4845
+          fairness: +0.24225
+          trust: +0.24225
+      partial:
+        headline: A small fund rebuilds the worst-hit towns
+        story: The fund opens with less money than needed. The worst-hit towns rebuild. Farmers elsewhere wait for seed.
+        legacy: After a climate disaster, a small fund helped the worst-hit towns.
+        effects:
+          emissions: +0.08075
+          coping: +0.24225
+          fairness: +0.121125
+          trust: +0.121125
+      failure:
+        headline: Donors argue while families wait
+        story: Donors argue over who caused the harm, and the money does not come. Families stay in camps. Poorer countries feel abandoned.
+        legacy: After a climate disaster, donors failed to pay for rebuilding.
+        effects:
+          emissions: -0.04
+          coping: -0.12
+          fairness: -0.06
+          trust: -0.06
+
+  b:
+    label: Each country handles its own relief
+    role: steady
+    backers: most national governments
+    case: Each country knows its own needs and acts fastest at home.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Each country rebuilds its own towns
+        story: Each government sends crews and supplies. The worst of the damage is fixed. Poorer countries manage less.
+        legacy: After a climate disaster, each country rebuilt on its own.
+        effects:
+          coping: +0.3
+      partial:
+        headline: Relief reaches some places
+        story: Relief arrives in the cities first. Villages wait for weeks. Some crops are lost that could have been saved.
+        legacy: After a climate disaster, relief reached some places.
+        effects:
+          coping: +0.15
+      failure:
+        headline: Relief comes too late
+        story: Crews arrive after the water has gone down. Crops are lost, and families leave for the cities. The damage stays.
+        legacy: After a climate disaster, relief came too late.
+        effects: {}
+
+  c:
+    label: Let insurance pay to rebuild
+    role: alone
+    price: The poorest cannot afford cover and are left behind.
+    backers: insurers and investors
+    case: Insurance spreads the risk and gets money to rebuild fast.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Insurers rebuild insured places fast
+        story: Insurers pay quickly where people had cover. Those towns rebuild within months, and trade resumes. The poorest had no cover and are left behind.
+        legacy: After a climate disaster, insurers rebuilt those who had cover.
+        effects:
+          trade: +0.11
+          coping: +0.33
+          fairness: -0.216
+          trust: -0.174
+      partial:
+        headline: Insurers pay for some and refuse others
+        story: Insurers pay for some homes and refuse others over small print. Business districts reopen. Many families rebuild by hand.
+        legacy: After a climate disaster, insurers paid for some and not others.
+        effects:
+          trade: +0.055
+          coping: +0.165
+          fairness: -0.216
+          trust: -0.174
+      failure:
+        headline: Insurers pull out of the hardest-hit areas
+        story: Insurers stop selling cover where the floods hit hardest. Little is rebuilt there. Families who could not pay for cover feel left out.
+        legacy: After a climate disaster, insurers pulled out.
+        effects:
+          fairness: -0.216
+          trust: -0.174

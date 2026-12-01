@@ -1,0 +1,125 @@
+# Debate I1: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: I1
+type: debate
+trend: T6
+era: 1
+ask: Should the super-rich pay a global minimum tax?
+why: Supporters say billionaires pay a smaller share of their wealth than ordinary workers, and a floor would fix that. Critics say the rich can move money and homes abroad, and that taxing wealth could hurt jobs and investment.
+news:
+  text: In October 2025 France's National Assembly voted 228 to 172 against a minimum 2% tax on wealth above 100 million euros, and a softer 3% version on assets above 10 million also failed. Supporters estimate a global version could raise about 250 billion dollars a year from roughly 3,000 billionaires.
+  source: The Local France; CleanTechnica (an advocacy estimate)
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A global 2% minimum tax on the richest, with an exit tax
+    role: bold
+    price: The rich may move, and it needs big powers to cooperate.
+    backers: tax justice campaigners and many voters
+    case: A floor stops the richest paying a smaller share of their wealth than workers do.
+    chance: 0.45
+    partial_share: 0.4
+    condition: calm
+    outcomes:
+      success:
+        headline: G20 sets a tax floor for great fortunes
+        story: G20 countries agree that the very richest must pay a minimum share each year. Clinics and schools get new money, and tax offices swap records. Some fortunes leave first, and a few states resent the exit tax.
+        legacy: In 2029 the G20 set a minimum tax on the richest.
+        effects:
+          calm: -0.12
+          trade: -0.18
+          fairness: +0.76
+          trust: +0.285
+          institutions: +0.285
+          power: +1.14
+      partial:
+        headline: A smaller club taxes the richest
+        story: A group of countries goes ahead without the rest. Its tax offices win some cases, while other owners move their wealth outside the club. The money raised pays for some public services.
+        legacy: In 2029 a smaller club of countries taxed the richest.
+        effects:
+          calm: -0.12
+          trade: -0.18
+          fairness: +0.38
+          trust: +0.1425
+          institutions: +0.1425
+          power: +0.57
+      failure:
+        headline: Wealth tax talks fall apart
+        story: Big economies refuse to chase wealth across borders, and the plan is dropped. Some owners have already moved their money. Supporters lose faith, and rich families spend more to shape the next vote.
+        legacy: In 2029 talks on a wealth tax fell apart.
+        effects:
+          calm: -0.12
+          trade: -0.18
+          fairness: -0.16
+          trust: -0.06
+          institutions: -0.06
+          power: -0.24
+
+  b:
+    label: Tighten the existing minimum tax and share tax data
+    role: steady
+    price: It leaves personal wealth mostly untouched.
+    backers: tax officials in most rich countries
+    case: Closing gaps in the rules raises money with no new global fight.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Tax offices open hidden accounts
+        story: Tax offices trade records on shell companies and accounts abroad. Old gaps close, and some large owners pay more. Most private wealth is left untouched.
+        legacy: In 2029 tax offices shared records and closed old gaps.
+        effects:
+          fairness: +0.3
+          power: +0.4
+      partial:
+        headline: Bank records flow, but trusts stay closed
+        story: Bank records begin to move between tax offices. Trusts are left out of the deal, so some owners shift money there. A few large bills are still collected.
+        legacy: In 2029 tax offices shared bank records but missed private trusts.
+        effects:
+          fairness: +0.15
+          power: +0.2
+      failure:
+        headline: Secrecy rules block the data deal
+        story: Several states refuse to open their bank records. The meeting ends with a promise to talk again. Taxes on great fortunes stay as they were.
+        legacy: In 2029 bank secrecy blocked a deal on tax records.
+        effects: {}
+
+  c:
+    label: Cut taxes to bring in investment
+    role: alone
+    price: Less money for public services, and wealth gathers at the top.
+    backers: low-tax countries and business groups
+    case: Low taxes bring investment and jobs, and the rich pay more when they stay.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Tax cuts draw new factories
+        story: Firms open factories and data centres where taxes fall. New jobs arrive, and more goods cross borders. Public budgets shrink, and the largest owners take most of the profit.
+        legacy: In 2029 tax cuts drew investment and widened the wealth gap.
+        effects:
+          trade: +0.44
+          ai_speed: +0.22
+          fairness: -0.216
+          trust: -0.12
+          power: -0.27
+      partial:
+        headline: Port towns gain while public services shrink
+        story: A few firms move to port towns, and people there find work. Other towns see no new jobs. Clinics and libraries cut their hours, while owners keep most of the gains.
+        legacy: In 2029 tax cuts helped a few towns and squeezed services.
+        effects:
+          trade: +0.22
+          ai_speed: +0.11
+          fairness: -0.216
+          trust: -0.12
+          power: -0.27
+      failure:
+        headline: Rival states match the tax cut
+        story: Rival countries cut their taxes too, so few firms move. Owners keep the savings, and public services lose money. Voters ask who the cut was for.
+        legacy: In 2029 countries cut taxes in a race that drew few firms.
+        effects:
+          fairness: -0.216
+          trust: -0.12
+          power: -0.27

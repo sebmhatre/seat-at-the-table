@@ -1,0 +1,122 @@
+# Debate I2: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: I2
+type: debate
+trend: T6
+era: 2
+ask: Who really owns what? Should the veil on offshore wealth be lifted?
+why: Open registers make it harder to hide stolen or untaxed money. Privacy advocates warn that publishing owners' names can expose people to harm.
+news:
+  text: In 2022 the EU's top court ruled that unrestricted public access to company-owner registers breaches privacy rights, and in September 2026 it applied the same reasoning to Latvian shareholder data. New EU anti-money-laundering rules start applying on 10 July 2027.
+  source: McCann FitzGerald, 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A public register of real owners, with sanctions on secrecy havens
+    role: bold
+    price: Enforcement costs, and some havens walk away.
+    backers: anti-corruption groups and investigative journalists
+    case: Naming real owners makes stolen and untaxed money hard to hide.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: A public register names real owners
+        story: Countries agree to publish real owners, with shields for people at risk. Reporters trace stolen money to hidden firms, and courts seize it. Some havens cut their ties and take business with them.
+        legacy: In 2032 a public register named the real owners of firms.
+        effects:
+          trade: -0.12
+          trust: +0.38
+          information: +0.38
+          institutions: +0.38
+          power: +0.95
+        extra:
+          - when:
+              earlier: I1
+              option: a
+              outcome: success
+            text: Tax offices use the names to find wealth that had slipped past the G20 tax.
+      partial:
+        headline: Reporters get in, the public waits
+        story: Officials and reporters can search the new register, and the public cannot. Some theft cases move forward. Several havens stay out, and money follows them.
+        legacy: In 2032 officials and reporters gained access to owners' names.
+        effects:
+          trade: -0.12
+          trust: +0.19
+          information: +0.19
+          institutions: +0.19
+          power: +0.475
+      failure:
+        headline: Courts strike down the public register
+        story: Courts rule that the register breaks privacy rules. Havens refuse to help, and the sanctions on them disrupt some trade. Hidden owners grow bolder.
+        legacy: In 2032 courts struck down a public register of owners.
+        effects:
+          trade: -0.12
+          trust: -0.08
+          information: -0.08
+          institutions: -0.08
+          power: -0.2
+
+  b:
+    label: Each country keeps a register, shared with tax authorities only
+    role: steady
+    price: Limited public scrutiny.
+    backers: tax authorities and many EU states
+    case: Officials get the data they need, and private people stay safe.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Investigators follow money across borders
+        story: Tax offices can check each other's lists of owners. One hidden chain of firms leads to an unpaid bill, which is then collected. The public sees little of it.
+        legacy: In 2032 tax offices began to check owners across borders.
+        effects:
+          trust: +0.1
+          power: +0.5
+      partial:
+        headline: Neighbours share owner lists
+        story: A few neighbouring states join their lists and find some hidden owners. Others are still building theirs. Money moves to the gaps between them.
+        legacy: In 2032 a few states joined their lists of owners.
+        effects:
+          trust: +0.05
+          power: +0.25
+      failure:
+        headline: Owner lists cannot be matched
+        story: Each country records owners in its own way, and the lists cannot be matched. The shared system is dropped. Tax offices go back to slow letters.
+        legacy: In 2032 a plan to share owner lists was dropped.
+        effects: {}
+
+  c:
+    label: Keep owners' names private
+    role: alone
+    price: Hidden wealth stays hidden, and suspicion of the rich grows.
+    backers: privacy groups and financial centres
+    case: Naming owners in public can put them at risk, and courts have sided with them.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Private ownership rules draw investors
+        story: Clear privacy rules draw investors back to financial centres. Families at risk keep their names out of public view. Hidden wealth stays hidden, and suspicion of the rich grows.
+        legacy: In 2032 owners' names stayed private, and money kept flowing.
+        effects:
+          trade: +0.44
+          trust: -0.108
+          power: -0.216
+      partial:
+        headline: Some investors return as doubts grow
+        story: Some investors return to financial centres, and others wait to see if the rules last. Families at risk stay shielded. Reporters hit dead ends when they trace bribes.
+        legacy: In 2032 private ownership drew some money and more doubt.
+        effects:
+          trade: +0.22
+          trust: -0.108
+          power: -0.216
+      failure:
+        headline: A leak exposes the secret owners
+        story: A leak shows officials hiding money behind private firms. People at risk are named along with them. Investors stay away, and the rules still protect the large owners.
+        legacy: In 2032 a leak exposed what private ownership had hidden.
+        effects:
+          trust: -0.108
+          power: -0.216

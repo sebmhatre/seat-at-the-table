@@ -1,0 +1,116 @@
+# Event exportban: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: exportban
+type: event
+trend: T2
+kind: unilateral
+kindLabel: One government acts alone
+title: A producer bans exports of metals or chips
+setup: A leading producer suddenly bans exports of metals and chips. Factories around the world slow down.
+shock: Supply chains seize up and prices spike.
+shock_effects:
+  calm: -0.1
+  trade: -0.3
+  resilience: -0.4
+cardLines:
+  - { when: { flag: metals_store }, text: The shared store you helped build in 2030 is full. }
+resilience_dial: resilience
+likelihood:
+  base: 0.9
+  terms:
+    - { dial: calm, coef: 0.3, from: 3, dir: down }
+    - { dial: resilience, coef: 0.2, from: 3, dir: down }
+
+options:
+  a:
+    label: Release the shared stockpile and line up other suppliers
+    role: bold
+    backers: allied governments
+    case: A shared stockpile and new suppliers break the hold of one producer.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Shared stockpile keeps factories running
+        story: Allies release the shared stockpile and sign up new suppliers. Factories keep working. The producer's ban loses its force.
+        legacy: When a producer banned exports, a shared stockpile kept factories running.
+        effects:
+          calm: +0.1615
+          trade: +0.24225
+          resilience: +0.4845
+        extra:
+          - { when: { flag: metals_store }, text: Your country's factories never stop. People at home notice. }
+      partial:
+        headline: Stockpile covers the most urgent needs
+        story: The stockpile covers chips for hospitals and power grids. Car factories slow down. New suppliers are still months away.
+        legacy: When a producer banned exports, the stockpile covered urgent needs.
+        effects:
+          calm: +0.08075
+          trade: +0.121125
+          resilience: +0.24225
+      failure:
+        headline: Stocks run out before new supply arrives
+        story: The stockpile runs out before new suppliers are ready. Factories close for weeks. Allies blame each other.
+        legacy: When a producer banned exports, stocks ran out too soon.
+        effects:
+          calm: -0.04
+          trade: -0.06
+          resilience: -0.12
+
+  b:
+    label: Fund recycling and new mines
+    role: steady
+    backers: recycling firms and mining states
+    case: New sources take time but end the dependence for good.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Recycling and new mines end the hold
+        story: Recycling plants and new mines start work. Within a few years, factories have more than one source. The ban loses its power.
+        legacy: When a producer banned exports, new sources ended its hold.
+        effects:
+          resilience: +0.3
+      partial:
+        headline: Recycling starts slowly
+        story: Some recycling plants open, and new mines are still being built. Supply improves a little. Factories still wait.
+        legacy: When a producer banned exports, new sources started slowly.
+        effects:
+          resilience: +0.15
+      failure:
+        headline: Funding for new sources falls short
+        story: Investors hold back, and projects stall. Factories depend on the same producer. The next ban will hurt as much.
+        legacy: When a producer banned exports, new sources were not funded.
+        effects: {}
+
+  c:
+    label: Strike a deal with the producer to keep supplies flowing
+    role: alone
+    price: We rely even more on one supplier.
+    backers: manufacturers that need the parts now
+    case: Keeping the factories open matters more than a win.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: A deal with the producer reopens supply
+        story: The producer lifts the ban in return for a long contract. Factories restart quickly. Buyers now depend on that producer even more.
+        legacy: When a producer banned exports, a deal reopened supply.
+        effects:
+          calm: +0.11
+          trade: +0.33
+          resilience: -0.216
+      partial:
+        headline: A deal reopens some supply
+        story: The producer sends some metals and chips under a new deal. Factories run part-time. The terms leave buyers exposed.
+        legacy: When a producer banned exports, a deal reopened some supply.
+        effects:
+          calm: +0.055
+          trade: +0.165
+          resilience: -0.216
+      failure:
+        headline: The producer signs and still holds back
+        story: The producer signs, then delays shipments. Factories wait. Buyers now rely on a supplier that has let them down.
+        legacy: When a producer banned exports, a deal failed to restart supply.
+        effects:
+          resilience: -0.216

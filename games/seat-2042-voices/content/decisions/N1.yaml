@@ -1,0 +1,114 @@
+# Debate N1: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N1
+type: debate
+trend: T2
+era: 1
+ask: Should the nuclear powers agree new limits on their weapons?
+why: Limits need inspections that rivals will not accept. Without limits, nothing stops a new arms race.
+news:
+  text: The last US-Russia treaty, New START, expired on 5 February 2026. Talks that include China were being discussed around the Asia-Pacific summit in Shenzhen on 18-19 November 2026.
+  source: Arms Control Association
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A full three-way treaty with limits and inspections
+    role: bold
+    price: Needs China at the table; a failed round sours trust.
+    backers: arms control groups and most countries without nuclear weapons
+    case: Only limits that can be checked stop a costly and dangerous race.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Three powers sign a nuclear treaty
+        story: The United States, Russia and China sign limits on their warheads. Inspectors return to missile bases, and crews step back from high alert. People in all three countries see rivals keep a promise.
+        legacy: In 2028 the three powers signed a nuclear treaty with inspections.
+        effects:
+          calm: +1.425
+          wars: +0.475
+          trust: +0.285
+        sets: [ treaty_signed ]
+      partial:
+        headline: Two powers sign while China watches
+        story: The United States and Russia bring back limits and inspections. China sends observers and signs nothing. Planners in all three countries still prepare for a race, at a slower pace.
+        legacy: In 2028 Washington and Moscow brought back limits, while China stayed outside.
+        effects:
+          calm: +0.7125
+          wars: +0.2375
+          trust: +0.1425
+      failure:
+        headline: Treaty talks break down over inspections
+        story: One side turns inspectors away from a missile base, and the talks end in a row. Delegations fly home and blame each other. Allies ask what a promise is now worth.
+        legacy: In 2028 the treaty talks broke down over inspections.
+        effects:
+          calm: -0.3
+          wars: -0.1
+          trust: -0.06
+
+  b:
+    label: Only hotlines and risk-reduction steps
+    role: steady
+    price: Weapons stay uncapped.
+    backers: military planners and career diplomats
+    case: Hotlines cut the risk of a mistake now, with no wait for a treaty.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Hotlines open between rival commands
+        story: Rival commands open hotlines and warn each other before missile tests. A false radar alarm is cleared up with one call. Arsenals keep growing, since no limits were agreed.
+        legacy: In 2028 rival powers opened hotlines, while their arsenals kept growing.
+        effects:
+          calm: +0.7
+          wars: +0.2
+      partial:
+        headline: Test warnings agreed, hotlines left waiting
+        story: The powers agree to announce missile tests ahead of time. The hotlines stay on paper, since no one settles who will answer them. Ships and aircraft face fewer surprises.
+        legacy: In 2028 rival powers agreed to warn each other of missile tests.
+        effects:
+          calm: +0.35
+          wars: +0.1
+      failure:
+        headline: Military talks end with no deal
+        story: Officers meet twice and cannot agree which tests to report. The talks end quietly, and every command keeps its old rules. The risk of a mistake is the same as before.
+        legacy: In 2028 talks on military hotlines ended with no deal.
+        effects: {}
+
+  c:
+    label: Build up deterrence
+    role: alone
+    price: A new arms race, with more tension and spending.
+    backers: defence ministries in several nuclear powers
+    case: Strong forces make attack too risky, and a deal no one can check invites cheating.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: New forces make attack look too costly
+        story: The nuclear powers field new missiles and harden their bases. A border crisis cools when both sides see the cost of a fight. Spending climbs, and each side trusts the other less.
+        legacy: In 2028 the nuclear powers built up, and attack looked too costly.
+        effects:
+          calm: -0.432
+          wars: +0.44
+          trust: -0.162
+          resilience: +0.33
+        sets: [ arms_build_up ]
+      partial:
+        headline: The build-up deters some, alarms others
+        story: Some rivals back off when the first new forces arrive. Others answer with weapons of their own. Work on hardened bases is only half done.
+        legacy: In 2028 an arms build-up held off some rivals and alarmed others.
+        effects:
+          calm: -0.432
+          wars: +0.22
+          trust: -0.162
+          resilience: +0.165
+      failure:
+        headline: Rivals match every new missile
+        story: Each new missile is soon matched by a rival. Budgets swell, and no country is safer from attack. Arms talks are called off, and allies argue over who should pay.
+        legacy: In 2028 an arms race began, and it left no one safer.
+        effects:
+          calm: -0.432
+          trust: -0.162

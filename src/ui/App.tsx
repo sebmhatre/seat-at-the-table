@@ -89,10 +89,11 @@ export function App() {
   else if (phase === 'end' && eng) screen = <Ending engine={eng} seed={session!.seed} onAgain={again} />;
   else if (phase === 'play' && eng) {
     const cur = eng.current();
-    if (cur.t === 'brief') screen = <Brief key={`b${cur.era}`} step={cur} D={eng.st.D} onGo={advance} />;
-    else if (cur.t === 'card') screen = <Debate key={`c${cur.id}`} step={cur} onDecide={decide} />;
-    else if (cur.t === 'event') screen = <EventCard key={`e${cur.id}`} step={cur} onDecide={decide} />;
-    else if (cur.t === 'recap') screen = <Recap key={`r${cur.era}`} step={cur} onNext={advance} />;
+    const world = { D: eng.st.D, hist: eng.st.hist };
+    if (cur.t === 'brief') screen = <Brief key={`b${cur.era}`} step={cur} D={eng.st.D} world={world} onGo={advance} />;
+    else if (cur.t === 'card') screen = <Debate key={`c${cur.id}`} step={cur} world={world} onDecide={decide} />;
+    else if (cur.t === 'event') screen = <EventCard key={`e${cur.id}`} step={cur} world={world} onDecide={decide} />;
+    else if (cur.t === 'recap') screen = <Recap key={`r${cur.era}`} step={cur} world={world} onNext={advance} />;
   }
 
   return (

@@ -1,0 +1,113 @@
+# Event thaw: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: thaw
+type: event
+trend: T2
+kind: luck
+kindLabel: A stroke of luck
+title: An unexpected thaw between rivals
+setup: Two rival powers unexpectedly agree to talk. Leaders hint at a new start.
+shock: Tension eases and talks open.
+shock_effects:
+  calm: +0.4
+  trust: +0.2
+resilience_dial: resilience
+likelihood:
+  base: 0.6
+  terms:
+    - { dial: calm, coef: 0.15, from: 2, dir: up }
+
+options:
+  a:
+    label: Seize it with a deal that can be checked
+    role: bold
+    backers: peace groups and trading partners
+    case: A deal that can be checked turns a moment into lasting calm.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: A checkable deal turns a thaw into calm
+        story: The rivals sign a deal with inspections. Troops pull back from the border. Neighbours trade more freely.
+        legacy: In a thaw between rivals, a checkable deal brought calm.
+        effects:
+          calm: +0.646
+          wars: +0.323
+          trust: +0.323
+          institutions: +0.1615
+      partial:
+        headline: A weaker deal is struck
+        story: The rivals sign a limited deal. Some troops pull back. Tension eases a little.
+        legacy: In a thaw between rivals, a weaker deal was struck.
+        effects:
+          calm: +0.323
+          wars: +0.1615
+          trust: +0.1615
+          institutions: +0.08075
+      failure:
+        headline: Talks collapse over details
+        story: The rivals argue over inspections, and talks collapse. The thaw ends. Both sides blame each other.
+        legacy: In a thaw between rivals, talks collapsed.
+        effects:
+          calm: -0.16
+          wars: -0.08
+          trust: -0.08
+          institutions: -0.04
+
+  b:
+    label: Welcome it and build slowly
+    role: steady
+    backers: diplomats
+    case: Small steps build trust without big risks.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Talks build step by step
+        story: Diplomats meet often and agree small steps. Visits start again. Trust grows slowly.
+        legacy: In a thaw between rivals, talks built step by step.
+        effects:
+          calm: +0.3
+          trust: +0.1
+      partial:
+        headline: Talks continue without results
+        story: Diplomats keep meeting, though nothing is agreed. The channel stays open. Tension eases a little.
+        legacy: In a thaw between rivals, talks continued without results.
+        effects:
+          calm: +0.15
+          trust: +0.05
+      failure:
+        headline: The thaw ends
+        story: A small incident ends the talks. Diplomats go home. Tension returns.
+        legacy: In a thaw between rivals, the thaw ended.
+        effects: {}
+
+  c:
+    label: Stay on guard
+    role: alone
+    price: The chance for calm may pass.
+    backers: intelligence agencies and allies near the rival
+    case: Rivals have used talks before to buy time, so trust must be earned.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Talks go ahead, and defences stay up
+        story: The rivals talk, but defences stay on alert. Nothing is risked. The chance for calm passes.
+        legacy: In a thaw between rivals, defences stayed up.
+        effects:
+          calm: -0.108
+          resilience: +0.22
+      partial:
+        headline: Wary talks make little headway
+        story: The rivals meet, but neither lowers its guard. A few contacts are made. The moment fades.
+        legacy: In a thaw between rivals, wary talks made little headway.
+        effects:
+          calm: -0.108
+          resilience: +0.11
+      failure:
+        headline: Suspicion ends the thaw
+        story: Each side reads the other's caution as a threat. Talks stop. Tension rises.
+        legacy: In a thaw between rivals, suspicion ended the thaw.
+        effects:
+          calm: -0.108

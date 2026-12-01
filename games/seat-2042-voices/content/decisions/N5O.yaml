@@ -1,0 +1,119 @@
+# Debate N5O: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N5O
+type: debate
+trend: T6
+era: 5
+ask: Should the companies making money from AI pay a global tax?
+why: A global levy shares the gains and risks double taxation. Local taxes let firms shop for the lowest bill.
+news:
+  text: The UN tax convention talks finished their fifth session on 13 August 2026 with full draft texts. One draft covers taxing digital services, and developing countries want AI services named. The US withdrew in February 2025 and says it will oppose the outcome. The sixth session opens in Nairobi on 30 November 2026.
+  source: PwC, August 2026
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: A global levy on AI profits, with public stakes, paid out as a dividend
+    role: bold
+    price: Double-taxation risk and a small loss of open trade.
+    backers: developing countries and tax justice groups
+    case: A global levy shares AI's gains with every country, not only the hosts.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: AI profits pay a share to every country
+        story: A levy on AI profits pays into a fund, and the public holds stakes in the largest firms. Families get a payment, and older people gain care. Some firms pay tax twice and cut services abroad.
+        legacy: In 2039 a levy shared AI profits with every country.
+        effects:
+          trade: -0.06
+          fairness: +1.33
+          migration: +0.285
+          trust: +0.285
+          institutions: +0.285
+          power: +0.38
+      partial:
+        headline: A low AI levy funds schools first
+        story: Countries agree a low rate with many exempt firms. The money pays for some schools and care homes. A few services close while firms argue over which state may tax them.
+        legacy: In 2039 a small levy on AI profits paid for some schools.
+        effects:
+          trade: -0.06
+          fairness: +0.665
+          migration: +0.1425
+          trust: +0.1425
+          institutions: +0.1425
+          power: +0.19
+      failure:
+        headline: AI levy falls as profits move
+        story: The United States and other states refuse the levy, and the talks end. Firms move profits to low-tax states, and some services leave. Care plans that relied on the money are cut.
+        legacy: In 2039 a global levy on AI profits failed.
+        effects:
+          trade: -0.06
+          fairness: -0.28
+          migration: -0.06
+          trust: -0.06
+          institutions: -0.06
+          power: -0.08
+
+  b:
+    label: Extend the existing minimum tax only
+    role: steady
+    price: A modest gain.
+    backers: most rich countries
+    case: Building on rules we already have is quicker and avoids double tax.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Minimum tax reaches more AI firms
+        story: Countries extend the tax rules they have, and AI firms pay more on profits held abroad. Health and training budgets grow. Some profits still slip away.
+        legacy: In 2039 the minimum tax reached more AI firms.
+        effects:
+          fairness: +0.8
+      partial:
+        headline: A few states collect more AI tax
+        story: A few states add AI services to their tax rules. Their cities use the money for training. Firms book profits in states that did not join.
+        legacy: In 2039 a few states extended their tax to AI firms.
+        effects:
+          fairness: +0.4
+      failure:
+        headline: AI tax talks stick on one word
+        story: Countries cannot agree what counts as an AI service. The old rules stay, and firms pay what they paid before. The next meeting has no date.
+        legacy: In 2039 countries could not agree how to tax AI firms.
+        effects: {}
+
+  c:
+    label: Tax AI at home and spend it at home
+    role: alone
+    price: Firms move profits around, and poorer countries get little.
+    backers: national governments wary of global tax deals
+    case: Each country should set its own taxes and spend the money on its own people.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: AI taxes pay for training at home
+        story: Each country taxes AI sales in its own way and spends the money at home. Workers train for new jobs, and voters can see the results. Poorer states collect little, and trade forms pile up.
+        legacy: In 2039 countries taxed AI at home and spent it there.
+        effects:
+          trade: -0.162
+          fairness: +0.33
+          trust: +0.22
+          power: -0.108
+      partial:
+        headline: Large markets collect, small ones wait
+        story: States with large markets collect AI tax and train some workers. Small states fear that firms will leave. The biggest firms move profits, and traders face many sets of rules.
+        legacy: In 2039 national AI taxes helped states with large markets.
+        effects:
+          trade: -0.162
+          fairness: +0.165
+          trust: +0.11
+          power: -0.108
+      failure:
+        headline: AI firms play one tax office off another
+        story: Firms move sales from one state to the next, and little tax is paid. Trade partners charge new fees in reply. The biggest firms grow while tax offices chase them.
+        legacy: In 2039 AI firms slipped past national taxes.
+        effects:
+          trade: -0.162
+          power: -0.108

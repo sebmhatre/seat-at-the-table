@@ -1,0 +1,110 @@
+# Debate N4O: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: N4O
+type: debate
+trend: T8
+era: 4
+ask: Should the UN and other global bodies be reformed, or left to shrink?
+why: Reform needs the biggest funders to pay while trust is low. Budget cuts need no decision at all.
+news:
+  text: The UN80 plan proposes cutting the UN Secretariat's 3.7 billion dollar budget by 20% and has more than fifty merger ideas. The Secretary-General's term ends in December 2026.
+  source: CFR, The UN80 Initiative
+  asOf: late 2026
+  thin: false
+
+options:
+  a:
+    label: Deep reform of the UN, IMF and trade bodies, properly funded
+    role: bold
+    price: Needs a high-trust world to pass.
+    backers: reformers and many developing countries
+    case: Global problems need global bodies with the money to act.
+    chance: 0.4
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Global bodies gain funds and faster rules
+        story: Funders pay their share, and poorer states gain a stronger voice. Relief teams now act before a disaster spreads. A joint fund sends food and engineers within days of a flood.
+        legacy: In 2036 global bodies were reformed and properly funded.
+        effects:
+          trust: +0.475
+          institutions: +1.425
+          resilience: +0.95
+      partial:
+        headline: Relief agencies merge, big votes wait
+        story: Relief agencies merge and share one supply store. Votes on funding and seats are put off. Aid moves faster, though the same few states still set the limits.
+        legacy: In 2036 relief agencies merged, and wider reform waited.
+        effects:
+          trust: +0.2375
+          institutions: +0.7125
+          resilience: +0.475
+      failure:
+        headline: Reform fight leaves agencies short of staff
+        story: States fight over seats, and the reform falls. Agencies had cut staff to prepare for mergers that never come. Relief stores run low, and funders blame each other.
+        legacy: In 2036 a failed reform left global bodies weaker.
+        effects:
+          trust: -0.1
+          institutions: -0.3
+          resilience: -0.2
+
+  b:
+    label: Trim and merge agencies
+    role: steady
+    price: A small gain.
+    backers: the main funders of the UN
+    case: Trimming waste wins back funders without a long fight.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Merged offices cut the waiting time
+        story: Offices that did the same work merge, and funders pay on time. Field teams wait less for a decision. The rules on who holds power stay the same.
+        legacy: In 2036 merged offices made global bodies a little faster.
+        effects:
+          institutions: +0.4
+      partial:
+        headline: Shared payroll saves a few posts
+        story: A few agencies share payroll and travel desks. The savings keep some field staff at work. Larger mergers are still being studied.
+        legacy: In 2036 a few global agencies shared their offices.
+        effects:
+          institutions: +0.2
+      failure:
+        headline: Every agency defends its own desk
+        story: Each agency finds a reason to stay apart. The merger plans go back to a drawer. Field teams keep the same slow rules.
+        legacy: In 2036 plans to merge global agencies stalled.
+        effects: {}
+
+  c:
+    label: Move money to bodies closer to home
+    role: alone
+    price: Global bodies lose reach, and shared problems get less shared help.
+    backers: governments that put sovereignty first, and taxpayers' groups
+    case: Bodies closer to home cost less, act faster and answer to their own voters.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Regional bodies answer the next flood
+        story: Money moves to regional bodies, and their crews reach a flooded coast first. Local voters see where the money goes. Global offices close, and rival regions lose a place to meet.
+        legacy: In 2036 regional bodies grew stronger as global ones shrank.
+        effects:
+          calm: -0.162
+          trust: +0.33
+          institutions: -0.432
+          resilience: +0.22
+      partial:
+        headline: Some regions build, others inherit debts
+        story: Some regions build good rescue teams with the money. Others inherit little more than debts. Global offices close, so fewer people are left to calm disputes between regions.
+        legacy: In 2036 power moved to the regions, with mixed results.
+        effects:
+          calm: -0.162
+          trust: +0.165
+          institutions: -0.432
+          resilience: +0.11
+      failure:
+        headline: Money leaves global bodies and gets lost
+        story: Global offices close before regional bodies are ready. Some of the money is spent at home, and aid requests pass from desk to desk. Rival regions blame each other.
+        legacy: In 2036 global bodies shrank before regions were ready.
+        effects:
+          calm: -0.162
+          institutions: -0.432

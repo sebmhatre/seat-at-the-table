@@ -1,0 +1,11 @@
+# Political capital messages. The numbers live in model/params.json.
+capital:
+  name: Political capital
+  lose_fail: At home, the failed deal costs you support. Your opponents call it naive.
+  lose_partial: You lost 1 political capital.
+  gain_win: At home, people see a plan that worked. Your support grows.
+  hold_partial: At home, people see half a win. Your support holds.
+  gain_era: A new era, and people at home give you another hearing.
+  low: Support at home is thin. One more failure could cost you your seat.
+  lost_title: You have lost your seat
+  lost_text: Your government replaces you as envoy. Others play it safe for the rest of the game. Here is where the world ended up.

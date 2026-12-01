@@ -1,0 +1,120 @@
+# Event cleanbreakthrough: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: cleanbreakthrough
+type: event
+trend: T4
+kind: luck
+kindLabel: A stroke of luck
+title: A breakthrough makes clean power far cheaper
+setup: A new battery and solar breakthrough slashes the cost of clean power.
+shock: Clean power gets far cheaper and reaches more people.
+shock_effects:
+  energy: +0.4
+  emissions: +0.5
+resilience_dial: resilience
+likelihood:
+  base: 0.9
+  terms: []
+
+options:
+  a:
+    label: Share the licences openly
+    role: bold
+    backers: developing countries and climate groups
+    case: Free licences get cheap clean power to all, fast.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Open licences light up poorer towns
+        story: The licences are shared for free, and factories in many countries make the new batteries. Towns that had little power get steady supply. The savings reach small firms and families.
+        legacy: When clean power got far cheaper, the licences were shared freely.
+        effects:
+          energy: +0.24225
+          fairness: +0.40375
+          trust: +0.1615
+          power: +0.24225
+      partial:
+        headline: Licences reach some countries first
+        story: Some countries get licences, and their factories start work. Others wait for talks. Where the batteries arrive, bills fall.
+        legacy: When clean power got far cheaper, some countries got the licences.
+        effects:
+          energy: +0.121125
+          fairness: +0.201875
+          trust: +0.08075
+          power: +0.121125
+      failure:
+        headline: Patent fights slow the clean revolution
+        story: Lawyers fight over who owns what, and factories wait. Prices fall less than hoped. People wonder why a cheap fix is so slow to arrive.
+        legacy: When clean power got far cheaper, patent fights slowed it.
+        effects:
+          energy: -0.06
+          fairness: -0.1
+          trust: -0.04
+          power: -0.06
+
+  b:
+    label: Let the market roll it out
+    role: steady
+    backers: energy firms and economists
+    case: Markets scale up what works without public money.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Markets roll out cheap clean power
+        story: Firms sell the new batteries where buyers can pay. Rich countries get them first. Prices fall, and the savings spread over time.
+        legacy: When clean power got far cheaper, markets rolled it out.
+        effects:
+          energy: +0.1
+          fairness: +0.2
+      partial:
+        headline: Cheap batteries reach a few markets
+        story: Sales start slowly, and supplies are short. A few markets get the batteries. Others hear about them.
+        legacy: When clean power got far cheaper, it reached a few markets.
+        effects:
+          energy: +0.05
+          fairness: +0.1
+      failure:
+        headline: The cheap batteries stay in the lab
+        story: Investors wait for others to move first. Factories are not built. The breakthrough stays in the lab.
+        legacy: When clean power got far cheaper, the rollout stalled.
+        effects: {}
+
+  c:
+    label: Keep the patents to reward the inventors
+    role: alone
+    price: Prices fall slowly and the gains gather in a few firms.
+    backers: the inventing firms and their investors
+    case: Patents pay for the next breakthrough, and free licences would slow it.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Inventors profit and build the next version
+        story: The inventors keep their patents and sell at a high price. They spend the profits on the next design. Clean power spreads slowly, and a few firms gain most.
+        legacy: When clean power got far cheaper, the inventors kept their patents.
+        effects:
+          energy: +0.22
+          emissions: +0.22
+          fairness: -0.162
+          trust: -0.09
+          power: -0.162
+      partial:
+        headline: Patent income builds a few plants
+        story: The inventors build a few plants and sell to rich buyers. Some power plants switch. Most people still pay old prices.
+        legacy: When clean power got far cheaper, patents kept it for a few.
+        effects:
+          energy: +0.11
+          emissions: +0.11
+          fairness: -0.162
+          trust: -0.09
+          power: -0.162
+      failure:
+        headline: Patents hold, and the product waits
+        story: The inventors protect their patents and are slow to build. Little changes on the grid. The profits that do come go to a few owners.
+        legacy: When clean power got far cheaper, patents held it back.
+        effects:
+          fairness: -0.162
+          trust: -0.09
+          power: -0.162

@@ -1,0 +1,114 @@
+# Event pandemic: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: pandemic
+type: event
+trend: T8
+kind: surprise
+kindLabel: Surprise
+title: A new pandemic spreads
+setup: A new virus spreads across several continents. Hospitals fill and borders close.
+shock: Health systems strain, trade slows and people lose trust in officials.
+shock_effects:
+  trade: -0.2
+  fairness: -0.3
+  trust: -0.2
+  resilience: -0.5
+resilience_dial: resilience
+likelihood:
+  base: 1
+  terms:
+    - { dial: resilience, coef: 0.35, from: 3, dir: down }
+    - { dial: trust, coef: 0.2, from: 3, dir: down }
+
+options:
+  a:
+    label: "Coordinate: share data, vaccines and funding"
+    role: bold
+    backers: health agencies and scientists
+    case: Germs do not stop at borders, so sharing data and doses works best.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Shared doses stop the spread
+        story: Labs share the virus code, and countries pool their vaccine orders. Nurses in rich and poor cities get doses at the same time. The wards empty, and the supply network stays ready.
+        legacy: In the pandemic, countries shared doses and stopped the spread.
+        effects:
+          trust: +0.24225
+          institutions: +0.1615
+          resilience: +0.4845
+      partial:
+        headline: Sharing starts after the first wave
+        story: Countries hold back doses until their own first wave has passed. Shared supplies then reach clinics, and the outbreak slows. The new data network survives, with gaps.
+        legacy: In the pandemic, countries began to share after the first wave.
+        effects:
+          trust: +0.121125
+          institutions: +0.08075
+          resilience: +0.24225
+      failure:
+        headline: Countries outbid each other for doses
+        story: Governments outbid each other for masks and vaccines. Shipments sit at borders while wards fill. Health officials who asked for sharing lose public trust.
+        legacy: In the pandemic, countries competed for doses while wards filled.
+        effects:
+          trust: -0.06
+          institutions: -0.04
+          resilience: -0.12
+
+  b:
+    label: Help the hardest-hit places
+    role: steady
+    backers: aid groups
+    case: Help where the outbreak is worst slows it for everyone.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Field hospitals slow the worst outbreaks
+        story: Medical teams set up in the worst-hit cities and train local nurses. Cases fall there, and fewer travellers carry the virus. The clinics stay open afterwards.
+        legacy: In the pandemic, field hospitals slowed the worst outbreaks.
+        effects:
+          resilience: +0.3
+      partial:
+        headline: Oxygen arrives after the peak
+        story: Planes bring oxygen and tests after the worst weeks have passed. The clinics they supply treat the second wave better. Many families have already lost someone.
+        legacy: In the pandemic, aid missed the peak and helped in the second wave.
+        effects:
+          resilience: +0.15
+      failure:
+        headline: Aid flights are grounded
+        story: Money for the aid flights runs out. A few crates reach the worst-hit cities, too few to change the outbreak. Local staff carry on as before.
+        legacy: In the pandemic, aid to the worst-hit cities ran out.
+        effects: {}
+
+  c:
+    label: Secure supplies for our own people first
+    role: alone
+    price: Others wait for help, and trust between countries falls.
+    backers: governments under pressure at home
+    case: Leaders must protect their own people first, then send help abroad.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Home stocks protect hospitals
+        story: Governments keep doses and masks for their own hospitals, and staff there are safe sooner. Factories at home learn to make more. Poorer countries wait, and export bans cut trade.
+        legacy: In the pandemic, countries protected their own first while others waited.
+        effects:
+          trade: -0.162
+          trust: -0.108
+          resilience: +0.33
+      partial:
+        headline: Nurses are covered as trade bans spread
+        story: Home stocks cover nurses and older people. Other countries answer the export ban with their own, so some medicines run short. A few local factories keep their new lines.
+        legacy: In the pandemic, home stocks covered nurses while trade bans spread.
+        effects:
+          trade: -0.162
+          trust: -0.108
+          resilience: +0.165
+      failure:
+        headline: Export bans leave home factories idle
+        story: Vaccine parts from abroad stop arriving, and factories at home stand idle. Stores run out while trade stays shut. Countries that asked for help remember the refusal.
+        legacy: In the pandemic, export bans left home factories idle.
+        effects:
+          trade: -0.162
+          trust: -0.108

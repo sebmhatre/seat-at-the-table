@@ -150,6 +150,28 @@ An outcome can also have extra lines. The first one whose rule holds is shown af
             text: ...
 ```
 
+An extra line with no `when` always shows. In an `earlier` rule, `option` and `outcome` can be lists, such as `outcome: [success, partial]`.
+
+### Remembered lines in briefings, recaps and cards
+
+The same rules can choose lines in three more places. Here **every** line whose rule holds is shown, so lines meant as alternatives need rules that exclude each other (for example one per outcome of an earlier debate).
+
+- **A round's briefing** (`content/eras.yaml`, under the round): `brief:` is a list of groups, each with an optional `heading` and its `lines`. For example, "What changed since 2027" with one line per outcome of each round 1 debate.
+- **The end of a round** (`content/eras.yaml`): `recap:` lines replace the usual recap sentence when one holds.
+- **A decision's or surprise's card** (`content/decisions/<id>.yaml`): `cardLines:` show under the question or the shock, before the player chooses.
+
+```yaml
+  - n: 2
+    brief:
+      - heading: What changed since 2027
+        lines:
+          - { when: { earlier: N1, option: a, outcome: failure }, text: The nuclear talks you pushed for broke down. }
+    recap:
+      - { when: { dial: energy, below: 2.5 }, text: Lina's clinic runs on a generator two nights a week. }
+```
+
+`games/seat-2042-voices/` (a test copy of 2042, not published) uses all three for round 2.
+
 ## Review everything at once
 
 ```bash

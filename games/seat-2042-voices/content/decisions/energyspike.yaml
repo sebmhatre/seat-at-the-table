@@ -1,0 +1,121 @@
+# Event energyspike: its words and its mechanics in one file. How to edit: docs/how-to-edit.md
+
+id: energyspike
+type: event
+trend: T4
+kind: surprise
+kindLabel: Surprise
+title: An energy price spike
+setup: Oil and gas prices double after a supply cut. Bills soar and factories close.
+shock: Power gets less affordable, living costs rise and tempers fray.
+shock_effects:
+  trade: -0.1
+  energy: -0.3
+  fairness: -0.3
+  trust: -0.2
+resilience_dial: resilience
+likelihood:
+  base: 1
+  terms:
+    - { dial: energy, coef: 0.25, from: 3, dir: down }
+    - { dial: emissions, coef: 0.2, from: 3, dir: down }
+
+options:
+  a:
+    label: Release stockpiles together and speed up clean power
+    role: bold
+    backers: climate groups and energy agencies
+    case: Shared stocks calm prices now, and clean power ends the next spike.
+    chance: 0.45
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Shared oil and clean power calm prices
+        story: Countries release oil on the same day, and prices fall. They use the calm to build wind power and stronger grids. Factories call workers back, better placed for the next shock.
+        legacy: In the energy crisis, countries shared oil and built clean power.
+        effects:
+          energy: +0.323
+          emissions: +0.323
+          trust: +0.1615
+          resilience: +0.24225
+      partial:
+        headline: Stockpiles buy a calm winter
+        story: The joint release steadies prices through the winter. Some clean power projects start, while others wait for permits. Homes get a short rest from rising bills.
+        legacy: In the energy crisis, shared oil bought one calm winter.
+        effects:
+          energy: +0.1615
+          emissions: +0.1615
+          trust: +0.08075
+          resilience: +0.121125
+      failure:
+        headline: Oil stores empty out of step
+        story: Countries release oil at different times, so prices stay high. Stores run low, and some power plants turn back to coal. Promises to act together lose their weight.
+        legacy: In the energy crisis, countries emptied their oil stores out of step.
+        effects:
+          energy: -0.08
+          emissions: -0.08
+          trust: -0.04
+          resilience: -0.06
+
+  b:
+    label: Subsidise bills for households
+    role: steady
+    backers: consumer groups
+    case: Help with bills protects households while prices settle.
+    chance: 0.9
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Bill support keeps homes warm
+        story: Payments reach homes before winter, with the most for poorer families. People keep the heating on, and small shops stay open. Governments borrow to pay for it.
+        legacy: In the energy crisis, payments kept homes warm.
+        effects:
+          energy: +0.2
+          fairness: +0.1
+      partial:
+        headline: Support misses many renters
+        story: Payments go to the families named on energy bills. Many renters and people without bank accounts miss out. Fewer homes are cut off, though many stay cold.
+        legacy: In the energy crisis, support reached some homes and missed many renters.
+        effects:
+          energy: +0.1
+          fairness: +0.05
+      failure:
+        headline: Support is lost to higher prices
+        story: Sellers raise their prices when the payments start. The help is soon gone, and families are no better off. Governments are left with the debt.
+        legacy: In the energy crisis, higher prices swallowed the support.
+        effects: {}
+
+  c:
+    label: Drill more at home
+    role: alone
+    price: More emissions, and new wells take years to pay off.
+    backers: energy producers and households worried about bills
+    case: More fuel from home cuts prices and dependence on others.
+    chance: 0.8
+    partial_share: 0.4
+    outcomes:
+      success:
+        headline: Home wells steady the supply
+        story: Wells at home start to flow, and fuel reaches power plants without a foreign port. Bills ease over time, and workers find jobs. Emissions rise, and countries with climate goals feel let down.
+        legacy: In the energy crisis, home drilling steadied supply and raised emissions.
+        effects:
+          energy: +0.22
+          emissions: -0.27
+          trust: -0.054
+          resilience: +0.11
+      partial:
+        headline: Old fields bring a little fuel
+        story: Old fields open again and supply a little more fuel. The larger wells are still years away. Emissions rise for a small gain, and climate partners lose trust.
+        legacy: In the energy crisis, old oil fields brought a little fuel.
+        effects:
+          energy: +0.11
+          emissions: -0.27
+          trust: -0.054
+          resilience: +0.055
+      failure:
+        headline: New wells come up dry
+        story: Costly new wells come up nearly dry. The drilling still adds to emissions, and bills stay high. Partners ask what became of the climate promises.
+        legacy: In the energy crisis, new wells came up dry.
+        effects:
+          emissions: -0.27
+          trust: -0.054
