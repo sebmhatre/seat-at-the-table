@@ -99,6 +99,7 @@ The plan (`reference/PLAN.md`) has six sessions. Four are done, and session 5 is
 - **Stage 8 done:** workshop templates: the game as nine spreadsheet tabs; an import that merges groups, names clashes, lists every change and checks the game before writing; sources and review status; printable cards. 2042 exported and imported again gives no changes.
 - **Stage 9 done:** balance warnings (`check:balance`), a review page for any game with review status and prompts to discuss, a comparison report (`compare`), a facilitator view (`?facilitator`, its 8 lines of wording await approval), and checks a game can switch off. 2042 plays identically.
 - **Stage 10 done:** `games/city-budget/`, a second game made only from the starter and filled templates (6 categories, 3 endings, 3 rounds, 6 decisions, certain mode, no events, capital or pictures), played start to finish in the browser; `npm run game:new`; `docs/make-a-game.md`. The owner approved its 415 lines of wording. 2042 plays identically.
+- **Browser tests after stage 10** (owner's Mac, phone-360): 22 passed, 8 skipped, the same as after stage 5. 2042's screens are unchanged by the engine work.
 
 ### The state of the project
 - **Content:** 21 debates and 16 events, each with three options and backers and a case; 6 trends; an 8-panel story.
