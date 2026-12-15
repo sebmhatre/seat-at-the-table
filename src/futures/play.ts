@@ -3,6 +3,7 @@ import { mulberry32, type Rng } from '../engine/rng.ts';
 import { makeGame, type Game, type GameOptions, type Step } from './core.ts';
 import { ending, type Ending } from './ending.ts';
 import type { FuturesModel } from './model.ts';
+import { derived } from './state.ts';
 
 type ChoiceStep = Exclude<Step, { t: 'end' }>;
 export type Player = (step: ChoiceStep, game: Game) => string;
@@ -43,6 +44,30 @@ export const PLAYERS: Record<string, (rng: Rng) => Player> = {
   first: () => (s) => (s.t === 'review' ? 'keep' : open(s)[0].letter),
   readsOdds: () => (s) => (s.t === 'review' ? 'keep' : [...open(s)].sort((a, b) => (b.chance?.[0] ?? 100) - (a.chance?.[0] ?? 100))[0].letter),
 };
+
+// A player who steers towards one scenario: at each choice, the open option whose expected effects bring the drivers
+// (C, F, G) closest to that scenario's anchors (content/scenarios.yaml). It looks one choice ahead only, so it shows
+// what a player aiming at an ending can do, not the best possible play. Programmes are kept.
+export function seeker(m: FuturesModel, target: string): Player {
+  const anchor = (['C', 'F', 'G'] as const).map((k) => m.anchors[m.scenarios[target].states[k] as 'low' | 'high']);
+  const dist = (v: Record<string, number>) => { const d = derived(m, v); return Math.hypot(d.C - anchor[0], d.F - anchor[1], d.G - anchor[2]); };
+  return (s, g) => {
+    if (s.t === 'review') return 'keep';
+    const share = g.share();
+    const after = (e: Record<string, { change: number; full: boolean }>) => {
+      const v = { ...g.st.v };
+      for (const [k, c] of Object.entries(e)) v[k] = Math.min(5, Math.max(1, v[k] + c.change * (m.variables[k].scope === 'global' && !c.full ? share : 1)));
+      return dist(v);
+    };
+    let best = '', bd = Infinity;
+    for (const o of s.options.filter((x) => x.available)) {
+      const opt = m.options[o.key], [w, h, f] = o.chance ?? [100, 0, 0];
+      const d = (w * after(opt.works) + h * after(opt.half) + f * after(opt.fails)) / 100;
+      if (d < bd - 1e-12) { bd = d; best = o.letter; }
+    }
+    return best;
+  };
+}
 
 export const playerSeed = (i: number) => 1_000_000 + i;
 export function playMany(m: FuturesModel, kind: string, n: number, opts: GameOptions = {}): Played[] {

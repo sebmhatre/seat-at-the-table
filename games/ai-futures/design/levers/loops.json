@@ -1,0 +1,1 @@
+{ "loops.L8.moves.FC": -0.5, "loops.L8.moves.FO": -0.2, "loops.L10.moves.FS": -0.3, "loops.L4.moves.FS": 0.1, "loops.L10.when": [{ "above": "GK", "from": 1.5 }, { "any": [{ "high": "H" }, { "high": "Q" }] }] }
