@@ -225,3 +225,10 @@ Tracing a game where a player chases directed competition shows three causes:
 6. **Whether a decade is enough.** The framework treats S5 to S6 to S8 as a major route. Six stages may be too short for it under any faithful tuning, which would point to stronger per-stage dynamics or more stages.
 
 **Recommended next round:** adopt decisions 1 and 2, find the smallest renewal strength that opens S2, S6, S7 and S8 from realistic starts while T3 still holds, then select and name the start worlds. The candidate surprises' individual effects would be measured in the same round. So far, together, they slightly reduce steering to S1 and slightly widen the expansion endings, but on their own they open nothing.
+
+## R5. The owner's answers (15 December 2026)
+
+- **The UK has little influence on the world,** except as the potential to initiate collaboration and to be an example. So the national share stays as it is, and the world's renewal loops depend on world conditions (decision 2 adopted; decision 1, renewal restoring regulatory leverage, is consistent with it).
+- **Good governance endings must be reachable from some start worlds despite the advantage of growth and entrenchment,** through additional planned chance events that create tipping points, rather than by generally strengthening renewal (decision 3 answered this way).
+
+Recorded in specification 3.6a and 4.8.

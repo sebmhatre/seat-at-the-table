@@ -404,6 +404,8 @@ Decided by the owner on 15 December 2026 (after the start study, `start-study.md
 - **Selected surprises can open possibilities** (4.8): plausible, interesting and influential events that change which futures a start world can reach.
 - **The player knows which start world they are in,** for now. Its description is part of the opening briefing.
 - **Tuning stays faithful to the framework** (1.2): any change to loops or surprises made to open endings must match the framework's description of them.
+- **The UK's influence on the world is small** (decided 15 December 2026): it works mainly through initiating collaboration (collective options) and being an example (standing). The national share is not raised to open endings, and the world's renewal loops depend on world conditions, not the UK's.
+- **Good governance endings are reachable from some start worlds despite the structural advantage of growth and entrenchment** (decided 15 December 2026), through **planned tipping-point events**: chance events, designed into the game, that can tip the world when it is prepared for them (4.8).
 
 The start worlds themselves (their values and descriptions) come from a search within realistic ranges, recorded in `start-study.md`, and will live in `content/starts.yaml`. Until then the model can still draw values within the ranges in `content/world.yaml` (`uncertain:`), used only for testing.
 
@@ -687,7 +689,7 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 - **Able to shift where the world can go,** not only to nudge a number: a breakthrough can open the road to unrestrained acceleration, an investment correction can tip the expensive race towards expansion, an incident can open a window for governance.
 - **A source of new choices or direct change:** each brings a choice of response, changes the world at once, or both; some change what later decisions offer (a breakthrough raising tractability, weak assurances doubling a disruption's harm).
 
-The set can grow with **selected events that are strange but plausible, interesting and influential** (decided), chosen for how they open futures a start world could not otherwise reach (3.6a). Test T18 checks that they do this.
+**Tipping points** (decided 15 December 2026): planned chance events that open a window in which the world can tip towards governance or away from the race, if it is prepared. They are how good governance endings become reachable despite the advantage of growth and entrenchment (3.6a). The set can also grow with **selected events that are strange but plausible, interesting and influential** (decided), chosen for how they open futures a start world could not otherwise reach (3.6a). Test T18 checks that they do this.
 
 One draw per stage (after the decisions) with probability 0.6 [CALIBRATE], among the events whose weight is above 0. Weights use Version 2.0's multipliers: prerequisite absent 0; plausible 1; one strong condition 2; several 4; preventive measure in place × 0.5; occurred within the last two stages × 0.25.
 
