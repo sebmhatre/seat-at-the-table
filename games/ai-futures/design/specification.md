@@ -1,6 +1,6 @@
 # AI Futures: game specification
 
-**Version 3.5, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1), how home and the table interact (2.4), the home-and-table campaign (4.1, 4.7) and quotations (6.4). Nothing is built yet.
+**Version 3.6, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1), how home and the table interact (2.4), the home-and-table campaign (4.1, 4.7), quotations (6.4) and the groups lobbying the player (2.6). Nothing is built yet.
 
 - **The source:** `framework.md`, the AI Futures Framework. This specification must stay faithful to it. Where it adds to or departs from the framework, it says so.
 - **The previous design:** `archive/game-design-v2.md`. Much of it is adopted here; section 12 lists what changed and why.
@@ -75,7 +75,7 @@ Given at the start, in the minister's words, and measured at the end:
 | Action | Authority | Game rule |
 |---|---|---|
 | Commission research, develop proposals, coordinate programmes | Direct | Ordinary options |
-| Introduce legislation, enforce law, commit large spending | Needs ministers, regulators or approval | Costs Support; feasibility depends on Support and institutions |
+| Introduce legislation, enforce law, commit large spending | Needs ministers, regulators or approval | Pleases some groups and angers others (2.6); feasibility depends on Support and institutions |
 | Negotiate international agreements | Influence, not control | **Collective options:** their success depends on international cooperation and the collective-action asymmetry |
 | Change foreign firms' decisions; determine science | Indirect or none | Not options; these move through loops and events |
 
@@ -177,7 +177,93 @@ The ending (section 5) reports **where the world ended** (the scenario, its rout
 
 ### 2.5 Losing the post
 
-If failures or events bring Support to 0, the player is removed (paying for options never does: 3.2). The world continues to the end of stage 6 without them (the engine's autopilot takes the lowest-cost option), and the ending separates their contribution from what came after.
+The player loses the post when they lose the groups they depend on (2.6.6): Support stays below 1.5 for two recaps running, or two heavyweight groups are hostile at once. The world continues to the end of stage 6 without them (the engine's autopilot takes the lowest-cost option), and the ending separates their contribution from what came after.
+
+### 2.6 The groups lobbying you
+
+Decided by the owner on 15 December 2026: political capital is **not a single resource**. The player deals with groups that lobby them on each decision. Ignored, a group makes trouble; listened to, it helps. **Support is now the sum of these relationships**, not a pool to spend.
+
+The groups are the actor groups of Version 2.0 (3.4) given a relationship with the player. They do not take decisions of their own; they react to the player's choices and to the state of the world.
+
+#### 2.6.1 The six groups
+
+| Group | Who, in the UK setting | What they want | Their weight rises when | Faces of |
+|---|---|---|---|---|
+| **Leading AI firms** | Frontier developers and the largest cloud providers, at home and abroad | Light rules, public contracts, compute and energy, access to talent | Power is concentrated (P) and the power asymmetry is high (A6) | L2, L6, L7 |
+| **Challengers** | UK start-ups, open-source developers, smaller and alternative providers | Competition, interoperability, public compute | Alternatives are strong (Alt) | The counterforce to L6 and L7 |
+| **The Treasury** | HM Treasury and the growth departments | Growth, value for money, limited financial exposure | Finances are weak (E low) | L2, L8 |
+| **Safety and rights groups** | Safety researchers, civil-society and rights organisations, parts of the press | Safeguards, transparency, accountability | Harm is high (H) or the warning is serious or worse | L9 |
+| **Workers and public services** | Unions, NHS and local-government managers, professional bodies | Jobs, adjustment support, services that work | Adoption is high (A), and after an economic disruption or service failure | L3, L9, L11 |
+| **Allies and security** | Partner governments and the security and intelligence community | Alignment, commitments kept, capability against rivals | At table decisions; when cooperation (GK) or the strategic race (FS) is high | L4, L10 |
+
+Groups are named in general terms. A story that names a real organisation follows the verification rule (2.1). [DECIDE: the six groups and their names]
+
+#### 2.6.2 Relationship and weight
+
+Each group has two numbers. [CALIBRATE all]
+
+- **Relationship** (1 to 5, starting at 3): how the group feels about the player, shown as a word: **Ally** (4 or more), **Friendly** (3.5 to 4), **Neutral** (2.5 to 3.5), **Uneasy** (1.5 to 2.5), **Hostile** (below 1.5).
+- **Weight** (0.5 to 2): how much the group matters now. It is 1, plus 0.25 for each point by which its driver in the table above is above 3 (or below, for the Treasury's E), kept between 0.5 and 2. Allies and security count 1.5 times at table decisions.
+
+**Support** = the weighted mean of the six relationships, from 1 to 5. It keeps its place in the header and in the rules that use it (feasibility, 4.4; the lock-in exception, 3.9). Tapping it opens the groups sheet (6.1).
+
+#### 2.6.3 How choices move relationships
+
+Each option says **who it pleases and who it angers**. This replaces Version 3.1's Support costs.
+
+- **Angered groups** lose a little, some or a lot at once, when the option is chosen. This is the price of crossing them, paid even if the option fails.
+- **Pleased groups** gain a little if the option works or half works.
+- **Failure:** the groups that backed a failed option lose a little ("You backed a failure").
+- **Drift:** at each recap, every relationship moves 0.1 towards 3, as memories fade. When legitimacy is high (Leg ≥ 3.5), safety and rights groups and workers gain 0.1 more.
+
+Until the catalogue is reworked (4.7), an option's old Support cost converts as follows: S1 angers its main opponent a little, S2 some, and S3 a lot (or some from each of two opponents).
+
+#### 2.6.4 Lobbying in the briefing
+
+Each briefing shows **who is lobbying you**: the two or three groups with the most at stake in this stage's decisions, ranked by weight, each with a one-line ask ("The Treasury: no new spending until the correction is over").
+
+The player may **meet one group** per stage, for 1 Capacity. The meeting raises that relationship by a little and reveals something only that group knows:
+
+| Group | What a meeting reveals for this stage |
+|---|---|
+| Leading AI firms | The true level of capability (Q), even under fog |
+| Challengers | How strong the alternatives really are (Alt) |
+| The Treasury | Financial exposure (E and the hidden Fin) |
+| Safety and rights groups | Safety and accumulated harm, even under fog |
+| Workers and public services | Welfare and adoption as people experience them |
+| Allies and security | The exact chance of each collective option at this stage's table decision |
+
+Meeting is optional. Its cost is time, the same Capacity that implementing options needs.
+
+#### 2.6.5 Help and trouble
+
+At each recap, an **Ally** gives help and a **Hostile** group makes trouble, each at most once every two stages. [CALIBRATE]
+
+| Group | If an ally | If hostile |
+|---|---|---|
+| Leading AI firms | **Early access:** X +a little and D +a little (they share their models, and you rely on them more) | **Lobbying offensive:** options that confront power are 10 points less feasible next stage; E −a little (investment threatened) |
+| Challengers | **Home-grown alternatives:** Alt +a little | **Exodus:** Alt −a little (start-ups sell out or leave) |
+| The Treasury | **Room to spend:** next stage's Budget +1 | **Spending squeeze:** next stage's Budget −2 |
+| Safety and rights groups | **Trusted scrutiny:** Leg +a little, and no fog next stage | **Public campaign:** Leg −a little, and a legal challenge pauses one programme for a stage |
+| Workers and public services | **Willing adopters:** W +a little; programmes that support adjustment cost 1 less Budget | **Resistance in services:** options that raise adoption are 10 points less feasible next stage; W −a little |
+| Allies and security | **Good word:** Standing +0.25; collective options +10 next stage | **Cold shoulder:** Standing −0.5; collective options −10 next stage |
+
+The recap names the group and why: "The Treasury has run out of patience: three costly programmes and no growth."
+
+#### 2.6.6 Losing the post
+
+- At a recap where Support is below 1.5, the minister warns: "I need you to rebuild some bridges."
+- The player is removed if Support is still below 1.5 at the next recap, or if two groups with weight 1.5 or more are hostile at the same recap.
+
+#### 2.6.7 Capture: the groups and the framework
+
+The groups make the framework's entrenchment felt at the minister's desk.
+
+- The leading firms' weight grows with concentrated power (P, A6). Pleasing them is cheap early, and several of their favoured options raise P. That raises their weight, so crossing them later costs more Support. This is regulatory capture, and it is L6 and A6 seen from the inside.
+- Listening to challengers builds alternatives (Alt), which raises their weight: a counter-coalition the player can grow.
+- Safety and rights groups gain weight only once harm or warnings rise. Ignoring them early is cheap, which is why L9 tends to act late.
+
+No strategy keeps every group friendly (test T16). The player chooses whose trouble to accept.
 
 ---
 
@@ -239,11 +325,11 @@ All world variables use one scale, **1 to 5**. Resources use units. Arrows show 
 
 | Resource | Start | Each new stage |
 |---|---|---|
-| Support (merges "mandate and credibility" and "political capital"), 0 to 5 | 3 | +0.5, +0.5 more if Leg ≥ 3.5 (up to 5) |
+| Support, 1 to 5: derived, the weighted mean of six group relationships (2.6) | 3 | Not refilled: relationships drift towards 3 (2.6.3) |
 | Budget, units | 8 | +4, × E/3, rounded |
 | Capacity, units | 5 | restores to 4 + (GN − 3), rounded, at least 2 |
 
-Costs in Budget and Capacity are low 1, medium 2, high 3 units. Costs in Support are smaller: low 0.5, medium 1, high 1.5, written S1, S2 and S3 in the catalogue. Paying a cost takes effect at once. An option is unavailable if paying it would leave Support below 1, so spending alone never removes the player; only failures and events can bring Support to 0.
+Costs in Budget and Capacity are low 1, medium 2, high 3 units. Paying a cost takes effect at once. Support is not spent: options please and anger groups (2.6.3). The S1, S2 and S3 costs still in the catalogue convert by the rule in 2.6.3 until it is reworked.
 
 **International cooperation** is one variable, GK, a component of G (Version 2.0's separate K is merged into it).
 
@@ -289,7 +375,7 @@ The **operational distinctions** of Version 2.0 hold: L1 is real progress and L2
 - **Welfare** moves 30% of the way towards 3 + (A − 3)·(adjustment − 2.5)/2 − 0.3·(H − 1) − 0.5·max(0, 2.5 − E), where adjustment = mean(GN, Leg). Adoption helps welfare only where adjustment is good.
 - **Resilience** moves 30% of the way towards mean(Alt, 6 − D, X).
 
-**Actors as narrative.** The autonomous actor groups of Version 2.0 (leading firms, alternative providers, investors, foreign governments, domestic institutions, citizens) appear in briefings as the faces of the loops: "A leading developer raised investment despite poor returns; it fears a rival breakthrough" explains a strong L4. They have no decision equations in the first version (Version 2.0's M09 to M12 are deferred).
+**Actors as narrative.** The autonomous actor groups of Version 2.0 (leading firms, alternative providers, investors, foreign governments, domestic institutions, citizens) appear in briefings as the faces of the loops, and as the six groups lobbying the player (2.6): "A leading developer raised investment despite poor returns; it fears a rival breakthrough" explains a strong L4. They have no decision equations in the first version (Version 2.0's M09 to M12 are deferred).
 
 ### 3.5 The three contests (how the drivers move)
 
@@ -405,7 +491,8 @@ Version 2.0's table of stage variants (stages 2 to 6) is adopted as the source f
 | Field | Meaning |
 |---|---|
 | Label, backers, case, price | As in the current engine; the price must match the effects |
-| Cost | Budget (B) and Capacity (C) in units; Support as S1, S2 or S3 (0.5, 1 or 1.5) |
+| Cost | Budget (B) and Capacity (C) in units |
+| Pleases and angers | The groups it pleases (a little, if it works or half works) and angers (a little, some or a lot, at once) (2.6.3) |
 | Feasibility | A base level and modifiers (4.4) |
 | Collective | Whether it is an international option (full effect on global components when it succeeds; depends on GK and A2) |
 | Availability | When lock-in closes it (3.9) |
@@ -425,7 +512,7 @@ Version 2.0's table of stage variants (stages 2 to 6) is adopted as the source f
 
 Each modifier of +10 points moves 10 points from "fails" to "works" (from "half works" once "fails" reaches 5%); each −10 does the opposite (until "works" reaches 10%). The player sees a chance word (Very likely, Likely, Even, Unlikely, Long shot) from the "works" figure; the learning mode also shows the numbers. [CALIBRATE]
 
-Common modifiers: +10 when X ≥ 3.5 for technical options; +10 when Support ≥ 4 for options needing approval; −10 for each lock-in at 4 or more that an option confronts; ±10 for GK at 3.5 or more, or 2 or less, on collective options; −10 for collective options when A2 ≥ 4. International options also take the standing and backing modifiers (2.4.3); home options take the world-governance and commitment modifiers (2.4.4, 2.4.5).
+Common modifiers: +10 when X ≥ 3.5 for technical options; +10 when Support ≥ 4 for options needing approval; −10 for each hostile group with weight 1.5 or more that the option angers; −10 for each lock-in at 4 or more that an option confronts; ±10 for GK at 3.5 or more, or 2 or less, on collective options; −10 for collective options when A2 ≥ 4. International options also take the standing and backing modifiers (2.4.3); home options take the world-governance and commitment modifiers (2.4.4, 2.4.5).
 
 ### 4.5 Implementation outcome and substantive effect
 
@@ -443,6 +530,17 @@ Options marked as programmes create an institution, contract or commitment.
 (Decided: programmes are in the first version, in this simplified form.)
 
 ### 4.7 The option catalogue (provisional effects)
+
+**[REWORK in the next draft: groups]** Each option is to gain **Pleases** and **Angers** (2.6.3) in place of its S cost, and "Support −n" in failures becomes "backers −a little". Until then the conversion rule in 2.6.3 applies. A worked example for stage 5:
+
+| Option | Pleases | Angers |
+|---|---|---|
+| D09-A Integrated platform | Leading AI firms; the Treasury | Challengers (some) |
+| D09-B Modular suppliers with fallbacks | Challengers | Leading AI firms (some); the Treasury (a little) |
+| D09-C Retained public capability | Workers and public services; safety and rights groups | The Treasury (some) |
+| D10-A Provider accountability compact | Allies and security; safety and rights groups | Leading AI firms (a lot) |
+| D10-B Shared contingency arrangements | Allies and security | The Treasury (a little) |
+| D10-C Rely on provider assurances | Leading AI firms; the Treasury | Safety and rights groups (a little); allies and security (a little) |
 
 Effects are written as + or − with a little (0.25), some (0.5) or a lot (1.0). "(n)" marks a global component reached only as the national share (2.4.3) unless collective. All values [CALIBRATE]. The backers, cases and prices are Version 2.0's where an option comes from it; those of new options are written in phase 2 with the outcome stories.
 
@@ -679,6 +777,8 @@ Decided: the layout below, as mocked up on 15 December 2026 (the "AI Futures Scr
 - **Phones:** the map is not always on screen. A compact header is: stage and progress, the location chip, the warning, the three resources and a slim strip of the four outcomes. The full map appears in the stage briefing (where the world is and which way the loops push), in the recap (this stage's move, routes made harder) and as a sheet whenever the player taps the location chip. The sheet has a legend and names the framework's scenarios and drivers.
 - **Laptops and wider:** the map stays in a side column, with the resources and the four outcomes (each with a word such as "Strained"). The briefing, decision, outcome or recap fills the main column.
 
+**The groups** (2.6). The Support chip in the header opens a groups sheet: each group's relationship word, its weight, and what last moved it. The briefing shows who is lobbying and offers a meeting. Option cards show who each option pleases and angers, as small group marks under the backers line. The recap reports relationship changes and any help or trouble.
+
 **Standing** (2.4.2) appears as its word on table decisions (with what backs or weakens it), in the recap, and in the laptop's side column. On phones it is not in the header: home decisions show how each option would change it.
 
 **The screens.** Each stage moves through a briefing, then each decision (options with likelihood, backers, price, cost and upkeep; closed options greyed with their reason), then its outcome (the result level, a short story, what changed, and why it went that way, naming any asymmetry that acted), and then the recap.
@@ -810,6 +910,8 @@ Run by simulation (thousands of games per player strategy and scientific environ
 | T12 Leverage | National outcomes vary widely with the player's strategy; global drivers vary moderately; collective options move governance more than national ones. |
 | T13 The world dominates | In most games, the UK's final adoption, power and dependency are within 1 of the final scenario's reference levels; strategies that build Alt keep the UK further from a bad world's levels than strategies that do not. |
 | T14 Home sets the position | Strategies that build GN, X and Alt before going to the table make collective options work more often, and move the drivers more, than the same table choices without that preparation. |
+| T15 Capture | In games where the player pleased the leading firms through stages 1 to 3, crossing them in stages 5 and 6 costs more Support than in games where they did not. |
+| T16 No safe group | No strategy keeps all six groups Friendly or better; each group is hostile at some point in some games; strategies that ignore one group entirely are removed from the post more often. |
 
 ---
 
@@ -831,6 +933,7 @@ Run by simulation (thousands of games per player strategy and scientific environ
 | Three resources and option costs | Extension of capital |
 | Feasibility levels and modifiers (instead of today's role odds) | New |
 | Options closed by lock-in, with reasons | New |
+| Groups: relationships, weights, derived Support, lobbying and meetings, help and trouble | New (six derived-weight variables, option reactions, recap rules, a briefing panel and a groups sheet) |
 | Standing, backing, commitments and world pull | New (derived variable, option conditions, programme without upkeep, a per-stage rule) |
 | Programmes, upkeep and review | New (simplified) |
 | Scientific environment | New (one hidden setting) |
@@ -874,10 +977,12 @@ Settled by the owner on 15 December 2026.
 | 12 | Named endings | **All fourteen**, chosen by ordered rules (5.2) |
 | 13 | Player-facing names | **Plain names as drafted** (section 7), with the framework's terms beside them for professionals |
 | 14 | Quotations | **Shown at decisions and other key moments**, from the owner's register (6.4, `quotes.md`) |
+| 15 | Political capital | **Groups lobbying the player** in place of a single Support resource; Support is derived from the relationships (2.6) |
 
 **Still open**
 
 - The names of the UK's positions (5.4).
+- The six groups and their names (2.6.1), and whether a meeting should cost Capacity (2.6.4).
 - Whether to keep Q037 (a fictional event naming real countries), and replacements for the fragments Q029 and Q052 (`quotes.md`, checks).
 
 ---
@@ -893,9 +998,9 @@ Settled by the owner on 15 December 2026.
 | No stated goal | The framework's purpose is the mandate and the ending's three measures | Players know what they are aiming for |
 | Agency as one outcome indicator | Agency calculated, and lock-in closes options that renewal reopens | Faithful to the framework's §7; agency is experienced |
 | Fifteen archetypes with qualitative conditions | Five-part ending (world and UK); titles and UK positions chosen by ordered rules with thresholds | Endings can be decided |
-| Two scales for the player's resources | Support (0–5), Budget and Capacity in units | Consistent |
+| Two scales for the player's resources | Support (1–5, derived from six groups), Budget and Capacity in units | Consistent |
 | K and GK both international cooperation | GK only | Duplicate removed |
-| Mandate and credibility, and political capital | Support | Duplicate merged |
+| Mandate and credibility, and political capital | Support, derived from the groups lobbying the player (2.6) | Duplicate merged |
 | Feasibility modifiers in "points" without a rule | 10 points move between fails and works | Defined |
 | Stage variants for three kinds of world | Each of the eight locations maps to one of the three | Complete |
 | Plausibility for six scenarios | All eight, from the framework, for narrative only | Faithful; S3 and S4 included |
