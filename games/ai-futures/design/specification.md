@@ -1,6 +1,6 @@
 # AI Futures: game specification
 
-**Version 3.2, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1). Nothing is built yet.
+**Version 3.3, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1) and how home and the table interact (2.4). Nothing is built yet.
 
 - **The source:** `framework.md`, the AI Futures Framework. This specification must stay faithful to it. Where it adds to or departs from the framework, it says so.
 - **The previous design:** `archive/game-design-v2.md`. Much of it is adopted here; section 12 lists what changed and why.
@@ -79,21 +79,101 @@ Given at the start, in the minister's words, and measured at the end:
 | Negotiate international agreements | Influence, not control | **Collective options:** their success depends on international cooperation and the collective-action asymmetry |
 | Change foreign firms' decisions; determine science | Indirect or none | Not options; these move through loops and events |
 
-**Leverage rule.** The player's options act fully on national conditions. They reach the global drivers' components only as a **national share** (one quarter of the stated effect) unless the option is **collective** and succeeds, in which case it acts in full. [CALIBRATE the share.] This keeps the global landscape central (the framework is about global futures) while giving the player real, limited influence.
+**Leverage rule.** The player's options act fully on national conditions. They reach the global drivers' components only as a **national share** unless the option is **collective** and succeeds, in which case it acts in full. The share is one quarter at ordinary standing and rises or falls with the UK's standing (2.4.3). [CALIBRATE the share.] This keeps the global landscape central (the framework is about global futures) while giving the player real, limited influence.
 
-### 2.4 International and domestic outcomes
+### 2.4 The two levels: home and the table
 
-The game keeps **both levels**: the global landscape (the framework's drivers and scenarios) and the UK's own conditions (adoption, power, dependency, domestic governance, and the outcomes). They must **interact both ways** (decided). The first draft of the interactions:
+Decided by the owner on 15 December 2026:
 
-| From | To | How (to be designed) |
+- **The game is about the international level.** The world's future (the framework's drivers and scenarios) is the main subject, and the international decisions are the main events.
+- **The UK's domestic choices set its international position.** What the UK has done at home decides how credible it is abroad, which proposals it can make and how far its voice carries.
+- **The ending reports both:** where the world ended up, and where the UK ended up within it. The UK's result is **largely determined by the world's**.
+
+The framework describes global futures and has no national level, so everything in this section is an **addition to the framework**. It respects F1: the world's location is still read from the three drivers only, and the UK reaches them only through the national share and collective options.
+
+#### 2.4.1 Each stage: home, then the table
+
+Each stage's two decisions come as a pair:
+
+1. **At home:** a national decision about regulation, institutions, capability or contracts. Its briefing presents it as preparing the UK's position: "The summit is in the spring. What the UK does now decides what it can ask for there."
+2. **At the table:** an international decision about agreements, coalitions, standards or shared capacity. The stage's briefing, story and recap give it most of their attention.
+
+The home decision always comes first, so the player sees its effect on standing (2.4.2) before going to the table. The campaign is in 4.1.
+
+#### 2.4.2 Standing: how home sets the position
+
+**Standing** (1 to 5, visible as a word) measures how far other countries take the UK seriously. It is recalculated after each home decision and each recap:
+
+Standing = 0.35·GN + 0.25·X + 0.2·Alt + 0.2·(6 − D) + record, kept between 1 and 5. [CALIBRATE]
+
+- **GN and X** make the UK credible: it regulates what it asks others to regulate, and it has the expertise to test and verify.
+- **Alt and low D** give it leverage: a country that depends on one provider cannot easily push that provider's home government.
+- **The record** is +0.25 for each commitment kept (up to +0.5) and −0.5 for each commitment breached (2.4.4), and it fades by 0.25 a stage towards 0.
+
+| Word | Standing |
+|---|---|
+| Leading | 4 or more |
+| Credible | 3 to 4 |
+| Weak | 2 to 3 |
+| Marginal | below 2 |
+
+The player sees the word with its strongest and weakest parts: "Credible: your safety institute is respected, but reliance on one provider weakens your hand."
+
+#### 2.4.3 What standing does at the table
+
+| Effect | Rule [CALIBRATE] |
+|---|---|
+| **Reach** | The national share is 0.25 + 0.05·(Standing − 3): from 0.15 (Marginal) to 0.35 (Leading). It applies to every "(n)" effect, at home or at the table. |
+| **Feasibility** | International options get +10 at Standing 3.5 or more, and −10 at 2 or less. |
+| **Backing** | Each international option names what backs it at home: a stock level or a home option in place (for example "Backed by: enforceable safeguards at home, or X ≥ 3.5"). |
+
+Backing has three states:
+
+- **Backed:** +10 feasibility. The option card says what backs it.
+- **Unbacked:** available but −10 feasibility. If it fails, Standing falls by 0.25 ("a hollow proposal").
+- **Contradicted:** a home choice openly contradicts it, and it is **closed**, shown greyed with its reason in the same way as lock-in (3.9). For example: "Closed: the UK cannot ask others to accept binding tests it has not adopted at home." It reopens when a later home decision removes the contradiction.
+
+#### 2.4.4 How the table binds home
+
+A collective option that works or half works creates a **commitment**. A commitment is a programme with no upkeep (4.6), and it lasts until the end of the game or a breach.
+
+- **Matching home options** (those that implement it) get +10 feasibility and cost 1 less Capacity, because the fear of acting alone has gone.
+- **Contradictory home options** stay open, but choosing one is a **breach**: Standing −0.5 (in the record), GK −a little, and the commitment ends. The option card warns of it beforehand.
+
+#### 2.4.5 How the world sets home
+
+The UK's conditions mostly follow the world's. Five channels carry this:
+
+| From the world | To the UK | Rule [CALIBRATE] |
 |---|---|---|
-| Global incentives (F) | UK adoption, dependency, power | A strong race raises pressure to adopt and to partner with leading providers (L3, L6, L7 run stronger) |
-| Global governance (G, GK) | UK feasibility | Strong global governance makes UK safeguards and coalitions easier; weak global governance makes them costlier (competitive disadvantage) |
-| Global capability (Q) | UK safety and harm | Capability developed anywhere raises the hazard the UK faces |
-| UK domestic governance (GN) and expertise (X) | Global governance | A credible UK model strengthens coalitions (collective options) and, as the national share, global components |
-| UK choices on providers and compute | Global power and dependency | Through the national share, and through collective options with partners |
+| **The scenario** | Adoption, power, dependency | **World pull:** before the loops run, A, P and D each move 20% of the way towards the current scenario's reference level (below). Between two scenarios, the average of the two. |
+| Incentives (F) | Adoption, dependency, power | Through L3, L6 and L7 (3.4), which a strong race keeps running |
+| Capability (Q) | Safety and harm | Capability developed anywhere raises the UK's hazard (consequence rules, 3.4) |
+| Governance (G, GK) | Feasibility at home | Home options that impose safeguards or confront power get +10 when GK ≥ 3.5, and −10 when G ≤ 2.5 (the fear of competitive disadvantage). Commitments add to this (2.4.4). |
+| Events | Everything named | Global events (EV01 to EV05, EV08) hit the UK as they hit everyone |
 
-The ending reports both levels: where the world ended, and how the UK fared within it. [DESIGN NEXT: settle these interactions and their strengths in the next draft.]
+**Room to differ.** Domestic resilience buys the room to be different from the world. When Alt ≥ 3.5, the world pull is 10% instead of 20%. This is the main way home choices protect the UK from a bad world.
+
+**Scenario reference levels** (A, P and D are used for the world pull; safety, welfare and resilience are used only for the ending's comparison, 5.4). [CALIBRATE all]
+
+| Scenario | Adoption | Power | Dependency | Safety | Welfare | Resilience |
+|---|---|---|---|---|---|---|
+| S1 Unrestrained acceleration | 4.5 | 4.5 | 4 | 1.5 | 2.5 | 2 |
+| S2 Acceleration under governance pressure | 4 | 3.5 | 3.5 | 2.5 | 3 | 2.5 |
+| S3 Dormant potential | 2.5 | 3 | 3 | 3 | 2.5 | 3 |
+| S4 Managed development | 3 | 2.5 | 2.5 | 4 | 3.5 | 3.5 |
+| S5 The expensive race | 3 | 3.5 | 3.5 | 2.5 | 2.5 | 2.5 |
+| S6 Directed competition | 3 | 3 | 3 | 3.5 | 3 | 3 |
+| S7 Ungoverned expansion | 4 | 4.5 | 4.5 | 2.5 | 2.5 | 2 |
+| S8 Governed expansion | 4 | 2.5 | 2.5 | 3.5 | 4 | 3.5 |
+
+#### 2.4.6 The loop between the levels
+
+Put together, the two levels form a loop the player can learn to use: **home choices → standing → reach and backing at the table → the world's drivers → the scenario → world pull on the UK → home conditions → standing**. A player who neglects home goes to the table weak and is carried by the world. A player who builds at home but never goes to the table is a well-run country in a world it did not shape.
+
+#### 2.4.7 Two results
+
+The ending (section 5) reports **where the world ended** (the scenario, its route and its named ending) and **where the UK ended** (a national position, 5.4, and how the UK's outcomes compare with the world's).
 
 ### 2.5 Losing the post
 
@@ -170,7 +250,7 @@ Costs in Budget and Capacity are low 1, medium 2, high 3 units. Costs in Support
 ### 3.3 The stage cycle
 
 1. **Briefing** (observe): the three contests, the strongest loops, what changed because of earlier choices.
-2. **Two decisions** (decide and implement): pay the cost, roll the outcome (3.10, 4.4), apply effects.
+2. **Two decisions, home then the table** (2.4.1): pay the cost, roll the outcome (4.4), apply effects; standing is recalculated after the home decision. The world pull (2.4.5) applies at the start of step 4.
 3. **A possible surprise** (one draw per stage; 4.8).
 4. **The loops run** (3.4): each loop's strength is computed, tilted and applied.
 5. **Consequences update:** outcomes move towards their targets; harm accumulates; drivers, agency and warnings are recalculated.
@@ -295,16 +375,18 @@ Some options raise an asymmetry (for example strategic champions raise A6). Asym
 
 ### 4.1 The campaign
 
-Six stages over about ten years; two scheduled decisions per stage, a possible surprise, and programme upkeep.
+Six stages over about ten years. Each stage has a decision at home and then one at the table (2.4.1), a possible surprise, and programme upkeep.
 
-| Stage | Years | Theme | Decisions |
-|---|---|---|---|
-| 1 | 2027 | Choosing national priorities | D01 Strategy; D02 Expertise |
-| 2 | 2028–29 | Capability and infrastructure | D03 Compute; D04 Safeguards |
-| 3 | 2030–31 | Competition and international relations | D05 Cooperation; D06 Market structure |
-| 4 | 2032–33 | Investment returns and economic change | D07 Finance; D08 Adjustment |
-| 5 | 2034–35 | Dependency and resilience | D09 Procurement; D10 Resilience |
-| 6 | 2036 | Institutional renewal and future strategy | D11 Reform; D12 Settlement |
+| Stage | Years | Theme | At home | At the table |
+|---|---|---|---|---|
+| 1 | 2027 | Choosing the UK's stance | D01 National strategy (takes in D02's expertise options) | **T1 Safety testing network** (new; grows from D02-C) |
+| 2 | 2028–29 | Frontier safeguards | D04 Frontier safeguards (options A and B) | **T2 International safety standards** (new; grows from D04-C) |
+| 3 | 2030–31 | Competition and alliances | D06 Market structure | D05 International cooperation (C becomes "go it alone") |
+| 4 | 2032–33 | Compute and investment | D03 Compute and infrastructure (takes in D07's finance options) | **T3 Chips, compute and access** (new; grows from D03-C) |
+| 5 | 2034–35 | Dependency and resilience | D09 Procurement (takes in D10-B, independent fallbacks) | **T4 Cross-border resilience and provider accountability** (new; grows from D10-C) |
+| 6 | 2036 | Renewal and settlement | D11 Institutional renewal | D12 Strategic settlement |
+
+This replaces Version 3.1's campaign (to be confirmed: section 11). Every table decision has at least one collective option and one national alternative, so the player can always decline to commit. D07 Finance and D08 Adjustment are no longer scheduled decisions: their choices become responses to surprises (EV02, EV04 and a new economic-disruption event). The catalogue (4.7) is reworked to match in the next draft.
 
 ### 4.2 Adaptive context
 
@@ -343,7 +425,7 @@ Version 2.0's table of stage variants (stages 2 to 6) is adopted as the source f
 
 Each modifier of +10 points moves 10 points from "fails" to "works" (from "half works" once "fails" reaches 5%); each −10 does the opposite (until "works" reaches 10%). The player sees a chance word (Very likely, Likely, Even, Unlikely, Long shot) from the "works" figure; the learning mode also shows the numbers. [CALIBRATE]
 
-Common modifiers: +10 when X ≥ 3.5 for technical options; +10 when Support ≥ 4 for options needing approval; −10 for each lock-in at 4 or more that an option confronts; ±10 for GK at 3.5 or more, or 2 or less, on collective options; −10 for collective options when A2 ≥ 4.
+Common modifiers: +10 when X ≥ 3.5 for technical options; +10 when Support ≥ 4 for options needing approval; −10 for each lock-in at 4 or more that an option confronts; ±10 for GK at 3.5 or more, or 2 or less, on collective options; −10 for collective options when A2 ≥ 4. International options also take the standing and backing modifiers (2.4.3); home options take the world-governance and commitment modifiers (2.4.4, 2.4.5).
 
 ### 4.5 Implementation outcome and substantive effect
 
@@ -362,7 +444,9 @@ Options marked as programmes create an institution, contract or commitment.
 
 ### 4.7 The option catalogue (provisional effects)
 
-Effects are written as + or − with a little (0.25), some (0.5) or a lot (1.0). "(n)" marks a global component reached only as the national share unless collective. All values [CALIBRATE]. The backers, cases and prices are Version 2.0's; the outcome stories are to be written in phase 2.
+**[REWORK in the next draft]** The catalogue below is Version 3.1's. It is to be reorganised into the home-and-table campaign (4.1), with T1 to T4 written, each international option given its backing and contradictions (2.4.3), and each home option marked where it matches or breaches a commitment (2.4.4). References to D02, D07, D08 and D10 elsewhere in this document are updated at the same time.
+
+Effects are written as + or − with a little (0.25), some (0.5) or a lot (1.0). "(n)" marks a global component reached only as the national share (2.4.3) unless collective. All values [CALIBRATE]. The backers, cases and prices are Version 2.0's; the outcome stories are to be written in phase 2.
 
 **D01 National strategy**
 
@@ -485,15 +569,16 @@ Version 2.0's table of persistent consequences (J.1) is adopted: earlier decisio
 
 ## 5. Endings
 
-### 5.1 Four parts
+### 5.1 Five parts
 
-1. **Where the world ended:** the scenario from the drivers, or "between" two when a driver is intermediate.
-2. **The route:** the history of locations, told through the framework's particularly important trajectories ("The race ran into its limits, frontier ambition faded, and adoption carried on under weak rules: S5 → S7"). The same scenario reached by a different route gets a different passage, as the framework requires.
-3. **The mandate report:** the three aims, each with a plain verdict.
+1. **Where the world ended:** the scenario from the drivers, or "between" two when a driver is intermediate, with its named ending (5.2).
+2. **Where the UK ended:** the UK's position (5.4) and its outcomes beside the world's reference levels for the final scenario ("Safety: the UK Strained, the world Critical"). The title combines the two: "Platform society · the UK as a client state".
+3. **The route:** the history of locations, told through the framework's particularly important trajectories ("The race ran into its limits, frontier ambition faded, and adoption carried on under weak rules: S5 → S7"). The same scenario reached by a different route gets a different passage, as the framework requires.
+4. **The mandate report:** the three aims, each with a plain verdict for the UK and for the world.
    - *Humanity's future:* the warning level, safety and harm. If the warning is critical, this is said first, whatever else happened.
    - *Public welfare:* welfare, with resilience and financial health.
    - *Society's ability to choose:* agency, and how many routes and options remained open or were reopened.
-4. **Your contribution:** the two or three decisions with the largest recorded effects in the ledger; what was luck (outcomes against their chances) and what was judgement; whether the player kept the post.
+5. **Your contribution:** the two or three decisions with the largest recorded effects in the ledger, separated into what moved the world and what protected the UK; what was luck (outcomes against their chances) and what was judgement; whether the player kept the post.
 
 ### 5.2 Named endings
 
@@ -524,6 +609,22 @@ Taglines are Version 2.0's.
 
 The ending adds Version 2.0's **daily life** passages (E.4), chosen by the national conditions (adoption with welfare, dependency, power, resilience, agency, capability with safety), and its **historical** passages (E.5), chosen by the route and the ledger (an early or late reform, a financial crisis and recovery, a major incident and reform, removal from office). Version 2.0's representative outcome profiles (E.3) are reference material for writing, not targets.
 
+### 5.4 The UK's position
+
+Chosen by the first matching rule, in this order. "Better than the world" means at least 0.5 above the final scenario's reference level (2.4.5). [CALIBRATE thresholds; names to be confirmed]
+
+| # | Position | When |
+|---|---|---|
+| 1 | Rule-maker | Standing ≥ 4 at the end, and at least two collective options worked |
+| 2 | Bridge-builder | A coalition exists (D05-B worked) and Standing ≥ 3.5 |
+| 3 | Shelter | Safety, welfare and resilience are all better than the world's |
+| 4 | Client state | D ≥ 4 and Standing < 2.5 |
+| 5 | Bystander | Standing < 2 |
+| 6 | Rule-taker | G ≥ 3.5 (the world was governed, by others) |
+| 7 | Carried along | Otherwise |
+
+The position is about the UK's part in the world; the mandate report (part 4) is about how the UK fared. A Shelter in S1 and a Rule-maker in S8 are both possible, and so is a Rule-maker whose people fared no better than the world's.
+
 ---
 
 ## 6. What the player sees
@@ -542,6 +643,8 @@ Decided: the layout below, as mocked up on 15 December 2026 (the "AI Futures Scr
 
 - **Phones:** the map is not always on screen. A compact header is: stage and progress, the location chip, the warning, the three resources and a slim strip of the four outcomes. The full map appears in the stage briefing (where the world is and which way the loops push), in the recap (this stage's move, routes made harder) and as a sheet whenever the player taps the location chip. The sheet has a legend and names the framework's scenarios and drivers.
 - **Laptops and wider:** the map stays in a side column, with the resources and the four outcomes (each with a word such as "Strained"). The briefing, decision, outcome or recap fills the main column.
+
+**Standing** (2.4.2) appears as its word on table decisions (with what backs or weakens it), in the recap, and in the laptop's side column. On phones it is not in the header: home decisions show how each option would change it.
 
 **The screens.** Each stage moves through a briefing, then each decision (options with likelihood, backers, price, cost and upkeep; closed options greyed with their reason), then its outcome (the result level, a short story, what changed, and why it went that way, naming any asymmetry that acted), and then the recap.
 
@@ -638,6 +741,8 @@ Run by simulation (thousands of games per player strategy and scientific environ
 | T10 Real choices | No option is the best choice almost always; lock-in closes options in some games and renewal reopens them in some. |
 | T11 Precipice | Warnings arise only when capability outruns safeguards; no probability of catastrophe exists in the standard game. |
 | T12 Leverage | National outcomes vary widely with the player's strategy; global drivers vary moderately; collective options move governance more than national ones. |
+| T13 The world dominates | In most games, the UK's final adoption, power and dependency are within 1 of the final scenario's reference levels; strategies that build Alt keep the UK further from a bad world's levels than strategies that do not. |
+| T14 Home sets the position | Strategies that build GN, X and Alt before going to the table make collective options work more often, and move the drivers more, than the same table choices without that preparation. |
 
 ---
 
@@ -659,10 +764,11 @@ Run by simulation (thousands of games per player strategy and scientific environ
 | Three resources and option costs | Extension of capital |
 | Feasibility levels and modifiers (instead of today's role odds) | New |
 | Options closed by lock-in, with reasons | New |
+| Standing, backing, commitments and world pull | New (derived variable, option conditions, programme without upkeep, a per-stage rule) |
 | Programmes, upkeep and review | New (simplified) |
 | Scientific environment | New (one hidden setting) |
 | Scenario classification each stage and its history | New |
-| Four-part endings and named endings by rule order | New |
+| Five-part endings, named endings and UK positions by rule order | New |
 | Ledger | New (extends the history the engine keeps) |
 | The map | New screen |
 | Facilitator and analysis views of loops and asymmetries | Extensions of existing tools |
@@ -695,14 +801,15 @@ Settled by the owner on 15 December 2026.
 | 7 | Catastrophe | **Warnings only** in the first version; a labelled stress-test mode later |
 | 8 | Programmes | **Yes, simplified** (4.6) |
 | 9 | Scientific environment | **A hidden tractability level drawn at the start, which a breakthrough can raise** (3.6) |
-| 10 | The player's reach | **A national share of one quarter**, to be tested. **Keep both international and domestic outcomes, and make them interact** (2.4) |
+| 10 | The player's reach | **The game is about the international level; home choices set the UK's position.** A national share of one quarter at ordinary standing. The ending reports where the world and the UK ended, with the UK largely following the world (2.4) |
 | 11 | Risk clusters and pathways | **One safety and harm track plus the warning** in the first version; clusters and pathways revisited once defined |
 | 12 | Named endings | **All fourteen**, chosen by ordered rules (5.2) |
 | 13 | Player-facing names | **Plain names as drafted** (section 7), with the framework's terms beside them for professionals |
 
 **Still open**
 
-- How the international and domestic levels interact, and how strongly (2.4). For the next draft.
+- The home-and-table campaign (4.1): the four new table decisions, and folding D02, D07, D08 and D10 into other decisions and surprise responses. To confirm before the catalogue is reworked.
+- The names of the UK's positions (5.4).
 
 ---
 
@@ -716,7 +823,7 @@ Settled by the owner on 15 December 2026.
 | No use of dominant loops per scenario | A simulation test (T2) | A direct check on faithfulness |
 | No stated goal | The framework's purpose is the mandate and the ending's three measures | Players know what they are aiming for |
 | Agency as one outcome indicator | Agency calculated, and lock-in closes options that renewal reopens | Faithful to the framework's §7; agency is experienced |
-| Fifteen archetypes with qualitative conditions | Four-part ending; titles chosen by ordered rules with thresholds | Endings can be decided |
+| Fifteen archetypes with qualitative conditions | Five-part ending (world and UK); titles and UK positions chosen by ordered rules with thresholds | Endings can be decided |
 | Two scales for the player's resources | Support (0–5), Budget and Capacity in units | Consistent |
 | K and GK both international cooperation | GK only | Duplicate removed |
 | Mandate and credibility, and political capital | Support | Duplicate merged |
