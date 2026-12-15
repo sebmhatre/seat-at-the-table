@@ -1,0 +1,18 @@
+# EV01 Frontier breakthrough (specification 4.8). Text is placeholder until the writing phase.
+
+id: "EV01"
+type: "surprise"
+title: "Frontier breakthrough"
+changes: { CS: "down some", Q: "up some", tractability: 0.3 }
+likelihood:
+  requires: []
+  strong: [{ var: "F", atLeast: 3.5 }, { var: "Fin", atLeast: 3.5 }]
+  environment: { tractable: 2 }
+  protection: [{ var: "GT", atLeast: 3.5 }, { var: "safeguards", atLeast: 3.5 }]
+responses:
+  A:
+    label: "Mobilise research and investment"
+    works: { FS: "up a little", A: "up a little" }
+  B:
+    label: "Coordinate evaluation and safeguards"
+    works: { S: "up a little", GT: "up a little" }

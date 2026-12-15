@@ -1,0 +1,39 @@
+# D12 Strategic settlement (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D12"
+type: "decision"
+stage: 6
+level: "table"
+title: "Strategic settlement"
+question: "What settlement should the UK seek for the decade ahead?"
+options:
+  A:
+    label: "Renew leadership strategy"
+    national: true
+    cost: { budget: 3 }
+    feasibility: "moderate"
+    works: { FS: "up a little", Q: "up a little", A: "up a little" }
+    fails: { E: "down some" }
+    pleases: ["firms", "allies"]
+    angers: { safety: "some" }
+  B:
+    label: "Cooperative settlement"
+    collective: true
+    tags: ["approval"]
+    feasibility: "low-moderate"
+    works: { GK: "up some", FS: "down some", GP: "up a little" }
+    fails: { GK: "down a little" }
+    pleases: ["safety", "challengers"]
+    angers: { allies: "some", firms: "a little" }
+    asymmetries: { A2: -1 }
+    commitment: "settlement"
+    backing: { any: [{ inPlace: "D11-B" }, { inPlace: "D11-C" }, { commitment: "safety_standards" }, { commitment: "coalition" }] }
+  C:
+    label: "Public-value settlement"
+    national: true
+    cost: { budget: 2 }
+    feasibility: "moderate"
+    works: { W: "up a little", Alt: "up a little", Leg: "up a little" }
+    fails: {}
+    pleases: ["workers"]
+    angers: { firms: "some" }

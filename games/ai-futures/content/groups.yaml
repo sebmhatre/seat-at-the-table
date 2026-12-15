@@ -1,0 +1,98 @@
+# The six groups lobbying the player (specification 2.6). Short names are those the catalogue uses.
+# weight: 1 plus 0.25 per point of each term above its pivot (direction up) or below it (down), kept 0.5 to 2.
+#   A term may name a variable, an asymmetry or the warning level (warning: 0 limited, 1 serious, 2 critical,
+#   3 emergency; pivot 0). atTable: the multiplier at table decisions.
+# help / trouble: what an ally (relationship 4 or more) or a hostile group (below 1.5) does at a recap, at most once
+#   every two stages (2.6.5). Effects use the effect words; next: applies to the next stage only.
+
+groups:
+  firms:
+    name: Leading AI firms
+    short: Firms
+    who: Frontier developers and the largest cloud providers, at home and abroad
+    wants: Light rules, public contracts, compute and energy, access to talent
+    weight:
+      - { var: P, pivot: 3, direction: up }
+      - { var: A6, pivot: 3, direction: up }
+    help:
+      name: Early access
+      effects: { X: up a little, D: up a little }
+    trouble:
+      name: Lobbying offensive
+      effects: { E: down a little }
+      next: { feasibility: { tag: confrontsPower, add: -10 } }
+  challengers:
+    name: Challengers
+    short: Challengers
+    who: UK start-ups, open-source developers, smaller and alternative providers
+    wants: Competition, interoperability, public compute
+    weight:
+      - { var: Alt, pivot: 3, direction: up }
+    help:
+      name: Home-grown alternatives
+      effects: { Alt: up a little }
+    trouble:
+      name: Exodus
+      effects: { Alt: down a little }
+  treasury:
+    name: The Treasury
+    short: Treasury
+    who: HM Treasury and the growth departments
+    wants: Growth, value for money, limited financial exposure
+    weight:
+      - { var: E, pivot: 3, direction: down }
+    help:
+      name: Room to spend
+      next: { budget: 1 }
+    trouble:
+      name: Spending squeeze
+      next: { budget: -2 }
+  safety:
+    name: Safety and rights groups
+    short: Safety
+    who: Safety researchers, civil-society and rights organisations, parts of the press
+    wants: Safeguards, transparency, accountability
+    weight:
+      - { var: H, pivot: 1, direction: up }
+      - { warning: true, pivot: 0, direction: up }
+    help:
+      name: Trusted scrutiny
+      effects: { Leg: up a little }
+      next: { noFog: true }
+    trouble:
+      name: Public campaign
+      effects: { Leg: down a little }
+      next: { pauseProgramme: 1 }
+  workers:
+    name: Workers and public services
+    short: Workers
+    who: Unions, NHS and local-government managers, professional bodies
+    wants: Jobs, adjustment support, services that work
+    weight:
+      - { var: A, pivot: 3, direction: up }
+      - { recentEvent: [EV07, EV09], add: 0.25 }
+    help:
+      name: Willing adopters
+      effects: { W: up a little }
+      next: { programmeDiscount: { tag: adjustment, budget: 1 } }
+    trouble:
+      name: Resistance in services
+      effects: { W: down a little }
+      next: { feasibility: { tag: raisesAdoption, add: -10 } }
+  allies:
+    name: Allies and security
+    short: Allies
+    who: Partner governments and the security and intelligence community
+    wants: Alignment, commitments kept, capability against rivals
+    weight:
+      - { var: GK, pivot: 3, direction: up }
+      - { var: FS, pivot: 4, direction: up }
+    atTable: 1.5
+    help:
+      name: Good word
+      effects: { standing: 0.25 }
+      next: { feasibility: { tag: collective, add: 10 } }
+    trouble:
+      name: Cold shoulder
+      effects: { standing: -0.5 }
+      next: { feasibility: { tag: collective, add: -10 } }

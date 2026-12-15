@@ -1,0 +1,19 @@
+# EV04 Investment correction (specification 4.8). Text is placeholder until the writing phase.
+
+id: "EV04"
+type: "surprise"
+title: "Investment correction"
+changes: { Fin: "down a lot", E: "down some" }
+likelihood:
+  requires: []
+  strong: [{ var: "E", atMost: 2.5 }, { var: "FC", atLeast: 3.5 }]
+  protection: [{ flag: "conditional_finance" }]
+  protectionScales: { E: 0.5 }
+responses:
+  A:
+    label: "Strategic rescue"
+    cost: { budget: 3 }
+    works: { E: "up a little", P: "up a little" }
+  B:
+    label: "Managed restructuring"
+    works: { FC: "down a little" }

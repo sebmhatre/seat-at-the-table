@@ -1,0 +1,45 @@
+# D02 Safety testing network (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D02"
+type: "decision"
+stage: 1
+level: "table"
+title: "Safety testing network"
+question: "Partners are forming a network to test frontier AI. What part does the UK play?"
+options:
+  A:
+    label: "Lead a shared testing network"
+    collective: true
+    tags: ["technical"]
+    cost: { capacity: 3 }
+    feasibility: "low-moderate"
+    works: { GT: "up some", GK: "up a little", X: "up a little" }
+    fails: { GK: "down a little" }
+    pleases: ["allies", "safety"]
+    angers: { firms: "some" }
+    asymmetries: { A5: -0.5 }
+    commitment: "testing_network"
+    backing: { any: [{ inPlace: "D01-B" }, { var: "X", atLeast: 3.5 }] }
+  B:
+    label: "Join a partner's testing arrangement"
+    collective: true
+    tags: ["technical"]
+    cost: { capacity: 1 }
+    feasibility: "moderate-high"
+    works: { GT: "up a little", X: "up a little", D: "up a little" }
+    fails: {}
+    pleases: ["allies"]
+    angers: { safety: "a little" }
+    commitment: "testing_network"
+    backing: [{ var: "X", atLeast: 2.5 }]
+  C:
+    label: "Keep testing national"
+    national: true
+    tags: ["technical"]
+    cost: { budget: 2, capacity: 2 }
+    feasibility: "moderate"
+    works: { X: "up some" }
+    fails: {}
+    pleases: ["safety"]
+    angers: { allies: "a little" }
+    asymmetries: { A5: -0.5 }

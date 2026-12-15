@@ -1,0 +1,34 @@
+# Commitments (specification 2.4.4, 4.7). A collective option that works or half works creates the commitment
+# named in its file. matches: options made easier (+10 feasibility and 1 less Capacity). breaches: options or
+# surprise responses that break it (Standing −0.5 in the record, GK down a little, and the commitment ends).
+# Names are placeholders until the writing phase.
+
+commitments:
+  testing_network:
+    name: Testing network
+    matches: [D03-A]
+    breaches: [D03-C]
+  safety_standards:
+    name: Safety standards
+    matches: [D11-B]
+    breaches: [EV01-A, EV05-A]
+  alliance:
+    name: Alliance
+    matches: [D07-A, D08-A]
+    breaches: []
+  coalition:
+    name: Coalition
+    matches: [D07-B, D09-B, D11-B]
+    breaches: [D07-A, D08-A]
+  compute_pact:
+    name: Compute pact
+    matches: [D09-B]
+    breaches: [D09-A]
+  accountability_compact:
+    name: Accountability compact
+    matches: [D11-B]
+    breaches: [EV07-A]
+  settlement:
+    name: Settlement
+    matches: []
+    breaches: []

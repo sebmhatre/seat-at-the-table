@@ -1,0 +1,15 @@
+# EV10 Emergency (specification 3.10 and default G10). Text is placeholder until the writing phase.
+
+id: "EV10"
+type: "surprise"
+title: "Emergency"
+changes: {}
+forced: true
+responses:
+  A:
+    label: "Coordinated international pause"
+    collective: true
+    works: { FS: "down some", GK: "up a little", S: "up a little" }
+  B:
+    label: "National emergency powers"
+    works: { S: "up some", GN: "up a little", Leg: "down a little" }

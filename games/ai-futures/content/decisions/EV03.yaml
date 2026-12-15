@@ -1,0 +1,19 @@
+# EV03 Resource bottleneck (specification 4.8). Text is placeholder until the writing phase.
+
+id: "EV03"
+type: "surprise"
+title: "Resource bottleneck"
+changes: { CM: "up some" }
+likelihood:
+  requires: []
+  strong: [{ any: [{ rose: "A", atLeast: 0.3 }, { rose: "Q", atLeast: 0.3 }] }]
+  protection: [{ var: "Alt", atLeast: 3.5 }]
+responses:
+  A:
+    label: "Secure priority access"
+    cost: { budget: 2 }
+    works: { D: "up a little" }
+  B:
+    label: "Efficiency and sharing"
+    collective: true
+    works: { GK: "up a little" }

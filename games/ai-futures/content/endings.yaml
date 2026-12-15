@@ -1,0 +1,92 @@
+# Endings (specification 5). Titles and taglines are placeholders until the writing phase; the rules are the
+# specification's. Each list is checked in order and the first match wins. Conditions use the tests described in
+# model/rules.yaml (tests). Nothing here may be shown before the ending.
+
+# Named endings for where the world ended (5.2). [CALIBRATE thresholds]
+named:
+  - id: irreversible
+    title: Irreversible outcome
+    when: [{ mode: stress }, { flag: catastrophe }]
+  - id: unrestrained
+    title: Unrestrained future
+    when: [{ scenario: [S1] }]
+  - id: governance_gap
+    title: Governance gap
+    when: [{ scenario: [S2] }, { var: S, below: 3 }]
+  - id: governed_frontier
+    title: Governed frontier
+    when: [{ scenario: [S2] }, { var: S, atLeast: 3.5 }, { var: W, atLeast: 3.5 }, { var: V, atLeast: 3.5 }]
+  - id: reckoning
+    title: Reckoning
+    when: [{ scenario: [S5, S7] }, { occurred: EV04 }, { var: E, below: 2 }]
+  - id: costly_pursuit
+    title: Costly pursuit
+    when: [{ scenario: [S5] }, { var: E, below: 2.5 }]
+  - id: managed_rivalry
+    title: Managed rivalry
+    when: [{ scenario: [S6] }]
+  - id: inherited_empire
+    title: Inherited empire
+    when: [{ scenario: [S7] }, { routeThrough: [S1, S5] }, { var: P, atLeast: 4 }]
+  - id: platform_society
+    title: Platform society
+    when: [{ scenario: [S7] }, { var: P, atLeast: 4 }, { var: D, atLeast: 4 }]
+  - id: unequal_transformation
+    title: Unequal transformation
+    when: [{ scenario: [S7] }, { var: A, atLeast: 4 }, { var: W, below: 2.5 }]
+  - id: recovered_future
+    title: Recovered future
+    when: [{ scenario: [S8] }, { wasLow: G, fromStage: 4 }]
+  - id: governed_but_fragile
+    title: Governed but fragile
+    when: [{ scenario: [S8] }, { var: R, below: 2.5 }]
+  - id: shared_progress
+    title: Shared progress
+    when: [{ scenario: [S8] }, { var: W, atLeast: 3.5 }, { var: R, atLeast: 3.5 }, { var: V, atLeast: 3.5 }]
+  - id: pause_without_plan
+    title: Pause without a plan
+    when: [{ scenario: [S3] }]
+  - id: deliberate_pause
+    title: Deliberate pause
+    when: [{ scenario: [S4] }]
+# Otherwise the ending is titled with the scenario's own name.
+
+# The UK's position (5.4). "Better than the world" compares with the final scenario's reference levels.
+positions:
+  - id: rule_maker
+    title: Rule-maker
+    when: [{ var: standing, atLeast: 4 }, { collectiveWorked: 2 }]
+  - id: bridge_builder
+    title: Bridge-builder
+    when: [{ commitment: coalition }, { var: standing, atLeast: 3.5 }]
+  - id: shelter
+    title: Shelter
+    when: [{ betterThanWorld: [S, W, R], by: 0.5 }]
+  - id: client_state
+    title: Client state
+    when: [{ var: D, atLeast: 4 }, { var: standing, below: 2.5 }]
+  - id: bystander
+    title: Bystander
+    when: [{ var: standing, below: 2 }]
+  - id: rule_taker
+    title: Rule-taker
+    when: [{ var: G, atLeast: 3.5 }]
+  - id: carried_along
+    title: Carried along
+    when: []
+
+# The mandate report (5.1, default G12): each aim's measure and its verdict words.
+mandate:
+  verdicts: { good: Good, mixed: Mixed, poor: Poor, critical: Critical }
+  thresholds: { good: 3.5, mixed: 2.5 }
+  aims:
+    future:
+      name: Protect humanity's future
+      measure: [{ var: S }, { inv: H }]
+      criticalWhen: [{ warning: critical }]
+    welfare:
+      name: Promote public welfare
+      measure: [{ var: W }, { var: R }, { var: E }]
+    choose:
+      name: Preserve society's ability to choose
+      measure: [{ var: V }]

@@ -1,50 +1,177 @@
-# How the game plays: its rounds, the rules and their numbers (the starter for a new game, npm run game:new).
-# Categories are named by their ids in content/dials.yaml. docs/how-to-edit.md explains each part.
+# AI Futures: how the game plays. Every number is a design assumption to calibrate by simulation ([CALIBRATE] in the
+# specification), not a measurement. Section numbers refer to design/specification.md; G1 to G14 are the defaults
+# for building in its section 10.3.
 
-# dice: every option rolls for success, half a win or failure. certain: no dice; every choice turns out as its success.
-uncertainty: certain
+# This game uses the AI Futures model core (src/futures/), not the dial engine.
+kind: futures
 
-# Rounds: the decisions of each round, in order (from the "rounds" tab of the templates).
-rounds:
-  schedule: {}
-  moodThreshold: 2.5
+# The campaign (4.1): six stages, each a decision at home and then one at the table.
+stages:
+  - { years: "2027", theme: Choosing the UK's stance, home: D01, table: D02 }
+  - { years: "2028–29", theme: Frontier safeguards, home: D03, table: D04 }
+  - { years: "2030–31", theme: Competition and alliances, home: D05, table: D06 }
+  - { years: "2032–33", theme: Compute and investment, home: D07, table: D08 }
+  - { years: "2034–35", theme: Dependency and resilience, home: D09, table: D10 }
+  - { years: "2036", theme: Renewal and settlement, home: D11, table: D12 }
 
-# Which categories the rules below use. None: the rules that need them do nothing.
-roles: {}
-
-# The rules each option role carries. A role not listed plays plain. autopilot: the option taken after a lost seat.
-optionRoles:
-  bold: {}
-  steady: { autopilot: true }
-  alone: {}
-
-chance:
-  partialShare: 0.4
-
-ending:
-  betweenGap: 0.03
-  luckMargin: 1.2
-
-# Words that templates and decision files may use in place of numbers.
+# Effect words (4.3). "up some" is +0.5; group reactions use the sizes alone ("some").
 scales:
-  effects: { down a lot: -1.0, down some: -0.5, down a little: -0.2, up a little: 0.2, up some: 0.5, up a lot: 1.0 }
-  chances: { Long shot: 0.25, Unlikely: 0.4, Even: 0.5, Likely: 0.7, Very likely: 0.85 }
+  sizes: { a little: 0.25, some: 0.5, a lot: 1.0 }
+  halfWorks: 0.5            # half works gives this share of the works effects unless the file says otherwise
 
-# Checks that only some games need (npm run check:content): trends, pictures and the opening story.
-checks:
-  trends: false
-  pictures: false
-  story: false
+# Resources (3.2). Support is derived from the groups (2.6).
+resources:
+  budget:   { start: 8, refill: 4, scaleBy: E, pivot: 3 }     # each new stage: + refill × E / pivot, rounded
+  capacity: { start: 5, base: 4, plusPerGN: 1, pivot: 3, min: 2 }  # each new stage: restores to base + (GN − pivot)
 
-# Each rule can be switched on with on: true and its numbers (see games/seat-2042/model/rules.yaml for all of them).
-rules:
-  capital: { on: false }
-  moodGains: { on: false }
-  conditions: { on: false }
-  trustFeedback: { on: false }
-  failPenalty: { on: false }
-  lowTrustCaps: { on: false }
-  roundFeedback: { on: false }
-  drift: { on: false }
-  secondLooks: { on: false }
-  events: { on: false }
+# Feasibility (4.4): works, half works and fails, in percent, before modifiers.
+feasibility:
+  levels:
+    high:          [60, 30, 10]
+    moderate-high: [50, 35, 15]
+    moderate:      [40, 40, 20]
+    low-moderate:  [30, 40, 30]
+    low:           [20, 40, 40]
+  minFails: 5      # +10 moves points from fails to works, then from half works once fails reaches this
+  minWorks: 10     # −10 moves points from works to fails until works reaches this
+  # Chance words from the works figure (G1): the first whose floor it reaches.
+  words:
+    - { from: 60, word: Very likely }
+    - { from: 45, word: Likely }
+    - { from: 35, word: Even }
+    - { from: 20, word: Unlikely }
+    - { from: 0, word: Long shot }
+
+# Modifiers (4.4, 2.4.3, 2.4.4, 2.4.5, 2.6.2). Tags come from the decision files (G8) or are derived:
+#   confrontsPower = political lock-in applies; switching = operational lock-in applies; collective = collective option;
+#   raisesAdoption = its works effects raise A.
+modifiers:
+  technical:   { when: [{ var: X, atLeast: 3.5 }], add: 10 }
+  approval:    { when: [{ var: Support, atLeast: 4 }], add: 10 }
+  hostileAngered: { weightAtLeast: 1.5, add: -10 }   # per hostile group of that weight the option angers
+  collective:
+    - { when: [{ var: GK, atLeast: 3.5 }], add: 10 }
+    - { when: [{ var: GK, atMost: 2 }], add: -10 }
+    - { when: [{ asym: A2, atLeast: 4 }], add: -10 }
+  table:
+    standing:
+      - { when: [{ var: standing, atLeast: 3.5 }], add: 10 }
+      - { when: [{ var: standing, atMost: 2 }], add: -10 }
+    backed: 10
+    unbacked: -10
+    unbackedFailStanding: -0.25
+  home:
+    # Home options tagged safeguards or confrontsPower (fear of competitive disadvantage, 2.4.5).
+    worldGovernance:
+      - { when: [{ var: GK, atLeast: 3.5 }], add: 10 }
+      - { when: [{ var: G, atMost: 2.5 }], add: -10 }
+
+# Agency and lock-in (3.9). Political lock-in uses its own −20 (3.9); the generic −10 per lock-in in 4.4 is not
+# applied on top (G14).
+lockIn:
+  political:
+    measure: P
+    strained: { at: 4, feasibility: -20 }
+    closed: { at: 4.5, unless: { any: [{ var: Support, atLeast: 4 }, { commitment: coalition }] } }
+  operational:
+    measure: D
+    strained: { at: 4, budget: 1 }
+    closed: { at: 4.5 }
+  renewal: { when: [{ var: GN, atLeast: 3.5 }, { var: Leg, atLeast: 3.5 }], raise: 0.5 }
+
+# Programmes (4.6).
+programmes:
+  underDevelopmentWhen: [{ asym: A1, atLeast: 4 }]
+  upkeep: 1
+  erodePerStage: 0.1
+  exitCostWhen: [{ asym: A3, atLeast: 3.5 }]
+
+# Commitments (2.4.4; the list is content/commitments.yaml).
+commitments:
+  match: { feasibility: 10, capacity: -1 }
+  breach: { standingRecord: -0.5, GK: -0.25 }
+
+# The national share (2.3, 2.4.3, G13): effects on global variables from options that are not collective.
+nationalShare: { base: 0.25, perStanding: 0.05, pivot: 3, min: 0.15, max: 0.35 }
+
+# Standing (2.4.2): recalculated after each home decision and each recap.
+standing:
+  terms: [{ var: GN, w: 0.35 }, { var: X, w: 0.25 }, { var: Alt, w: 0.2 }, { inv: D, w: 0.2 }]
+  record: { kept: 0.25, keptMax: 0.5, breached: -0.5, fadePerStage: 0.25 }
+  words:
+    - { from: 4, word: Leading }
+    - { from: 3, word: Credible }
+    - { from: 2, word: Weak }
+    - { from: 0, word: Marginal }
+
+# The world pull (2.4.5): before the loops, A, P and D move this share of the way to the scenario's reference.
+worldPull:
+  vars: [A, P, D]
+  rate: 0.2
+  roomToDiffer: { when: [{ var: Alt, atLeast: 3.5 }], rate: 0.1 }
+
+# The groups (2.6; the groups themselves are content/groups.yaml).
+groups:
+  start: 3
+  weight: { base: 1, perPoint: 0.25, min: 0.5, max: 2 }
+  words:
+    - { from: 4, word: Ally }
+    - { from: 3.5, word: Friendly }
+    - { from: 2.5, word: Neutral }
+    - { from: 1.5, word: Uneasy }
+    - { from: 0, word: Hostile }
+  pleasedGain: 0.25            # when the option works or half works
+  letDown: 0.25                # the groups an option pleases, when it fails; "supporters −some" doubles it
+  drift: { toward: 3, perStage: 0.1, legitimacyBonus: { when: [{ var: Leg, atLeast: 3.5 }], groups: [safety, workers], add: 0.1 } }
+  help: { atLeast: 4, cooldown: 2 }
+  trouble: { below: 1.5, cooldown: 2 }
+  removal:
+    warnBelow: 1.5             # Support below this at a recap: a warning
+    removeAfterWarnings: 2     # still below at the next recap: removed
+    hostileHeavyweights: { count: 2, weightAtLeast: 1.5 }
+
+# Loops (3.4; the loops are content/loops.yaml).
+loops:
+  tilt: 0.1                    # growth and entrenchment × (1 + tilt·(A − 3)); correction and renewal × (1 − tilt·(A − 3))
+  strength: { none: 0.1, weak: 0.35, moderate: 0.65 }   # below each: that word; otherwise strong
+
+# Consequence rules (3.4), after the loops each stage.
+consequences:
+  safety:     { rate: 0.3 }    # towards 3 + (safeguards − Q)
+  harm:       { coef: 0.2 }    # + coef × max(0, Q − safeguards) × A / 5
+  welfare:    { rate: 0.3, harmCoef: 0.3, financeFloor: 2.5, financeCoef: 0.5 }
+  resilience: { rate: 0.3 }    # towards mean(Alt, 6 − D, X)
+
+# The precipice (3.10). Levels: 0 limited, 1 serious, 2 critical, 3 emergency.
+warnings:
+  serious:  { Q: 3, gap: 0.5 }
+  critical: { Q: 4, gap: 1, orScenario: S1, orSafetyBelow: 2.5 }
+  riseIn: [S1, S2]
+  emergencyAfter: 2            # critical for this many stages running: EV10 is forced (G10)
+
+# Surprises (4.8, G2).
+surprises:
+  drawChance: 0.6
+  weights: { none: 1, one: 2, several: 4 }
+  protection: 0.5
+  recent: { stages: 2, factor: 0.25 }
+  forced: { EV10: [{ emergency: true }] }
+
+# Autopilot after removal (2.5, G4).
+autopilot: { anger: { a little: 1, some: 2, a lot: 3 }, surpriseResponse: A }
+
+# Endings (5, G5).
+ending:
+  contributions: 3
+  luck: { luckyBelow: 35, unluckyFrom: 60 }
+
+# Tests, used by conditions throughout the content files. A list means all must hold.
+#   { var: id, atLeast: n } { var: id, atMost: n } { var: id, below: n }   id: a variable, a derived value,
+#       standing or Support
+#   { asym: A1, atLeast: n }                { scenario: [S5, S7] }         { routeThrough: [S1, S5] }
+#   { occurred: EV04 }                       { flag: name }                 { mode: stress }
+#   { wasLow: G, fromStage: 4 }              { commitment: id }             { inPlace: D03-A } (worked or half)
+#   { chosen: D09-A, result: works }         { betterThanWorld: [S, W, R], by: 0.5 }
+#   { collectiveWorked: 2 }                  { warning: critical }          { emergency: true }
+#   { rose: A, atLeast: 0.3 } (rose by at least this last stage)   { programme: id } (operational)
+#   { any: [ ... ] }                         { not: { ... } }

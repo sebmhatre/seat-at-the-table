@@ -8,6 +8,11 @@ import { ROOT, loadContent, loadModel, loadParams } from './lib/content.ts';
 import { buildWorld } from '../src/engine/decisions.ts';
 import { BASELINE_FILE } from './lib/readability.ts';
 import { validate } from './lib/validate.ts';
+import { GAME_DIR } from './lib/game.ts';
+import { isFuturesGame } from './lib/futures.ts';
+
+// An AI Futures game (model/rules.yaml says kind: futures) has its own files and its own check.
+if (isFuturesGame(GAME_DIR)) { await import('./check-futures.ts'); process.exit(process.exitCode ?? 0); }
 
 const { files, errors: loadErrors } = loadContent();
 // The categories, endings and rules (content/dials.yaml, content/futures.yaml, model/rules.yaml), resolved as the

@@ -1,0 +1,48 @@
+# D06 Alliances and coalitions (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D06"
+type: "decision"
+stage: 3
+level: "table"
+title: "Alliances and coalitions"
+question: "Who should the UK stand with as the race sharpens?"
+options:
+  A:
+    label: "Strategic alliance with a leading power"
+    from: "old D05-A"
+    collective: true
+    feasibility: "moderate-high"
+    works: { GK: "up a little", A: "up a little", D: "up a little", FS: "up a little" }
+    fails: {}
+    pleases: ["allies", "firms"]
+    angers: { safety: "some" }
+    commitment: "alliance"
+    backing: { any: [{ inPlace: "D01-A" }, { inPlace: "D05-A" }, { var: "A", atLeast: 3.5 }] }
+  B:
+    label: "Broad public-interest coalition"
+    from: "old D05-B"
+    collective: true
+    tags: ["approval"]
+    cost: { capacity: 3 }
+    feasibility: "low-moderate"
+    works: { GK: "up some", GL: "up some" }
+    fails: { GK: "down a little" }
+    supporters: "some"
+    pleases: ["safety", "challengers"]
+    angers: { allies: "some", firms: "a little" }
+    asymmetries: { A2: -1, A6: -0.5 }
+    commitment: "coalition"
+    backing: { any: [{ inPlace: "D05-B" }, { inPlace: "D05-C" }, { var: "GN", atLeast: 3.5 }] }
+    closedWhen: { when: [{ chosen: "D05-A" }], reason: "The UK cannot argue against concentration while building its own champions." }
+  C:
+    label: "Go it alone: national capability"
+    from: "old D05-C"
+    national: true
+    cost: { budget: 3 }
+    feasibility: "moderate"
+    works: { Alt: "up some", D: "down some" }
+    fails: { E: "down a little" }
+    pleases: ["challengers"]
+    angers: { allies: "some", treasury: "a little" }
+    asymmetries: { A3: -0.5 }
+    programme: { id: "national_capability", name: "National capability", ongoing: { Alt: 0.1 } }

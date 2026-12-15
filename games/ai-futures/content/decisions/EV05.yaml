@@ -1,0 +1,18 @@
+# EV05 Competitor acceleration (specification 4.8). Text is placeholder until the writing phase.
+
+id: "EV05"
+type: "surprise"
+title: "Competitor acceleration"
+changes: { FS: "up some" }
+likelihood:
+  requires: []
+  strong: [{ var: "GK", atMost: 2.5 }, { var: "FS", atLeast: 3.5 }]
+  protection: [{ var: "GK", atLeast: 3.5 }]
+responses:
+  A:
+    label: "Competitive mobilisation"
+    works: { FS: "up a little", GK: { change: "down a little", full: true } }
+  B:
+    label: "Seek reciprocal assurances"
+    collective: true
+    works: { GK: "up a little" }

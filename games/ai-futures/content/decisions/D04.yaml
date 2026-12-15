@@ -1,0 +1,45 @@
+# D04 International safety standards (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D04"
+type: "decision"
+stage: 2
+level: "table"
+title: "International safety standards"
+question: "Partners propose common safety standards for frontier AI. What does the UK back?"
+options:
+  A:
+    label: "Binding reciprocal standards"
+    collective: true
+    tags: ["approval"]
+    cost: { capacity: 2 }
+    feasibility: "low-moderate"
+    works: { GP: "up some", GK: "up some", GT: "up a little", FS: "down a little" }
+    fails: { GK: "down a little" }
+    supporters: "some"
+    pleases: ["allies", "safety"]
+    angers: { firms: "some", challengers: "a little" }
+    asymmetries: { A2: -1 }
+    commitment: "safety_standards"
+    backing: [{ inPlace: "D03-A" }]
+    closedWhen: { when: [{ any: [{ chosen: "D03-B" }, { chosen: "D03-C" }] }], reason: "The UK cannot ask others to accept binding rules it has not adopted at home." }
+  B:
+    label: "Common evaluation methods"
+    collective: true
+    tags: ["technical"]
+    cost: { capacity: 2 }
+    feasibility: "moderate"
+    works: { GT: "up some", GK: "up a little" }
+    fails: {}
+    pleases: ["safety", "allies"]
+    angers: { firms: "a little" }
+    asymmetries: { A5: -0.5 }
+    backing: { any: [{ commitment: "testing_network" }, { inPlace: "D01-B" }] }
+  C:
+    label: "Stay outside and keep flexibility"
+    national: true
+    feasibility: "high"
+    works: { FC: "up a little", A: "up a little" }
+    fails: {}
+    pleases: ["firms", "treasury"]
+    angers: { allies: "some", safety: "a little" }
+    asymmetries: { A2: 0.5 }

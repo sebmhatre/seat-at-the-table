@@ -1,0 +1,17 @@
+# EV06 Safety or misuse incident (specification 4.8). Text is placeholder until the writing phase.
+
+id: "EV06"
+type: "surprise"
+title: "Safety or misuse incident"
+changes: { H: "up some", S: "down a little" }
+likelihood:
+  requires: []
+  strong: [{ warning: "serious" }, { var: "S", atMost: 2.5 }]
+  protection: [{ var: "X", atLeast: 3.5 }, { var: "S", atLeast: 3.5 }]
+responses:
+  A:
+    label: "Independent investigation and reform"
+    works: { GN: "up a little", Leg: "up a little" }
+  B:
+    label: "Rapid targeted remediation"
+    works: { S: "up a little" }

@@ -1,0 +1,44 @@
+# D01 National strategy (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D01"
+type: "decision"
+stage: 1
+level: "home"
+title: "National strategy"
+question: "What should the UK's national AI strategy put first?"
+options:
+  A:
+    label: "Frontier leadership"
+    from: "old D01-A"
+    tags: ["approval"]
+    cost: { budget: 3 }
+    feasibility: "moderate"
+    works: { A: "up some", D: "up a little", FS: "up a little", E: "down a little" }
+    fails: { E: "down some" }
+    supporters: "some"
+    pleases: ["firms", "allies"]
+    angers: { safety: "some" }
+    programme: { id: "frontier_programme", name: "National frontier programme", ongoing: { A: 0.1 } }
+  B:
+    label: "Governance first, with a public AI institute"
+    from: "old D01-C and D02-A"
+    tags: ["approval", "technical", "safeguards"]
+    cost: { budget: 3, capacity: 2 }
+    feasibility: "moderate"
+    works: { GN: "up some", X: "up some", Leg: "up a little", GT: "up a little" }
+    fails: {}
+    supporters: "some"
+    pleases: ["safety"]
+    angers: { firms: "some" }
+    asymmetries: { A1: -0.5, A5: -0.5 }
+    programme: { id: "public_institute", name: "Public AI institute", ongoing: { X: 0.1 } }
+  C:
+    label: "Applications with industry partners"
+    from: "old D01-B and D02-B"
+    cost: { budget: 2, capacity: 1 }
+    feasibility: "moderate-high"
+    works: { A: "up some", W: "up a little", X: "up a little" }
+    half: { A: 0.25, W: 0.125, D: 0.25 }
+    fails: {}
+    pleases: ["firms", "workers", "treasury"]
+    angers: { safety: "a little" }

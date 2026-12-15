@@ -1,0 +1,42 @@
+# D08 Chips, compute and access (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D08"
+type: "decision"
+stage: 4
+level: "table"
+title: "Chips, compute and access"
+question: "Who should the UK share chips and computing power with?"
+options:
+  A:
+    label: "Join an allied chip and compute bloc"
+    collective: true
+    cost: { budget: 1 }
+    feasibility: "moderate-high"
+    works: { CM: "down a little", A: "up a little", D: "up a little", FS: "up a little" }
+    fails: {}
+    pleases: ["allies", "firms"]
+    angers: { challengers: "a little", safety: "a little" }
+    asymmetries: { A2: 0.5 }
+    backing: { any: [{ commitment: "alliance" }, { inPlace: "D07-A" }] }
+  B:
+    label: "Pooled international compute for public-interest work"
+    from: "old D03-C"
+    collective: true
+    cost: { budget: 2 }
+    feasibility: "low-moderate"
+    works: { Alt: "up some", GK: "up a little", GT: "up a little", D: "down a little" }
+    fails: { GK: "down a little" }
+    pleases: ["challengers", "safety"]
+    angers: { allies: "some", firms: "a little" }
+    asymmetries: { A6: -0.5 }
+    commitment: "compute_pact"
+    backing: { any: [{ inPlace: "D07-B" }, { commitment: "coalition" }] }
+  C:
+    label: "Secure national access only"
+    national: true
+    cost: { budget: 3 }
+    feasibility: "moderate"
+    works: { Alt: "up a little", D: "down a little" }
+    fails: { E: "down a little" }
+    pleases: ["allies"]
+    angers: { treasury: "a little" }

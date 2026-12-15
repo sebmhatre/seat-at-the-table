@@ -1,0 +1,43 @@
+# D05 Market structure (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D05"
+type: "decision"
+stage: 3
+level: "home"
+title: "Market structure"
+question: "How should the UK shape the market for AI?"
+options:
+  A:
+    label: "Strategic champions"
+    from: "old D06-A"
+    tags: ["approval"]
+    cost: { budget: 3 }
+    feasibility: "moderate-high"
+    works: { A: "up some", P: "up some", FS: "up a little" }
+    fails: { E: "down a little", P: "up a little" }
+    pleases: ["firms", "allies"]
+    angers: { challengers: "some" }
+    asymmetries: { A6: 0.5 }
+  B:
+    label: "Competition enforcement"
+    from: "old D06-B"
+    tags: ["approval"]
+    lockIn: "political"
+    cost: { capacity: 3 }
+    feasibility: "moderate"
+    works: { P: "down some", Alt: "up a little", GL: "up a little" }
+    fails: {}
+    supporters: "some"
+    pleases: ["challengers"]
+    angers: { firms: "a lot" }
+    asymmetries: { A6: -1 }
+  C:
+    label: "Interoperability"
+    from: "old D06-C"
+    cost: { capacity: 2, budget: 2 }
+    feasibility: "moderate"
+    works: { D: "down some", Alt: "up a little" }
+    fails: {}
+    pleases: ["challengers"]
+    angers: { firms: "some" }
+    asymmetries: { A3: -0.5 }

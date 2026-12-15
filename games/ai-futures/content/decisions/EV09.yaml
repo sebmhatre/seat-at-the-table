@@ -1,0 +1,30 @@
+# EV09 Economic disruption (specification 4.8). Text is placeholder until the writing phase.
+
+id: "EV09"
+type: "surprise"
+title: "Economic disruption"
+changes: { W: "down some", Leg: "down a little" }
+likelihood:
+  requires: []
+  strong: [{ var: "A", atLeast: 3.5 }, { var: "adjustment", atMost: 2.5 }]
+  protection: [{ programme: "adjustment_support" }]
+responses:
+  A:
+    label: "Market-led adaptation"
+    from: "old D08-A"
+    cost: { budget: 1 }
+    feasibility: "high"
+    works: { W: "up a little" }
+    half: {}
+    fails: { W: "down some", Leg: "down a little" }
+    pleases: ["treasury"]
+    angers: { workers: "some" }
+  B:
+    label: "Adjustment and distribution programme"
+    from: "old D08-B"
+    cost: { budget: 3, capacity: 3 }
+    works: { W: "up some", Leg: "up some" }
+    pleases: ["workers"]
+    angers: { treasury: "a little" }
+    asymmetries: { A4: -0.5 }
+    programme: { id: "adjustment_support", name: "Adjustment support", ongoing: { W: 0.1 }, tags: ["adjustment"] }

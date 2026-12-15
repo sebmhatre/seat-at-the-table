@@ -1,0 +1,64 @@
+# The world's variables, the drivers built from them, and the asymmetries (specification 3.2, 3.11).
+# Names are the player's plain names (section 7); ids never change.
+# scope: global variables reach the UK's choices only through the national share (2.3, default G13).
+# good: which way is good for the mandate (up, down or none). hidden: never shown on a bar.
+# Every number is a design assumption to calibrate by simulation, not a measurement.
+
+scale: { min: 1, max: 5 }
+
+variables:
+  # Components of the three drivers (global)
+  CS:  { name: Scientific barriers, driver: C, scope: global, start: 3.5, good: none }
+  CM:  { name: Material constraints, driver: C, scope: global, start: 4, good: none }
+  FC:  { name: Commercial incentives, driver: F, scope: global, start: 5, good: none }
+  FS:  { name: Strategic incentives, driver: F, scope: global, start: 5, good: none }
+  FO:  { name: Scientific and other incentives, driver: F, scope: global, start: 4, good: none }
+  GP:  { name: Political will, driver: G, scope: global, start: 3, good: up }
+  GI:  { name: Institutional capacity, driver: G, scope: global, start: 2.5, good: up }
+  GK:  { name: International cooperation, driver: G, scope: global, start: 2, good: up }
+  GT:  { name: Technical governability, driver: G, scope: global, start: 2.5, good: up }
+  GL:  { name: Regulatory leverage, driver: G, scope: global, start: 2, good: up }
+  # Accumulated consequences
+  Q:   { name: How powerful AI has become, scope: global, start: 2.5, good: none }
+  Fin: { name: Financing available, scope: global, start: 4, good: none, hidden: true }
+  H:   { name: Harm done so far, scope: national, start: 1, good: down, neverFalls: true }
+  A:   { name: How widely AI is used, scope: national, start: 3, good: none }
+  P:   { name: Concentration of power, scope: national, start: 3, good: down }
+  D:   { name: Dependence on a few providers, scope: national, start: 3, good: down }
+  GN:  { name: Our ability to steer AI, scope: national, start: 3, good: up }
+  X:   { name: Independent public expertise, scope: national, start: 2, good: up, hidden: true }
+  Alt: { name: Alternative providers, scope: national, start: 2, good: up, hidden: true }
+  Leg: { name: Trust in public institutions, scope: national, start: 3, good: up, hidden: true }
+  # Outcomes (national, visible)
+  S:   { name: Safety, scope: national, start: 3, good: up }
+  W:   { name: Public welfare, scope: national, start: 3, good: up }
+  R:   { name: Resilience, scope: national, start: 3, good: up }
+  E:   { name: Financial health, scope: national, start: 3, good: up }
+
+# Worked out each stage. Terms: a variable id, or { inv: id } for 6 minus it.
+# maxmin: wMax·max + wMin·min. maxmean: wMax·max + wMean·mean. meanmin: wMean·mean + wMin·min.
+derived:
+  C:          { name: Limits on AI progress, formula: maxmin, of: [CS, CM], wMax: 0.7, wMin: 0.3, good: none }
+  F:          { name: The pull of the AI race, formula: maxmean, of: [FC, FS, FO], wMax: 0.7, wMean: 0.3, good: none }
+  G:          { name: The world's ability to steer AI, formula: meanmin, of: [GP, GI, GK, GT, GL], wMean: 0.6, wMin: 0.4, good: up }
+  V:          { name: Society's ability to choose, formula: meanmin, of: [{ inv: P }, { inv: D }, GN, Alt, { inv: H }], wMean: 0.6, wMin: 0.4, good: up }
+  safeguards: { name: Safeguards, formula: mean, of: [GT, X, GN], good: up }
+  adjustment: { name: Adjustment, formula: mean, of: [GN, Leg], good: up }   # welfare rule (3.4) and EV09
+
+# The asymmetries tilt the loops (each loop names its asymmetry in loops.yaml).
+asymmetries:
+  A1: { name: Change outpaces oversight, framework: Speed, start: 4 }
+  A2: { name: No one can solve it alone, framework: Collective action, start: 4 }
+  A3: { name: Easier to start than to undo, framework: Reversibility, start: 3.5 }
+  A4: { name: Gains for some, risks for others, framework: Incentives, start: 4 }
+  A5: { name: Developers know more than regulators, framework: Information, start: 4 }
+  A6: { name: The powerful shape the rules, framework: Power, start: 3.5 }
+
+# Scientific tractability, drawn at the start of each game (3.6). Equal chances.
+tractability:
+  environments:
+    tractable:  { name: Tractable, T: [1.2] }
+    persistent: { name: Persistent constraints, T: [0.6] }
+    uneven:     { name: Uneven, T: [1.2, 1.2, 0.6, 0.6, 1.2, 1.2] }   # by stage: alternates every two stages
+  breakthroughRaise: 0.3
+  max: 1.5

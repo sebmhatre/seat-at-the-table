@@ -1,0 +1,47 @@
+# D10 Cross-border resilience and provider accountability (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D10"
+type: "decision"
+stage: 5
+level: "table"
+title: "Cross-border resilience and provider accountability"
+question: "Partners want common rules for AI in public services. What does the UK offer?"
+options:
+  A:
+    label: "Provider accountability compact"
+    collective: true
+    tags: ["approval"]
+    lockIn: "political"
+    cost: { capacity: 2 }
+    feasibility: "low-moderate"
+    works: { GL: "up some", GK: "up a little", D: "down a little", R: "up a little" }
+    fails: { GK: "down a little" }
+    pleases: ["allies", "safety"]
+    angers: { firms: "a lot" }
+    asymmetries: { A3: -0.5, A6: -0.5 }
+    commitment: "accountability_compact"
+    backing: { any: [{ inPlace: "D09-B" }, { inPlace: "D09-C" }] }
+    closedWhen: { when: [{ chosen: "D09-A", result: "works" }], reason: "The UK cannot demand exit rights it has just signed away." }
+  B:
+    label: "Shared contingency arrangements"
+    from: "old D10-C"
+    collective: true
+    cost: { capacity: 2 }
+    feasibility: "moderate"
+    works: { R: "up some", GK: "up a little" }
+    fails: { GK: "down a little" }
+    pleases: ["allies"]
+    angers: { treasury: "a little" }
+    backing: [{ var: "Alt", atLeast: 3 }]
+  C:
+    label: "Rely on provider assurances"
+    from: "old D10-A"
+    national: true
+    cost: { budget: 1 }
+    feasibility: "high"
+    works: { R: "up a little" }
+    half: {}
+    fails: {}
+    pleases: ["firms", "treasury"]
+    angers: { safety: "a little", allies: "a little" }
+    flags: { fails: ["weak_assurances"] }

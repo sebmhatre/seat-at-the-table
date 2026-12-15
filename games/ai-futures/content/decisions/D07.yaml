@@ -1,0 +1,44 @@
+# D07 Compute and investment (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D07"
+type: "decision"
+stage: 4
+level: "home"
+title: "Compute and investment"
+question: "How should the UK secure the computing power it needs?"
+options:
+  A:
+    label: "Major provider partnership"
+    from: "old D03-A"
+    cost: { budget: 2 }
+    feasibility: "high"
+    works: { A: "up some", D: "up some", P: "up a little", CM: "down a little" }
+    fails: { E: "down a little" }
+    pleases: ["firms", "treasury"]
+    angers: { challengers: "some", workers: "a little" }
+    asymmetries: { A3: 0.5 }
+    programme: { id: "provider_contract", name: "Provider contract", ongoing: { D: 0.1 } }
+  B:
+    label: "Public and competitive compute"
+    from: "old D03-B"
+    tags: ["approval"]
+    lockIn: "operational"
+    cost: { budget: 3, capacity: 3 }
+    feasibility: "moderate"
+    works: { Alt: "up some", D: "down a little", P: "down a little" }
+    fails: { E: "down a little" }
+    pleases: ["challengers", "safety"]
+    angers: { treasury: "some", firms: "a little" }
+    asymmetries: { A6: -0.5 }
+    programme: { id: "public_compute", name: "Public compute", ongoing: { Alt: 0.1 } }
+  C:
+    label: "Conditional public finance"
+    from: "old D07-B"
+    cost: { capacity: 2 }
+    feasibility: "moderate-high"
+    works: { E: "up some", Fin: "down a little" }
+    fails: {}
+    pleases: ["treasury"]
+    angers: { firms: "a little" }
+    asymmetries: { A4: -0.5 }
+    flags: { works: ["conditional_finance"], half: ["conditional_finance"] }

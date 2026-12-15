@@ -1,0 +1,40 @@
+# D03 Frontier safeguards (specification 4.7). Text is placeholder until the writing phase.
+
+id: "D03"
+type: "decision"
+stage: 2
+level: "home"
+title: "Frontier safeguards"
+question: "How should the UK govern the most powerful AI systems?"
+options:
+  A:
+    label: "Enforceable safeguards"
+    from: "old D04-A"
+    tags: ["safeguards"]
+    cost: { capacity: 3 }
+    feasibility: "moderate"
+    modifiers: [{ when: [{ var: "X", atLeast: 3.5 }], add: 10 }, { when: [{ var: "P", atLeast: 4 }], add: -10 }]
+    works: { GN: "up some", S: "up some", GT: "up a little" }
+    fails: {}
+    supporters: "some"
+    pleases: ["safety"]
+    angers: { firms: "a lot" }
+    asymmetries: { A4: -0.5 }
+  B:
+    label: "Voluntary commitments"
+    from: "old D04-B"
+    cost: { capacity: 2 }
+    feasibility: "high"
+    works: { S: "up a little" }
+    fails: {}
+    pleases: ["firms"]
+    angers: { safety: "a little" }
+  C:
+    label: "Light-touch, pro-innovation regime"
+    cost: { budget: 1 }
+    feasibility: "high"
+    works: { A: "up some", FC: "up a little", S: "down a little" }
+    fails: { Leg: "down a little" }
+    pleases: ["firms", "challengers", "treasury"]
+    angers: { safety: "some" }
+    asymmetries: { A4: 0.25 }

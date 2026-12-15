@@ -1,0 +1,147 @@
+// The AI Futures model, built from the game's files (games/ai-futures/content and model; build plan step 1).
+// Pure: it takes the parsed YAML and returns the resolved model, with effect words turned into numbers and the
+// derived tags and national-share flags worked out. src/futures/validate.ts checks the files first; this file
+// assumes they passed. No text is invented here: names and labels come from the files.
+
+// The parsed files, by name: content files by file name, model/rules.yaml as 'rules', decisions by id.
+export interface FutureFiles {
+  world: any; loops: any; scenarios: any; groups: any; endings: any; commitments: any; rules: any;
+  decisions: Record<string, any>;
+}
+
+// A condition, as written in the files (model/rules.yaml lists the forms). The model core interprets them.
+export type Test = Record<string, any>;
+
+export interface Change { change: number; full: boolean } // full: reaches a global variable without the national share
+export type Effects = Record<string, Change>;
+
+export interface Option {
+  key: string;               // D09-A, EV07-B
+  decision: string;          // D09
+  letter: string;            // A
+  label: string;
+  collective: boolean;
+  national: boolean;
+  tags: string[];            // written (technical, approval, safeguards) and derived (confrontsPower, switching, collective, raisesAdoption)
+  lockIn: 'political' | 'operational' | null;
+  cost: { budget: number; capacity: number };
+  feasibility: string | null; // a level in rules.feasibility.levels; null for a certain surprise response
+  modifiers: { when: Test[]; add: number }[];
+  works: Effects;
+  half: Effects;
+  fails: Effects;
+  letDownScale: number;      // 1, or 2 for "supporters −some"
+  pleases: string[];
+  angers: Record<string, number>;
+  asymmetries: Record<string, number>;
+  programme: { id: string; name: string; ongoing: Record<string, number>; tags: string[] } | null;
+  commitment: string | null;
+  flags: { works: string[]; half: string[]; fails: string[] };
+  backing: Test[] | null;    // table options: what backs them at home
+  closedWhen: { when: Test[]; reason: string } | null;
+  worksIf: Test[] | null;
+  next: Record<string, any>;
+}
+
+export interface Decision {
+  id: string; type: 'decision' | 'surprise'; stage: number | null; level: 'home' | 'table' | null;
+  title: string; question: string; options: Option[];
+  changes: Effects; tractability: number; likelihood: any; forced: boolean;
+}
+
+export interface Variable { id: string; name: string; scope: 'global' | 'national'; start: number; good: string; hidden: boolean; driver?: string; neverFalls: boolean }
+
+export interface FuturesModel {
+  variables: Record<string, Variable>;
+  derived: Record<string, any>;
+  asymmetries: Record<string, { name: string; start: number }>;
+  tractability: any;
+  loops: Record<string, any>;
+  contests: Record<string, any>;
+  scenarios: Record<string, any>;
+  bands: { low: number; high: number };
+  anchors: { low: number; high: number };
+  trajectories: string[][];
+  groups: Record<string, any>;
+  commitments: Record<string, any>;
+  endings: any;
+  rules: any;
+  decisions: Record<string, Decision>;
+  options: Record<string, Option>;
+}
+
+// "up some" → +0.5, "down a little" → −0.25, a number as written; { change, full } for a response's full effect.
+export function effectNumber(v: unknown, sizes: Record<string, number>): number {
+  if (typeof v === 'number') return v;
+  const m = /^(up|down) (.+)$/.exec(String(v));
+  if (!m || !(m[2] in sizes)) throw new Error(`"${v}" is not an effect word`);
+  return (m[1] === 'up' ? 1 : -1) * sizes[m[2]];
+}
+
+function effects(raw: any, sizes: Record<string, number>, collective: boolean): Effects {
+  const out: Effects = {};
+  for (const [k, v] of Object.entries(raw ?? {})) {
+    if (k === 'tractability') continue;
+    const obj = v && typeof v === 'object' ? (v as any) : null;
+    out[k] = { change: effectNumber(obj ? obj.change : v, sizes), full: collective || !!obj?.full };
+  }
+  return out;
+}
+
+function option(decision: any, letter: string, raw: any, rules: any): Option {
+  const sizes = rules.scales.sizes;
+  const collective = !!raw.collective;
+  const works = effects(raw.works, sizes, collective);
+  const half = raw.half !== undefined ? effects(raw.half, sizes, collective)
+    : Object.fromEntries(Object.entries(works).map(([k, c]) => [k, { ...c, change: c.change * rules.scales.halfWorks }]));
+  const tags = [...(raw.tags ?? [])];
+  if (raw.lockIn === 'political') tags.push('confrontsPower');
+  if (raw.lockIn === 'operational') tags.push('switching');
+  if (collective) tags.push('collective');
+  if ((works.A?.change ?? 0) > 0) tags.push('raisesAdoption');
+  const listOf = (t: any) => (t === undefined ? null : Array.isArray(t) ? t : [t]);
+  return {
+    key: `${decision.id}-${letter}`, decision: decision.id, letter, label: raw.label,
+    collective, national: !!raw.national, tags, lockIn: raw.lockIn ?? null,
+    cost: { budget: raw.cost?.budget ?? 0, capacity: raw.cost?.capacity ?? 0 },
+    feasibility: raw.feasibility ?? null,
+    modifiers: raw.modifiers ?? [],
+    works, half, fails: effects(raw.fails, sizes, collective),
+    letDownScale: raw.supporters === 'some' ? 2 : 1,
+    pleases: raw.pleases ?? [],
+    angers: Object.fromEntries(Object.entries(raw.angers ?? {}).map(([g, s]) => [g, sizes[s as string]])),
+    asymmetries: raw.asymmetries ?? {},
+    programme: raw.programme ? { tags: [], ...raw.programme } : null,
+    commitment: raw.commitment ?? null,
+    flags: { works: raw.flags?.works ?? [], half: raw.flags?.half ?? [], fails: raw.flags?.fails ?? [] },
+    backing: listOf(raw.backing),
+    closedWhen: raw.closedWhen ? { when: raw.closedWhen.when, reason: raw.closedWhen.reason } : null,
+    worksIf: listOf(raw.worksIf),
+    next: raw.next ?? {},
+  };
+}
+
+export function buildModel(f: FutureFiles): FuturesModel {
+  const rules = f.rules;
+  const decisions: Record<string, Decision> = {};
+  const options: Record<string, Option> = {};
+  for (const [id, raw] of Object.entries(f.decisions)) {
+    const list = raw.type === 'decision' ? raw.options : raw.responses;
+    const opts = Object.entries(list).map(([letter, o]) => option(raw, letter, o, rules));
+    for (const o of opts) options[o.key] = o;
+    decisions[id] = {
+      id, type: raw.type, stage: raw.stage ?? null, level: raw.level ?? null, title: raw.title, question: raw.question ?? '',
+      options: opts, changes: effects(raw.changes, rules.scales.sizes, true),
+      tractability: raw.changes?.tractability ?? 0, likelihood: raw.likelihood ?? null, forced: !!raw.forced,
+    };
+  }
+  const variables: Record<string, Variable> = {};
+  for (const [id, v] of Object.entries<any>(f.world.variables))
+    variables[id] = { id, name: v.name, scope: v.scope, start: v.start, good: v.good, hidden: !!v.hidden, driver: v.driver, neverFalls: !!v.neverFalls };
+  return {
+    variables, derived: f.world.derived, asymmetries: f.world.asymmetries, tractability: f.world.tractability,
+    loops: f.loops.loops, contests: f.loops.contests,
+    scenarios: f.scenarios.scenarios, bands: f.scenarios.bands, anchors: f.scenarios.anchors, trajectories: f.scenarios.trajectories,
+    groups: f.groups.groups, commitments: f.commitments.commitments, endings: f.endings, rules, decisions, options,
+  };
+}

@@ -1,0 +1,19 @@
+# EV08 Cooperation opportunity (specification 4.8). Text is placeholder until the writing phase.
+
+id: "EV08"
+type: "surprise"
+title: "Cooperation opportunity"
+changes: { GK: "up a little" }
+likelihood:
+  requires: [{ var: "GK", atLeast: 2.5 }]
+  strong: [{ any: [{ var: "H", atLeast: 3.5 }, { warning: "serious" }] }, { var: "Leg", atLeast: 3.5 }]
+  protection: []
+responses:
+  A:
+    label: "Substantial reciprocal commitments"
+    collective: true
+    works: { GK: "up some", FS: "down a little" }
+  B:
+    label: "Participate selectively"
+    collective: true
+    works: { GK: "up a little" }

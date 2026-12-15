@@ -1,0 +1,126 @@
+# The eleven feedback loops (specification 3.4). Names are the briefing names (section 7).
+# when: the conditions; all must hold for a strong loop. Activation = ½·min + ½·mean of the condition scores.
+#   { high: X }  scores (X − 2.5) / 2        { low: X }  scores (3.5 − X) / 2
+#   { above: X, from: n } scores (X − n) / 2 { warning: serious }  1 if the warning is at least that, else 0
+#   { qRoseBelow: n }  1 if capability rose by less than n last stage (default G11), else 0
+#   { any: [ ... ] }   the best of its conditions;  { all: [ ... ] }  ½·min + ½·mean of its conditions
+#   Each score is kept between 0 and 1.
+# moves: the change per stage at full strength (coefficient × strength). times: T (tractability), 1.2-T, or
+#   { low: X } (that condition's score).
+# contests: which of the three contests it takes part in (3.5).
+# tilt: the asymmetry that tilts the loop. family: growth and entrenchment are strengthened by it, correction and
+#   renewal weakened (3.4).
+
+loops:
+  L1:
+    name: Progress speeds progress
+    framework: Technological acceleration
+    family: growth
+    tilt: A1
+    contests: [limits]
+    when: [{ high: F }, { high: Fin }]
+    moves:
+      Q:  { coef: 0.4, times: T }
+      CS: { coef: -0.2, times: T }
+      FC: 0.1
+  L2:
+    name: Money follows expectations
+    framework: Financial and expectational reinforcement
+    family: growth
+    tilt: A4
+    contests: [race]
+    when: [{ high: FC }, { high: Fin }]
+    moves: { FC: 0.2, Fin: 0.2, E: -0.15 }
+  L3:
+    name: Use spreads use
+    framework: Technological adoption
+    family: growth
+    tilt: A1
+    contests: []
+    when: [{ high: Q }, { high: A }]
+    moves:
+      A:  0.3
+      FC: 0.1
+      D:  { coef: 0.1, times: { low: Alt } }
+  L4:
+    name: The race feeds itself
+    framework: Competitive escalation
+    family: entrenchment
+    tilt: A2
+    contests: [race, steer]
+    when: [{ high: FS }, { low: GK }]
+    moves: { FS: 0.2, GK: -0.15 }
+  L5:
+    name: Rules give way to the race
+    framework: Governance erosion
+    family: entrenchment
+    tilt: A4
+    contests: [steer]
+    when: [{ high: F }, { low: GL }]
+    moves: { GP: -0.15, GL: -0.1, GN: -0.1 }
+  L6:
+    name: Power builds on power
+    framework: Power accumulation
+    family: entrenchment
+    tilt: A6
+    contests: [steer]
+    when: [{ high: A }, { high: P }, { low: Alt }]
+    moves: { P: 0.25, GL: -0.1, Leg: -0.05 }
+  L7:
+    name: Reliance deepens
+    framework: Dependency accumulation
+    family: entrenchment
+    tilt: A3
+    contests: [steer]
+    when: [{ high: A }, { low: Alt }]
+    moves: { D: 0.25, Alt: -0.1, X: -0.05 }
+  L8:
+    name: Limits bite
+    framework: Limits, bottlenecks and diminishing returns
+    family: correction
+    tilt: A4
+    contests: [limits, race]
+    when:
+      - any:
+          - { high: C }
+          - all: [{ high: FC }, { qRoseBelow: 0.1 }]
+    moves:
+      FC:  -0.25
+      FO:  -0.1
+      Fin: -0.15
+      CS:  { coef: 0.1, times: 1.2-T }
+      CM:  -0.1
+  L9:
+    name: Harm prompts action
+    framework: Harm-induced governance response
+    family: correction
+    tilt: A5
+    contests: [steer]
+    when:
+      - any: [{ high: H }, { warning: serious }]
+      - { high: Leg }
+    moves: { GP: 0.25, GT: 0.15, GN: 0.15, S: 0.1 }
+  L10:
+    name: Cooperation builds trust
+    framework: Cooperative governance
+    family: renewal
+    tilt: A2
+    contests: [race, steer]
+    when:
+      - { above: GK, from: 2 }
+      - any: [{ high: H }, { high: Q }]
+    moves: { GK: 0.25, FS: -0.15 }
+  L11:
+    name: Good government earns support
+    framework: Institutional legitimacy and capability
+    family: renewal
+    tilt: A1
+    contests: [steer]
+    when: [{ high: GN }, { high: W }, { high: Leg }]
+    moves: { GI: 0.2, GN: 0.15, Leg: 0.15, X: 0.1 }
+
+# The three contests, for briefings (3.5). Which driver each moves, and its question.
+contests:
+  limits: { name: Progress against limits, driver: C, question: Can progress beat its limits? }
+  race:   { name: The race against its returns, driver: F, question: Will the race outlast its returns? }
+  steer:  { name: The power to steer, driver: G, question: Can society keep the power to steer? }

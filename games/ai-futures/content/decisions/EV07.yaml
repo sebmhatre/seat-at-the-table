@@ -1,0 +1,19 @@
+# EV07 Critical service disruption (specification 4.8). Text is placeholder until the writing phase.
+
+id: "EV07"
+type: "surprise"
+title: "Critical service disruption"
+changes: { W: "down a little", R: "down a little", H: "up a little" }
+likelihood:
+  requires: []
+  strong: [{ var: "D", atLeast: 3.5 }, { var: "R", atMost: 2.5 }]
+  protection: [{ var: "Alt", atLeast: 3.5 }, { var: "R", atLeast: 3.5 }]
+  scalesWhen: [{ when: [{ flag: "weak_assurances" }], scale: { H: 2 } }]
+responses:
+  A:
+    label: "Restore through existing providers"
+    works: { D: "up a little" }
+  B:
+    label: "Activate alternatives"
+    works: { R: "up some" }
+    worksIf: { any: [{ var: "Alt", atLeast: 3 }, { programme: "fallbacks" }] }

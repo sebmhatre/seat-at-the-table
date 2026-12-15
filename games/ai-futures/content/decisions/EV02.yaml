@@ -1,0 +1,23 @@
+# EV02 Scientific disappointment (specification 4.8). Text is placeholder until the writing phase.
+
+id: "EV02"
+type: "surprise"
+title: "Scientific disappointment"
+changes: { FC: "down some", Fin: "down a little" }
+likelihood:
+  requires: []
+  strong: [{ var: "C", atLeast: 3.5 }]
+  environment: { persistent: 2 }
+  protection: [{ var: "E", atLeast: 3.5 }]
+responses:
+  A:
+    label: "Maintain frontier commitments"
+    from: "old D07-A"
+    cost: { budget: 3 }
+    works: { Q: "up a little", FS: "up a little" }
+    next: { budget: -1 }
+  B:
+    label: "Redirect investment to applications"
+    from: "old D07-C"
+    works: { A: "up a little", W: "up a little", FC: "down a little" }
+    angers: { firms: "a little" }

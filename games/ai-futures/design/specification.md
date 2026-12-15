@@ -613,7 +613,7 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 |---|---|---|---|---|---|---|---|---|
 | A Major provider partnership (old D03-A) | B2 | High | A +some; D +some; P +a little; CM (n) −a little | E −a little | Firms; Treasury | Challengers (some); Workers (a little) | Raises A3 by 0.5. Programme: provider contract (ongoing: D +0.1) | Backs D08-A |
 | B Public and competitive compute (old D03-B) | B3 C3 | Moderate | Alt +some; D −a little; P −a little | E −a little | Challengers; Safety | Treasury (some); Firms (a little) | Reduces A6 by 0.5. Operational lock-in applies. Programme: public compute (ongoing: Alt +0.1) | Backs D08-B |
-| C Conditional public finance (old D07-B) | C2 | Moderate–high | E +some; Fin −a little | none | Treasury | Firms (a little) | Reduces A4 by 0.5. Sets "conditional finance" (protects against EV04) | none |
+| C Conditional public finance (old D07-B) | C2 | Moderate–high | E +some; Fin (n) −a little | none | Treasury | Firms (a little) | Reduces A4 by 0.5. Sets "conditional finance" (protects against EV04) | none |
 
 **D08 Chips, compute and access** (table; new, grown from old D03-C)
 
@@ -637,7 +637,7 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
-| A Provider accountability compact: shared audit, exit and continuity rules | C2 | Low–moderate | GL +some; GK +a little; D −a little; R +a little | GK −a little | Allies; Safety | Firms (a lot) | Collective. Reduces A3 by 0.5 and A6 by 0.5. Political lock-in applies. Commitment: accountability compact | Backed by D09-B or D09-C in place. **Closed** after D09-A works: "The UK cannot demand exit rights it has just signed away." |
+| A Provider accountability compact (shared audit, exit and continuity rules) | C2 | Low–moderate | GL +some; GK +a little; D −a little; R +a little | GK −a little | Allies; Safety | Firms (a lot) | Collective. Reduces A3 by 0.5 and A6 by 0.5. Political lock-in applies. Commitment: accountability compact | Backed by D09-B or D09-C in place. **Closed** after D09-A works: "The UK cannot demand exit rights it has just signed away." |
 | B Shared contingency arrangements (old D10-C) | C2 | Moderate | R +some; GK +a little | GK −a little | Allies | Treasury (a little) | Collective | Backed by Alt ≥ 3 |
 | C Rely on provider assurances (old D10-A) | B1 | High | R +a little | (hidden: sets "weak assurances", which doubles the harm of a service disruption) | Firms; Treasury | Safety (a little); Allies (a little) | National. Half works: no change | none needed |
 
@@ -943,6 +943,29 @@ Run by simulation (thousands of games per player strategy and scientific environ
 | 2 Player experience | Briefings, the 36 options' stories (108 outcomes), endings, the map, player language, wording approval | Playtests on phones and laptops |
 | 3 Workshop and analysis | Facilitator view, ledger inspector, narrative explorer support, templates for the new fields | A pilot workshop can run on it |
 | Later | Stress test, sandbox, actor models, personas, counterfactual replay | |
+
+### 10.3 Defaults for building (proposed in step 1, for the owner to confirm)
+
+Building the data files (build plan, step 1) needed answers the sections above leave open. Each default below is used by the data files and the model until the owner changes it. [CALIBRATE all numbers]
+
+| # | Gap | Default |
+|---|---|---|
+| G1 | Chance words (4.4) | From the "works" figure: **Very likely** 60% or more; **Likely** 45 to 59%; **Even** 35 to 44%; **Unlikely** 20 to 34%; **Long shot** below 20%. Each feasibility level then has its own word before modifiers. |
+| G2 | Surprise likelihood (4.8) | Each surprise lists **prerequisites** (weight 0 unless all hold) and **strong conditions**. Weight 1 when none of the strong conditions holds, 2 when one does, 4 when two or more do; then × 0.5 when its protection is in place, × 0.25 when it occurred in the last two stages, and any environment multiplier (EV01, EV02). "High" means 3.5 or more and "low" 2.5 or less, as for the drivers. The conditions for each surprise are in its file. |
+| G3 | "Between" scenarios (3.7) | Low and high drivers sit at anchor values 2 and 4. When a driver is intermediate, the candidates are the scenarios that agree with the drivers that are not; the location is the nearest candidate by straight-line distance on (C, F, G), and the briefing names the two nearest ("between S5 and S7"). The nearest is what the route and endings use. |
+| G4 | Autopilot after removal (2.5) | The open option with the lowest Budget plus Capacity cost; ties go to the fewest angered-group points (a little 1, some 2, a lot 3), then to option order. Surprises take response A. |
+| G5 | Your contribution (5.1) | Each decision's direct effects as recorded, summed as absolute changes to driver components and outcomes (after the national share). The two or three largest are named. Luck: a "works" when its chance was below 35%, or a "fails" when it was 60% or more. No counterfactual replay in the first version. |
+| G6 | Test thresholds (section 9) | In the build plan's test table (step 4); the main ones: "reachable" means the final scenario in at least 2% of games for some player in some environment; "rarely last" means an average stay under two stages; "more" or "differ" means by at least 0.3 on the 1–5 scale or 10 points of chance. |
+| G7 | Order within a stage (3.3) | (1) Start: Budget and Capacity refill, programme upkeep is paid or the programme erodes, relationships drift. (2) Home decision: costs and angered groups at once, roll, effects, pleased or let-down groups, programmes and flags; standing recalculated. (3) Table decision: the same, plus commitments made or breached; standing recalculated. (4) Surprise: draw, response, effects. (5) World: the world pull, then the loops, then the consequence rules, then drivers, agency, safeguards, the warning and the scenario. (6) Recap: help and trouble, Support, the removal check, the standing record fades, programme review. |
+| G8 | Which options are "technical" or "need approval" (4.4) | Tagged in each decision file. Technical (+10 at X ≥ 3.5): D01-B, D02-A, D02-B, D02-C, D04-B, D09-C. Needs approval (+10 at Support ≥ 4): D01-A, D01-B, D04-A, D05-A, D05-B, D06-B, D07-B, D10-A, D11-C, D12-B. Options whose own modifiers already use X or Support (D03-A, D11-B) do not count it twice. |
+| G9 | Surprise responses (4.8) | Certain: no roll, unless the file says otherwise (EV07's "activate alternatives" works only if its condition holds). |
+| G10 | Emergency (3.10) | "An emergency response is offered as a surprise": a tenth surprise, **EV10 Emergency**, forced (not drawn) when the warning has been critical for two stages running. Its two responses are placeholders in its file. [DECIDE] |
+| G11 | "Q rose little last stage" (L8) | Q rose by less than 0.1. |
+| G12 | Mandate verdicts (5.1) | Each aim's measure: **Good** at 3.5 or more, **Mixed** from 2.5, **Poor** below 2.5; humanity's future is **Critical** whenever the warning ended critical. |
+| G13 | The national share (2.3) | Worked out from scope rather than marked: an effect on a global variable is scaled by the share unless its option is collective (whatever the result). A response may mark an effect `full`. The catalogue's "(n)" marks are checked against this rule. |
+| G14 | Political lock-in (3.9 and 4.4) | The two sections differ (−20 in 3.9; −10 per lock-in in 4.4). Political lock-in uses 3.9's −20 and operational lock-in its extra Budget; the generic −10 is not added on top. |
+| G15 | When an option's extras take effect (4.7) | Asymmetry changes, programmes, commitments and flags come with the works effects: in full when it works, asymmetry changes halved when it half works (programmes, commitments and flags still created), none when it fails, unless the file says otherwise (D10-C's flag comes on failure). |
+| G16 | Surprise details (4.8) | EV01's protection is GT and safeguards both 3.5 or more. EV03's "A or Q rising fast" is a rise of 0.3 or more last stage. EV08's "Leg high" is a strong condition, since protection would make an opportunity rarer. EV04's "W protected" means the response itself costs no welfare. |
 
 ---
 

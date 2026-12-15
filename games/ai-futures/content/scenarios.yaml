@@ -1,0 +1,95 @@
+# The eight scenarios (specification 3.7), their reference levels for the UK (2.4.5) and the important routes (3.8).
+# states: each driver low (2.5 or below) or high (3.5 or above). Between them a driver is intermediate (default G3).
+# dominant: the framework's dominant loops, which test T2 checks. world: the kind of world for briefings (4.2).
+# reference: the levels the world pulls the UK's A, P and D towards; S, W and R are for the ending's comparison.
+# Descriptions are the framework's own words; plausibility is narrative only and never used in play (F9).
+
+bands: { low: 2.5, high: 3.5 }
+anchors: { low: 2, high: 4 }
+
+scenarios:
+  S1:
+    name: Unrestrained acceleration
+    states: { C: low, F: high, G: low }
+    description: Rapid capability advancement and intense competition overwhelm weak governance.
+    dominant: [L1, L2, L4, L5, L6]
+    plausibility: Very high (conditional on tractability)
+    world: accelerating
+    principal: true
+    reference: { A: 4.5, P: 4.5, D: 4, S: 1.5, W: 2.5, R: 2 }
+  S2:
+    name: Acceleration under governance pressure
+    states: { C: low, F: high, G: high }
+    description: Rapid advancement coexists with strong governance efforts that may or may not be sufficient.
+    dominant: [L1, L4, L9, L10, L11]
+    plausibility: Moderate
+    world: accelerating
+    principal: true
+    reference: { A: 4, P: 3.5, D: 3.5, S: 2.5, W: 3, R: 2.5 }
+  S3:
+    name: Dormant potential
+    states: { C: low, F: low, G: low }
+    description: Further advancement is feasible, but incentives and governance remain weak.
+    dominant: []
+    plausibility: Very low
+    world: accelerating
+    principal: false
+    reference: { A: 2.5, P: 3, D: 3, S: 3, W: 2.5, R: 3 }
+  S4:
+    name: Managed development
+    states: { C: low, F: low, G: high }
+    description: Further advancement is feasible, but incentives are weak and governance strong.
+    dominant: [L9, L10, L11]
+    plausibility: Low
+    world: accelerating
+    principal: false
+    reference: { A: 3, P: 2.5, D: 2.5, S: 4, W: 3.5, R: 3.5 }
+  S5:
+    name: The expensive race
+    states: { C: high, F: high, G: low }
+    description: Competition and investment persist despite substantial scientific and material constraints.
+    dominant: [L2, L4, L5, L8]
+    plausibility: Very high
+    world: expensive
+    principal: true
+    reference: { A: 3, P: 3.5, D: 3.5, S: 2.5, W: 2.5, R: 2.5 }
+  S6:
+    name: Directed competition
+    states: { C: high, F: high, G: high }
+    description: Strong governance attempts to manage persistent constraints and technological competition.
+    dominant: [L4, L8, L9, L10, L11]
+    plausibility: Moderate
+    world: expensive
+    principal: true
+    reference: { A: 3, P: 3, D: 3, S: 3.5, W: 3, R: 3 }
+  S7:
+    name: Ungoverned expansion
+    states: { C: high, F: low, G: low }
+    description: Frontier advancement slows, but adoption, power and dependency continue growing.
+    dominant: [L3, L6, L7, L8]
+    plausibility: High
+    world: expansion
+    principal: true
+    reference: { A: 4, P: 4.5, D: 4.5, S: 2.5, W: 2.5, R: 2 }
+  S8:
+    name: Governed expansion
+    states: { C: high, F: low, G: high }
+    description: Frontier advancement slows while effective governance shapes continued innovation and adoption.
+    dominant: [L3, L8, L9, L10, L11]
+    plausibility: Moderate
+    world: expansion
+    principal: true
+    reference: { A: 4, P: 2.5, D: 2.5, S: 3.5, W: 4, R: 3.5 }
+
+# The framework's particularly important trajectories, used for route passages in briefings and endings.
+trajectories:
+  - [S5, S1]
+  - [S1, S5]
+  - [S5, S7]
+  - [S5, S6, S8]
+  - [S5, S7, S8]
+  - [S2, S1]
+  - [S6, S5]
+  - [S8, S7]
+  - [S7, S1]
+  - [S8, S2]
