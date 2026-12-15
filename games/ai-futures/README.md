@@ -7,7 +7,8 @@ A policy game about how AI futures emerge, built from the AI Futures Framework. 
 | Folder or file | What it holds |
 |---|---|
 | `design/framework.md` | The AI Futures Framework: the source the game must stay faithful to. Not edited to suit the game. |
-| `design/specification.md` | The game specification (Version 3.0, draft): how the framework becomes a game, what needs building, and the decisions for the owner. |
+| `design/specification.md` | The game specification (Version 3.5, draft): how the framework becomes a game, what needs building, and the decisions for the owner. |
+| `design/quotes.md` | The quotation register: 52 quotations, where each can appear in the game, and the checks needed before release. |
 | `design/archive/game-design-v2.md` | The earlier design (Version 2.0), kept for reference. Superseded by the specification. |
 | `content/`, `model/`, `review/` | The game's files (from the starter). Filled in during phase 1 and 2 of the build. |
 | `templates/` | Empty co-creation templates (from the starter). They will gain columns for the new fields (feasibility, costs, programmes) in phase 3. |

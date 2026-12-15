@@ -1,6 +1,6 @@
 # AI Futures: game specification
 
-**Version 3.4, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1), how home and the table interact (2.4) and the home-and-table campaign (4.1, 4.7). Nothing is built yet.
+**Version 3.5, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1), how home and the table interact (2.4), the home-and-table campaign (4.1, 4.7) and quotations (6.4). Nothing is built yet.
 
 - **The source:** `framework.md`, the AI Futures Framework. This specification must stay faithful to it. Where it adds to or departs from the framework, it says so.
 - **The previous design:** `archive/game-design-v2.md`. Much of it is adopted here; section 12 lists what changed and why.
@@ -698,6 +698,38 @@ A simple map rather than Version 2.0's full terrain: constraints across, incenti
 | Stress test | later (decided) | Catastrophe enabled, assumptions shown |
 | Analytical sandbox | later | Scientific environment, loop coefficients and tilts adjustable |
 
+### 6.4 Quotations
+
+Real voices bring the world in at the moments that matter: a short, attributed quotation from research, an international body, a law, a government or a commentator. The register, with each quotation's moments and the checks still needed, is `quotes.md` (owner's list of 15 December 2026, 52 quotations).
+
+**Where they appear**
+
+| Moment | When |
+|---|---|
+| Decisions, at home and at the table | Every decision screen, under the question |
+| Surprises | The surprise screen, with its two responses |
+| Briefings | Only when something changed: a contest turned, a loop became strong, the world arrived in a new scenario, the warning rose, fog set in, or an option was closed by lock-in |
+| Opening and ending | The mandate; the named ending; the closing note that the game explores and does not predict |
+
+Not on outcome or recap screens, which are about the result of the player's own choice.
+
+**How one is chosen**
+
+1. Take the quotations tagged to the moment that have not been shown in this game.
+2. Prefer one that matches the current state (for a safeguards decision while the warning is serious, the security-institute quotation before a general one).
+3. Then the highest rating; then at random among equals.
+4. At most one quotation per screen; none repeated in a game. If none is left, the screen shows none.
+
+**Rules**
+
+- **A decision's quotation frames the dilemma; it never argues for one option.** A quotation that favours one option is used elsewhere (a surprise or a briefing), not on that decision's screen.
+- **Verbatim.** No change except a marked ellipsis that keeps the meaning. Quotations are exempt from the plain-language rule (1.4); the attribution line is not.
+- **Short on phones.** Decision screens take quotations of 25 words or fewer. On phones it is shown in full, in at most four lines.
+- **The type is always shown** beside the source: Research, International body, Law or standard, Government aim, Viewpoint or Scenario. Government aims add "a stated aim, not evidence it will happen"; Scenario adds "hypothetical, not a forecast".
+- **Source sheet.** Tapping a quotation opens its full source, date and link. In the learning mode it also shows a plain line on why it fits, from the owner's framework note, with the framework term (for example "Power builds on power (L6)").
+- **Verified before release.** A quotation is marked verified only after it has been compared word for word with its source (section 8). A public build refuses any unverified quotation.
+- The facilitator view lists the quotations each player saw.
+
 ---
 
 ## 7. Player language
@@ -754,7 +786,7 @@ Sources support the qualitative setting, not the numbers. Each must be verified,
 | REF10 | Bank of England, AI Consortium Report 2026 (members' analysis, not Bank or FCA policy) | December 2026 | Common dependencies, operational resilience | [CHECK] |
 | REF11 | Bank of England, AI in UK Financial Services | 2026 | Adoption and third-party dependencies | [CHECK] |
 
-Version 2.0's decision–evidence mapping is adopted. News lines in the game must come from verified sources.
+Version 2.0's decision–evidence mapping is adopted. News lines in the game must come from verified sources. The same rule applies to the quotations (6.4): each is checked word for word against its source, as listed in `quotes.md`.
 
 ---
 
@@ -806,6 +838,7 @@ Run by simulation (thousands of games per player strategy and scientific environ
 | Five-part endings, named endings and UK positions by rule order | New |
 | Ledger | New (extends the history the engine keeps) |
 | The map | New screen |
+| Quotations: the register as content, moment tags, the choice rule, the source sheet | New (a content file and a screen element); the content check refuses unverified quotations in public builds |
 | Facilitator and analysis views of loops and asymmetries | Extensions of existing tools |
 | Stress test, sandbox, actor decision models, other personas, counterfactual replay | Later |
 
@@ -840,10 +873,12 @@ Settled by the owner on 15 December 2026.
 | 11 | Risk clusters and pathways | **One safety and harm track plus the warning** in the first version; clusters and pathways revisited once defined |
 | 12 | Named endings | **All fourteen**, chosen by ordered rules (5.2) |
 | 13 | Player-facing names | **Plain names as drafted** (section 7), with the framework's terms beside them for professionals |
+| 14 | Quotations | **Shown at decisions and other key moments**, from the owner's register (6.4, `quotes.md`) |
 
 **Still open**
 
 - The names of the UK's positions (5.4).
+- Whether to keep Q037 (a fictional event naming real countries), and replacements for the fragments Q029 and Q052 (`quotes.md`, checks).
 
 ---
 
