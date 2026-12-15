@@ -391,6 +391,26 @@ At the start, each game draws a **hidden level of scientific tractability** T (d
 
 **Tractability can change** (decided): a frontier breakthrough (EV01) raises T by 0.3, up to 1.5, for the rest of the game, so a persistent-constraints world can open up. [CALIBRATE the size]
 
+### 3.6a Uncertain starting values
+
+Decided by the owner on 15 December 2026: the game starts **close to the real world today**, but where the real world is uncertain, each game draws its own starting value within a range. **Every start drawn this way must be able to reach several endings** (test T17); no start may fix the destination.
+
+The drawn values are hidden, like tractability (3.6). While fog holds (A5 ≥ 4, as it does at the start, 6.1) the player sees them as ranges; the ending reveals the world they actually played ("Scientific barriers were lower than anyone thought").
+
+| Variable | Central value | Range | Why it is uncertain |
+|---|---|---|---|
+| CS Scientific barriers | 3.5 | 2.75 to 4.25 | Whether current methods keep scaling is disputed |
+| CM Material constraints | 4 | 3.5 to 4.5 | Energy, chips and grid build-out are hard to forecast |
+| FC Commercial incentives | 5 | 4.25 to 5 | Returns on investment are not yet proven |
+| FO Scientific and other incentives | 4 | 3.5 to 4.5 | |
+| Fin Financing available | 4 | 3.25 to 4.75 | Investor patience is unknown |
+| Q How powerful AI has become | 2.5 | 2 to 3 | Capabilities are hard to measure (A5) |
+| GT Technical governability | 2.5 | 2 to 3 | How far evaluation methods work is unclear |
+
+Everything else starts at its central value: the UK's own conditions, the other governance components and strategic incentives are observable today. Each value is drawn evenly within its range, from the game's seed but separately from the dice, so the same seed gives the same start. The central values are the start the specification describes elsewhere (for example T1). [CALIBRATE the ranges; DECIDE which variables are uncertain]
+
+"Several endings" (T17) is defined as: from every start in a sample across the ranges (each corner of the ranges and 50 random draws), at least **three** of the six principal futures are each the final scenario in at least 1% of games, over all computer players and scientific environments. [DECIDE the number]
+
 ### 3.7 Scenario location
 
 Each driver is **low** at 2.5 or below, **high** at 3.5 or above, and **intermediate** between. The scenario is set by the high and low states:
@@ -885,7 +905,7 @@ Run by simulation (thousands of games per player strategy and scientific environ
 
 | Test | Passes when |
 |---|---|
-| T1 Start | The starting state is S5 (C 3.85, F 4.9, G 2.24). |
+| T1 Start | The central start is S5 (C 3.85, F 4.9, G 2.24); every drawn start (3.6a) is S5 or between S5 and a neighbouring scenario. |
 | T2 Dominant loops | In stages spent in each scenario, its framework dominant loops are among the strongest (for example S5: L2, L4, L5, L8). |
 | T3 Structural advantage | With no player action, growth and entrenchment together are stronger than correction and renewal. |
 | T4 Policy reduces asymmetries | Strategies that reduce A2, A5 and A6 strengthen governance more than the same strategies with the asymmetries held fixed. |
@@ -901,6 +921,7 @@ Run by simulation (thousands of games per player strategy and scientific environ
 | T14 Home sets the position | Strategies that build GN, X and Alt before going to the table make collective options work more often, and move the drivers more, than the same table choices without that preparation. |
 | T15 Capture | In games where the player pleased the leading firms through stages 1 to 3, crossing them in stages 5 and 6 costs more Support than in games where they did not. |
 | T16 No safe group | No strategy keeps all six groups Friendly or better; each group is hostile at some point in some games; strategies that ignore one group entirely are removed from the post more often. |
+| T17 Every start stays open | From every start in the sample across the uncertain ranges (3.6a), at least three of the six principal futures can be reached (each in at least 1% of games). |
 
 ---
 

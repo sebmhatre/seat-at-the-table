@@ -104,6 +104,12 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
     if (!['maxmin', 'maxmean', 'meanmin', 'mean'].includes(d.formula)) err(`content/world.yaml: ${id} has an unknown formula "${d.formula}".`);
     for (const t of d.of ?? []) { const v = typeof t === 'object' ? t.inv : t; if (!vars.has(v)) err(`content/world.yaml: ${id} uses unknown variable "${v}".`); }
   }
+  for (const [id, r] of Object.entries<any>(f.world.uncertain ?? {})) {
+    const v = f.world.variables?.[id];
+    if (!v) err(`content/world.yaml uncertain: unknown variable "${id}".`);
+    else if (!Array.isArray(r) || r.length !== 2 || r[0] < min || r[1] > max || r[0] > v.start || r[1] < v.start)
+      err(`content/world.yaml uncertain: ${id} needs [low, high] within ${min} to ${max}, around its start ${v.start}.`);
+  }
   for (const [id, a] of Object.entries<any>(f.world.asymmetries ?? {}))
     if (typeof a.start !== 'number' || a.start < min || a.start > max) err(`content/world.yaml: asymmetry ${id} starts outside ${min} to ${max}.`);
 

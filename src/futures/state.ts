@@ -16,6 +16,7 @@ export interface State {
   v: Record<string, number>;             // the world's variables (content/world.yaml)
   asym: Record<string, number>;
   environment: string;                   // tractable, persistent or uneven (3.6)
+  starts: Record<string, number>;        // the uncertain starting values this game drew (3.6a)
   tBoost: number;                        // added to tractability by breakthroughs
   budget: number;
   capacity: number;

@@ -35,6 +35,17 @@ variables:
   R:   { name: Resilience, scope: national, start: 3, good: up }
   E:   { name: Financial health, scope: national, start: 3, good: up }
 
+# Uncertain starting values (specification 3.6a): each game draws these evenly within [low, high], from its seed
+# but apart from the dice. The variables' start values above are the central start.
+uncertain:
+  CS:  [2.75, 4.25]
+  CM:  [3.5, 4.5]
+  FC:  [4.25, 5]
+  FO:  [3.5, 4.5]
+  Fin: [3.25, 4.75]
+  Q:   [2, 3]
+  GT:  [2, 3]
+
 # Worked out each stage. Terms: a variable id, or { inv: id } for 6 minus it.
 # maxmin: wMax·max + wMin·min. maxmean: wMax·max + wMean·mean. meanmin: wMean·mean + wMin·min.
 derived:

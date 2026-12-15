@@ -28,15 +28,25 @@ export interface ChoiceResult { step: Step; choice: string; result: Result | nul
 
 type Phase = 'home' | 'table' | 'surprise' | 'review' | 'end';
 
-export interface GameOptions { environment?: string }
+// environment: fix the scientific environment. starts: fix uncertain starting values (the rest are drawn);
+// central: start every uncertain value at its central value (the worked examples in the tests use this).
+export interface GameOptions { environment?: string; starts?: Record<string, number>; central?: boolean }
 
 export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) {
   const rng: Rng = mulberry32(seed);
   const envs = Object.keys(m.tractability.environments);
   const v: Record<string, number> = Object.fromEntries(Object.values(m.variables).map((x) => [x.id, x.start]));
+  // Uncertain starting values (3.6a): drawn from their own random numbers, so the dice are the same either way.
+  const startRng = mulberry32((seed ^ 0x5eed5eed) >>> 0);
+  const starts: Record<string, number> = {};
+  for (const [k, [lo, hi]] of Object.entries(m.uncertain).sort(([a], [b]) => a.localeCompare(b))) {
+    const u = startRng();
+    starts[k] = opts.starts?.[k] ?? (opts.central ? m.variables[k].start : lo + u * (hi - lo));
+    v[k] = starts[k];
+  }
   const st: State = {
     stage: 1, v, asym: Object.fromEntries(Object.entries(m.asymmetries).map(([k, a]) => [k, a.start])),
-    environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], tBoost: 0,
+    environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], starts, tBoost: 0,
     budget: m.rules.resources.budget.start, capacity: m.rules.resources.capacity.start,
     rel: Object.fromEntries(Object.keys(m.groups).map((g) => [g, m.rules.groups.start])), helpAt: {}, troubleAt: {},
     recordShift: 0, programmes: [], commitments: {}, broken: [], flags: [], chosen: {}, occurred: [], collectiveWorked: 0,

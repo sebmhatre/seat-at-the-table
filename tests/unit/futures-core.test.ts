@@ -16,7 +16,7 @@ import {
 } from '../../src/futures/state.ts';
 
 const m = buildModel(loadFutureFiles(join(ROOT, 'games', 'ai-futures')));
-const tractable = { environment: 'tractable' };
+const tractable = { environment: 'tractable', central: true };
 // A seed whose first random number is below (or at least) a value: the first roll when the environment is given.
 const seedWhere = (ok: (u: number) => boolean) => { for (let s = 1; ; s++) if (ok(mulberry32(s)())) return s; };
 // Plays until the given decision is current, taking the planned letters, response A and "keep".
@@ -58,6 +58,28 @@ describe('the starting world (3.2, 3.7)', () => {
     g.st.rel.firms = 5;
     expect(support(m, g.st)).toBeCloseTo((5 * 1.125 + 3 * (0.75 + 1 + 1 + 1 + 1)) / (1.125 + 4.75), 9);
     g.st.rel.firms = 3;
+  });
+});
+
+describe('uncertain starting values (3.6a)', () => {
+  it('draws each within its range, the same for the same seed, and leaves the dice alone', () => {
+    const a = makeGame(m, 9), b = makeGame(m, 9), c = makeGame(m, 10);
+    for (const [k, [lo, hi]] of Object.entries(m.uncertain)) {
+      expect(a.st.v[k]).toBeGreaterThanOrEqual(lo);
+      expect(a.st.v[k]).toBeLessThanOrEqual(hi);
+      expect(a.st.starts[k]).toBe(a.st.v[k]);
+    }
+    expect(b.st.starts).toEqual(a.st.starts);
+    expect(c.st.starts).not.toEqual(a.st.starts);
+    const drawn = makeGame(m, 9, { environment: 'tractable' }), central = makeGame(m, 9, tractable);
+    expect(drawn.choose('C').roll).toBe(central.choose('C').roll);
+    expect(makeGame(m, 9, { starts: { CS: 4 } }).st.v.CS).toBe(4);
+  });
+  it('always starts in the expensive race or next to it (T1)', () => {
+    for (let s = 1; s <= 300; s++) {
+      const p = makeGame(m, s).st.places[0];
+      expect(p.scenario === 'S5' || p.between === 'S5').toBe(true);
+    }
   });
 });
 

@@ -12,6 +12,8 @@ export interface Ending {
   luck: { option: string; chance: number; result: string; kind: 'lucky' | 'unlucky' }[];
   removed: boolean; removedAt: number | null;
   standing: number;
+  starts: Record<string, number>;                             // the uncertain starting values, revealed (3.6a)
+  environment: string;
 }
 
 export function ending(m: FuturesModel, st: State, rolls: { option: string; chance: number; result: string }[] = []): Ending {
@@ -44,5 +46,6 @@ export function ending(m: FuturesModel, st: State, rolls: { option: string; chan
   return {
     scenario: place.scenario, between: place.between, named, route: st.places.map((p) => p.scenario), position,
     mandate, ukVsWorld, contributions, luck, removed: st.removed, removedAt: st.removedAt, standing: standing(m, st),
+    starts: st.starts, environment: st.environment,
   };
 }

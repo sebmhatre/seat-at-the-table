@@ -54,6 +54,7 @@ export interface Variable { id: string; name: string; scope: 'global' | 'nationa
 export interface FuturesModel {
   variables: Record<string, Variable>;
   derived: Record<string, any>;
+  uncertain: Record<string, [number, number]>;   // uncertain starting values (3.6a)
   asymmetries: Record<string, { name: string; start: number }>;
   tractability: any;
   loops: Record<string, any>;
@@ -140,7 +141,7 @@ export function buildModel(f: FutureFiles): FuturesModel {
   for (const [id, v] of Object.entries<any>(f.world.variables))
     variables[id] = { id, name: v.name, scope: v.scope, start: v.start, good: v.good, hidden: !!v.hidden, driver: v.driver, neverFalls: !!v.neverFalls };
   return {
-    variables, derived: f.world.derived, asymmetries: f.world.asymmetries, tractability: f.world.tractability,
+    variables, derived: f.world.derived, uncertain: f.world.uncertain ?? {}, asymmetries: f.world.asymmetries, tractability: f.world.tractability,
     loops: f.loops.loops, contests: f.loops.contests,
     scenarios: f.scenarios.scenarios, bands: f.scenarios.bands, anchors: f.scenarios.anchors, trajectories: f.scenarios.trajectories,
     groups: f.groups.groups, commitments: f.commitments.commitments, endings: f.endings, rules, ui: f.ui ?? {}, decisions, options,
