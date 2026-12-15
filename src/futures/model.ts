@@ -5,7 +5,7 @@
 
 // The parsed files, by name: content files by file name, model/rules.yaml as 'rules', decisions by id.
 export interface FutureFiles {
-  world: any; loops: any; scenarios: any; groups: any; endings: any; commitments: any; rules: any;
+  world: any; loops: any; scenarios: any; groups: any; endings: any; commitments: any; rules: any; ui?: any;
   decisions: Record<string, any>;
 }
 
@@ -66,6 +66,7 @@ export interface FuturesModel {
   commitments: Record<string, any>;
   endings: any;
   rules: any;
+  ui: any;                   // content/ui.yaml: words the model needs, such as why an option is closed
   decisions: Record<string, Decision>;
   options: Record<string, Option>;
 }
@@ -142,6 +143,6 @@ export function buildModel(f: FutureFiles): FuturesModel {
     variables, derived: f.world.derived, asymmetries: f.world.asymmetries, tractability: f.world.tractability,
     loops: f.loops.loops, contests: f.loops.contests,
     scenarios: f.scenarios.scenarios, bands: f.scenarios.bands, anchors: f.scenarios.anchors, trajectories: f.scenarios.trajectories,
-    groups: f.groups.groups, commitments: f.commitments.commitments, endings: f.endings, rules, decisions, options,
+    groups: f.groups.groups, commitments: f.commitments.commitments, endings: f.endings, rules, ui: f.ui ?? {}, decisions, options,
   };
 }

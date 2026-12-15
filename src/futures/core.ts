@@ -1,0 +1,352 @@
+// AI Futures: the stage cycle (build plan step 2; specification 3.3 and default G7). A game is a seed plus the
+// list of choices, so it can be replayed exactly. Choices are an option or response letter ("A"), or at a
+// programme review "keep" or "end:id,id". Text the player sees comes from the files; this file only works things out.
+import { mulberry32, type Rng } from '../engine/rng.ts';
+import type { Decision, Effects, FuturesModel, Option } from './model.ts';
+import {
+  breaching, clamp, consequenceTargets, costNow, derived, emptyNext, holds, locate, lockInAt, loopStrength, matching, read, scenarioNow,
+  score, share, standing, support, surpriseWeights, tractability, warningLevel, weight, wordFor, type Level, type Place, type Result, type State,
+} from './state.ts';
+
+export interface OptionView {
+  letter: string; key: string; label: string;
+  available: boolean; closed: string | null;     // why it is closed (lock-in, contradiction or cost), or null
+  chance: [number, number, number] | null;        // works, half, fails in percent; null when certain
+  word: string | null;                            // the chance word (G1)
+  modifiers: { why: string; add: number }[];      // what moved the chance, for the learning mode and tests
+  cost: { budget: number; capacity: number };
+  backed: 'backed' | 'unbacked' | null;           // collective options at the table (2.4.3)
+  matches: string[]; breaches: string[];          // commitments it would match or break (2.4.4)
+  pleases: string[]; angers: Record<string, number>;
+}
+export type Step =
+  | { t: 'decision'; stage: number; id: string; level: 'home' | 'table'; options: OptionView[] }
+  | { t: 'surprise'; stage: number; id: string; options: OptionView[] }
+  | { t: 'review'; stage: number; programmes: { id: string; name: string; status: string }[] }
+  | { t: 'end' };
+export interface ChoiceResult { step: Step; choice: string; result: Result | null; roll: number | null }
+
+type Phase = 'home' | 'table' | 'surprise' | 'review' | 'end';
+
+export interface GameOptions { environment?: string }
+
+export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) {
+  const rng: Rng = mulberry32(seed);
+  const envs = Object.keys(m.tractability.environments);
+  const v: Record<string, number> = Object.fromEntries(Object.values(m.variables).map((x) => [x.id, x.start]));
+  const st: State = {
+    stage: 1, v, asym: Object.fromEntries(Object.entries(m.asymmetries).map(([k, a]) => [k, a.start])),
+    environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], tBoost: 0,
+    budget: m.rules.resources.budget.start, capacity: m.rules.resources.capacity.start,
+    rel: Object.fromEntries(Object.keys(m.groups).map((g) => [g, m.rules.groups.start])), helpAt: {}, troubleAt: {},
+    recordShift: 0, programmes: [], commitments: {}, broken: [], flags: [], chosen: {}, occurred: [], collectiveWorked: 0,
+    places: [], loopStrengths: {}, rose: {}, warning: 0, criticalRun: 0, supportLowRun: 0, removed: false, removedAt: null,
+    next: emptyNext(), now: emptyNext(), ledger: [],
+  };
+  const loc = locate(m, st.v);
+  st.warning = warningLevel(m, st, loc.scenario);
+  st.places.push({ stage: 0, ...loc, warning: st.warning });
+
+  let phase: Phase = 'home';
+  let surprise: string | null = null;
+  const choices: string[] = [];
+  const stageDef = () => m.rules.stages[st.stage - 1];
+
+  // Changes a variable, kept on the scale (harm never falls), and records it in the ledger.
+  const set = (k: string, x: number, cause: string, source: string) => {
+    const before = st.v[k];
+    let after = clamp(x, 1, 5);
+    if (m.variables[k].neverFalls) after = Math.max(before, after);
+    if (Math.abs(after - before) < 1e-12) return;
+    st.v[k] = after;
+    st.ledger.push({ stage: st.stage, cause, source, v: k, before, after });
+  };
+  const bump = (k: string, d: number, cause: string, source: string) => set(k, st.v[k] + d, cause, source);
+  // Applies effects: global variables take the national share unless the effect reaches them in full (G13).
+  const apply = (e: Effects, cause: string, source: string, scale: Record<string, number> = {}) => {
+    const sh = share(m, st);
+    for (const [k, c] of Object.entries(e)) {
+      const s = m.variables[k].scope === 'global' && !c.full ? sh : 1;
+      bump(k, c.change * s * (scale[k] ?? 1), cause, source);
+    }
+  };
+  const relBump = (g: string, d: number) => { st.rel[g] = clamp(st.rel[g] + d, 1, 5); };
+  const asymBump = (a: string, d: number) => { st.asym[a] = clamp(st.asym[a] + d, 1, 5); };
+
+  // Feasibility (4.4): the level, then every modifier, moved point by point within the floors.
+  function chance(o: Option, level: Level): { chance: [number, number, number] | null; mods: { why: string; add: number }[] } {
+    if (!o.feasibility) return { chance: null, mods: [] };
+    const r = m.rules, mods: { why: string; add: number }[] = [];
+    const add = (why: string, n: number) => mods.push({ why, add: n });
+    for (const x of o.modifiers) if (holds(m, st, x.when, level)) add('option', x.add);
+    if (o.tags.includes('technical') && holds(m, st, r.modifiers.technical.when, level)) add('expertise', r.modifiers.technical.add);
+    if (o.tags.includes('approval') && holds(m, st, r.modifiers.approval.when, level)) add('support', r.modifiers.approval.add);
+    for (const g of Object.keys(o.angers))
+      if (st.rel[g] < r.groups.trouble.below && weight(m, st, g, level) >= r.modifiers.hostileAngered.weightAtLeast) add(`hostile:${g}`, r.modifiers.hostileAngered.add);
+    if (o.collective) {
+      for (const x of r.modifiers.collective) if (holds(m, st, x.when, level)) add('cooperation', x.add);
+      for (const x of r.modifiers.table.standing) if (holds(m, st, x.when, level)) add('standing', x.add);
+      if (o.backing) add(holds(m, st, o.backing, level) ? 'backed' : 'unbacked', holds(m, st, o.backing, level) ? r.modifiers.table.backed : r.modifiers.table.unbacked);
+    }
+    if (level === 'home' && (o.tags.includes('safeguards') || o.tags.includes('confrontsPower')))
+      for (const x of r.modifiers.home.worldGovernance) if (holds(m, st, x.when, level)) add('world', x.add);
+    if (matching(m, st, o).length) add('commitment', r.commitments.match.feasibility);
+    if (o.lockIn === 'political') { const l = lockInAt(m, st, 'political'); if (l.measure >= l.strained - 1e-9) add('lockIn', r.lockIn.political.strained.feasibility); }
+    for (const x of st.now.feasibility) if (o.tags.includes(x.tag)) add(`group:${x.tag}`, x.add);
+    let [w, h, f] = r.feasibility.levels[o.feasibility] as number[];
+    let net = mods.reduce((s, x) => s + x.add, 0);
+    for (; net > 0; net--) { if (f > r.feasibility.minFails) { f--; w++; } else if (h > 0) { h--; w++; } }
+    for (; net < 0; net++) { if (w > r.feasibility.minWorks) { w--; f++; } }
+    return { chance: [w, h, f], mods };
+  }
+
+  function closedWhy(o: Option): string | null {
+    const ui = m.ui ?? {};
+    if (o.closedWhen && holds(m, st, o.closedWhen.when)) return o.closedWhen.reason;
+    if (o.lockIn) {
+      const l = lockInAt(m, st, o.lockIn);
+      const exempt = o.lockIn === 'political' && holds(m, st, m.rules.lockIn.political.closed.unless);
+      if (l.measure >= l.closed - 1e-9 && !exempt) return ui.closed?.[o.lockIn] ?? `Closed (${o.lockIn} lock-in).`;
+    }
+    return null;
+  }
+
+  function view(d: Decision, o: Option, level: Level): OptionView {
+    const c = chance(o, level), cost = costNow(m, st, o);
+    const closed = closedWhy(o);
+    const afford = cost.budget <= st.budget && cost.capacity <= st.capacity;
+    return {
+      letter: o.letter, key: o.key, label: o.label,
+      available: !closed && afford, closed: closed ?? (afford ? null : (m.ui?.closed?.cost ?? 'Not enough Budget or Capacity.')),
+      chance: c.chance, word: c.chance ? wordFor(m.rules.feasibility.words, c.chance[0]) : null, modifiers: c.mods, cost,
+      backed: o.collective && o.backing && d.type === 'decision' ? (holds(m, st, o.backing, level) ? 'backed' : 'unbacked') : null,
+      matches: matching(m, st, o), breaches: breaching(m, st, o), pleases: o.pleases, angers: o.angers,
+    };
+  }
+  // If nothing is open and affordable, the options not closed by a rule become open at what the player can pay.
+  function views(d: Decision, level: Level): OptionView[] {
+    const list = d.options.map((o) => view(d, o, level));
+    if (!list.some((x) => x.available)) for (const x of list) if (!closedWhy(d.options.find((o) => o.letter === x.letter)!)) { x.available = true; x.closed = null; }
+    return list;
+  }
+
+  function current(): Step {
+    if (phase === 'end') return { t: 'end' };
+    if (phase === 'review') return { t: 'review', stage: st.stage, programmes: st.programmes.map((p) => ({ id: p.id, name: p.name, status: p.status })) };
+    if (phase === 'surprise') return { t: 'surprise', stage: st.stage, id: surprise!, options: views(m.decisions[surprise!], null) };
+    const id = stageDef()[phase];
+    return { t: 'decision', stage: st.stage, id, level: phase, options: views(m.decisions[id], phase) };
+  }
+
+  // Resolves an option or response (G7 (2) and (3); G15 for when its extras apply).
+  function resolve(d: Decision, o: Option, v: OptionView, level: Level): { result: Result; roll: number | null } {
+    const src = o.key;
+    st.budget = Math.max(0, st.budget - v.cost.budget);
+    st.capacity = Math.max(0, st.capacity - v.cost.capacity);
+    for (const [g, s] of Object.entries(o.angers)) relBump(g, -s);
+    for (const c of breaching(m, st, o)) {
+      st.recordShift += m.rules.commitments.breach.standingRecord;
+      bump('GK', m.rules.commitments.breach.GK, 'breach', `${src}:${c}`);
+      delete st.commitments[c];
+      st.broken.push(c);
+    }
+    let result: Result = 'works', roll: number | null = null;
+    if (v.chance) {
+      roll = rng();
+      const [w, h] = v.chance;
+      result = roll * 100 < w ? 'works' : roll * 100 < w + h ? 'half' : 'fails';
+    }
+    const worksIfFails = o.worksIf && !holds(m, st, o.worksIf, level);
+    if (!worksIfFails) apply(result === 'works' ? o.works : result === 'half' ? o.half : o.fails, d.type, src);
+    if (result !== 'fails' && !worksIfFails) {
+      for (const g of o.pleases) relBump(g, m.rules.groups.pleasedGain);
+      const k = result === 'half' ? m.rules.scales.halfWorks : 1;
+      for (const [a, x] of Object.entries(o.asymmetries)) asymBump(a, x * k);
+      if (o.programme && !st.programmes.some((p) => p.id === o.programme!.id))
+        st.programmes.push({ ...o.programme, option: src, status: holds(m, st, m.rules.programmes.underDevelopmentWhen) ? 'developing' : 'operational', paused: false, eroded: false });
+      if (o.commitment && o.collective) st.commitments[o.commitment] = src;
+      if (o.collective && result === 'works') st.collectiveWorked++;
+    }
+    if (result === 'fails') {
+      for (const g of o.pleases) relBump(g, -m.rules.groups.letDown * o.letDownScale);
+      if (v.backed === 'unbacked') st.recordShift += m.rules.modifiers.table.unbackedFailStanding;
+    }
+    for (const fl of o.flags[result]) if (!st.flags.includes(fl)) st.flags.push(fl);
+    if (o.next.budget) st.next.budget += o.next.budget;
+    if (d.type === 'decision') st.chosen[d.id] = { letter: o.letter, result };
+    return { result, roll };
+  }
+
+  // Draws this stage's surprise (4.8, G2), or forces the emergency (G10).
+  function drawSurprise(): string | null {
+    const S = m.rules.surprises;
+    for (const [id, when] of Object.entries<any>(S.forced ?? {})) if (holds(m, st, when) && !st.occurred.some((o) => o.id === id && st.stage - o.stage < 2)) return id;
+    if (rng() >= S.drawChance) return null;
+    const pool = surpriseWeights(m, st);
+    const total = pool.reduce((s, [, w]) => s + w, 0);
+    if (!total) return null;
+    let u = rng() * total;
+    for (const [id, w] of pool) { if ((u -= w) < 0) return id; }
+    return pool[pool.length - 1][0];
+  }
+  function startSurprise(id: string) {
+    const d = m.decisions[id], L = d.likelihood ?? {};
+    const scale: Record<string, number> = {};
+    if ((L.protection ?? []).length && holds(m, st, L.protection)) Object.assign(scale, L.protectionScales ?? {});
+    for (const s of L.scalesWhen ?? []) if (holds(m, st, s.when)) for (const [k, x] of Object.entries<number>(s.scale)) scale[k] = (scale[k] ?? 1) * x;
+    apply(d.changes, 'surprise', id, scale);
+    if (d.tractability) st.tBoost += d.tractability;
+    st.occurred.push({ id, stage: st.stage });
+    if (d.forced) st.criticalRun = 0;
+  }
+
+  // The world update (G7 (5)): world pull, programmes, loops, consequences, drivers, warning, scenario.
+  function worldUpdate() {
+    const before = { A: st.v.A, Q: st.v.Q };
+    const place = scenarioNow(st), r = m.rules;
+    const refs = [place.scenario, place.between].filter(Boolean).map((s) => m.scenarios[s!].reference);
+    const rate = holds(m, st, r.worldPull.roomToDiffer.when) ? r.worldPull.roomToDiffer.rate : r.worldPull.rate;
+    for (const k of r.worldPull.vars) { const target = refs.reduce((s, x) => s + x[k], 0) / refs.length; bump(k, rate * (target - st.v[k]), 'pull', place.scenario); }
+    for (const p of st.programmes) if (p.status === 'operational' && !p.paused && !p.eroded) for (const [k, x] of Object.entries(p.ongoing)) bump(k, x, 'programme', p.id);
+    // Loops: every strength from the same state, then every move.
+    const T = tractability(m, st);
+    const strengths = Object.fromEntries(Object.keys(m.loops).map((id) => [id, loopStrength(m, st, id)]));
+    const moves: [string, number, string][] = [];
+    for (const [id, l] of Object.entries<any>(m.loops)) for (const [k, mv] of Object.entries<any>(l.moves)) {
+      const coef = typeof mv === 'number' ? mv : mv.coef;
+      const times = typeof mv === 'number' ? 1 : mv.times === 'T' ? T : mv.times === '1.2-T' ? 1.2 - T : score(m, st, mv.times);
+      moves.push([k, coef * times * strengths[id], id]);
+    }
+    for (const [k, x, id] of moves) bump(k, x, 'loop', id);
+    st.loopStrengths = strengths;
+    // Consequence rules (3.4), each from the same state.
+    const c = r.consequences, v = { ...st.v }, tg = consequenceTargets(m, v);
+    set('S', v.S + c.safety.rate * (tg.S - v.S), 'consequence', 'safety');
+    set('H', v.H + tg.harm, 'consequence', 'harm');
+    set('W', v.W + c.welfare.rate * (tg.W - v.W), 'consequence', 'welfare');
+    set('R', v.R + c.resilience.rate * (tg.R - v.R), 'consequence', 'resilience');
+    st.rose = { A: st.v.A - before.A, Q: st.v.Q - before.Q };
+    const loc = locate(m, st.v);
+    const lvl = warningLevel(m, st, loc.scenario);
+    st.criticalRun = lvl >= 2 ? st.criticalRun + 1 : 0;
+    st.warning = st.criticalRun >= r.warnings.emergencyAfter ? 3 : lvl;
+    st.places.push({ stage: st.stage, ...loc, warning: st.warning } as Place);
+  }
+
+  // The recap (G7 (6)): help and trouble, the removal check, the record fades.
+  function recap() {
+    const R = m.rules.groups;
+    for (const [id, g] of Object.entries<any>(m.groups)) {
+      const cool = (at: number | undefined) => at === undefined || st.stage - at >= R.help.cooldown;
+      const part = st.rel[id] >= R.help.atLeast && cool(st.helpAt[id]) ? 'help' : st.rel[id] < R.trouble.below && cool(st.troubleAt[id]) ? 'trouble' : null;
+      if (!part) continue;
+      (part === 'help' ? st.helpAt : st.troubleAt)[id] = st.stage;
+      const e = g[part];
+      for (const [k, x] of Object.entries<any>(e.effects ?? {})) {
+        if (k === 'standing') st.recordShift += x;
+        else apply({ [k]: { change: typeof x === 'number' ? x : sizeOf(x), full: false } }, part, id);
+      }
+      const n = e.next ?? {};
+      if (n.budget) st.next.budget += n.budget;
+      if (n.feasibility) st.next.feasibility.push(n.feasibility);
+      if (n.pauseProgramme) st.next.pauseProgramme += n.pauseProgramme;
+      if (n.programmeDiscount) st.next.programmeDiscount.push(n.programmeDiscount);
+    }
+    const s = support(m, st), rm = R.removal;
+    st.supportLowRun = s < rm.warnBelow ? st.supportLowRun + 1 : 0;
+    const heavyHostile = Object.keys(m.groups).filter((g) => st.rel[g] < R.trouble.below && weight(m, st, g) >= rm.hostileHeavyweights.weightAtLeast).length;
+    if (!st.removed && (st.supportLowRun >= rm.removeAfterWarnings || heavyHostile >= rm.hostileHeavyweights.count)) { st.removed = true; st.removedAt = st.stage; }
+    const fade = m.rules.standing.record.fadePerStage;
+    st.recordShift = Math.abs(st.recordShift) <= fade ? 0 : st.recordShift - Math.sign(st.recordShift) * fade;
+  }
+  const sizeOf = (w: string) => { const mm = /^(up|down) (.+)$/.exec(w)!; return (mm[1] === 'up' ? 1 : -1) * m.rules.scales.sizes[mm[2]]; };
+
+  // The start of a new stage (G7 (1)): refill, upkeep, programmes come into operation, relationships drift.
+  function startStage() {
+    st.stage++;
+    const res = m.rules.resources;
+    st.budget = Math.max(0, st.budget + Math.round(res.budget.refill * st.v[res.budget.scaleBy] / res.budget.pivot) + st.next.budget);
+    st.capacity = Math.max(res.capacity.min, Math.round(res.capacity.base + res.capacity.plusPerGN * (st.v.GN - res.capacity.pivot)));
+    st.now = st.next; st.next = emptyNext();
+    let pause = st.now.pauseProgramme;
+    for (const p of st.programmes) {
+      p.paused = false;
+      if (p.status === 'developing') p.status = 'operational';
+      if (st.budget >= m.rules.programmes.upkeep) { st.budget -= m.rules.programmes.upkeep; p.eroded = false; }
+      else { p.eroded = true; for (const k of Object.keys(p.ongoing)) bump(k, -m.rules.programmes.erodePerStage, 'erosion', p.id); }
+      if (pause > 0 && p.status === 'operational') { p.paused = true; pause--; }
+    }
+    const dr = m.rules.groups.drift;
+    const bonus = holds(m, st, dr.legitimacyBonus.when);
+    for (const g of Object.keys(m.groups)) {
+      const x = st.rel[g];
+      st.rel[g] = Math.abs(dr.toward - x) <= dr.perStage ? dr.toward : x + Math.sign(dr.toward - x) * dr.perStage;
+      if (bonus && dr.legitimacyBonus.groups.includes(g)) relBump(g, dr.legitimacyBonus.add);
+    }
+  }
+
+  // After the table decision: the surprise (if any), then the world update and the recap.
+  function afterTable() {
+    surprise = drawSurprise();
+    if (surprise) { startSurprise(surprise); phase = 'surprise'; return; }
+    endOfStage();
+  }
+  function endOfStage() {
+    worldUpdate();
+    recap();
+    if (st.stage >= m.rules.stages.length) { st.stage++; phase = 'end'; return; }
+    if (st.programmes.length && !st.removed) { phase = 'review'; return; }
+    startStage();
+    phase = 'home';
+  }
+
+  function choose(choice: string): ChoiceResult {
+    const step = current();
+    if (step.t === 'end') throw new Error('The game is over.');
+    choices.push(choice);
+    if (step.t === 'review') {
+      const ending = choice.startsWith('end:') ? choice.slice(4).split(',').filter(Boolean) : [];
+      for (const id of ending) {
+        const i = st.programmes.findIndex((p) => p.id === id);
+        if (i < 0) throw new Error(`No programme "${id}" to end.`);
+        if (holds(m, st, m.rules.programmes.exitCostWhen)) st.budget = Math.max(0, st.budget - m.rules.programmes.upkeep);
+        st.programmes.splice(i, 1);
+      }
+      startStage();
+      phase = 'home';
+      return { step, choice, result: null, roll: null };
+    }
+    const d = m.decisions[step.id];
+    const v = step.options.find((x) => x.letter === choice);
+    if (!v) throw new Error(`${step.id} has no option "${choice}".`);
+    if (!v.available) throw new Error(`${v.key} is not available: ${v.closed}`);
+    const o = d.options.find((x) => x.letter === choice)!;
+    const level: Level = step.t === 'decision' ? step.level : null;
+    const r = resolve(d, o, v, level);
+    if (step.t === 'decision' && step.level === 'home') phase = 'table';
+    else if (step.t === 'decision') afterTable();
+    else endOfStage();
+    return { step, choice, result: r.result, roll: r.roll };
+  }
+
+  // After removal the world plays on (2.5, G4): the cheapest open option, response A, programmes kept.
+  function autoChoice(): string {
+    const s = current();
+    if (s.t === 'review') return 'keep';
+    if (s.t === 'end') throw new Error('The game is over.');
+    if (s.t === 'surprise') return (s.options.find((o) => o.letter === m.rules.autopilot.surpriseResponse && o.available) ?? s.options.find((o) => o.available)!).letter;
+    const anger = m.rules.autopilot.anger, sizes: Record<string, number> = m.rules.scales.sizes;
+    const word = (n: number) => Object.keys(sizes).find((k) => sizes[k] === n) ?? '';
+    const pts = (o: OptionView) => Object.values(o.angers).reduce((t, x) => t + (anger[word(x)] ?? 0), 0);
+    return [...s.options].filter((o) => o.available).sort((a, b) => a.cost.budget + a.cost.capacity - b.cost.budget - b.cost.capacity || pts(a) - pts(b) || a.letter.localeCompare(b.letter))[0].letter;
+  }
+  function autoFinish() { for (let g = 0; g < 100 && phase !== 'end'; g++) choose(autoChoice()); }
+
+  return {
+    st, model: m, choices, current, choose, autoChoice, autoFinish,
+    standing: () => standing(m, st), support: (level: Level = null) => support(m, st, level), share: () => share(m, st),
+    derived: () => derived(m, st.v), read: (id: string) => read(m, st, id), tractability: () => tractability(m, st),
+    phase: () => phase,
+  };
+}
+export type Game = ReturnType<typeof makeGame>;

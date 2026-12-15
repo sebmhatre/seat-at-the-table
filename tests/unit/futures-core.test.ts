@@ -1,0 +1,271 @@
+// AI Futures model core (build plan step 2). Each rule is checked against a worked example calculated by hand
+// from the specification's formulas and the starting numbers. Numbers are uncalibrated: these tests check that the
+// rules do what the specification says, not that the game is balanced (that is step 5).
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ROOT } from '../../scripts/lib/game.ts';
+import { loadFutureFiles } from '../../scripts/lib/futures.ts';
+import { buildModel } from '../../src/futures/model.ts';
+import { makeGame, type Game } from '../../src/futures/core.ts';
+import { ending } from '../../src/futures/ending.ts';
+import { playGame, replay, PLAYERS } from '../../src/futures/play.ts';
+import { mulberry32 } from '../../src/engine/rng.ts';
+import {
+  activation, consequenceTargets, derived, holds, locate, loopStrength, share, standing, strengthWord, support,
+  surpriseWeights, weight,
+} from '../../src/futures/state.ts';
+
+const m = buildModel(loadFutureFiles(join(ROOT, 'games', 'ai-futures')));
+const tractable = { environment: 'tractable' };
+// A seed whose first random number is below (or at least) a value: the first roll when the environment is given.
+const seedWhere = (ok: (u: number) => boolean) => { for (let s = 1; ; s++) if (ok(mulberry32(s)())) return s; };
+// Plays until the given decision is current, taking the planned letters, response A and "keep".
+function playTo(g: Game, plan: Record<string, string>, until: string) {
+  for (let guard = 0; guard < 60; guard++) {
+    const s = g.current();
+    if (s.t === 'end' || (s.t === 'decision' && s.id === until)) return s;
+    g.choose(s.t === 'review' ? 'keep' : s.t === 'surprise' ? 'A' : (plan[s.id] ?? s.options.find((o) => o.available)!.letter));
+  }
+  throw new Error('did not reach ' + until);
+}
+const opt = (g: Game, letter: string) => { const s = g.current(); if (s.t !== 'decision' && s.t !== 'surprise') throw new Error(s.t); return s.options.find((o) => o.letter === letter)!; };
+
+describe('the starting world (3.2, 3.7)', () => {
+  const g = makeGame(m, 1, tractable);
+  it('works out the drivers and derived values', () => {
+    const d = derived(m, g.st.v);
+    expect(d.C).toBeCloseTo(0.7 * 4 + 0.3 * 3.5, 9);            // 3.85
+    expect(d.F).toBeCloseTo(0.7 * 5 + 0.3 * (14 / 3), 9);       // 4.9
+    expect(d.G).toBeCloseTo(0.6 * 2.4 + 0.4 * 2, 9);            // 2.24
+    expect(d.V).toBeCloseTo(0.6 * 3.2 + 0.4 * 2, 9);            // 2.72: mean(3, 3, 3, 2, 5), min 2
+    expect(d.safeguards).toBeCloseTo(2.5, 9);                   // mean(GT 2.5, X 2, GN 3)
+  });
+  it('starts in the expensive race (T1), at the limited warning', () => {
+    expect(locate(m, g.st.v)).toMatchObject({ scenario: 'S5', between: null });
+    expect(g.st.places[0].scenario).toBe('S5');
+    expect(g.st.warning).toBe(0);
+  });
+  it('starts with standing 2.55 and a national share of 0.2275 (2.4.2, 2.4.3)', () => {
+    expect(standing(m, g.st)).toBeCloseTo(0.35 * 3 + 0.25 * 2 + 0.2 * 2 + 0.2 * 3, 9);
+    expect(share(m, g.st)).toBeCloseTo(0.25 + 0.05 * (2.55 - 3), 9);
+  });
+  it('weighs the groups and works out Support (2.6.2)', () => {
+    expect(weight(m, g.st, 'firms')).toBeCloseTo(1 + 0.25 * 0 + 0.25 * 0.5, 9);   // P 3, A6 3.5
+    expect(weight(m, g.st, 'challengers')).toBeCloseTo(0.75, 9);                  // Alt 2
+    expect(weight(m, g.st, 'allies')).toBeCloseTo(1 - 0.25 + 0.25, 9);            // GK 2, FS 5
+    expect(weight(m, g.st, 'allies', 'table')).toBeCloseTo(1.5, 9);
+    expect(support(m, g.st)).toBeCloseTo(3, 9);                                   // every relationship 3
+    g.st.rel.firms = 5;
+    expect(support(m, g.st)).toBeCloseTo((5 * 1.125 + 3 * (0.75 + 1 + 1 + 1 + 1)) / (1.125 + 4.75), 9);
+    g.st.rel.firms = 3;
+  });
+});
+
+describe('loops (3.4)', () => {
+  const g = makeGame(m, 1, tractable);
+  it('scores activation as ½·min + ½·mean and tilts it', () => {
+    // L1: F high scores 1 (capped), Fin high (4 − 2.5)/2 = 0.75 → 0.8125; A1 = 4 tilts growth by 1.1.
+    expect(activation(m, g.st, m.loops.L1.when)).toBeCloseTo(0.8125, 9);
+    expect(loopStrength(m, g.st, 'L1')).toBeCloseTo(0.89375, 9);
+    expect(strengthWord(m, 0.89375)).toBe('strong');
+    // L10 (renewal): GK 2 scores 0 above 2, so it is off.
+    expect(loopStrength(m, g.st, 'L10')).toBe(0);
+    // L9 (correction) is weakened by A5 = 4: × 0.9.
+    g.st.v.H = 4.5; g.st.v.Leg = 4.5;
+    expect(loopStrength(m, g.st, 'L9')).toBeCloseTo(1 * 0.9, 9);
+  });
+  it('moves capability by 0.4 × T × strength in the world update', () => {
+    // D01-C and D02-C leave L1's inputs alone; a seed with no surprise in stage 1.
+    for (let s = 1; s < 200; s++) {
+      const g2 = makeGame(m, s, tractable);
+      g2.choose('C'); g2.choose('C');
+      if (g2.st.occurred.length) continue;
+      const e = g2.st.ledger.find((x) => x.cause === 'loop' && x.source === 'L1' && x.v === 'Q')!;
+      expect(e.before).toBe(2.5);
+      expect(e.after - e.before).toBeCloseTo(0.4 * 1.2 * 0.89375, 9);
+      return;
+    }
+    throw new Error('no seed without a surprise');
+  });
+});
+
+describe('the consequence rules (3.4)', () => {
+  it('sets targets for safety, welfare and resilience, and adds harm', () => {
+    const v = { ...makeGame(m, 1, tractable).st.v, Q: 3.5, A: 4, H: 2, E: 2 };
+    const t = consequenceTargets(m, v);
+    expect(t.S).toBeCloseTo(3 + (2.5 - 3.5), 9);                                     // safeguards 2.5
+    expect(t.harm).toBeCloseTo(0.2 * 1 * 4 / 5, 9);
+    expect(t.W).toBeCloseTo(3 + 1 * (3 - 2.5) / 2 - 0.3 * 1 - 0.5 * 0.5, 9);          // adjustment mean(GN 3, Leg 3)
+    expect(t.R).toBeCloseTo((2 + 3 + 2) / 3, 9);                                      // Alt 2, 6 − D 3, X 2
+  });
+});
+
+describe('feasibility (4.4, G1)', () => {
+  it('gives each option its level, modifiers and chance word', () => {
+    const g = makeGame(m, 1, tractable);
+    const a = opt(g, 'A'), b = opt(g, 'B'), c = opt(g, 'C');
+    expect([a.chance, a.word]).toEqual([[40, 40, 20], 'Even']);
+    // B is a home safeguards option: G 2.24 ≤ 2.5 takes 10 points (fear of acting alone, 2.4.5).
+    expect([b.chance, b.word, b.modifiers]).toEqual([[30, 40, 30], 'Unlikely', [{ why: 'world', add: -10 }]]);
+    expect([c.chance, c.word]).toEqual([[50, 35, 15], 'Likely']);
+  });
+  it('moves points from fails to works, then from half works, within the floors', () => {
+    const g = makeGame(m, 1, tractable);
+    g.st.now.feasibility = [{ tag: 'raisesAdoption', add: 20 }];
+    expect(opt(g, 'A').chance).toEqual([60, 35, 5]);     // [40, 40, 20]: 15 from fails, then 5 from half
+    expect(opt(g, 'C').chance).toEqual([70, 25, 5]);     // [50, 35, 15]: 10 from fails, then 10 from half
+    g.st.now.feasibility = [{ tag: 'raisesAdoption', add: -40 }];
+    expect(opt(g, 'A').chance).toEqual([10, 40, 50]);    // works stops at 10
+  });
+});
+
+describe('resolving a decision (2.6.3, G13, G15)', () => {
+  it('pays, angers, rolls, applies effects and pleases', () => {
+    const g = makeGame(m, seedWhere((u) => u < 0.4), tractable);   // D01-A works below 40
+    const r = g.choose('A');
+    expect(r.result).toBe('works');
+    expect(g.st.budget).toBe(5);                                     // 8 − 3
+    expect(g.st.v.A).toBeCloseTo(3.5, 9);
+    expect(g.st.v.D).toBeCloseTo(3.25, 9);
+    expect(g.st.v.E).toBeCloseTo(2.75, 9);
+    expect(g.st.v.FS).toBe(5);                                       // already at the top of the scale
+    expect(g.st.rel).toMatchObject({ firms: 3.25, allies: 3.25, safety: 2.5 });
+    expect(g.st.programmes).toMatchObject([{ id: 'frontier_programme', status: 'developing' }]);   // A1 ≥ 4 (4.6)
+  });
+  it('lets a national option reach a global variable only through the share', () => {
+    const g = makeGame(m, seedWhere((u) => u < 0.3), tractable);   // D01-B works below 30
+    expect(g.choose('B').result).toBe('works');
+    expect(g.st.v.GT).toBeCloseTo(2.5 + 0.25 * 0.2275, 9);          // share taken before the decision's own effects
+    expect(g.st.asym).toMatchObject({ A1: 3.5, A5: 3.5 });
+  });
+  it('lets down the supporters of a failure, twice as much for "supporters −some"', () => {
+    const g = makeGame(m, seedWhere((u) => u >= 0.8), tractable);  // D01-A fails at 80 and above
+    expect(g.choose('A').result).toBe('fails');
+    expect(g.st.v.E).toBeCloseTo(2.5, 9);
+    expect(g.st.rel).toMatchObject({ firms: 2.5, allies: 2.5, safety: 2.5 });
+  });
+});
+
+describe('surprises (4.8, G2)', () => {
+  it('weighs each surprise by its strong conditions, protection and environment', () => {
+    const g = makeGame(m, 1, tractable);
+    expect(Object.fromEntries(surpriseWeights(m, g.st))).toEqual({
+      EV01: 8,   // F and Fin high: 4; tractable × 2
+      EV02: 2,   // C high
+      EV03: 1, EV04: 2, EV05: 4, EV06: 1, EV07: 1, EV09: 1,
+    });           // EV08 needs GK ≥ 2.5; EV10 is never drawn
+  });
+});
+
+describe('home and the table (2.4)', () => {
+  it('closes binding standards after voluntary safeguards at home', () => {
+    const g = makeGame(m, 3, tractable);
+    playTo(g, { D03: 'B' }, 'D04');
+    expect(opt(g, 'A')).toMatchObject({ available: false, closed: 'The UK cannot ask others to accept binding rules it has not adopted at home.' });
+  });
+  it('marks collective options backed or unbacked', () => {
+    const g = makeGame(m, 1, tractable);
+    g.choose('C');
+    const a = opt(g, 'A');
+    expect(a.backed).toBe('unbacked');                                // D01-B not in place, X below 3.5
+    expect(a.modifiers).toContainEqual({ why: 'unbacked', add: -10 });
+    expect(opt(g, 'C').backed).toBeNull();                            // national
+  });
+  it('makes a commitment, and a later choice breaks it', () => {
+    for (let s = 1; s < 300; s++) {
+      const g = makeGame(m, s, tractable);
+      playTo(g, { D01: 'C', D02: 'B' }, 'D03');
+      if (!('testing_network' in g.st.commitments)) continue;
+      const before = g.st.recordShift, gk = g.st.v.GK;
+      expect(opt(g, 'C').breaches).toEqual(['testing_network']);
+      g.choose('C');
+      expect(g.st.broken).toEqual(['testing_network']);
+      expect(g.st.recordShift).toBeCloseTo(before - 0.5, 9);
+      expect(g.st.v.GK).toBeCloseTo(gk - 0.25, 9);
+      return;
+    }
+    throw new Error('no seed where the testing arrangement worked');
+  });
+  it('pulls adoption, power and dependency towards the scenario (2.4.5)', () => {
+    const g = makeGame(m, 1, tractable);
+    g.choose('C'); g.choose('C');
+    while (g.current().t === 'surprise') g.choose('A');
+    const pull = g.st.ledger.find((x) => x.cause === 'pull' && x.v === 'P')!;
+    expect(pull.after - pull.before).toBeCloseTo(0.2 * (3.5 - pull.before), 9);   // S5's P is 3.5
+  });
+});
+
+describe('lock-in (3.9)', () => {
+  it('weakens, then closes, options that confront power, unless Support is high', () => {
+    const g = makeGame(m, 1, tractable);
+    playTo(g, {}, 'D05');
+    g.st.v.P = 4.2;
+    expect(opt(g, 'B').modifiers).toContainEqual({ why: 'lockIn', add: -20 });
+    g.st.v.P = 4.6;
+    expect(opt(g, 'B').closed).toMatch(/^Closed: power is too concentrated/);
+    for (const k of Object.keys(g.st.rel)) g.st.rel[k] = 5;
+    expect(opt(g, 'B').available).toBe(true);
+  });
+});
+
+describe('the groups at the recap (2.6.5, 2.6.6)', () => {
+  it('a hostile Treasury squeezes next stage\'s budget', () => {
+    const g = makeGame(m, 1, tractable);
+    g.st.rel.treasury = 1;
+    g.choose('C'); g.choose('C');                                     // 8 − 2 − 2 = 4 left
+    let before = g.st.budget;
+    if (g.current().t === 'surprise') {
+      const s = g.current();
+      const cheap = s.t === 'surprise' ? [...s.options].filter((o) => o.available).sort((x, y) => x.cost.budget - y.cost.budget)[0] : null;
+      before -= cheap!.cost.budget;
+      g.choose(cheap!.letter);
+    }
+    expect(g.st.troubleAt.treasury).toBe(1);
+    expect(g.st.stage).toBe(2);
+    // Stage 2: what was left, plus round(4 × E / 3), minus 2 for the squeeze; no programmes to keep up.
+    expect(g.st.budget).toBe(before + Math.round(4 * g.st.v.E / 3) - 2);
+  });
+  it('removes the player when two heavyweight groups are hostile, and the world plays on', () => {
+    const g = makeGame(m, 1, tractable);
+    g.st.rel.firms = 1; g.st.rel.treasury = 1;
+    g.st.v.P = 5; g.st.v.E = 1;                                       // both weigh 1.5 or more
+    expect(weight(m, g.st, 'firms')).toBeGreaterThanOrEqual(1.5);
+    g.choose('C'); g.choose('C');
+    while (g.current().t === 'surprise') g.choose('A');
+    expect(g.st.removed).toBe(true);
+    g.autoFinish();
+    expect(g.current().t).toBe('end');
+    expect(Object.keys(g.st.chosen)).toHaveLength(12);
+  });
+});
+
+describe('whole games', () => {
+  it('replays exactly from the seed and choices', () => {
+    const p = playGame(m, 42, PLAYERS.random(mulberry32(7)));
+    const r = replay(m, 42, p.game.choices);
+    expect(r.current().t).toBe('end');
+    expect(JSON.stringify(r.st)).toBe(JSON.stringify(p.game.st));
+  });
+  it('finishes every game with a scenario, a named ending and a position', () => {
+    for (let s = 1; s <= 60; s++) {
+      const p = playGame(m, s, PLAYERS.random(mulberry32(s)));
+      expect(p.game.current().t).toBe('end');
+      expect(p.ending.route).toHaveLength(7);
+      expect(Object.keys(m.scenarios)).toContain(p.ending.scenario);
+      expect(p.ending.position).toBeTruthy();
+      expect(Object.keys(p.ending.mandate)).toEqual(['future', 'welfare', 'choose']);
+    }
+  });
+  it('picks named endings and positions by the first matching rule (5.2, 5.4)', () => {
+    const p = playGame(m, 5, PLAYERS.first(mulberry32(1)));
+    const st = structuredClone(p.game.st);
+    st.places.push({ stage: 7, scenario: 'S7', between: null, C: 4, F: 2, G: 2, warning: 0 });
+    st.v.P = 4.2; st.v.D = 4.4; st.v.E = 3;                 // E 3: not a reckoning, which comes first
+    expect(ending(m, st).named).toBe('inherited_empire');     // the route passed through S5 (the start)
+    st.places = st.places.filter((x) => x.scenario !== 'S5' && x.scenario !== 'S1');
+    expect(ending(m, st).named).toBe('platform_society');
+    st.v.GN = 1; st.v.X = 1; st.v.Alt = 1; st.recordShift = 0; st.commitments = {};
+    expect(holds(m, st, [{ var: 'standing', below: 2 }])).toBe(true);
+    expect(ending(m, st).position).toBe('client_state');      // D ≥ 4 and standing < 2.5 comes before bystander
+  });
+});

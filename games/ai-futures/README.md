@@ -1,6 +1,6 @@
 # AI Futures
 
-A policy game about how AI futures emerge, built from the AI Futures Framework. **Status: building (step 1 of 6 done: data).** The model and decision files are written and checked; the model core, simulation and screens are next. Nothing is playable yet.
+A policy game about how AI futures emerge, built from the AI Futures Framework. **Status: building (steps 1 and 2 of 6 done: data and model core).** The files are written and checked, and the model core in `src/futures/` plays whole games with uncalibrated numbers. Text play, simulation, calibration and screens are next. Nothing is playable on screen yet.
 
 ## Folders
 

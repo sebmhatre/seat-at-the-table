@@ -1,0 +1,50 @@
+// AI Futures: whole games, replay from a seed and choices, and simple players (build plan steps 2 and 4).
+import { mulberry32, type Rng } from '../engine/rng.ts';
+import { makeGame, type Game, type GameOptions, type Step } from './core.ts';
+import { ending, type Ending } from './ending.ts';
+import type { FuturesModel } from './model.ts';
+
+type ChoiceStep = Exclude<Step, { t: 'end' }>;
+export type Player = (step: ChoiceStep, game: Game) => string;
+
+export interface Played { game: Game; ending: Ending; rolls: { option: string; chance: number; result: string }[] }
+
+// Plays one game to the end. After removal the autopilot finishes it (2.5).
+export function playGame(m: FuturesModel, seed: number, player: Player, opts: GameOptions = {}): Played {
+  const g = makeGame(m, seed, opts);
+  const rolls: Played['rolls'] = [];
+  for (let guard = 0; guard < 100; guard++) {
+    const s = g.current();
+    if (s.t === 'end') break;
+    const choice = g.st.removed ? g.autoChoice() : player(s, g);
+    const r = g.choose(choice);
+    if (s.t !== 'review' && r.result) {
+      const v = s.options.find((o) => o.letter === choice)!;
+      if (v.chance) rolls.push({ option: v.key, chance: v.chance[0], result: r.result });
+    }
+  }
+  return { game: g, ending: ending(m, g.st, rolls), rolls };
+}
+
+// Rebuilds a game from its seed and choices (how a saved game is restored). Every choice must still be allowed.
+export function replay(m: FuturesModel, seed: number, choices: string[], opts: GameOptions = {}): Game {
+  const g = makeGame(m, seed, opts);
+  for (const c of choices) {
+    if (g.current().t === 'end') throw new Error('The saved game has more choices than the game allows.');
+    g.choose(c);
+  }
+  return g;
+}
+
+const open = (s: Exclude<ChoiceStep, { t: 'review' }>) => s.options.filter((o) => o.available);
+// Simple players, enough to test the core; the full set for the simulation comes in step 4.
+export const PLAYERS: Record<string, (rng: Rng) => Player> = {
+  random: (rng) => (s) => { if (s.t === 'review') return 'keep'; const o = open(s); return o[Math.floor(rng() * o.length)].letter; },
+  first: () => (s) => (s.t === 'review' ? 'keep' : open(s)[0].letter),
+  readsOdds: () => (s) => (s.t === 'review' ? 'keep' : [...open(s)].sort((a, b) => (b.chance?.[0] ?? 100) - (a.chance?.[0] ?? 100))[0].letter),
+};
+
+export const playerSeed = (i: number) => 1_000_000 + i;
+export function playMany(m: FuturesModel, kind: string, n: number, opts: GameOptions = {}): Played[] {
+  return Array.from({ length: n }, (_, i) => playGame(m, i + 1, PLAYERS[kind](mulberry32(playerSeed(i))), opts));
+}

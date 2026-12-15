@@ -946,7 +946,7 @@ Run by simulation (thousands of games per player strategy and scientific environ
 
 ### 10.3 Defaults for building (proposed in step 1, for the owner to confirm)
 
-Building the data files (build plan, step 1) needed answers the sections above leave open. Each default below is used by the data files and the model until the owner changes it. [CALIBRATE all numbers]
+Building the data files and the model core (build plan, steps 1 and 2) needed answers the sections above leave open. Each default below is used by the data files and the model until the owner changes it. [CALIBRATE all numbers]
 
 | # | Gap | Default |
 |---|---|---|
@@ -966,6 +966,10 @@ Building the data files (build plan, step 1) needed answers the sections above l
 | G14 | Political lock-in (3.9 and 4.4) | The two sections differ (−20 in 3.9; −10 per lock-in in 4.4). Political lock-in uses 3.9's −20 and operational lock-in its extra Budget; the generic −10 is not added on top. |
 | G15 | When an option's extras take effect (4.7) | Asymmetry changes, programmes, commitments and flags come with the works effects: in full when it works, asymmetry changes halved when it half works (programmes, commitments and flags still created), none when it fails, unless the file says otherwise (D10-C's flag comes on failure). |
 | G16 | Surprise details (4.8) | EV01's protection is GT and safeguards both 3.5 or more. EV03's "A or Q rising fast" is a rise of 0.3 or more last stage. EV08's "Leg high" is a strong condition, since protection would make an opportunity rarer. EV04's "W protected" means the response itself costs no welfare. |
+| G17 | The standing record (2.4.2) | Commitments kept add 0.25 each while they last (up to 0.5) and do not fade. Breaches, failed unbacked proposals and the allies' help or trouble go into a shift that fades by 0.25 at each recap. |
+| G18 | Which table options standing and backing affect (2.4.3) | Collective options only. A national option at the table is not a negotiation, so neither standing nor backing changes its chance. |
+| G19 | Programmes in the stage (4.6) | Their ongoing effects apply in the world update, after the world pull and before the loops. A programme started this stage under A1 ≥ 4 becomes operational at the next stage's start. After removal the autopilot keeps every programme. |
+| G20 | Small cases | If no option is both open and affordable, the options that no rule closes become available at whatever the player can pay. The emergency (EV10) cannot recur within two stages. "Q rose little last stage" (L8) cannot hold in stage 1, when there is no last stage. |
 
 ---
 

@@ -20,6 +20,6 @@ export function loadFutureFiles(gameDir: string): FutureFiles {
   return {
     world: read('content', 'world.yaml'), loops: read('content', 'loops.yaml'), scenarios: read('content', 'scenarios.yaml'),
     groups: read('content', 'groups.yaml'), endings: read('content', 'endings.yaml'), commitments: read('content', 'commitments.yaml'),
-    rules: read('model', 'rules.yaml'), decisions,
+    rules: read('model', 'rules.yaml'), ui: read('content', 'ui.yaml'), decisions,
   };
 }
