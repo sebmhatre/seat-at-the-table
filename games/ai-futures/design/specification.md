@@ -939,7 +939,7 @@ Run by simulation (thousands of games per player strategy and scientific environ
 | Phase | What | Done when |
 |---|---|---|
 | 0 Paper test | Play one or two stages with these rules in a spreadsheet, with a facilitator as the engine | The loops, resources and lock-in produce interesting decisions |
-| 1 Model core | Everything in 10.1 up to the endings, with placeholder text; the simulation tests T1 to T12 | The tests pass with calibrated numbers |
+| 1 Model core | Everything in 10.1 up to the endings, with placeholder text; the simulation tests T1 to T16 (the detailed plan is `build-plan.md`) | The tests pass with calibrated numbers |
 | 2 Player experience | Briefings, the 36 options' stories (108 outcomes), endings, the map, player language, wording approval | Playtests on phones and laptops |
 | 3 Workshop and analysis | Facilitator view, ledger inspector, narrative explorer support, templates for the new fields | A pilot workshop can run on it |
 | Later | Stress test, sandbox, actor models, personas, counterfactual replay | |

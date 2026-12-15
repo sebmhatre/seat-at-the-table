@@ -8,6 +8,7 @@ A policy game about how AI futures emerge, built from the AI Futures Framework. 
 |---|---|
 | `design/framework.md` | The AI Futures Framework: the source the game must stay faithful to. Not edited to suit the game. |
 | `design/specification.md` | The game specification (Version 3.5, draft): how the framework becomes a game, what needs building, and the decisions for the owner. |
+| `design/build-plan.md` | The plan for the first playable version: approach, what is in and what waits, steps, computer players, gaps to settle, risks. |
 | `design/quotes.md` | The quotation register: 52 quotations, where each can appear in the game, and the checks needed before release. |
 | `design/archive/game-design-v2.md` | The earlier design (Version 2.0), kept for reference. Superseded by the specification. |
 | `content/`, `model/`, `review/` | The game's files (from the starter). Filled in during phase 1 and 2 of the build. |
