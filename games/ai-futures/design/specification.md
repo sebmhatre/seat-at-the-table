@@ -1,6 +1,6 @@
 # AI Futures: game specification
 
-**Version 3.1, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11). Nothing is built yet.
+**Version 3.2, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1). Nothing is built yet.
 
 - **The source:** `framework.md`, the AI Futures Framework. This specification must stay faithful to it. Where it adds to or departs from the framework, it says so.
 - **The previous design:** `archive/game-design-v2.md`. Much of it is adopted here; section 12 lists what changed and why.
@@ -530,13 +530,20 @@ The ending adds Version 2.0's **daily life** passages (E.4), chosen by the natio
 
 ### 6.1 On screen
 
-Decided: the layout below, except whether **the map is always on screen**, which is open (section 11). The first audience is policy professionals (decided), so briefings may use the framework's terms alongside plain names.
+Decided: the layout below, as mocked up on 15 December 2026 (the "AI Futures Screens" canvas). The first audience is policy professionals (decided), so briefings may use the framework's terms alongside plain names.
 
 | Always visible | Shown in briefings and recaps | Hidden (facilitator and analysis views only) |
 |---|---|---|
-| The map: where the world is, where it is heading, routes open and closed, the warning | The three contests, the two or three strongest loops, actor stories, what changed because of earlier choices | Driver components, stocks, asymmetry levels, coefficients |
-| Safety, welfare, ability to choose, resilience | Programmes and their upkeep; the ledger | Loop activations and scores |
-| Support, Budget, Capacity | Options closed by lock-in, with the reason | Feasibility numbers (except in learning mode) |
+| Stage, year and progress; a location chip (the scenario's name and its direction); the warning level | The full map (on phones; see below), the three contests, the two or three strongest loops, actor stories, what changed because of earlier choices | Driver components, stocks, asymmetry levels, coefficients |
+| Safety, welfare, ability to choose, resilience | Programmes and their upkeep, with keep or end; routes made harder or still open; the ledger | Loop activations and scores |
+| Support, Budget, Capacity | Options closed by lock-in, with the reason and what would reopen them | Feasibility numbers (except in learning mode) |
+
+**The map depends on screen width.**
+
+- **Phones:** the map is not always on screen. A compact header is: stage and progress, the location chip, the warning, the three resources and a slim strip of the four outcomes. The full map appears in the stage briefing (where the world is and which way the loops push), in the recap (this stage's move, routes made harder) and as a sheet whenever the player taps the location chip. The sheet has a legend and names the framework's scenarios and drivers.
+- **Laptops and wider:** the map stays in a side column, with the resources and the four outcomes (each with a word such as "Strained"). The briefing, decision, outcome or recap fills the main column.
+
+**The screens.** Each stage moves through a briefing, then each decision (options with likelihood, backers, price, cost and upkeep; closed options greyed with their reason), then its outcome (the result level, a short story, what changed, and why it went that way, naming any asymmetry that acted), and then the recap.
 
 **Fog.** When A5 ≥ 4, capability, safety and harm appear as ranges in the standard mode.
 
@@ -682,7 +689,7 @@ Settled by the owner on 15 December 2026.
 | 1 | The setting | **The real UK.** Named institutions and powers, each verified; a dated starting situation (2.1) |
 | 2 | The first audience | **Policy professionals first**; a public version later |
 | 3 | Campaign length | **Six stages, twelve decisions**, plus surprises |
-| 4 | What is visible in ordinary play | **The recommended layout** (6.1), except whether the map is always on screen, which is still open |
+| 4 | What is visible in ordinary play | **The layout as mocked up** (6.1): a compact header always; on phones the full map in briefings, recaps and on tap; on laptops the map always in a side column |
 | 5 | Resource allocation screen | **None in the first version**; resources refill and are spent on options and programmes |
 | 6 | Losing the post | **Observer epilogue**: the world plays on, and the ending separates the player's contribution |
 | 7 | Catastrophe | **Warnings only** in the first version; a labelled stress-test mode later |
@@ -695,7 +702,6 @@ Settled by the owner on 15 December 2026.
 
 **Still open**
 
-- Whether the map is always on screen, or shown at chosen moments (for example in briefings and recaps). To discuss.
 - How the international and domestic levels interact, and how strongly (2.4). For the next draft.
 
 ---
