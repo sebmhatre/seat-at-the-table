@@ -156,6 +156,8 @@ surprises:
   protection: 0.5
   recent: { stages: 2, factor: 0.25 }
   forced: { EV10: [{ emergency: true }] }
+  # Left out of the draw: EV11 to EV20 are candidate surprises awaiting the owner's choice (start study).
+  exclude: [EV11, EV12, EV13, EV14, EV15, EV16, EV17, EV18, EV19, EV20]
 
 # Autopilot after removal (2.5, G4).
 autopilot: { anger: { a little: 1, some: 2, a lot: 3 }, surpriseResponse: A }

@@ -1,0 +1,24 @@
+# EV15 AI-enabled financial attack: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
+# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+
+id: "EV15"
+type: "surprise"
+title: "AI-enabled financial attack"
+why: "An AI-enabled attack or flash crash hits the financial system: financing dries up and political will to govern jumps (L9; S5 to S6)."
+changes: { Fin: "down some", E: "down some", H: "up a little", GP: "up some" }
+likelihood:
+  requires: []
+  strong: [{ var: "D", atLeast: 3.5 }, { var: "X", atMost: 2.5 }]
+  protection: [{ var: "R", atLeast: 3.5 }]
+responses:
+  A:
+    label: "Emergency resilience rules"
+    works: { R: "up some", GN: "up a little" }
+    pleases: ["safety", "workers"]
+    angers: { firms: "a little" }
+  B:
+    label: "Coordinate with partners"
+    collective: true
+    works: { GK: "up a little", GT: "up a little" }
+    pleases: ["allies"]
+    angers: { treasury: "a little" }

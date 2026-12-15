@@ -1,0 +1,24 @@
+# EV11 Efficiency leap: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
+# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+
+id: "EV11"
+type: "surprise"
+title: "Efficiency leap"
+why: "Small, cheap models match the frontier: frontier returns fall (L8 economic face) while adoption and alternatives grow. Opens the expansion futures (S5 to S7 or S8)."
+changes: { FC: "down some", CM: "down a little", Alt: "up some" }
+likelihood:
+  requires: []
+  strong: [{ var: "FO", atLeast: 3.5 }, { var: "CS", atMost: 3 }]
+  environment: { tractable: 2 }
+  protection: []
+responses:
+  A:
+    label: "Back open and small models"
+    works: { Alt: "up a little", D: "down a little" }
+    pleases: ["challengers"]
+    angers: { firms: "some" }
+  B:
+    label: "Stay with the leading providers"
+    works: { A: "up a little", D: "up a little" }
+    pleases: ["firms", "treasury"]
+    angers: { challengers: "a little" }

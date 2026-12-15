@@ -1,0 +1,64 @@
+{
+ "loops.L8.moves.FC": -0.5,
+ "loops.L8.moves.FO": -0.2,
+ "loops.L10.moves.FS": -0.3,
+ "loops.L10.when": [
+  {
+   "above": "GK",
+   "from": 1.5
+  },
+  {
+   "any": [
+    {
+     "high": "H"
+    },
+    {
+     "high": "Q"
+    }
+   ]
+  }
+ ],
+ "decisions.EV04.changes": {
+  "Fin": {
+   "change": -1,
+   "full": true
+  },
+  "E": {
+   "change": -0.5,
+   "full": true
+  },
+  "FC": {
+   "change": -1,
+   "full": true
+  }
+ },
+ "decisions.EV02.changes": {
+  "FC": {
+   "change": -1,
+   "full": true
+  },
+  "Fin": {
+   "change": -0.5,
+   "full": true
+  },
+  "FO": {
+   "change": -0.5,
+   "full": true
+  }
+ },
+ "rules.surprises.exclude": [],
+ "loops.L9.moves": {
+  "GP": 0.25,
+  "GT": 0.15,
+  "GN": 0.15,
+  "S": 0.1,
+  "GL": 0.2
+ },
+ "loops.L11.moves": {
+  "GI": 0.2,
+  "GN": 0.15,
+  "Leg": 0.15,
+  "X": 0.1,
+  "GL": 0.2
+ }
+}

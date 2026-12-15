@@ -133,3 +133,95 @@ Realism matters; the start should constrain the destination; the pause scenarios
 - Use the set as the test bed for step 4 (simulation) and step 5 (calibration).
 
 The study's tools are `scripts/futures-starts.ts` (the search) and `scripts/futures-select.ts` (choosing and confirming a set). The lever patches are in `design/levers/` (use with `--patch`); raw results are in the git-ignored `review/` folder.
+
+---
+
+# Round 2: realistic start worlds (15 December 2026)
+
+Following the owner's answers (4a), the search was repeated within realistic limits. **Result: no set of realistic start worlds meets the requirements yet.** Players can steer to only two endings from realistic starts: unrestrained acceleration (S1) and the expensive race (S5). The cause is the model's governance dynamics, not the starts. The levers that would fix it need the owner's decisions.
+
+## R1. What was searched
+
+**The UK's conditions match the real world in every start** (`design/levers/start-box.json`, each value [CHECK] against evidence):
+
+| A | P | D | GN | X | Alt | Leg | S | W | R | E | H |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 3.5 | 4 | 3 | 3 | 2 | 2.5 | 3 | 3 | 2.5 | 2.5 | 1 |
+
+For example: dependence on a few providers is 4, because public services and business rely heavily on a few mostly US cloud and model providers. Independent expertise is 3, because the AI Security Institute leads the world in testing. Trust in institutions is 2.5, low to middling. The reasons for every value are in the file.
+
+**Only unknown values vary:**
+
+| Variable | Range | Why it is unknown |
+|---|---|---|
+| Scientific barriers | 2.75–4.25 | Whether current methods keep scaling is disputed |
+| Material constraints | 3.25–4.5 | Energy, chips and grid build-out are hard to forecast |
+| Commercial incentives | 3.75–5 | Returns on frontier investment are unproven |
+| Other incentives | 3.5–4.5 | How far science and prestige drive the frontier apart from money |
+| Financing | 3–4.75 | How long investors stay patient |
+| Capability | 2–3.25 | Current systems are hard to measure |
+| Technical governability | 2–3 | How far evaluation methods work |
+
+Strategic incentives, political will, institutional capacity, cooperation, regulatory leverage and the asymmetries are observable, and keep today's values.
+
+**Faithful tuning** (`levers/faithful.json`). Each change was checked against the framework's text:
+- "Limits bite" weakens incentives twice as hard;
+- "Cooperation builds trust" cuts the strategic race twice as hard;
+- the correction and disappointment surprises cut incentives harder.
+
+Two earlier changes were reviewed. Halving "The race feeds itself" was dropped as unfaithful: it weakens the framework's structural advantage. Switching on "Cooperation builds trust" at cooperation 1.5 is borderline and kept: today's partial cooperation arguably counts as "credible cooperation". A strict variant without it was also run.
+
+**Ten candidate surprises, strange but plausible** (`content/decisions/EV11`–`EV20`). Each file's `why:` says which futures it could open. They are left out of the game's draw until the owner chooses (`rules.yaml`, `surprises.exclude`):
+
+| | Surprise | What it could open |
+|---|---|---|
+| EV11 | Efficiency leap: small cheap models match the frontier | Frontier returns fall: towards S7 or S8 |
+| EV12 | Chip supply shock: a fab disaster or blockade | Limits bind: S1 to S5, or towards S7 |
+| EV13 | A frontier model released openly | Frontier advantages erode; alternatives spread |
+| EV14 | Break-up ruling abroad | Power falls, regulators gain leverage: S7 to S8 |
+| EV15 | AI-enabled financial attack | Financing dries up, political will jumps: S5 to S6 |
+| EV16 | Rivals strike a deal | The strategic race cools sharply: S5 to S6, S1 to S2 |
+| EV17 | Mass public backlash | Political will rises, the commercial pull falls |
+| EV18 | Whistleblower at a frontier lab | Investors wobble, testing powers demanded |
+| EV19 | Energy price shock | Limits bind and frontier spending looks costly: towards S7 |
+| EV20 | Evaluation breakthrough | Governability jumps, the information gap narrows: S5 to S6 |
+
+**"Steer"** meant a player aiming at an ending reaches it in at least 25% of games. **Endings** were the six principal futures. Each search played 1,500 candidate starts, 800 for the lever screens, with eight players: the six seekers, a random player and one who reads the odds.
+
+## R2. What it found
+
+**From realistic starts, only S1 and S5 can be steered to,** under faithful tuning, with or without the new surprises, and under the strict variant. The governed endings (S2, S6, S8) never happened in any game. Ungoverned expansion (S7) happened in at most 1% of games.
+
+**Screen of rules that could free the dynamics.** Best share of games, from any realistic start, in which a player aiming at each ending reached it:
+
+| Lever (added to faithful tuning and the new surprises) | S1 | S2 | S5 | S6 | S7 | S8 |
+|---|---|---|---|---|---|---|
+| None | 79% | 0 | 97% | 0 | 1% | 0 |
+| Renewal loops twice as strong | 84% | 0 | 96% | 2% | 7% | 0 |
+| No stacked penalties on collective options | 80% | 0 | 100% | 0 | 2% | 0 |
+| National share 0.4 (was 0.25) | 84% | 0 | 98% | 0 | 2% | 0 |
+| Scenario bands 2.75 and 3.25 (were 2.5 and 3.5) | 80% | 0 | 98% | 0 | 7% | 0 |
+| All four | 82% | 7% | 100% | 7% | 4% | 2% |
+| All four, and renewal restores regulatory leverage | 78% | 11% | 100% | **36%** | 13% | 9% |
+| As above, with strategic incentives unknown (4–5) | 78% | 13% | 100% | **31%** | 22% | 16% |
+
+Only directed competition (S6) clears 25%, and only in the last two rows, from a few starts. Those starts reach S1, S5 and S6.
+
+## R3. Why governance cannot win from today
+
+Tracing a game where a player chases directed competition shows three causes:
+
+1. **Regulatory leverage caps world governance.** Governance is 0.6 × the average of its five components + 0.4 × the lowest. Regulatory leverage starts at 2 and falls to about 1.5, as "Rules give way to the race" and "Power builds on power" cut it every stage. In the trace, cooperation reached 4 and governability 3.4, yet governance reached only 2.5. **None of the three governance-renewal loops raises regulatory leverage.** Only four player options and one candidate surprise do.
+2. **"Rules give way to the race" runs at full strength all game,** because the race never cools enough. Strategic incentives sit at the top of the scale, and the race formula follows the strongest incentive.
+3. **Two renewal loops depend on the UK, not the world.** "Harm prompts action" needs high trust in institutions, and "Good government earns support" needs strong domestic governance, welfare and trust. Both use the UK's own values, which are middling today, so they barely act even though they move world governance.
+
+## R4. Decisions for the owner
+
+1. **Let renewal restore regulatory leverage** ("Harm prompts action" and "Good government earns support"). The framework supports this: renewal strengthens "legitimacy, resources and capabilities", and harm prompts "political and institutional responses". **Recommended.**
+2. **Make renewal depend on the world rather than the UK.** "Harm prompts action" and "Good government earns support" are global loops in the framework. Their conditions would use world political will and institutional capacity instead of the UK's trust and domestic governance. This changes specification 3.4. **Recommended.**
+3. **How strong renewal may be.** The framework gives directions, not sizes. The structural advantage of growth and entrenchment must survive (T3). Doubling renewal kept it under every lever tried so far, but stronger settings have not yet been checked.
+4. **Whether strategic incentives are genuinely unknown** (somewhere between 4 and 5 rather than certainly 5). This is a realism judgement.
+5. **What "a decent chance" means.** At 25%, realistic worlds currently reach three endings at most. A lower bar, say 15%, would reach more but give the player less control.
+6. **Whether a decade is enough.** The framework treats S5 to S6 to S8 as a major route. Six stages may be too short for it under any faithful tuning, which would point to stronger per-stage dynamics or more stages.
+
+**Recommended next round:** adopt decisions 1 and 2, find the smallest renewal strength that opens S2, S6, S7 and S8 from realistic starts while T3 still holds, then select and name the start worlds. The candidate surprises' individual effects would be measured in the same round. So far, together, they slightly reduce steering to S1 and slightly widen the expansion endings, but on their own they open nothing.

@@ -1,0 +1,24 @@
+# EV19 Energy price shock: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
+# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+
+id: "EV19"
+type: "surprise"
+title: "Energy price shock"
+why: "Power prices spike and grids strain: material limits bind and frontier spending looks costly (L8; towards S7)."
+changes: { CM: "up some", E: "down a little", FC: "down a little" }
+likelihood:
+  requires: []
+  strong: [{ var: "CM", atLeast: 3.5 }, { var: "FC", atLeast: 3.5 }]
+  protection: []
+responses:
+  A:
+    label: "Prioritise power for public services"
+    works: { R: "up a little" }
+    pleases: ["workers"]
+    angers: { firms: "a little" }
+  B:
+    label: "Fast-track data-centre power"
+    cost: { budget: 2 }
+    works: { A: "up a little", CM: "down a little" }
+    pleases: ["firms"]
+    angers: { treasury: "a little" }

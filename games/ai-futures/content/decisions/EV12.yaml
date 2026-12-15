@@ -1,0 +1,25 @@
+# EV12 Chip supply shock: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
+# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+
+id: "EV12"
+type: "surprise"
+title: "Chip supply shock"
+why: "A fab disaster or blockade makes compute scarce: material limits bind (S1 to S5, or towards S7) and the strategic scramble intensifies."
+changes: { CM: "up a lot", FS: "up a little", Fin: "down a little" }
+likelihood:
+  requires: []
+  strong: [{ var: "GK", atMost: 2.5 }, { var: "FS", atLeast: 3.5 }]
+  protection: [{ var: "Alt", atLeast: 3.5 }]
+responses:
+  A:
+    label: "Secure allied supply"
+    cost: { budget: 2 }
+    works: { D: "up a little" }
+    pleases: ["allies"]
+    angers: { treasury: "a little" }
+  B:
+    label: "Push for an international supply pact"
+    collective: true
+    works: { GK: "up a little", FS: "down a little" }
+    pleases: ["allies", "safety"]
+    angers: { firms: "a little" }

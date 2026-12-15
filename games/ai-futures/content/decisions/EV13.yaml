@@ -1,0 +1,23 @@
+# EV13 Frontier model released openly: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
+# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+
+id: "EV13"
+type: "surprise"
+title: "Frontier model released openly"
+why: "A frontier model's weights are published: frontier moats erode (incentives fall), alternatives spread, risks spread too."
+changes: { FC: "down some", Alt: "up some", P: "down a little", Q: "up a little", S: "down a little" }
+likelihood:
+  requires: [{ var: "Q", atLeast: 2.75 }]
+  strong: [{ var: "FO", atLeast: 3.5 }, { var: "GT", atMost: 2.5 }]
+  protection: [{ var: "GT", atLeast: 3.5 }]
+responses:
+  A:
+    label: "Restrict access and screen uses"
+    works: { S: "up a little", Alt: "down a little" }
+    pleases: ["safety"]
+    angers: { challengers: "some" }
+  B:
+    label: "Build on it"
+    works: { Alt: "up a little", A: "up a little" }
+    pleases: ["challengers"]
+    angers: { safety: "a little" }

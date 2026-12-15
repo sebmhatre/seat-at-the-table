@@ -239,7 +239,7 @@ export function consequenceTargets(m: FuturesModel, v: Record<string, number>) {
 export function surpriseWeights(m: FuturesModel, st: State): [string, number][] {
   const S = m.rules.surprises, pool: [string, number][] = [];
   for (const d of Object.values(m.decisions)) {
-    if (d.type !== 'surprise' || d.forced || !d.likelihood) continue;
+    if (d.type !== 'surprise' || d.forced || !d.likelihood || S.exclude?.includes(d.id)) continue;
     const L = d.likelihood;
     if (!holds(m, st, L.requires ?? [])) continue;
     const strong = (L.strong ?? []).filter((t: any) => holds(m, st, t)).length;

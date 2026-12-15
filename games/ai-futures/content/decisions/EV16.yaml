@@ -1,0 +1,24 @@
+# EV16 Rivals strike a deal: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
+# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+
+id: "EV16"
+type: "surprise"
+title: "Rivals strike a deal"
+why: "Rival powers unexpectedly agree limits on frontier AI: the strategic race cools sharply and cooperation jumps (L10; S5 to S6, S1 to S2)."
+changes: { FS: "down a lot", GK: "up some" }
+likelihood:
+  requires: []
+  strong: [{ warning: "serious" }, { var: "GK", atLeast: 2 }]
+  protection: []
+responses:
+  A:
+    label: "Join and help verify"
+    collective: true
+    works: { GK: "up a little", GT: "up a little" }
+    pleases: ["allies", "safety"]
+    angers: { firms: "a little" }
+  B:
+    label: "Hedge and keep building"
+    works: { FS: "up a little" }
+    pleases: ["firms"]
+    angers: { safety: "a little" }

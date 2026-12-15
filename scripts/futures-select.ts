@@ -12,7 +12,9 @@ const SIZE = Number(arg('size', '8')), CONFIRM = Number(arg('confirm', '100'));
 const m = patched(process.argv.includes('--patch') ? JSON.parse(readFileSync(arg('patch', ''), 'utf8')) : {});
 
 type C = { start: Record<string, number>; steerable: string[]; possible: string[]; realism: number; place: string; confirm?: any };
-const pool: C[] = data.stage2.filter((c: C) => c.steerable.length >= 3);
+// A start world reaches three endings or more, and (with --principal) not all six (T17).
+const MAX = process.argv.includes('--principal') ? 5 : 99;
+const pool: C[] = data.stage2.filter((c: C) => c.steerable.length >= 3 && c.steerable.length <= MAX);
 const chosen: C[] = [], rejected = new Set<C>();
 // Endings a start is credited with: its confirmed endings once replayed, its search endings before.
 const ends = (c: C) => (c.confirm ? c.confirm.steerable : c.steerable) as string[];
@@ -27,7 +29,7 @@ const pick = (key: (c: C) => number, ok: (c: C) => boolean): boolean => {
     for (const c of pool) if (!chosen.includes(c) && !rejected.has(c) && ok(c) && key(c) > 0 && (!best || better(c, best, key))) best = c;
     if (!best) return false;
     best.confirm = evaluate(m, best.start, CONFIRM, 50_000);
-    if (best.confirm.steerable.length >= 3 && key(best) > 0 && ok(best)) { chosen.push(best); return true; }
+    if (best.confirm.steerable.length >= 3 && best.confirm.steerable.length <= MAX && key(best) > 0 && ok(best)) { chosen.push(best); return true; }
     rejected.add(best);
   }
 };

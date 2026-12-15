@@ -1,0 +1,23 @@
+# EV14 Break-up ruling abroad: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
+# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+
+id: "EV14"
+type: "surprise"
+title: "Break-up ruling abroad"
+why: "A court or regulator abroad breaks up a dominant AI firm: power and the frontier's pull both fall, and regulators gain leverage (L6 reversed, S7 to S8)."
+changes: { P: "down some", GL: "up some", FC: "down a little" }
+likelihood:
+  requires: [{ var: "P", atLeast: 3.5 }]
+  strong: [{ var: "GP", atLeast: 3.5 }]
+  protection: []
+responses:
+  A:
+    label: "Follow with UK action"
+    works: { GL: "up a little", P: "down a little" }
+    pleases: ["challengers"]
+    angers: { firms: "some" }
+  B:
+    label: "Stay out of it"
+    works: {}
+    pleases: ["firms"]
+    angers: { challengers: "a little" }

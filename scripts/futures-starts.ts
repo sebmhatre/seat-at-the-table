@@ -22,14 +22,21 @@ const arg = (n: string, d: string) => { const i = process.argv.indexOf(`--${n}`)
 const CANDIDATES = Number(arg('candidates', '2000')), GAMES1 = Number(arg('games1', '4'));
 const TOP = Number(arg('top', '250')), GAMES2 = Number(arg('games2', '25'));
 const OUT = arg('out', join(ROOT, 'review', 'ai-futures-starts.json'));
+// --box file: search only these ranges, with the UK's values fixed (design/levers/start-box.json); without it, the
+// wide search of the first study. --steer: the share of its games a seeker must reach its ending in (default 0.1).
+// --principal: only the six principal futures count as endings (3.6a), and only their seekers play.
+const BOX = process.argv.includes('--box') ? JSON.parse(readFileSync(arg('box', ''), 'utf8')) : null;
+const STEER = Number(arg('steer', '0.1'));
+const PRINCIPAL = process.argv.includes('--principal');
 
-export const SEARCH: Record<string, [number, number]> = {
+export let SEARCH: Record<string, [number, number]> = {
   CS: [2, 4.5], CM: [2.5, 5], FC: [3, 5], FS: [3.5, 5], FO: [2.5, 5],
   GP: [2, 4], GI: [1.5, 3.5], GK: [1.5, 3.5], GT: [1.5, 3.5], GL: [1.5, 3.5],
   Q: [2, 3.5], Fin: [2.5, 5],
   A1: [3, 4.5], A2: [3, 4.5], A3: [3, 4.5], A4: [3, 4.5], A5: [3, 4.5], A6: [3, 4.5],
 };
-export const SCEN = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'];
+if (BOX) SEARCH = BOX.ranges;
+export const SCEN = PRINCIPAL ? ['S1', 'S2', 'S5', 'S6', 'S7', 'S8'] : ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'];
 const ENVS = ['tractable', 'persistent', 'uneven'];
 
 export function patched(patch: Record<string, unknown>): FuturesModel {
@@ -45,8 +52,8 @@ export function patched(patch: Record<string, unknown>): FuturesModel {
 // A start: values for the searched variables; asymmetries go to the asymmetries, the rest to the variables.
 export function apply(m: FuturesModel, start: Record<string, number>): FuturesModel {
   const c: any = structuredClone(m);
-  for (const [k, x] of Object.entries(start)) {
-    if (k in c.asymmetries) c.asymmetries[k].start = x; else c.variables[k].start = x;
+  for (const [k, x] of Object.entries({ ...(BOX?.uk ?? {}), ...start })) {
+    if (k in c.asymmetries) c.asymmetries[k].start = x; else c.variables[k].start = x as number;
   }
   c.uncertain = {};   // the start is fixed: nothing is drawn
   return c;
@@ -68,7 +75,7 @@ export function evaluate(m0: FuturesModel, start: Record<string, number>, games:
     }
   }
   const perPlayer = ENVS.length * games;
-  const steerable = SCEN.filter((s) => (byPlayer[s][s] ?? 0) / perPlayer >= 0.1);
+  const steerable = SCEN.filter((s) => (byPlayer[s][s] ?? 0) / perPlayer >= STEER);
   const possible = SCEN.filter((s) => (all[s] ?? 0) / n >= 0.02);
   return { steerable, possible, all, byPlayer, games: n };
 }
@@ -100,7 +107,8 @@ if (import.meta.main) {
     if (i % 200 === 0) console.log(`  ${i} of ${kept.length} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
     return { ...c, ...evaluate(m, c.start, GAMES1), realism: realism(m, c.start) };
   });
-  const score = (x: any) => x.steerable.length * 10 + x.possible.length - x.realism;
+  // With --principal a start should reach three to five endings, not all six (T17), so six scores as two.
+  const score = (x: any) => (PRINCIPAL && x.steerable.length === 6 ? 2 : x.steerable.length) * 10 + x.possible.length - x.realism;
   s1.sort((a, b) => score(b) - score(a));
   const top = s1.slice(0, TOP);
   console.log(`Stage 2: ${top.length} starts, ${GAMES2} games per player and environment.`);
@@ -111,7 +119,7 @@ if (import.meta.main) {
   const hist = (xs: any[], f: (x: any) => number) => { const h: Record<number, number> = {}; for (const x of xs) h[f(x)] = (h[f(x)] ?? 0) + 1; return h; };
   const reach = (xs: any[], f: (x: any) => string[]) => Object.fromEntries(SCEN.map((s) => [s, xs.filter((x) => f(x).includes(s)).length]));
   const summary = {
-    patch, candidates: CANDIDATES, kept: kept.length, seconds: Math.round((Date.now() - t0) / 1000),
+    patch, box: !!BOX, steer: STEER, principal: PRINCIPAL, candidates: CANDIDATES, kept: kept.length, seconds: Math.round((Date.now() - t0) / 1000),
     stage1: { steerableCount: hist(s1, (x) => x.steerable.length), possibleCount: hist(s1, (x) => x.possible.length), steerableBy: reach(s1, (x) => x.steerable), possibleBy: reach(s1, (x) => x.possible) },
     stage2: { steerableCount: hist(s2, (x) => x.steerable.length), possibleCount: hist(s2, (x) => x.possible.length), steerableBy: reach(s2, (x) => x.steerable), possibleBy: reach(s2, (x) => x.possible) },
   };

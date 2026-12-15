@@ -1,0 +1,49 @@
+{
+  "_about": "The realistic box for the start-world search (specification 3.6a). uk: the UK's conditions today on the 1-5 scale, the same in every start world [CHECK each against evidence]. ranges: the global values that are genuinely unknown today. Everything else (strategic incentives, political will, institutional capacity, cooperation, regulatory leverage, the asymmetries) is observable and keeps its central value.",
+  "uk": {
+    "A": 3,
+    "P": 3.5,
+    "D": 4,
+    "GN": 3,
+    "X": 3,
+    "Alt": 2,
+    "Leg": 2.5,
+    "S": 3,
+    "W": 3,
+    "R": 2.5,
+    "E": 2.5,
+    "H": 1
+  },
+  "ukWhy": {
+    "A": "Use of AI in UK firms and services is spreading but far from universal",
+    "P": "A few mostly foreign firms dominate frontier models and cloud",
+    "D": "Public services and business rely heavily on a few, mostly US, cloud and model providers",
+    "GN": "Strong sector regulators and an AI Security Institute, but no general AI law",
+    "X": "The AI Security Institute is a world leader in testing; expertise elsewhere in government is thinner",
+    "Alt": "Few UK or alternative providers at scale",
+    "Leg": "Trust in government and public institutions is low to middling",
+    "S": "No major AI harm yet; safeguards partial",
+    "W": "Gains from AI are real but uneven so far",
+    "R": "Heavy reliance on a few providers limits resilience",
+    "E": "Public finances are tight",
+    "H": "Little harm so far"
+  },
+  "ranges": {
+    "CS": [2.75, 4.25],
+    "CM": [3.25, 4.5],
+    "FC": [3.75, 5],
+    "FO": [3.5, 4.5],
+    "Fin": [3, 4.75],
+    "Q": [2, 3.25],
+    "GT": [2, 3]
+  },
+  "rangesWhy": {
+    "CS": "Whether current methods keep scaling is disputed",
+    "CM": "Energy, chips and grid build-out are hard to forecast",
+    "FC": "Returns on frontier investment are unproven; some already expect a correction",
+    "FO": "How far science and prestige drive the frontier, apart from money",
+    "Fin": "How long investors stay patient",
+    "Q": "How capable current systems really are is hard to measure (A5)",
+    "GT": "How far evaluation methods can check frontier systems"
+  }
+}

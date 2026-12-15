@@ -1,0 +1,23 @@
+# EV17 Mass public backlash: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
+# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+
+id: "EV17"
+type: "surprise"
+title: "Mass public backlash"
+why: "Protests and strikes over jobs, bills and data centres: political will rises and the commercial pull falls (L9 economic and political faces)."
+changes: { GP: "up some", FC: "down a little", Leg: "down a little", A: "down a little" }
+likelihood:
+  requires: []
+  strong: [{ var: "A", atLeast: 3.5 }, { var: "W", atMost: 2.75 }]
+  protection: [{ var: "W", atLeast: 3.5 }]
+responses:
+  A:
+    label: "Listen and slow deployment"
+    works: { Leg: "up some", A: "down a little" }
+    pleases: ["workers", "safety"]
+    angers: { firms: "some" }
+  B:
+    label: "Hold the course"
+    works: { A: "up a little" }
+    pleases: ["firms", "treasury"]
+    angers: { workers: "some" }

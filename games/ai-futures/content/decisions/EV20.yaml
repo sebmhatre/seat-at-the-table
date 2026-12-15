@@ -1,0 +1,25 @@
+# EV20 Evaluation breakthrough: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
+# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+
+id: "EV20"
+type: "surprise"
+title: "Evaluation breakthrough"
+why: "New methods let outsiders check frontier systems: technical governability jumps and the information gap narrows (A5; S5 to S6, S1 to S2)."
+changes: { GT: "up some" }
+likelihood:
+  requires: []
+  strong: [{ var: "X", atLeast: 3.5 }, { var: "GT", atLeast: 3.5 }]
+  environment: { tractable: 2 }
+  protection: []
+responses:
+  A:
+    label: "Make independent testing mandatory"
+    works: { GN: "up a little", S: "up a little" }
+    pleases: ["safety"]
+    angers: { firms: "some" }
+    asymmetries: { A5: -0.5 }
+  B:
+    label: "Keep it voluntary"
+    works: { S: "up a little" }
+    pleases: ["firms"]
+    angers: { safety: "a little" }
