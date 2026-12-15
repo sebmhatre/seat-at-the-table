@@ -84,7 +84,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     for (const g of Object.keys(o.angers))
       if (st.rel[g] < r.groups.trouble.below && weight(m, st, g, level) >= r.modifiers.hostileAngered.weightAtLeast) add(`hostile:${g}`, r.modifiers.hostileAngered.add);
     if (o.collective) {
-      for (const x of r.modifiers.collective) if (holds(m, st, x.when, level)) add('cooperation', x.add);
+      for (const x of r.modifiers.collective) if (holds(m, st, x.when, level)) add(x.why ?? 'cooperation', x.add);
       for (const x of r.modifiers.table.standing) if (holds(m, st, x.when, level)) add('standing', x.add);
       if (o.backing) add(holds(m, st, o.backing, level) ? 'backed' : 'unbacked', holds(m, st, o.backing, level) ? r.modifiers.table.backed : r.modifiers.table.unbacked);
     }

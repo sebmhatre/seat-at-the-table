@@ -49,10 +49,10 @@ modifiers:
   technical:   { when: [{ var: X, atLeast: 3.5 }], add: 10 }
   approval:    { when: [{ var: Support, atLeast: 4 }], add: 10 }
   hostileAngered: { weightAtLeast: 1.5, add: -10 }   # per hostile group of that weight the option angers
-  collective:
-    - { when: [{ var: GK, atLeast: 3.5 }], add: 10 }
-    - { when: [{ var: GK, atMost: 2 }], add: -10 }
-    - { when: [{ asym: A2, atLeast: 4 }], add: -10 }
+  collective:   # why: the name the text play and learning mode show
+    - { when: [{ var: GK, atLeast: 3.5 }], add: 10, why: cooperation }
+    - { when: [{ var: GK, atMost: 2 }], add: -10, why: cooperation }
+    - { when: [{ asym: A2, atLeast: 4 }], add: -10, why: collective action }
   table:
     standing:
       - { when: [{ var: standing, atLeast: 3.5 }], add: 10 }
