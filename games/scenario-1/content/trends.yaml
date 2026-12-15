@@ -1,0 +1,5 @@
+# Trends (optional): forces that decisions grow out of. A game without them leaves the list empty and switches off
+# checks.trends and checks.story in model/rules.yaml.
+heading: What is shaping things
+intro: []
+trends: []

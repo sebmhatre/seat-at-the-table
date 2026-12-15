@@ -1,0 +1,8 @@
+# The opening story: an opening panel and a one-line handoff. Their words come from the "game" tab of the templates.
+panels:
+  - id: open
+    text: Here is where things stand.
+    transition: line-by-line
+  - id: close
+    text: Your choices start now.
+    transition: line-by-line

@@ -1,0 +1,3 @@
+# The categories (from the "categories" tab of the templates): an id, the name and words players see, the starting
+# level (1 to 5) and the weight in how close the game is to each ending. Their order is the order on screen.
+dials: {}

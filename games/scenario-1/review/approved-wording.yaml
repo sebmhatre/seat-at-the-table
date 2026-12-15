@@ -1,0 +1,6 @@
+# Wording the owner has approved for this game. A new game has no prototype to compare with, so every line of its
+# text must be approved as it reads: npm run check:wording lists the rest, and npm run wording:accept records them.
+prototype: false
+edits: []
+removed: []
+added: []

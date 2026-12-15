@@ -1,0 +1,10 @@
+# Capital messages (used only when capital is on in model/rules.yaml).
+capital:
+  name: Capital
+  lose_fail: You lost 2 capital.
+  lose_partial: You lost 1 capital.
+  gain_win: You earned 1 capital back.
+  gain_era: A new round brings 1 capital back.
+  low: Your capital is running low. A failed choice could cost you your seat.
+  lost_title: You have lost your seat
+  lost_text: Your capital has run out. Others take over and play it safe for the rest of the game. Here is where things ended up.
