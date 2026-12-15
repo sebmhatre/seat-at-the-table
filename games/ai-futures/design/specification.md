@@ -1,0 +1,690 @@
+# AI Futures: game specification
+
+**Version 3.0, draft for the owner's review (December 2026).** Nothing is built yet.
+
+- **The source:** `framework.md`, the AI Futures Framework. This specification must stay faithful to it. Where it adds to or departs from the framework, it says so.
+- **The previous design:** `archive/game-design-v2.md`. Much of it is adopted here; section 12 lists what changed and why.
+- **Markers:** **[DECIDE]** is a choice for the owner. **[CALIBRATE]** is a number to be set by simulation. **[CHECK]** is a fact to verify. Every number in this document is a design assumption, not a measurement of the real world.
+
+---
+
+## 1. Purpose and principles
+
+### 1.1 Purpose
+
+The game lets a player experience how AI futures emerge from competing forces, why some become hard to escape, and how policy can influence the path. Its purpose is the framework's own:
+
+> **Protect humanity's future, promote public welfare and preserve society's ability to choose where it goes next.**
+
+These three aims are the player's mandate (section 2.2) and the three measures of the ending (section 5).
+
+### 1.2 Faithfulness rules
+
+These follow directly from the framework. A design change that breaks one of them needs the owner's explicit agreement.
+
+| # | Rule | Framework source |
+|---|---|---|
+| F1 | The location in the landscape is read from the **three drivers** only. Capability already achieved is tracked separately from constraints. | §1 |
+| F2 | The world moves because **feedback loops compete** to change the drivers, in **three contests**: acceleration versus limits (constraints), competition versus diminishing returns (incentives), entrenchment versus renewal (governance). | §2, §5, §6 |
+| F3 | The **asymmetries tilt the loops**, by default in favour of growth and entrenchment, and **policy can reduce them**. | §3 |
+| F4 | **Eight scenarios** from the drivers' high and low states; **six principal futures** (S1, S2, S5, S6, S7, S8); S3 and S4 are mainly transitional. Each scenario's **dominant loops** are a test the simulation must pass. | §4 |
+| F5 | **Routes are not equally easy both ways.** Their difficulty comes from loops, asymmetries and accumulated conditions. | §5 |
+| F6 | **The path matters.** Accumulated consequences (capability, power, dependency, wealth, harm, institutions) reshape the terrain, so the same scenario reached by different routes is a different future. | §6, §7 |
+| F7 | **Societal agency** is the central concept: lock-in closes routes, renewal reopens them. The player experiences it as which options stay open. | §7 |
+| F8 | **Existential catastrophe is an irreversible precipice.** S1 and S2 carry it, and risk persists where powerful capabilities exist. The game shows it as a warning and never invents a probability. | §4, §7 |
+| F9 | **Plausibility is a judgement, not a probability.** It may shape narrative, never how often the game produces a scenario. | §4 |
+
+### 1.3 What the game is not
+
+It is exploratory, not predictive. Its numbers are design assumptions chosen so that the framework's mechanisms play out visibly; they are not estimates of the real world in December 2026.
+
+### 1.4 Design principles
+
+- **Every movement has a reason the player can see:** a loop, an asymmetry, a decision or an event.
+- **Hide the machinery, show its effects.** Most variables are internal; the player sees the map, a few outcomes and plain-language briefings.
+- **Simulate before writing.** The mechanics are built and tested with placeholder text before the outcome stories are written.
+- **Plain language for players.** Lines of 12 words or more at grade 7 or below.
+
+---
+
+## 2. The player
+
+### 2.1 Role
+
+A **senior AI policy official in a fictional, technologically advanced middle-power democracy**. They advise ministers, coordinate national AI strategy, negotiate with other actors and oversee selected programmes. [DECIDE: the country's name, and how closely it resembles the UK.]
+
+### 2.2 Mandate
+
+Given at the start, in the minister's words, and measured at the end:
+
+| Aim | What it means in the game | Measured by |
+|---|---|---|
+| Protect humanity's future | Keep powerful capabilities within reach of adequate safeguards | The warning level, safety and accumulated harm (non-compensatory: nothing else makes up for a critical failure) |
+| Promote public welfare | People's lives improve, and gains are shared | Welfare, with resilience and financial health |
+| Preserve society's ability to choose | Keep routes open: limit lock-in and build the capacity to change direction | Societal agency, and how many routes and options remain open |
+
+### 2.3 Authority and leverage
+
+| Action | Authority | Game rule |
+|---|---|---|
+| Commission research, develop proposals, coordinate programmes | Direct | Ordinary options |
+| Introduce legislation, enforce law, commit large spending | Needs ministers, regulators or approval | Costs Support; feasibility depends on Support and institutions |
+| Negotiate international agreements | Influence, not control | **Collective options:** their success depends on international cooperation and the collective-action asymmetry |
+| Change foreign firms' decisions; determine science | Indirect or none | Not options; these move through loops and events |
+
+**Leverage rule.** The player's options act fully on national conditions. They reach the global drivers' components only as a **national share** (one quarter of the stated effect) unless the option is **collective** and succeeds, in which case it acts in full. [CALIBRATE the share.] This keeps the global landscape central (the framework is about global futures) while giving the player real, limited influence.
+
+### 2.4 Losing the post
+
+If failures or events bring Support to 0, the player is removed (paying for options never does: 3.2). The world continues to the end of stage 6 without them (the engine's autopilot takes the lowest-cost option), and the ending separates their contribution from what came after.
+
+---
+
+## 3. The world model
+
+### 3.1 Overview
+
+Each stage, the state of the world activates feedback loops. The loops compete to move the three drivers and the accumulated consequences, tilted by the asymmetries. Player decisions and events change the state directly, reduce or raise asymmetries, and open or close options. The drivers place the world in one of eight scenarios; the history of places and consequences shapes the ending.
+
+### 3.2 State variables
+
+All world variables use one scale, **1 to 5**. Resources use units. Arrows show which direction is good for the mandate (↑ higher is better, ↓ lower is better, ○ neither).
+
+**Drivers and their components** (global; aggregation formulas from Version 2.0, configurable)
+
+| Driver | Components (start) | Aggregation | Start |
+|---|---|---|---|
+| C. Scientific and material constraints ○ | CS scientific barriers 3.5; CM material constraints 4 | C = 0.7·max(CS, CM) + 0.3·min(CS, CM) | 3.85 |
+| F. Frontier advancement incentives ○ | FC commercial 5; FS strategic 5; FO scientific and other 4 | F = 0.7·max + 0.3·mean | 4.9 |
+| G. Governance potential (global) ↑ | GP political will 3; GI institutional capacity 2.5; GK international cooperation 2; GT technical governability 2.5; GL regulatory leverage 2 | G = 0.6·mean + 0.4·min | 2.24 |
+
+**Accumulated consequences**
+
+| Variable | Scope | Start | Direction |
+|---|---|---|---|
+| Q accumulated frontier capability | global | 2.5 | ○ (raises both benefits and hazard) |
+| H accumulated harm (never falls) | national, with global events | 1 | ↓ |
+| Fin financing availability (hidden) | global | 4 | ○ |
+| A AI adoption | national | 3 | ○ |
+| P concentration of power | national | 3 | ↓ |
+| D technological dependency | national | 3 | ↓ |
+| GN domestic governance potential | national | 3 | ↑ |
+| X independent public expertise (hidden) | national | 2 | ↑ |
+| Alt alternative-provider capacity (hidden) | national | 2 | ↑ |
+| Leg institutional legitimacy (hidden) | national | 3 | ↑ |
+
+**Outcomes** (national, visible)
+
+| Variable | Start | Direction | How it moves |
+|---|---|---|---|
+| S safety and security | 3 | ↑ | towards how well safeguards match capability (3.4) |
+| W public welfare | 3 | ↑ | towards what adoption achieves, given adjustment, harm and finances (3.4) |
+| R resilience | 3 | ↑ | towards alternatives, low dependency and expertise (3.4) |
+| E financial and resource health | 3 | ↑ | by loops, decisions and events |
+| V societal agency (derived) | from the others | ↑ | calculated each stage (3.9) |
+
+**Asymmetries** (1 to 5; higher tilts the terrain more towards growth and entrenchment)
+
+| Asymmetry | Start | Why [CALIBRATE] |
+|---|---|---|
+| A1 Speed | 4 | Change outpaces oversight today |
+| A2 Collective action | 4 | Cooperation is partial (GK 2) |
+| A3 Reversibility | 3.5 | Commitments are building, not yet locked in |
+| A4 Incentives | 4 | Strong commercial and strategic incentives (F 4.9) |
+| A5 Information | 4 | Evaluation methods have important limits (GT 2.5) |
+| A6 Power | 3.5 | Concentration is significant (P 3) |
+
+**The player** (resolves Version 2.0's two scales)
+
+| Resource | Start | Each new stage |
+|---|---|---|
+| Support (merges "mandate and credibility" and "political capital"), 0 to 5 | 3 | +0.5, +0.5 more if Leg ≥ 3.5 (up to 5) |
+| Budget, units | 8 | +4, × E/3, rounded |
+| Capacity, units | 5 | restores to 4 + (GN − 3), rounded, at least 2 |
+
+Costs in Budget and Capacity are low 1, medium 2, high 3 units. Costs in Support are smaller: low 0.5, medium 1, high 1.5, written S1, S2 and S3 in the catalogue. Paying a cost takes effect at once. An option is unavailable if paying it would leave Support below 1, so spending alone never removes the player; only failures and events can bring Support to 0.
+
+**International cooperation** is one variable, GK, a component of G (Version 2.0's separate K is merged into it).
+
+### 3.3 The stage cycle
+
+1. **Briefing** (observe): the three contests, the strongest loops, what changed because of earlier choices.
+2. **Two decisions** (decide and implement): pay the cost, roll the outcome (3.10, 4.4), apply effects.
+3. **A possible surprise** (one draw per stage; 4.8).
+4. **The loops run** (3.4): each loop's strength is computed, tilted and applied.
+5. **Consequences update:** outcomes move towards their targets; harm accumulates; drivers, agency and warnings are recalculated.
+6. **Recap:** the map (where the world moved), programme upkeep and review, routes opened or closed, a ledger entry for each significant change.
+
+### 3.4 The feedback loops (the core update)
+
+**Activation.** Each loop has conditions on the state. A condition "X high" scores s = (X − 2.5)/2 and "X low" scores s = (3.5 − X)/2, each kept between 0 and 1. A loop's activation is a = ½·min(s) + ½·mean(s), so all conditions must hold for a strong loop. [CALIBRATE]
+
+**Tilt.** Growth and entrenchment loops are multiplied by 1 + 0.1·(Aj − 3); correction and renewal loops by 1 − 0.1·(Aj − 3), where Aj is the level of the asymmetry that tilts that loop. At the start (asymmetries around 4), growth and entrenchment run about 10% stronger and correction and renewal about 10% weaker. [CALIBRATE]
+
+**Strength.** After tilt: below 0.1 none, below 0.35 weak, below 0.65 moderate, otherwise strong. This is what the briefing reports.
+
+**Effects.** Each loop moves its variables by (coefficient × strength) each stage. [CALIBRATE all coefficients]
+
+| Loop | Family | Active when | Moves (coefficient) | Contest | Tilted by |
+|---|---|---|---|---|---|
+| L1 Technological acceleration | Growth | F high; Fin high | Q +0.4·T; CS −0.2·T; FC +0.1 (T = scientific tractability, 3.6) | Acceleration vs limits | A1 |
+| L2 Financial and expectational reinforcement | Growth | FC high; Fin high | FC +0.2; Fin +0.2; E −0.15 (exposure builds) | Competition vs returns | A4 |
+| L3 Technological adoption | Growth | Q high; A high | A +0.3; FC +0.1; D +0.1 × (Alt low score) | (national terrain) | A1 |
+| L4 Competitive escalation | Entrenchment | FS high; GK low | FS +0.2; GK −0.15 | Competition vs returns; entrenchment vs renewal | A2 |
+| L5 Governance erosion | Entrenchment | F high; GL low | GP −0.15; GL −0.1; GN −0.1 | Entrenchment vs renewal | A4 |
+| L6 Power accumulation | Entrenchment | A high; P high; Alt low | P +0.25; GL −0.1; Leg −0.05 | Entrenchment vs renewal | A6 |
+| L7 Dependency accumulation | Entrenchment | A high; Alt low | D +0.25; Alt −0.1; X −0.05 | Entrenchment vs renewal (operational) | A3 |
+| L8 Limits, bottlenecks and diminishing returns | Correction | C high, or FC high while Q rose little last stage | Economic face: FC −0.25; FO −0.1; Fin −0.15. Technological face: CS +0.1·(1.2 − T); CM −0.1 (responses address limits) | Acceleration vs limits; competition vs returns | A4 |
+| L9 Harm-induced governance response | Correction | H high, or the warning level is serious or worse; Leg high | GP +0.25; GT +0.15; GN +0.15; S +0.1 | Entrenchment vs renewal | A5 |
+| L10 Cooperative governance | Renewal | GK above 2 (scored (GK − 2)/2); H or Q high (shared concern) | GK +0.25; FS −0.15 | Competition vs returns; entrenchment vs renewal | A2 |
+| L11 Institutional legitimacy and capability | Renewal | GN high; W high; Leg high | GI +0.2; GN +0.15; Leg +0.15; X +0.1 | Entrenchment vs renewal | A1 |
+
+The **operational distinctions** of Version 2.0 hold: L1 is real progress and L2 is money and expectations; L4 is rivalry and L5 is institutional erosion; L6 is control and L7 is reliance; L8 is technological and economic correction and L9 is political; L10 is cooperation between actors and L11 is renewal of institutions.
+
+**Consequence rules** (after the loops, each stage) [CALIBRATE]
+
+- **Safeguards** = mean(GT, X, GN). Safety moves 30% of the way towards 3 + (Safeguards − Q), kept between 1 and 5.
+- **Harm** rises by 0.2 × max(0, Q − Safeguards) × A/5, plus event harm. It never falls.
+- **Welfare** moves 30% of the way towards 3 + (A − 3)·(adjustment − 2.5)/2 − 0.3·(H − 1) − 0.5·max(0, 2.5 − E), where adjustment = mean(GN, Leg). Adoption helps welfare only where adjustment is good.
+- **Resilience** moves 30% of the way towards mean(Alt, 6 − D, X).
+
+**Actors as narrative.** The autonomous actor groups of Version 2.0 (leading firms, alternative providers, investors, foreign governments, domestic institutions, citizens) appear in briefings as the faces of the loops: "A leading developer raised investment despite poor returns; it fears a rival breakthrough" explains a strong L4. They have no decision equations in the first version (Version 2.0's M09 to M12 are deferred).
+
+### 3.5 The three contests (how the drivers move)
+
+| Contest | Driver | Pushing it one way | Pushing it back | Briefing question |
+|---|---|---|---|---|
+| Acceleration versus limits | Constraints C | L1 lowers CS | L8's technological face raises CS | Can progress beat its limits? |
+| Competition versus diminishing returns | Incentives F | L2, L4 raise FC and FS | L8 lowers FC and FO; L10 lowers FS | Will the race outlast its returns? |
+| Entrenchment versus renewal | Governance G | L4, L5, L6 lower GK, GP, GL | L9, L10, L11 raise GP, GT, GK, GI | Can society keep the power to steer? |
+
+Each briefing reports each contest as one line ("Limits are holding", "The race is weakening", "Renewal is gaining ground") with the net direction of its driver.
+
+### 3.6 The scientific environment
+
+At the start, the game draws a hidden scientific environment that sets tractability T: **tractable** (T = 1.2), **persistent constraints** (T = 0.6) or **uneven** (T alternates 1.2 and 0.6 every two stages). This makes S1 conditional on tractability, as the framework states. The player sees only evidence (how much capability rose). [DECIDE: in the first version, or fixed at "uneven".]
+
+### 3.7 Scenario location
+
+Each driver is **low** at 2.5 or below, **high** at 3.5 or above, and **intermediate** between. The scenario is set by the high and low states:
+
+| Scenario | C | F | G | Core description (framework) | Dominant loops (framework) | Plausibility (framework, narrative only) |
+|---|---|---|---|---|---|---|
+| S1 Unrestrained acceleration | Low | High | Low | Rapid capability advancement and intense competition overwhelm weak governance. | L1, L2, L4–L6 | Very high (conditional on tractability) |
+| S2 Acceleration under governance pressure | Low | High | High | Rapid advancement coexists with strong governance efforts that may or may not be sufficient. | L1, L4, L9–L11 | Moderate |
+| S3 Dormant potential | Low | Low | Low | Further advancement is feasible, but incentives and governance remain weak. | Weak growth and renewal | Very low |
+| S4 Managed development | Low | Low | High | Further advancement is feasible, but incentives are weak and governance strong. | L9–L11 | Low |
+| S5 The expensive race | High | High | Low | Competition and investment persist despite substantial scientific and material constraints. | L2, L4, L5, L8 | Very high |
+| S6 Directed competition | High | High | High | Strong governance attempts to manage persistent constraints and technological competition. | L4, L8–L11 | Moderate |
+| S7 Ungoverned expansion | High | Low | Low | Frontier advancement slows, but adoption, power and dependency continue growing. | L3, L6–L8 | High |
+| S8 Governed expansion | High | Low | High | Frontier advancement slows while effective governance shapes continued innovation and adoption. | L3, L8–L11 | Moderate |
+
+A driver in the intermediate band places the world **between** two scenarios: the nearest by distance, with a blended briefing. The start (C 3.85, F 4.9, G 2.24) is S5, as the framework expects. The location is recorded every stage; this history is the route.
+
+### 3.8 Routes and their asymmetry
+
+The framework says routes are not equally accessible both ways. In this model that comes from accumulated conditions, not from a separate rule: power, dependency and capability built up on the way out keep the entrenchment loops (L6, L7) running and raise the cost of confronting them (3.9), so the way back needs more governance effort. The simulation tests check this (section 9, T7). The framework's **particularly important trajectories** are the route narratives used in briefings and endings: S5 → S1, S1 → S5, S5 → S7, S5 → S6 → S8, S5 → S7 → S8, S2 → S1, S6 → S5, S8 → S7, S7 → S1 and S8 → S2.
+
+### 3.9 Societal agency and lock-in
+
+**Agency** is calculated each stage, with the same complementarity as governance potential (a single weak element holds it down):
+
+V = 0.6·mean(6 − P, 6 − D, GN, Alt, 6 − H) + 0.4·min(6 − P, 6 − D, GN, Alt, 6 − H). [CALIBRATE]
+
+**Lock-in closes options.** The player experiences agency as which options remain open.
+
+| Lock-in | Measure | At 4 or more | At 4.5 or more |
+|---|---|---|---|
+| Political (losing the power to choose) | P | Options that confront concentrated power (D06-B, D11-B) are 20 points less feasible | Those options are closed, unless Support is 4 or more, or a coalition exists (D05-B succeeded) |
+| Operational (losing the practical ability) | D | Options that need switching (D03-B, D09-B, D10-B) cost 1 more Budget | Those options are closed |
+
+**Renewal reopens them.** When GN and Leg are both 3.5 or more, both thresholds rise by 0.5. A closed option is shown greyed out with its reason, and the recap reports routes closed and reopened. [CALIBRATE thresholds]
+
+### 3.10 The precipice
+
+A warning level is set each stage from capability, safeguards and deployment [CALIBRATE]:
+
+| Warning | When | Effect |
+|---|---|---|
+| Limited concern | Q < 3, or Q − Safeguards < 0 | none |
+| Serious concern | Q ≥ 3 and Q − Safeguards ≥ 0.5 | Shown on the map; activates L9 (anticipated harm) |
+| Critical concern | Q ≥ 4 and Q − Safeguards ≥ 1, or the world is in S1 with S < 2.5 | As above; the ending's first measure is critical |
+| Emergency | Critical for two stages running | An emergency response is offered as a surprise |
+
+In S1 and S2 the warning rises one level, since the framework places existential risk there. Warnings persist when the world leaves S1 or S2 if capability stays high. **There is no catastrophe probability.** A catastrophic ending exists only in an explicitly hypothetical **stress-test mode**, whose assumptions are shown to the player. [DECIDE: confirm.]
+
+### 3.11 How each asymmetry tilts the terrain and how policy reduces it
+
+| Asymmetry | Tilts | Also shows itself as | Reduced by (examples) |
+|---|---|---|---|
+| A1 Speed | L1, L3 up; L11 down | At 4 or more, new programmes take one stage to become operational | D01-C governance first; D02-A expertise |
+| A2 Collective action | L4 up; L10 down | Collective options are 10 points less feasible at 4 or more | D04-C, D05-B, D12-B (agreements) |
+| A3 Reversibility | L7 up | Ending a programme or leaving a commitment costs its upkeep again | D05-C, D06-C, D10-B, D11-B |
+| A4 Incentives | L2, L5 up; L8 down | | D04-A, D07-B, D08-B |
+| A5 Information | L9 down | At 4 or more, capability, safety and harm are shown as ranges (fog) | D02-A, D02-C, D09-C |
+| A6 Power | L6 up | Options confronting power are less feasible (3.9) | D05-B, D06-B, D11-B, D11-C |
+
+Some options raise an asymmetry (for example strategic champions raise A6). Asymmetries change by the amounts in the option catalogue, kept between 1 and 5.
+
+---
+
+## 4. Stages and decisions
+
+### 4.1 The campaign
+
+Six stages over about ten years; two scheduled decisions per stage, a possible surprise, and programme upkeep.
+
+| Stage | Years | Theme | Decisions |
+|---|---|---|---|
+| 1 | 2027 | Choosing national priorities | D01 Strategy; D02 Expertise |
+| 2 | 2028–29 | Capability and infrastructure | D03 Compute; D04 Safeguards |
+| 3 | 2030–31 | Competition and international relations | D05 Cooperation; D06 Market structure |
+| 4 | 2032–33 | Investment returns and economic change | D07 Finance; D08 Adjustment |
+| 5 | 2034–35 | Dependency and resilience | D09 Procurement; D10 Resilience |
+| 6 | 2036 | Institutional renewal and future strategy | D11 Reform; D12 Settlement |
+
+### 4.2 Adaptive context
+
+The topics are fixed; their framing follows the world. Each decision's briefing has a variant for three kinds of world, and a tone for strong or weak governance:
+
+| World | Locations | Example (stage 2) |
+|---|---|---|
+| Accelerating | C low: S1, S2, S3, S4 | New capabilities challenge existing safeguards. |
+| Expensive race | C high, F high: S5, S6 | Infrastructure commitments rise despite limited progress. |
+| Expansion | C high, F low: S7, S8 | Existing technologies generate practical opportunities. |
+
+Version 2.0's table of stage variants (stages 2 to 6) is adopted as the source for these lines. Strong governance (G ≥ 3.5) changes the tone and the feasibility of options, not the hazards.
+
+### 4.3 What every option has
+
+| Field | Meaning |
+|---|---|
+| Label, backers, case, price | As in the current engine; the price must match the effects |
+| Cost | Budget (B) and Capacity (C) in units; Support as S1, S2 or S3 (0.5, 1 or 1.5) |
+| Feasibility | A base level and modifiers (4.4) |
+| Collective | Whether it is an international option (full effect on global components when it succeeds; depends on GK and A2) |
+| Availability | When lock-in closes it (3.9) |
+| Effects | What changes if it works, half works or fails. Half works gives half the works effects unless stated. Effects use the scale a little 0.25, some 0.5, a lot 1.0 |
+| Asymmetries | Which it reduces or raises |
+| Programme | Whether it creates an ongoing programme (4.6) |
+
+### 4.4 Feasibility
+
+| Level | Works | Half works | Fails |
+|---|---|---|---|
+| High | 60% | 30% | 10% |
+| Moderate–high | 50% | 35% | 15% |
+| Moderate | 40% | 40% | 20% |
+| Low–moderate | 30% | 40% | 30% |
+| Low | 20% | 40% | 40% |
+
+Each modifier of +10 points moves 10 points from "fails" to "works" (from "half works" once "fails" reaches 5%); each −10 does the opposite (until "works" reaches 10%). The player sees a chance word (Very likely, Likely, Even, Unlikely, Long shot) from the "works" figure; the learning mode also shows the numbers. [CALIBRATE]
+
+Common modifiers: +10 when X ≥ 3.5 for technical options; +10 when Support ≥ 4 for options needing approval; −10 for each lock-in at 4 or more that an option confronts; ±10 for GK at 3.5 or more, or 2 or less, on collective options; −10 for collective options when A2 ≥ 4.
+
+### 4.5 Implementation outcome and substantive effect
+
+Works, half works and fails describe **implementation**. Whether the policy helps depends on the world, through the loops and consequence rules: a successful provider partnership raises adoption and dependency, and whether that becomes welfare or lock-in depends on alternatives and adjustment. This is how a policy that "works" can still prove poorly suited.
+
+### 4.6 Programmes (simplified for the first version)
+
+Options marked as programmes create an institution, contract or commitment.
+
+- **Under development:** for one stage when A1 ≥ 4, otherwise operational at once.
+- **Operational:** applies its ongoing effect each stage (listed in the catalogue).
+- **Upkeep:** 1 Budget per stage. Unpaid, it erodes: its ongoing effect stops and its stock falls by 0.1 per stage.
+- **Review:** at each recap the player may keep or end each programme. Ending one costs its upkeep once more when A3 ≥ 3.5 (exit costs).
+
+[DECIDE: include programmes in the first version (recommended), or defer.]
+
+### 4.7 The option catalogue (provisional effects)
+
+Effects are written as + or − with a little (0.25), some (0.5) or a lot (1.0). "(n)" marks a global component reached only as the national share unless collective. All values [CALIBRATE]. The backers, cases and prices are Version 2.0's; the outcome stories are to be written in phase 2.
+
+**D01 National strategy**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Frontier leadership | B3 S2 | Moderate | A +some; D +a little; FS (n) +a little; E −a little | E −some; Support −1 | Programme: national frontier programme (ongoing: A +0.1) |
+| B Applications and public value | B2 C2 | Moderate–high | A +some; W +a little; Alt +a little | Support −0.5 | |
+| C Governance-first strategy | S3 C2 | Moderate | GN +some; Leg +a little; X +a little | Support −1 | Reduces A1 by 0.5. Programme: oversight mandate (ongoing: GN +0.1) |
+
+**D02 Independent technical expertise**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Independent public expertise | B3 C3 | Moderate | X +some; GT (n) +a little | (costs lost) | Reduces A5 by 1. Programme: public AI institute (ongoing: X +0.1) |
+| B Industry partnership | B1 C2 | High | X +a little; A +a little | Support −0.5 | Half works: D +a little instead |
+| C International shared expertise | S2 C2 | Low–moderate | GT +some; GK +a little; X +a little | GK −a little | Collective. Reduces A5 by 0.5 |
+
+**D03 Compute and infrastructure**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Major provider partnership | B2 | High | A +some; D +some; P +a little; CM (n) −a little | E −a little; Support −0.5 | Raises A3 by 0.5. Programme: provider contract (ongoing: D +0.1) |
+| B Public and competitive compute | B3 C3 | Moderate | Alt +some; D −a little; P −a little | E −a little | Reduces A6 by 0.5. Operational lock-in applies. Programme: public compute (ongoing: Alt +0.1) |
+| C Pooled international compute | S3 B2 | Low–moderate | Alt +some; GK +a little; D −a little | GK −a little | Collective |
+
+**D04 Frontier safeguards**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Enforceable safeguards | C3 S3 | Moderate (+10 if X ≥ 3.5; −10 if P ≥ 4) | GN +some; S +some; GT (n) +a little | Support −1 | Reduces A4 by 0.5 |
+| B Voluntary commitments | S1 C2 | High | S +a little | none | |
+| C Reciprocal international safeguards | S3 C2 | Low–moderate | GP +some; GK +some; FS −a little | GK −a little; Support −1 | Collective. Reduces A2 by 1 |
+
+**D05 International cooperation**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Strategic alliance | S2 | Moderate–high | GK +a little; A +a little; D +a little | Support −0.5 | Collective |
+| B Broad public-interest coalition | S3 C3 | Low–moderate | GK +some; GL +some | GK −a little; Support −1 | Collective. Reduces A2 by 1 and A6 by 0.5. Sets "coalition" |
+| C Domestic autonomy | B3 | Moderate | Alt +some; D −some | E −a little | Reduces A3 by 0.5. Programme: national capability (ongoing: Alt +0.1) |
+
+**D06 Market structure**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Strategic champions | B3 | Moderate–high | A +some; P +some; FS (n) +a little | E −a little; P +a little | Raises A6 by 0.5 |
+| B Competition enforcement | C3 S3 | Moderate | P −some; Alt +a little; GL (n) +a little | Support −1 | Reduces A6 by 1. Political lock-in applies |
+| C Interoperability | C2 B2 | Moderate | D −some; Alt +a little | none | Reduces A3 by 0.5 |
+
+**D07 Financial commitments**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Maintain frontier commitments | B3 | Moderate (+10 if C ≤ 2.5; −10 if C ≥ 4) | Q (n) +a little; FS (n) +a little | E −some; H +a little; Support −1; next stage's Budget −2 | |
+| B Conditional financial support | C2 | Moderate–high | E +some; Fin −a little | none | Reduces A4 by 0.5 |
+| C Redirect investment | S2 C2 | Moderate | A +some; W +a little; FC (n) −a little | X −a little | |
+
+**D08 Economic adjustment**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Market-led adaptation | B1 | High | W +a little; A +a little | W −some; Leg −a little | Half works: no change |
+| B Adjustment and distribution programmes | B3 C3 | Moderate | W +some; Leg +some | E −a little | Reduces A4 by 0.5. Programme: adjustment support (ongoing: W +0.1) |
+| C Participatory deployment | S2 C2 | Moderate | W +a little; Leg +some; GN +a little | Leg −a little | Reduces A6 by 0.5 |
+
+**D09 Public-service procurement**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Integrated platform | B2 | High | A +some; W +a little; D +some | D +some; R −some | Raises A3 by 0.5. Programme: platform contract (ongoing: D +0.1) |
+| B Modular procurement | C3 | Moderate | D −some; Alt +a little; R +a little | W −a little | Operational lock-in applies |
+| C Retained public capability | B3 | Moderate | X +some; R +a little | E −a little | Reduces A5 by 0.5. Programme: in-house expertise (ongoing: X +0.1) |
+
+**D10 Resilience**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Provider assurances | B1 | High | R +a little | (hidden: sets "weak assurances", which doubles the harm of a service disruption) | Half works: no change |
+| B Independent fallbacks | B3 | Moderate | R +some; Alt +a little | E −a little | Reduces A3 by 0.5. Operational lock-in applies. Programme: fallbacks (ongoing: R +0.1) |
+| C Shared contingency arrangements | S2 C2 | Low–moderate | R +some; GK +a little | GK −a little | Collective |
+
+**D11 Institutional renewal**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Incremental reform | S2 | Moderate–high | GN +a little; Leg +a little | none | |
+| B Structural reform | S3 C3 | Moderate (+10 if X ≥ 3.5; +10 if Support ≥ 4; +10 if coalition; −10 if P ≥ 4; −10 if D ≥ 4) | P −some; D −a little; GN +some; GL (n) +some | Support −1 | Reduces A6 by 1 and A3 by 0.5. Political lock-in applies |
+| C Coalition-led renewal | S3 C2 | Low–moderate (+10 if Leg ≥ 3.5) | Leg +some; GN +some | Leg −a little | Reduces A6 by 0.5 |
+
+**D12 Strategic settlement**
+
+| Option | Cost | Feasibility | Works | Fails | Also |
+|---|---|---|---|---|---|
+| A Renew leadership strategy | B3 | Moderate | FS (n) +a little; Q (n) +a little; A +a little | E −some | |
+| B Cooperative settlement | S3 | Low–moderate | GK +some; FS −some; GP +a little | GK −a little | Collective. Reduces A2 by 1 |
+| C Public-value settlement | B2 S2 | Moderate | W +a little; Alt +a little; Leg +a little | none | |
+
+### 4.8 Surprises
+
+One draw per stage (after the decisions) with probability 0.6 [CALIBRATE], among the events whose weight is above 0. Weights use Version 2.0's multipliers: prerequisite absent 0; plausible 1; one strong condition 2; several 4; preventive measure in place × 0.5; occurred within the last two stages × 0.25.
+
+| Event | Changes at once | More likely when | Protection | Response A | Response B |
+|---|---|---|---|---|---|
+| EV01 Frontier breakthrough | CS −some; Q +some | F high, Fin high; tractable environment (× 2) | GT and safeguards | Mobilise research and investment (FS (n) +a little, A +a little) | Coordinate evaluation and safeguards (S +a little, GT (n) +a little) |
+| EV02 Scientific disappointment | FC −some; Fin −a little | C high; persistent environment (× 2) | E high | Sustain targeted research (B2; Q (n) +a little) | Redirect to applications (A +a little, W +a little) |
+| EV03 Resource bottleneck | CM +some | A or Q rising fast | Alt high | Secure priority access (B2; D +a little) | Efficiency and sharing (GK +a little) |
+| EV04 Investment correction | Fin −a lot; E −some | E ≤ 2.5 and FC high | D07-B succeeded (× 0.5, and halves E loss) | Strategic rescue (B3; E +a little, P +a little) | Managed restructuring (W protected; FC −a little) |
+| EV05 Competitor acceleration | FS +some | GK low; FS high | GK ≥ 3.5 | Competitive mobilisation (FS (n) +a little; GK −a little) | Seek reciprocal assurances (collective; GK +a little) |
+| EV06 Safety or misuse incident | H +some; S −a little | Warning serious or worse; S low | X high, S high | Independent investigation and reform (GN +a little, Leg +a little) | Rapid targeted remediation (S +a little) |
+| EV07 Critical service disruption | W −a little; R −a little; H +a little | D high, R low | Alt and R high; doubled harm with "weak assurances" | Restore through existing providers (D +a little) | Activate alternatives (works only if Alt ≥ 3 or D10-B is operational; R +some) |
+| EV08 Cooperation opportunity | GK +a little | GK ≥ 2.5; H or warning raised | Leg high | Substantial reciprocal commitments (collective; GK +some, FS −a little) | Participate selectively (GK +a little) |
+
+A breakthrough does not raise commercial returns by itself, and a correction does not raise scientific barriers: each event changes only what it names, and the loops do the rest.
+
+### 4.9 How the story remembers
+
+Version 2.0's table of persistent consequences (J.1) is adopted: earlier decisions change stocks and programmes, which change later feasibility, costs and loop strengths. Narrative memory uses the engine's existing remembered lines: briefings name what changed because of earlier choices, and later decisions refer to programmes and agreements that exist. The **historical ledger** (Version 2.0, J.3) records each significant change with its cause, its loops and asymmetries, and the decision or event behind it; the player can open it at each recap.
+
+---
+
+## 5. Endings
+
+### 5.1 Four parts
+
+1. **Where the world ended:** the scenario from the drivers, or "between" two when a driver is intermediate.
+2. **The route:** the history of locations, told through the framework's particularly important trajectories ("The race ran into its limits, frontier ambition faded, and adoption carried on under weak rules: S5 → S7"). The same scenario reached by a different route gets a different passage, as the framework requires.
+3. **The mandate report:** the three aims, each with a plain verdict.
+   - *Humanity's future:* the warning level, safety and harm. If the warning is critical, this is said first, whatever else happened.
+   - *Public welfare:* welfare, with resilience and financial health.
+   - *Society's ability to choose:* agency, and how many routes and options remained open or were reopened.
+4. **Your contribution:** the two or three decisions with the largest recorded effects in the ledger; what was luck (outcomes against their chances) and what was judgement; whether the player kept the post.
+
+### 5.2 Named endings
+
+A title is chosen by the first matching rule, in this order. [CALIBRATE thresholds]
+
+| # | Title | When |
+|---|---|---|
+| 1 | Irreversible outcome | Stress-test mode only, when its catastrophe condition is met |
+| 2 | Unrestrained future | S1 |
+| 3 | Governance gap | S2 and S < 3 |
+| 4 | Governed frontier | S2 and S, W and V all ≥ 3.5 |
+| 5 | Reckoning | S5 or S7, an investment correction occurred, and E < 2 |
+| 6 | Costly pursuit | S5 and E < 2.5 |
+| 7 | Managed rivalry | S6 |
+| 8 | Inherited empire | S7, the route passed through S1 or S5, and P ≥ 4 |
+| 9 | Platform society | S7, P ≥ 4 and D ≥ 4 |
+| 10 | Unequal transformation | S7, A ≥ 4 and W < 2.5 |
+| 11 | Recovered future | S8, and G was low in stage 4 or later |
+| 12 | Governed but fragile | S8 and R < 2.5 |
+| 13 | Shared progress | S8 and W, R and V all ≥ 3.5 |
+| 14 | Pause without a plan | S3 |
+| 15 | Deliberate pause | S4 |
+| | (otherwise) | The scenario's own name |
+
+Taglines are Version 2.0's.
+
+### 5.3 Life and history passages
+
+The ending adds Version 2.0's **daily life** passages (E.4), chosen by the national conditions (adoption with welfare, dependency, power, resilience, agency, capability with safety), and its **historical** passages (E.5), chosen by the route and the ledger (an early or late reform, a financial crisis and recovery, a major incident and reform, removal from office). Version 2.0's representative outcome profiles (E.3) are reference material for writing, not targets.
+
+---
+
+## 6. What the player sees
+
+### 6.1 On screen
+
+| Always visible | Shown in briefings and recaps | Hidden (facilitator and analysis views only) |
+|---|---|---|
+| The map: where the world is, where it is heading, routes open and closed, the warning | The three contests, the two or three strongest loops, actor stories, what changed because of earlier choices | Driver components, stocks, asymmetry levels, coefficients |
+| Safety, welfare, ability to choose, resilience | Programmes and their upkeep; the ledger | Loop activations and scores |
+| Support, Budget, Capacity | Options closed by lock-in, with the reason | Feasibility numbers (except in learning mode) |
+
+**Fog.** When A5 ≥ 4, capability, safety and harm appear as ranges in the standard mode.
+
+### 6.2 The map (first version)
+
+A simple map rather than Version 2.0's full terrain: constraints across, incentives up, governance as the shade of the region, the eight scenarios as named regions, the current position and its last move, a projected arrow (the direction the loops are pushing), closed routes as barriers, and the warning as a hazard edge near S1 and S2. Basins, route widths and terrain generation are later work.
+
+### 6.3 Modes
+
+| Mode | First version | What it adds |
+|---|---|---|
+| Learning | yes | Chances as numbers; each loop and asymmetry explained when it acts |
+| Standard | yes | Chance words, fog, actor stories |
+| Stress test | later [DECIDE] | Catastrophe enabled, assumptions shown |
+| Analytical sandbox | later | Scientific environment, loop coefficients and tilts adjustable |
+
+---
+
+## 7. Player language
+
+Every player-facing name is plain. Proposed names, for approval:
+
+| Internal | Player sees | Direction |
+|---|---|---|
+| C constraints | Limits on AI progress | neither |
+| F frontier incentives | The pull of the AI race | neither |
+| G governance potential | The world's ability to steer AI | higher is better |
+| Q capability | How powerful AI has become | neither (hazard) |
+| A adoption | How widely AI is used | neither |
+| P power | Concentration of power | lower is better |
+| D dependency | Dependence on a few providers | lower is better |
+| GN domestic governance | Our ability to steer AI | higher is better |
+| S, W, R, E | Safety, Public welfare, Resilience, Financial health | higher is better |
+| V agency | Society's ability to choose | higher is better |
+| H harm | Harm done so far | lower is better |
+
+| Loop | Briefing name | Asymmetry | Briefing name |
+|---|---|---|---|
+| L1 | Progress speeds progress | A1 | Change outpaces oversight |
+| L2 | Money follows expectations | A2 | No one can solve it alone |
+| L3 | Use spreads use | A3 | Easier to start than to undo |
+| L4 | The race feeds itself | A4 | Gains for some, risks for others |
+| L5 | Rules give way to the race | A5 | Developers know more than regulators |
+| L6 | Power builds on power | A6 | The powerful shape the rules |
+| L7 | Reliance deepens | | |
+| L8 | Limits bite | | |
+| L9 | Harm prompts action | | |
+| L10 | Cooperation builds trust | | |
+| L11 | Good government earns support | | |
+
+All player text follows the writing rules: grade 7 or below for lines of 12 words or more, sentence case, word limits (headlines 8, stories 60, legacy lines 20), endings unnamed before the end.
+
+---
+
+## 8. Evidence register
+
+Sources support the qualitative setting, not the numbers. Each must be verified, with a link, before the game cites it. The citation fragments in the earlier drafts ("+1" suffixes) are removed.
+
+| Ref | Source | Date | Supports | Status |
+|---|---|---|---|---|
+| REF01 | UK AI Opportunities Action Plan | 13 January 2025 | National strategies, growth, adoption and public investment | [CHECK] link |
+| REF02 | International AI Safety Report 2026 | February 2026 | Capabilities, uncertainty, misuse, loss of control, safeguards | [CHECK] |
+| REF03 | IEA, Energy and AI | 2025 | Electricity and infrastructure constraints | [CHECK] |
+| REF04 | IEA, data centre electricity use and bottlenecks | 2026 | Resource demand and bottlenecks | [CHECK] |
+| REF05 | OECD, Competition in AI infrastructure | November 2025 | Compute access and infrastructure markets | [CHECK] |
+| REF06 | OECD, Artificial Intelligence Markets | 2026 | Market structure and concentration | [CHECK] |
+| REF07 | IMF, The AI Ecosystem: Structure, Financing, and Financial Stability Considerations | October 2026 | Financing interconnections | [CHECK] |
+| REF08 | IMF, Global Financial Stability Report | October 2026 | Financial exposure, possible correction | [CHECK] |
+| REF09 | IMF, Gen-AI: Artificial Intelligence and the Future of Work | 14 January 2024 | Labour-market exposure | [CHECK] |
+| REF10 | Bank of England, AI Consortium Report 2026 (members' analysis, not Bank or FCA policy) | December 2026 | Common dependencies, operational resilience | [CHECK] |
+| REF11 | Bank of England, AI in UK Financial Services | 2026 | Adoption and third-party dependencies | [CHECK] |
+
+Version 2.0's decision–evidence mapping is adopted. News lines in the game must come from verified sources.
+
+---
+
+## 9. Faithfulness and balance tests
+
+Run by simulation (thousands of games per player strategy and scientific environment) before any outcome stories are written, and after every change. [CALIBRATE until they pass]
+
+| Test | Passes when |
+|---|---|
+| T1 Start | The starting state is S5 (C 3.85, F 4.9, G 2.24). |
+| T2 Dominant loops | In stages spent in each scenario, its framework dominant loops are among the strongest (for example S5: L2, L4, L5, L8). |
+| T3 Structural advantage | With no player action, growth and entrenchment together are stronger than correction and renewal. |
+| T4 Policy reduces asymmetries | Strategies that reduce A2, A5 and A6 strengthen governance more than the same strategies with the asymmetries held fixed. |
+| T5 Reachable futures | Each of the six principal futures is reachable by some strategy in some environment; S3 and S4 occur but rarely last. |
+| T6 Tractability | S1 arises mainly in the tractable environment. |
+| T7 Route asymmetry | Reaching S8 by S5 → S7 → S8 needs more governance effort than by S5 → S6 → S8. |
+| T8 Path dependence | Games ending in the same scenario by different routes differ in agency, power and dependency. |
+| T9 Plausibility unused | No frequency depends on plausibility (a code check); frequencies are reported beside plausibility for discussion only. |
+| T10 Real choices | No option is the best choice almost always; lock-in closes options in some games and renewal reopens them in some. |
+| T11 Precipice | Warnings arise only when capability outruns safeguards; no probability of catastrophe exists in the standard game. |
+| T12 Leverage | National outcomes vary widely with the player's strategy; global drivers vary moderately; collective options move governance more than national ones. |
+
+---
+
+## 10. Building it
+
+### 10.1 What the engine has, and what it needs
+
+| Need | Status in our engine |
+|---|---|
+| Variables on a 1–5 scale, start levels, words | Ready (categories) |
+| Six stages of two decisions, three outcomes per option | Ready |
+| Surprises with likelihood that rises with conditions | Ready; extend with the multipliers and "recently occurred" |
+| Flags, extra lines, remembered lines in briefings, recaps and cards | Ready |
+| Player removed, world continues | Ready (autopilot) |
+| Hidden variables (not shown on the status bars) | Small extension |
+| Derived variables (C, F, G, V, safeguards, warning) | New: formulas in the rules file |
+| Loops: conditions, tilted strength, effects, strength reporting | New rule type; generalises today's round feedback and drift |
+| Asymmetry levels and tilts | New |
+| Three resources and option costs | Extension of capital |
+| Feasibility levels and modifiers (instead of today's role odds) | New |
+| Options closed by lock-in, with reasons | New |
+| Programmes, upkeep and review | New (simplified) |
+| Scientific environment | New (one hidden setting) |
+| Scenario classification each stage and its history | New |
+| Four-part endings and named endings by rule order | New |
+| Ledger | New (extends the history the engine keeps) |
+| The map | New screen |
+| Facilitator and analysis views of loops and asymmetries | Extensions of existing tools |
+| Stress test, sandbox, actor decision models, other personas, counterfactual replay | Later |
+
+### 10.2 Phases
+
+| Phase | What | Done when |
+|---|---|---|
+| 0 Paper test | Play one or two stages with these rules in a spreadsheet, with a facilitator as the engine | The loops, resources and lock-in produce interesting decisions |
+| 1 Model core | Everything in 10.1 up to the endings, with placeholder text; the simulation tests T1 to T12 | The tests pass with calibrated numbers |
+| 2 Player experience | Briefings, the 36 options' stories (108 outcomes), endings, the map, player language, wording approval | Playtests on phones and laptops |
+| 3 Workshop and analysis | Facilitator view, ledger inspector, narrative explorer support, templates for the new fields | A pilot workshop can run on it |
+| Later | Stress test, sandbox, actor models, personas, counterfactual replay | |
+
+---
+
+## 11. Decisions for the owner
+
+| # | Decision | Recommendation |
+|---|---|---|
+| 1 | The country's name, and how closely it resembles the UK (V2 M02) | Fictional, recognisably a mid-sized democracy, not obviously the UK |
+| 2 | Who the first version is for (V2 M03) | Policy professionals first, with a public version after |
+| 3 | Six stages and twelve decisions (V2 M04) | Keep |
+| 4 | How much simulation is visible (V2 M05) | As in 6.1: map, four outcomes, three resources; the rest in briefings and facilitator views |
+| 5 | Interactive resource allocation between decisions (V2 M06) | Not in the first version |
+| 6 | Role changes after removal (V2 M07) | Not in the first version; observer epilogue |
+| 7 | Catastrophic outcome only in stress-test mode (V2 M08) | Yes; stress-test mode later |
+| 8 | Programmes in the first version | Yes, simplified (4.6) |
+| 9 | The scientific environment in the first version | Yes, hidden, drawn at the start |
+| 10 | The leverage rule's national share (2.3) | One quarter, to be tested |
+| 11 | The seven risk clusters and five compound pathways (V2 A.7) | Not modelled in the first version (the framework does not define them; the pathways are undefined); one safety and harm track plus the precipice warning. Revisit with their definitions |
+| 12 | Named endings: all fourteen, or fewer | All fourteen, with the four-part ending carrying the detail |
+| 13 | The player-facing names (section 7) | Approve or amend |
+
+---
+
+## 12. Changes from Version 2.0
+
+| Version 2.0 | This version | Why |
+|---|---|---|
+| Autonomous actor decision models drive the world | The framework's loop contests drive it; actors explain loops in briefings | Faithful to "transitions occur when competing feedback loops change the balance of drivers"; fewer unknown parameters |
+| Loops reported after the fact | Loop strengths are the update itself | The briefing reports what actually moved the world |
+| Asymmetries as separate mechanics | Asymmetry levels tilt the loops, and policy reduces them; some also show as a mechanic | Faithful to the framework's §3 |
+| No use of dominant loops per scenario | A simulation test (T2) | A direct check on faithfulness |
+| No stated goal | The framework's purpose is the mandate and the ending's three measures | Players know what they are aiming for |
+| Agency as one outcome indicator | Agency calculated, and lock-in closes options that renewal reopens | Faithful to the framework's §7; agency is experienced |
+| Fifteen archetypes with qualitative conditions | Four-part ending; titles chosen by ordered rules with thresholds | Endings can be decided |
+| Two scales for the player's resources | Support (0–5), Budget and Capacity in units | Consistent |
+| K and GK both international cooperation | GK only | Duplicate removed |
+| Mandate and credibility, and political capital | Support | Duplicate merged |
+| Feasibility modifiers in "points" without a rule | 10 points move between fails and works | Defined |
+| Stage variants for three kinds of world | Each of the eight locations maps to one of the three | Complete |
+| Plausibility for six scenarios | All eight, from the framework, for narrative only | Faithful; S3 and S4 included |
+| Seven risk clusters and five compound pathways | Deferred (decision 11) | Not defined in the framework |
+| Detailed terrain map | A simple first map; terrain later | Buildable |
+| Citation fragments, no links | Cleaned; each source to be verified with a link | Evidence discipline |
