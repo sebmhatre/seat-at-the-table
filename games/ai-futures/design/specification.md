@@ -1,6 +1,6 @@
 # AI Futures: game specification
 
-**Version 3.6, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1), how home and the table interact (2.4), the home-and-table campaign (4.1, 4.7), quotations (6.4) and the groups lobbying the player (2.6). Nothing is built yet.
+**Version 3.7, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1), how home and the table interact (2.4), the home-and-table campaign (4.1, 4.7), quotations (6.4) and the groups lobbying the player (2.6), with each option's groups in the catalogue (4.7). Nothing is built yet.
 
 - **The source:** `framework.md`, the AI Futures Framework. This specification must stay faithful to it. Where it adds to or departs from the framework, it says so.
 - **The previous design:** `archive/game-design-v2.md`. Much of it is adopted here; section 12 lists what changed and why.
@@ -213,10 +213,8 @@ Each option says **who it pleases and who it angers**. This replaces Version 3.1
 
 - **Angered groups** lose a little, some or a lot at once, when the option is chosen. This is the price of crossing them, paid even if the option fails.
 - **Pleased groups** gain a little if the option works or half works.
-- **Failure:** the groups that backed a failed option lose a little ("You backed a failure").
+- **Failure:** the groups a failed option pleases lose a little, or some where the catalogue says so ("You backed a failure").
 - **Drift:** at each recap, every relationship moves 0.1 towards 3, as memories fade. When legitimacy is high (Leg ≥ 3.5), safety and rights groups and workers gain 0.1 more.
-
-Until the catalogue is reworked (4.7), an option's old Support cost converts as follows: S1 angers its main opponent a little, S2 some, and S3 a lot (or some from each of two opponents).
 
 #### 2.6.4 Lobbying in the briefing
 
@@ -329,7 +327,7 @@ All world variables use one scale, **1 to 5**. Resources use units. Arrows show 
 | Budget, units | 8 | +4, × E/3, rounded |
 | Capacity, units | 5 | restores to 4 + (GN − 3), rounded, at least 2 |
 
-Costs in Budget and Capacity are low 1, medium 2, high 3 units. Paying a cost takes effect at once. Support is not spent: options please and anger groups (2.6.3). The S1, S2 and S3 costs still in the catalogue convert by the rule in 2.6.3 until it is reworked.
+Costs in Budget and Capacity are low 1, medium 2, high 3 units. Paying a cost takes effect at once. Support is not spent: options please and anger groups (2.6.3). Each option's groups are in the catalogue (4.7).
 
 **International cooperation** is one variable, GK, a component of G (Version 2.0's separate K is merged into it).
 
@@ -531,16 +529,7 @@ Options marked as programmes create an institution, contract or commitment.
 
 ### 4.7 The option catalogue (provisional effects)
 
-**[REWORK in the next draft: groups]** Each option is to gain **Pleases** and **Angers** (2.6.3) in place of its S cost, and "Support −n" in failures becomes "backers −a little". Until then the conversion rule in 2.6.3 applies. A worked example for stage 5:
-
-| Option | Pleases | Angers |
-|---|---|---|
-| D09-A Integrated platform | Leading AI firms; the Treasury | Challengers (some) |
-| D09-B Modular suppliers with fallbacks | Challengers | Leading AI firms (some); the Treasury (a little) |
-| D09-C Retained public capability | Workers and public services; safety and rights groups | The Treasury (some) |
-| D10-A Provider accountability compact | Allies and security; safety and rights groups | Leading AI firms (a lot) |
-| D10-B Shared contingency arrangements | Allies and security | The Treasury (a little) |
-| D10-C Rely on provider assurances | Leading AI firms; the Treasury | Safety and rights groups (a little); allies and security (a little) |
+**Groups** (2.6) are shortened in the catalogue: **Firms** (leading AI firms), **Challengers**, **Treasury**, **Safety** (safety and rights groups), **Workers** (workers and public services) and **Allies** (allies and security). **Pleases** gain a little if the option works or half works. **Angers** lose the amount shown as soon as the option is chosen. If an option fails, the groups it pleases lose a little; "supporters −some" in the Fails column marks a heavier loss. Every option angers at least one group.
 
 Effects are written as + or − with a little (0.25), some (0.5) or a lot (1.0). "(n)" marks a global component reached only as the national share (2.4.3) unless collective. All values [CALIBRATE]. The backers, cases and prices are Version 2.0's where an option comes from it; those of new options are written in phase 2 with the outcome stories.
 
@@ -566,109 +555,109 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 
 **D01 National strategy** (home; takes in Version 3.1's D02 expertise options)
 
-| Option | Cost | Feasibility | Works | Fails | Also | At the table |
-|---|---|---|---|---|---|---|
-| A Frontier leadership (old D01-A) | B3 S2 | Moderate | A +some; D +a little; FS (n) +a little; E −a little | E −some; Support −1 | Programme: national frontier programme (ongoing: A +0.1) | Backs D06-A |
-| B Governance first, with a public AI institute (old D01-C and D02-A) | B3 C2 S2 | Moderate | GN +some; X +some; Leg +a little; GT (n) +a little | Support −1 | Reduces A1 by 0.5 and A5 by 0.5. Programme: public AI institute (ongoing: X +0.1) | Backs D02-A and D04-B |
-| C Applications with industry partners (old D01-B and D02-B) | B2 C1 | Moderate–high | A +some; W +a little; X +a little | Support −0.5 | Half works: D +a little instead of X | none |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
+|---|---|---|---|---|---|---|---|---|
+| A Frontier leadership (old D01-A) | B3 | Moderate | A +some; D +a little; FS (n) +a little; E −a little | E −some; supporters −some | Firms; Allies | Safety (some) | Programme: national frontier programme (ongoing: A +0.1) | Backs D06-A |
+| B Governance first, with a public AI institute (old D01-C and D02-A) | B3 C2 | Moderate | GN +some; X +some; Leg +a little; GT (n) +a little | supporters −some | Safety | Firms (some) | Reduces A1 by 0.5 and A5 by 0.5. Programme: public AI institute (ongoing: X +0.1) | Backs D02-A and D04-B |
+| C Applications with industry partners (old D01-B and D02-B) | B2 C1 | Moderate–high | A +some; W +a little; X +a little | none | Firms; Workers; Treasury | Safety (a little) | Half works: D +a little instead of X | none |
 
 **D02 Safety testing network** (table; new, grown from old D02-C)
 
-| Option | Cost | Feasibility | Works | Fails | Also | Backing |
-|---|---|---|---|---|---|---|
-| A Lead a shared testing network | S2 C3 | Low–moderate | GT +some; GK +a little; X +a little | GK −a little | Collective. Reduces A5 by 0.5. Commitment: testing network | Backed by D01-B in place, or X ≥ 3.5 |
-| B Join a partner's testing arrangement | S1 C1 | Moderate–high | GT +a little; X +a little; D +a little | none | Collective. Commitment: testing network | Backed by X ≥ 2.5 |
-| C Keep testing national | B2 C2 | Moderate | X +some | (costs lost) | National. Reduces A5 by 0.5 | none needed |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
+|---|---|---|---|---|---|---|---|---|
+| A Lead a shared testing network | C3 | Low–moderate | GT +some; GK +a little; X +a little | GK −a little | Allies; Safety | Firms (some) | Collective. Reduces A5 by 0.5. Commitment: testing network | Backed by D01-B in place, or X ≥ 3.5 |
+| B Join a partner's testing arrangement | C1 | Moderate–high | GT +a little; X +a little; D +a little | none | Allies | Safety (a little) | Collective. Commitment: testing network | Backed by X ≥ 2.5 |
+| C Keep testing national | B2 C2 | Moderate | X +some | (costs lost) | Safety | Allies (a little) | National. Reduces A5 by 0.5 | none needed |
 
 #### Stage 2 (2028–29): frontier safeguards
 
 **D03 Frontier safeguards** (home; old D04-A and B, and a new C)
 
-| Option | Cost | Feasibility | Works | Fails | Also | At the table |
-|---|---|---|---|---|---|---|
-| A Enforceable safeguards (old D04-A) | C3 S3 | Moderate (+10 if X ≥ 3.5; −10 if P ≥ 4) | GN +some; S +some; GT (n) +a little | Support −1 | Reduces A4 by 0.5 | Backs D04-A |
-| B Voluntary commitments (old D04-B) | S1 C2 | High | S +a little | none | | Contradicts D04-A |
-| C Light-touch, pro-innovation regime (new) | S1 B1 | High | A +some; FC (n) +a little; S −a little | Leg −a little | Raises A4 by 0.25 | Contradicts D04-A |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
+|---|---|---|---|---|---|---|---|---|
+| A Enforceable safeguards (old D04-A) | C3 | Moderate (+10 if X ≥ 3.5; −10 if P ≥ 4) | GN +some; S +some; GT (n) +a little | supporters −some | Safety | Firms (a lot) | Reduces A4 by 0.5 | Backs D04-A |
+| B Voluntary commitments (old D04-B) | C2 | High | S +a little | none | Firms | Safety (a little) |  | Contradicts D04-A |
+| C Light-touch, pro-innovation regime (new) | B1 | High | A +some; FC (n) +a little; S −a little | Leg −a little | Firms; Challengers; Treasury | Safety (some) | Raises A4 by 0.25 | Contradicts D04-A |
 
 **D04 International safety standards** (table; new, grown from old D04-C)
 
-| Option | Cost | Feasibility | Works | Fails | Also | Backing |
-|---|---|---|---|---|---|---|
-| A Binding reciprocal standards | S3 C2 | Low–moderate | GP +some; GK +some; GT +a little; FS −a little | GK −a little; Support −1 | Collective. Reduces A2 by 1. Commitment: safety standards | Backed by D03-A in place. **Closed** after D03-B or D03-C: "The UK cannot ask others to accept binding rules it has not adopted at home." |
-| B Common evaluation methods | S1 C2 | Moderate | GT +some; GK +a little | none | Collective. Reduces A5 by 0.5 | Backed by the testing network commitment, or D01-B in place |
-| C Stay outside and keep flexibility | none | High | FC (n) +a little; A +a little | none | National. Raises A2 by 0.5 | none needed |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
+|---|---|---|---|---|---|---|---|---|
+| A Binding reciprocal standards | C2 | Low–moderate | GP +some; GK +some; GT +a little; FS −a little | GK −a little; supporters −some | Allies; Safety | Firms (some); Challengers (a little) | Collective. Reduces A2 by 1. Commitment: safety standards | Backed by D03-A in place. **Closed** after D03-B or D03-C: "The UK cannot ask others to accept binding rules it has not adopted at home." |
+| B Common evaluation methods | C2 | Moderate | GT +some; GK +a little | none | Safety; Allies | Firms (a little) | Collective. Reduces A5 by 0.5 | Backed by the testing network commitment, or D01-B in place |
+| C Stay outside and keep flexibility | none | High | FC (n) +a little; A +a little | none | Firms; Treasury | Allies (some); Safety (a little) | National. Raises A2 by 0.5 | none needed |
 
 #### Stage 3 (2030–31): competition and alliances
 
 **D05 Market structure** (home; old D06)
 
-| Option | Cost | Feasibility | Works | Fails | Also | At the table |
-|---|---|---|---|---|---|---|
-| A Strategic champions (old D06-A) | B3 | Moderate–high | A +some; P +some; FS (n) +a little | E −a little; P +a little | Raises A6 by 0.5 | Backs D06-A; contradicts D06-B |
-| B Competition enforcement (old D06-B) | C3 S3 | Moderate | P −some; Alt +a little; GL (n) +a little | Support −1 | Reduces A6 by 1. Political lock-in applies | Backs D06-B |
-| C Interoperability (old D06-C) | C2 B2 | Moderate | D −some; Alt +a little | none | Reduces A3 by 0.5 | Backs D06-B |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
+|---|---|---|---|---|---|---|---|---|
+| A Strategic champions (old D06-A) | B3 | Moderate–high | A +some; P +some; FS (n) +a little | E −a little; P +a little | Firms; Allies | Challengers (some) | Raises A6 by 0.5 | Backs D06-A; contradicts D06-B |
+| B Competition enforcement (old D06-B) | C3 | Moderate | P −some; Alt +a little; GL (n) +a little | supporters −some | Challengers | Firms (a lot) | Reduces A6 by 1. Political lock-in applies | Backs D06-B |
+| C Interoperability (old D06-C) | C2 B2 | Moderate | D −some; Alt +a little | none | Challengers | Firms (some) | Reduces A3 by 0.5 | Backs D06-B |
 
 **D06 Alliances and coalitions** (table; old D05)
 
-| Option | Cost | Feasibility | Works | Fails | Also | Backing |
-|---|---|---|---|---|---|---|
-| A Strategic alliance with a leading power (old D05-A) | S2 | Moderate–high | GK +a little; A +a little; D +a little; FS +a little | Support −0.5 | Collective. Commitment: alliance | Backed by D01-A or D05-A in place, or A ≥ 3.5 |
-| B Broad public-interest coalition (old D05-B) | S3 C3 | Low–moderate | GK +some; GL +some | GK −a little; Support −1 | Collective. Reduces A2 by 1 and A6 by 0.5. Commitment: coalition | Backed by D05-B or D05-C in place, or GN ≥ 3.5. **Closed** after D05-A: "The UK cannot argue against concentration while building its own champions." |
-| C Go it alone: national capability (old D05-C) | B3 | Moderate | Alt +some; D −some | E −a little | National. Reduces A3 by 0.5. Programme: national capability (ongoing: Alt +0.1) | none needed |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
+|---|---|---|---|---|---|---|---|---|
+| A Strategic alliance with a leading power (old D05-A) | none | Moderate–high | GK +a little; A +a little; D +a little; FS +a little | none | Allies; Firms | Safety (some) | Collective. Commitment: alliance | Backed by D01-A or D05-A in place, or A ≥ 3.5 |
+| B Broad public-interest coalition (old D05-B) | C3 | Low–moderate | GK +some; GL +some | GK −a little; supporters −some | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1 and A6 by 0.5. Commitment: coalition | Backed by D05-B or D05-C in place, or GN ≥ 3.5. **Closed** after D05-A: "The UK cannot argue against concentration while building its own champions." |
+| C Go it alone: national capability (old D05-C) | B3 | Moderate | Alt +some; D −some | E −a little | Challengers | Allies (some); Treasury (a little) | National. Reduces A3 by 0.5. Programme: national capability (ongoing: Alt +0.1) | none needed |
 
 #### Stage 4 (2032–33): compute and investment
 
 **D07 Compute and investment** (home; old D03-A and B, and old D07-B)
 
-| Option | Cost | Feasibility | Works | Fails | Also | At the table |
-|---|---|---|---|---|---|---|
-| A Major provider partnership (old D03-A) | B2 | High | A +some; D +some; P +a little; CM (n) −a little | E −a little; Support −0.5 | Raises A3 by 0.5. Programme: provider contract (ongoing: D +0.1) | Backs D08-A |
-| B Public and competitive compute (old D03-B) | B3 C3 | Moderate | Alt +some; D −a little; P −a little | E −a little | Reduces A6 by 0.5. Operational lock-in applies. Programme: public compute (ongoing: Alt +0.1) | Backs D08-B |
-| C Conditional public finance (old D07-B) | C2 | Moderate–high | E +some; Fin −a little | none | Reduces A4 by 0.5. Sets "conditional finance" (protects against EV04) | none |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
+|---|---|---|---|---|---|---|---|---|
+| A Major provider partnership (old D03-A) | B2 | High | A +some; D +some; P +a little; CM (n) −a little | E −a little | Firms; Treasury | Challengers (some); Workers (a little) | Raises A3 by 0.5. Programme: provider contract (ongoing: D +0.1) | Backs D08-A |
+| B Public and competitive compute (old D03-B) | B3 C3 | Moderate | Alt +some; D −a little; P −a little | E −a little | Challengers; Safety | Treasury (some); Firms (a little) | Reduces A6 by 0.5. Operational lock-in applies. Programme: public compute (ongoing: Alt +0.1) | Backs D08-B |
+| C Conditional public finance (old D07-B) | C2 | Moderate–high | E +some; Fin −a little | none | Treasury | Firms (a little) | Reduces A4 by 0.5. Sets "conditional finance" (protects against EV04) | none |
 
 **D08 Chips, compute and access** (table; new, grown from old D03-C)
 
-| Option | Cost | Feasibility | Works | Fails | Also | Backing |
-|---|---|---|---|---|---|---|
-| A Join an allied chip and compute bloc | S2 B1 | Moderate–high | CM −a little; A +a little; D +a little; FS +a little | Support −0.5 | Collective. Raises A2 by 0.5 (blocs divide the world) | Backed by the alliance commitment or D07-A in place |
-| B Pooled international compute for public-interest work (old D03-C) | S3 B2 | Low–moderate | Alt +some; GK +a little; GT +a little; D −a little | GK −a little | Collective. Reduces A6 by 0.5. Commitment: compute pact | Backed by D07-B in place or the coalition commitment |
-| C Secure national access only | B3 | Moderate | Alt +a little; D −a little | E −a little | National | none needed |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
+|---|---|---|---|---|---|---|---|---|
+| A Join an allied chip and compute bloc | B1 | Moderate–high | CM −a little; A +a little; D +a little; FS +a little | none | Allies; Firms | Challengers (a little); Safety (a little) | Collective. Raises A2 by 0.5 (blocs divide the world) | Backed by the alliance commitment or D07-A in place |
+| B Pooled international compute for public-interest work (old D03-C) | B2 | Low–moderate | Alt +some; GK +a little; GT +a little; D −a little | GK −a little | Challengers; Safety | Allies (some); Firms (a little) | Collective. Reduces A6 by 0.5. Commitment: compute pact | Backed by D07-B in place or the coalition commitment |
+| C Secure national access only | B3 | Moderate | Alt +a little; D −a little | E −a little | Allies | Treasury (a little) | National | none needed |
 
 #### Stage 5 (2034–35): dependency and resilience
 
 **D09 Procurement and resilience** (home; old D09, taking in old D10-B)
 
-| Option | Cost | Feasibility | Works | Fails | Also | At the table |
-|---|---|---|---|---|---|---|
-| A Integrated platform (old D09-A) | B2 | High | A +some; W +a little; D +some | D +some; R −some | Raises A3 by 0.5. Programme: platform contract (ongoing: D +0.1) | Contradicts D10-A |
-| B Modular suppliers with independent fallbacks (old D09-B and D10-B) | C3 B2 | Moderate | D −some; Alt +a little; R +some | W −a little | Reduces A3 by 0.5. Operational lock-in applies. Programme: fallbacks (ongoing: R +0.1) | Backs D10-A |
-| C Retained public capability (old D09-C) | B3 | Moderate | X +some; R +a little | E −a little | Reduces A5 by 0.5. Programme: in-house expertise (ongoing: X +0.1) | Backs D10-A |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
+|---|---|---|---|---|---|---|---|---|
+| A Integrated platform (old D09-A) | B2 | High | A +some; W +a little; D +some | D +some; R −some | Firms; Treasury | Challengers (some) | Raises A3 by 0.5. Programme: platform contract (ongoing: D +0.1) | Contradicts D10-A |
+| B Modular suppliers with independent fallbacks (old D09-B and D10-B) | C3 B2 | Moderate | D −some; Alt +a little; R +some | W −a little | Challengers | Firms (some); Treasury (a little) | Reduces A3 by 0.5. Operational lock-in applies. Programme: fallbacks (ongoing: R +0.1) | Backs D10-A |
+| C Retained public capability (old D09-C) | B3 | Moderate | X +some; R +a little | E −a little | Workers; Safety | Treasury (some) | Reduces A5 by 0.5. Programme: in-house expertise (ongoing: X +0.1) | Backs D10-A |
 
 **D10 Cross-border resilience and provider accountability** (table; new, grown from old D10)
 
-| Option | Cost | Feasibility | Works | Fails | Also | Backing |
-|---|---|---|---|---|---|---|
-| A Provider accountability compact: shared audit, exit and continuity rules | S3 C2 | Low–moderate | GL +some; GK +a little; D −a little; R +a little | GK −a little; Support −0.5 | Collective. Reduces A3 by 0.5 and A6 by 0.5. Political lock-in applies. Commitment: accountability compact | Backed by D09-B or D09-C in place. **Closed** after D09-A works: "The UK cannot demand exit rights it has just signed away." |
-| B Shared contingency arrangements (old D10-C) | S2 C2 | Moderate | R +some; GK +a little | GK −a little | Collective | Backed by Alt ≥ 3 |
-| C Rely on provider assurances (old D10-A) | B1 | High | R +a little | (hidden: sets "weak assurances", which doubles the harm of a service disruption) | National. Half works: no change | none needed |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
+|---|---|---|---|---|---|---|---|---|
+| A Provider accountability compact: shared audit, exit and continuity rules | C2 | Low–moderate | GL +some; GK +a little; D −a little; R +a little | GK −a little | Allies; Safety | Firms (a lot) | Collective. Reduces A3 by 0.5 and A6 by 0.5. Political lock-in applies. Commitment: accountability compact | Backed by D09-B or D09-C in place. **Closed** after D09-A works: "The UK cannot demand exit rights it has just signed away." |
+| B Shared contingency arrangements (old D10-C) | C2 | Moderate | R +some; GK +a little | GK −a little | Allies | Treasury (a little) | Collective | Backed by Alt ≥ 3 |
+| C Rely on provider assurances (old D10-A) | B1 | High | R +a little | (hidden: sets "weak assurances", which doubles the harm of a service disruption) | Firms; Treasury | Safety (a little); Allies (a little) | National. Half works: no change | none needed |
 
 #### Stage 6 (2036): renewal and settlement
 
 **D11 Institutional renewal** (home; unchanged)
 
-| Option | Cost | Feasibility | Works | Fails | Also | At the table |
-|---|---|---|---|---|---|---|
-| A Incremental reform | S2 | Moderate–high | GN +a little; Leg +a little | none | | none |
-| B Structural reform | S3 C3 | Moderate (+10 if X ≥ 3.5; +10 if Support ≥ 4; −10 if P ≥ 4; −10 if D ≥ 4; the coalition commitment adds +10, 4.7) | P −some; D −a little; GN +some; GL (n) +some | Support −1 | Reduces A6 by 1 and A3 by 0.5. Political lock-in applies | Backs D12-B |
-| C Coalition-led renewal | S3 C2 | Low–moderate (+10 if Leg ≥ 3.5) | Leg +some; GN +some | Leg −a little | Reduces A6 by 0.5 | Backs D12-B |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
+|---|---|---|---|---|---|---|---|---|
+| A Incremental reform | none | Moderate–high | GN +a little; Leg +a little | none | Firms | Safety (a little); Workers (a little) |  | none |
+| B Structural reform | C3 | Moderate (+10 if X ≥ 3.5; +10 if Support ≥ 4; −10 if P ≥ 4; −10 if D ≥ 4; the coalition commitment adds +10, 4.7) | P −some; D −a little; GN +some; GL (n) +some | supporters −some | Challengers; Safety | Firms (a lot) | Reduces A6 by 1 and A3 by 0.5. Political lock-in applies | Backs D12-B |
+| C Coalition-led renewal | C2 | Low–moderate (+10 if Leg ≥ 3.5) | Leg +some; GN +some | Leg −a little | Workers; Safety | Treasury (some); Firms (a little) | Reduces A6 by 0.5 | Backs D12-B |
 
 **D12 Strategic settlement** (table; unchanged apart from backing)
 
-| Option | Cost | Feasibility | Works | Fails | Also | Backing |
-|---|---|---|---|---|---|---|
-| A Renew leadership strategy | B3 | Moderate | FS (n) +a little; Q (n) +a little; A +a little | E −some | National | none needed |
-| B Cooperative settlement | S3 | Low–moderate | GK +some; FS −some; GP +a little | GK −a little | Collective. Reduces A2 by 1. Commitment: settlement | Backed by D11-B or D11-C in place, or the safety standards or coalition commitment |
-| C Public-value settlement | B2 S2 | Moderate | W +a little; Alt +a little; Leg +a little | none | National | none needed |
+| Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
+|---|---|---|---|---|---|---|---|---|
+| A Renew leadership strategy | B3 | Moderate | FS (n) +a little; Q (n) +a little; A +a little | E −some | Firms; Allies | Safety (some) | National | none needed |
+| B Cooperative settlement | none | Low–moderate | GK +some; FS −some; GP +a little | GK −a little | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1. Commitment: settlement | Backed by D11-B or D11-C in place, or the safety standards or coalition commitment |
+| C Public-value settlement | B2 | Moderate | W +a little; Alt +a little; Leg +a little | none | Workers | Firms (some) | National | none needed |
 
 **What happened to Version 3.1's other options.** Old D07-A (maintain frontier commitments) and D07-C (redirect investment) are the responses to EV02. Old D08 (economic adjustment) becomes the new surprise EV09 (4.8). Old D08-C (participatory deployment) is dropped; its effect on legitimacy is covered by D11-C.
 
@@ -681,14 +670,14 @@ One draw per stage (after the decisions) with probability 0.6 [CALIBRATE], among
 | Event | Changes at once | More likely when | Protection | Response A | Response B |
 |---|---|---|---|---|---|
 | EV01 Frontier breakthrough | CS −some; Q +some; tractability T +0.3 (3.6) | F high, Fin high; tractable environment (× 2) | GT and safeguards | Mobilise research and investment (FS (n) +a little, A +a little) | Coordinate evaluation and safeguards (S +a little, GT (n) +a little) |
-| EV02 Scientific disappointment | FC −some; Fin −a little | C high; persistent environment (× 2) | E high | Maintain frontier commitments (B3; Q (n) +a little, FS (n) +a little; next stage's Budget −1) | Redirect investment to applications (S1; A +a little, W +a little, FC (n) −a little) |
+| EV02 Scientific disappointment | FC −some; Fin −a little | C high; persistent environment (× 2) | E high | Maintain frontier commitments (B3; Q (n) +a little, FS (n) +a little; next stage's Budget −1) | Redirect investment to applications (angers Firms a little; A +a little, W +a little, FC (n) −a little) |
 | EV03 Resource bottleneck | CM +some | A or Q rising fast | Alt high | Secure priority access (B2; D +a little) | Efficiency and sharing (GK +a little) |
 | EV04 Investment correction | Fin −a lot; E −some | E ≤ 2.5 and FC high | "Conditional finance" from D07-C (× 0.5, and halves E loss) | Strategic rescue (B3; E +a little, P +a little) | Managed restructuring (W protected; FC −a little) |
 | EV05 Competitor acceleration | FS +some | GK low; FS high | GK ≥ 3.5 | Competitive mobilisation (FS (n) +a little; GK −a little) | Seek reciprocal assurances (collective; GK +a little) |
 | EV06 Safety or misuse incident | H +some; S −a little | Warning serious or worse; S low | X high, S high | Independent investigation and reform (GN +a little, Leg +a little) | Rapid targeted remediation (S +a little) |
 | EV07 Critical service disruption | W −a little; R −a little; H +a little | D high, R low | Alt and R high; doubled harm with "weak assurances" | Restore through existing providers (D +a little) | Activate alternatives (works only if Alt ≥ 3 or the D09-B fallbacks are operational; R +some) |
 | EV08 Cooperation opportunity | GK +a little | GK ≥ 2.5; H or warning raised | Leg high | Substantial reciprocal commitments (collective; GK +some, FS −a little) | Participate selectively (GK +a little) |
-| EV09 Economic disruption (from Version 3.1's D08) | W −some; Leg −a little | A ≥ 3.5 and mean(GN, Leg) ≤ 2.5 | An adjustment programme in place (× 0.5) | Market-led adaptation (B1; W +a little; half works: no change; fails: W −some, Leg −a little) | Adjustment and distribution programme (B3 C3; W +some, Leg +some; reduces A4 by 0.5; programme: adjustment support, ongoing W +0.1) |
+| EV09 Economic disruption (from Version 3.1's D08) | W −some; Leg −a little | A ≥ 3.5 and mean(GN, Leg) ≤ 2.5 | An adjustment programme in place (× 0.5) | Market-led adaptation (B1; pleases Treasury, angers Workers some; W +a little; half works: no change; fails: W −some, Leg −a little) | Adjustment and distribution programme (B3 C3; pleases Workers, angers Treasury a little; W +some, Leg +some; reduces A4 by 0.5; programme: adjustment support, ongoing W +0.1) |
 
 Response A of EV01 and EV05 breaches the safety standards commitment, and response A of EV07 breaches the accountability compact (4.7); the response card says so.
 
