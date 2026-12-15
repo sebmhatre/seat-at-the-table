@@ -120,6 +120,10 @@ Both sets meet (a) to (c): every start steers to at least three endings, some st
 4. **Whether the player knows which start they are in,** or only learns it at the ending, as with tractability.
 5. **Whether the curated set replaces** the random uncertain ranges of specification 3.6a, or the game draws a little uncertainty around the chosen start as well.
 
+## 4a. The owner's answers (15 December 2026)
+
+Realism matters; the start should constrain the destination; the pause scenarios are transitions, not endings; five named start worlds (ten if no compromise); random or chosen; the player knows their start; "steer" means a decent chance from the player's decisions; tuning must stay faithful to the framework; the UK's conditions match the real world and only unknowns vary; selected strange but plausible events can open possibilities. Recorded in specification 3.6a. Neither set above meets all of this: both sit too far from today, and Set B's starts are too open. A new search follows.
+
 ## 5. Next steps once decided
 
 - Optionally, a narrower search around today's values (decision 2).

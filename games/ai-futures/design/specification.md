@@ -391,25 +391,21 @@ At the start, each game draws a **hidden level of scientific tractability** T (d
 
 **Tractability can change** (decided): a frontier breakthrough (EV01) raises T by 0.3, up to 1.5, for the rest of the game, so a persistent-constraints world can open up. [CALIBRATE the size]
 
-### 3.6a Uncertain starting values
+### 3.6a Start worlds
 
-Decided by the owner on 15 December 2026: the game starts **close to the real world today**, but where the real world is uncertain, each game draws its own starting value within a range. **Every start must be able to reach more than one ending, and every ending must be reachable from some start** (decided; tests T5 and T17). Not every ending needs to be reachable from every start: no start may fix the destination, and no ending may be out of reach of all of them.
+Decided by the owner on 15 December 2026 (after the start study, `start-study.md`). This replaces the earlier draft of this section, in which each game drew random starting values.
 
-The drawn values are hidden, like tractability (3.6). While fog holds (A5 ≥ 4, as it does at the start, 6.1) the player sees them as ranges; the ending reveals the world they actually played ("Scientific barriers were lower than anyone thought").
+- **A chosen set of named start worlds,** five or more (ten would be welcome if it costs nothing else). A game starts in one of them, either at random or chosen by the player or a facilitator.
+- **Realism matters.** Every start world is close to the real world today. The UK's own conditions match the real UK in every start. Only values that are genuinely unknown today differ between start worlds (for example scientific barriers, investors' patience, how well evaluation works).
+- **The start constrains the destination.** Each start world can be steered to a few endings, not all of them, and different start worlds bring different combinations of endings into play.
+- **Endings are the six principal futures** (S1, S2, S5, S6, S7, S8). Dormant potential (S3) and managed development (S4) are transitions the world can pass through, not endings to aim for (F4).
+- **"Steer" means the player's decisions give a decent chance** of ending there: a player aiming at that ending reaches it in a fair share of games, not by rare luck. [CALIBRATE: proposed 25% for a player aiming at it, in the build plan's start search]
+- **Each start world reaches at least three endings; between them they reach all six** (tests T5 and T17).
+- **Selected surprises can open possibilities** (4.8): plausible, interesting and influential events that change which futures a start world can reach.
+- **The player knows which start world they are in,** for now. Its description is part of the opening briefing.
+- **Tuning stays faithful to the framework** (1.2): any change to loops or surprises made to open endings must match the framework's description of them.
 
-| Variable | Central value | Range | Why it is uncertain |
-|---|---|---|---|
-| CS Scientific barriers | 3.5 | 2.75 to 4.25 | Whether current methods keep scaling is disputed |
-| CM Material constraints | 4 | 3.5 to 4.5 | Energy, chips and grid build-out are hard to forecast |
-| FC Commercial incentives | 5 | 4.25 to 5 | Returns on investment are not yet proven |
-| FO Scientific and other incentives | 4 | 3.5 to 4.5 | |
-| Fin Financing available | 4 | 3.25 to 4.75 | Investor patience is unknown |
-| Q How powerful AI has become | 2.5 | 2 to 3 | Capabilities are hard to measure (A5) |
-| GT Technical governability | 2.5 | 2 to 3 | How far evaluation methods work is unclear |
-
-Everything else starts at its central value: the UK's own conditions, the other governance components and strategic incentives are observable today. Each value is drawn evenly within its range, from the game's seed but separately from the dice, so the same seed gives the same start. The central values are the start the specification describes elsewhere (for example T1). [CALIBRATE the ranges; DECIDE which variables are uncertain]
-
-"Reachable" is defined as: the final scenario in at least 1% of games, over all computer players and scientific environments, from a start in a sample across the ranges (each corner of the ranges and 50 random draws). T17 requires at least **two** principal futures reachable from every sampled start; T5 requires each of the six principal futures to be reachable from at least one. [CALIBRATE the 1%]
+The start worlds themselves (their values and descriptions) come from a search within realistic ranges, recorded in `start-study.md`, and will live in `content/starts.yaml`. Until then the model can still draw values within the ranges in `content/world.yaml` (`uncertain:`), used only for testing.
 
 ### 3.7 Scenario location
 
@@ -691,7 +687,7 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 - **Able to shift where the world can go,** not only to nudge a number: a breakthrough can open the road to unrestrained acceleration, an investment correction can tip the expensive race towards expansion, an incident can open a window for governance.
 - **A source of new choices or direct change:** each brings a choice of response, changes the world at once, or both; some change what later decisions offer (a breakthrough raising tractability, weak assurances doubling a disruption's harm).
 
-Test T18 checks that they do this.
+The set can grow with **selected events that are strange but plausible, interesting and influential** (decided), chosen for how they open futures a start world could not otherwise reach (3.6a). Test T18 checks that they do this.
 
 One draw per stage (after the decisions) with probability 0.6 [CALIBRATE], among the events whose weight is above 0. Weights use Version 2.0's multipliers: prerequisite absent 0; plausible 1; one strong condition 2; several 4; preventive measure in place × 0.5; occurred within the last two stages × 0.25.
 
@@ -913,11 +909,11 @@ Run by simulation (thousands of games per player strategy and scientific environ
 
 | Test | Passes when |
 |---|---|
-| T1 Start | The central start is S5 (C 3.85, F 4.9, G 2.24); every drawn start (3.6a) is S5 or between S5 and a neighbouring scenario. |
+| T1 Start | The central start is S5 (C 3.85, F 4.9, G 2.24); every start world (3.6a) is S5 or between S5 and a neighbouring scenario, and the UK's conditions are the same in all of them. |
 | T2 Dominant loops | In stages spent in each scenario, its framework dominant loops are among the strongest (for example S5: L2, L4, L5, L8). |
 | T3 Structural advantage | With no player action, growth and entrenchment together are stronger than correction and renewal. |
 | T4 Policy reduces asymmetries | Strategies that reduce A2, A5 and A6 strengthen governance more than the same strategies with the asymmetries held fixed. |
-| T5 Reachable futures | Each of the six principal futures is reachable (3.6a) from at least one start, by some strategy in some environment; S3 and S4 occur but rarely last. |
+| T5 Reachable futures | Each of the six principal futures can be steered to (3.6a) from at least one start world; S3 and S4 occur as transitions but are not endings. |
 | T6 Tractability | S1 arises mainly in the tractable environment. |
 | T7 Route asymmetry | Reaching S8 by S5 → S7 → S8 needs more governance effort than by S5 → S6 → S8. |
 | T8 Path dependence | Games ending in the same scenario by different routes differ in agency, power and dependency. |
@@ -929,7 +925,7 @@ Run by simulation (thousands of games per player strategy and scientific environ
 | T14 Home sets the position | Strategies that build GN, X and Alt before going to the table make collective options work more often, and move the drivers more, than the same table choices without that preparation. |
 | T15 Capture | In games where the player pleased the leading firms through stages 1 to 3, crossing them in stages 5 and 6 costs more Support than in games where they did not. |
 | T16 No safe group | No strategy keeps all six groups Friendly or better; each group is hostile at some point in some games; strategies that ignore one group entirely are removed from the post more often. |
-| T17 Every start stays open | From every start in the sample across the uncertain ranges (3.6a), at least two of the six principal futures are reachable. |
+| T17 Every start stays open, but not wide open | Every start world can be steered to at least three of the six principal futures, and not to all six; no two start worlds bring the same combination into play. |
 | T18 Surprises change where the world can go | Games with surprises reach more final scenarios from the same starts than games without them, and at least one surprise, in some states, makes a scenario reachable that is otherwise not. |
 
 ---
@@ -1024,6 +1020,7 @@ Settled by the owner on 15 December 2026.
 | 13 | Player-facing names | **Plain names as drafted** (section 7), with the framework's terms beside them for professionals |
 | 14 | Quotations | **Shown at decisions and other key moments**, from the owner's register (6.4, `quotes.md`) |
 | 15 | Political capital | **Groups lobbying the player** in place of a single Support resource; Support is derived from the relationships (2.6) |
+| 16 | Start worlds | **A chosen set of five or more named, realistic start worlds** that constrain the destination; endings are the six principal futures; surprises can open possibilities (3.6a) |
 
 **Still open**
 
