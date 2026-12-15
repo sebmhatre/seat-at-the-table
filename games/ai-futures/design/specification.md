@@ -1,6 +1,6 @@
 # AI Futures: game specification
 
-**Version 3.0, draft for the owner's review (December 2026).** Nothing is built yet.
+**Version 3.1, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11). Nothing is built yet.
 
 - **The source:** `framework.md`, the AI Futures Framework. This specification must stay faithful to it. Where it adds to or departs from the framework, it says so.
 - **The previous design:** `archive/game-design-v2.md`. Much of it is adopted here; section 12 lists what changed and why.
@@ -51,7 +51,14 @@ It is exploratory, not predictive. Its numbers are design assumptions chosen so 
 
 ### 2.1 Role
 
-A **senior AI policy official in a fictional, technologically advanced middle-power democracy**. They advise ministers, coordinate national AI strategy, negotiate with other actors and oversee selected programmes. [DECIDE: the country's name, and how closely it resembles the UK.]
+A **senior AI policy official in the UK government** (decided: the real UK, not a fictional country). They advise ministers, coordinate national AI strategy, negotiate with other actors and oversee selected programmes.
+
+Using the real UK means:
+
+- **Named institutions and real powers.** Options name the bodies that would act (for example the relevant department, the AI Security Institute, the Competition and Markets Authority, Ofcom, the Treasury, Parliament). Every statutory power and process an option relies on must be verified before release. [CHECK each]
+- **What the player may and may not do** follows those real powers (2.3): an option needing legislation needs ministers and Parliament; enforcement belongs to regulators.
+- **The starting situation** reflects UK policy as of the game's start date, and the game needs a dated note and periodic updates as policy changes.
+- **The world beyond the UK** stays in the framework's global terms (rival powers, leading firms, partners) unless a named actor is verified and necessary.
 
 ### 2.2 Mandate
 
@@ -74,7 +81,21 @@ Given at the start, in the minister's words, and measured at the end:
 
 **Leverage rule.** The player's options act fully on national conditions. They reach the global drivers' components only as a **national share** (one quarter of the stated effect) unless the option is **collective** and succeeds, in which case it acts in full. [CALIBRATE the share.] This keeps the global landscape central (the framework is about global futures) while giving the player real, limited influence.
 
-### 2.4 Losing the post
+### 2.4 International and domestic outcomes
+
+The game keeps **both levels**: the global landscape (the framework's drivers and scenarios) and the UK's own conditions (adoption, power, dependency, domestic governance, and the outcomes). They must **interact both ways** (decided). The first draft of the interactions:
+
+| From | To | How (to be designed) |
+|---|---|---|
+| Global incentives (F) | UK adoption, dependency, power | A strong race raises pressure to adopt and to partner with leading providers (L3, L6, L7 run stronger) |
+| Global governance (G, GK) | UK feasibility | Strong global governance makes UK safeguards and coalitions easier; weak global governance makes them costlier (competitive disadvantage) |
+| Global capability (Q) | UK safety and harm | Capability developed anywhere raises the hazard the UK faces |
+| UK domestic governance (GN) and expertise (X) | Global governance | A credible UK model strengthens coalitions (collective options) and, as the national share, global components |
+| UK choices on providers and compute | Global power and dependency | Through the national share, and through collective options with partners |
+
+The ending reports both levels: where the world ended, and how the UK fared within it. [DESIGN NEXT: settle these interactions and their strengths in the next draft.]
+
+### 2.5 Losing the post
 
 If failures or events bring Support to 0, the player is removed (paying for options never does: 3.2). The world continues to the end of stage 6 without them (the engine's autopilot takes the lowest-cost option), and the ending separates their contribution from what came after.
 
@@ -202,7 +223,9 @@ Each briefing reports each contest as one line ("Limits are holding", "The race 
 
 ### 3.6 The scientific environment
 
-At the start, the game draws a hidden scientific environment that sets tractability T: **tractable** (T = 1.2), **persistent constraints** (T = 0.6) or **uneven** (T alternates 1.2 and 0.6 every two stages). This makes S1 conditional on tractability, as the framework states. The player sees only evidence (how much capability rose). [DECIDE: in the first version, or fixed at "uneven".]
+At the start, each game draws a **hidden level of scientific tractability** T (decided): **tractable** (T = 1.2), **persistent constraints** (T = 0.6) or **uneven** (T alternates 1.2 and 0.6 every two stages). This makes S1 conditional on tractability, as the framework states. The player sees only evidence (how much capability rose).
+
+**Tractability can change** (decided): a frontier breakthrough (EV01) raises T by 0.3, up to 1.5, for the rest of the game, so a persistent-constraints world can open up. [CALIBRATE the size]
 
 ### 3.7 Scenario location
 
@@ -251,7 +274,7 @@ A warning level is set each stage from capability, safeguards and deployment [CA
 | Critical concern | Q ≥ 4 and Q − Safeguards ≥ 1, or the world is in S1 with S < 2.5 | As above; the ending's first measure is critical |
 | Emergency | Critical for two stages running | An emergency response is offered as a surprise |
 
-In S1 and S2 the warning rises one level, since the framework places existential risk there. Warnings persist when the world leaves S1 or S2 if capability stays high. **There is no catastrophe probability.** A catastrophic ending exists only in an explicitly hypothetical **stress-test mode**, whose assumptions are shown to the player. [DECIDE: confirm.]
+In S1 and S2 the warning rises one level, since the framework places existential risk there. Warnings persist when the world leaves S1 or S2 if capability stays high. **There is no catastrophe probability.** A catastrophic ending exists only in an explicitly hypothetical **stress-test mode**, whose assumptions are shown to the player (decided: warnings only in the first version; the stress-test mode comes later).
 
 ### 3.11 How each asymmetry tilts the terrain and how policy reduces it
 
@@ -335,7 +358,7 @@ Options marked as programmes create an institution, contract or commitment.
 - **Upkeep:** 1 Budget per stage. Unpaid, it erodes: its ongoing effect stops and its stock falls by 0.1 per stage.
 - **Review:** at each recap the player may keep or end each programme. Ending one costs its upkeep once more when A3 ≥ 3.5 (exit costs).
 
-[DECIDE: include programmes in the first version (recommended), or defer.]
+(Decided: programmes are in the first version, in this simplified form.)
 
 ### 4.7 The option catalogue (provisional effects)
 
@@ -443,7 +466,7 @@ One draw per stage (after the decisions) with probability 0.6 [CALIBRATE], among
 
 | Event | Changes at once | More likely when | Protection | Response A | Response B |
 |---|---|---|---|---|---|
-| EV01 Frontier breakthrough | CS −some; Q +some | F high, Fin high; tractable environment (× 2) | GT and safeguards | Mobilise research and investment (FS (n) +a little, A +a little) | Coordinate evaluation and safeguards (S +a little, GT (n) +a little) |
+| EV01 Frontier breakthrough | CS −some; Q +some; tractability T +0.3 (3.6) | F high, Fin high; tractable environment (× 2) | GT and safeguards | Mobilise research and investment (FS (n) +a little, A +a little) | Coordinate evaluation and safeguards (S +a little, GT (n) +a little) |
 | EV02 Scientific disappointment | FC −some; Fin −a little | C high; persistent environment (× 2) | E high | Sustain targeted research (B2; Q (n) +a little) | Redirect to applications (A +a little, W +a little) |
 | EV03 Resource bottleneck | CM +some | A or Q rising fast | Alt high | Secure priority access (B2; D +a little) | Efficiency and sharing (GK +a little) |
 | EV04 Investment correction | Fin −a lot; E −some | E ≤ 2.5 and FC high | D07-B succeeded (× 0.5, and halves E loss) | Strategic rescue (B3; E +a little, P +a little) | Managed restructuring (W protected; FC −a little) |
@@ -507,6 +530,8 @@ The ending adds Version 2.0's **daily life** passages (E.4), chosen by the natio
 
 ### 6.1 On screen
 
+Decided: the layout below, except whether **the map is always on screen**, which is open (section 11). The first audience is policy professionals (decided), so briefings may use the framework's terms alongside plain names.
+
 | Always visible | Shown in briefings and recaps | Hidden (facilitator and analysis views only) |
 |---|---|---|
 | The map: where the world is, where it is heading, routes open and closed, the warning | The three contests, the two or three strongest loops, actor stories, what changed because of earlier choices | Driver components, stocks, asymmetry levels, coefficients |
@@ -525,14 +550,14 @@ A simple map rather than Version 2.0's full terrain: constraints across, incenti
 |---|---|---|
 | Learning | yes | Chances as numbers; each loop and asymmetry explained when it acts |
 | Standard | yes | Chance words, fog, actor stories |
-| Stress test | later [DECIDE] | Catastrophe enabled, assumptions shown |
+| Stress test | later (decided) | Catastrophe enabled, assumptions shown |
 | Analytical sandbox | later | Scientific environment, loop coefficients and tilts adjustable |
 
 ---
 
 ## 7. Player language
 
-Every player-facing name is plain. Proposed names, for approval:
+Every player-facing name is plain (decided). Because the first audience is policy professionals, the framework's own terms are shown beside them in briefings and in the facilitator view, for example "The race feeds itself (L4 Competitive escalation)".
 
 | Internal | Player sees | Direction |
 |---|---|---|
@@ -648,23 +673,30 @@ Run by simulation (thousands of games per player strategy and scientific environ
 
 ---
 
-## 11. Decisions for the owner
+## 11. Decisions
 
-| # | Decision | Recommendation |
+Settled by the owner on 15 December 2026.
+
+| # | Decision | Settled |
 |---|---|---|
-| 1 | The country's name, and how closely it resembles the UK (V2 M02) | Fictional, recognisably a mid-sized democracy, not obviously the UK |
-| 2 | Who the first version is for (V2 M03) | Policy professionals first, with a public version after |
-| 3 | Six stages and twelve decisions (V2 M04) | Keep |
-| 4 | How much simulation is visible (V2 M05) | As in 6.1: map, four outcomes, three resources; the rest in briefings and facilitator views |
-| 5 | Interactive resource allocation between decisions (V2 M06) | Not in the first version |
-| 6 | Role changes after removal (V2 M07) | Not in the first version; observer epilogue |
-| 7 | Catastrophic outcome only in stress-test mode (V2 M08) | Yes; stress-test mode later |
-| 8 | Programmes in the first version | Yes, simplified (4.6) |
-| 9 | The scientific environment in the first version | Yes, hidden, drawn at the start |
-| 10 | The leverage rule's national share (2.3) | One quarter, to be tested |
-| 11 | The seven risk clusters and five compound pathways (V2 A.7) | Not modelled in the first version (the framework does not define them; the pathways are undefined); one safety and harm track plus the precipice warning. Revisit with their definitions |
-| 12 | Named endings: all fourteen, or fewer | All fourteen, with the four-part ending carrying the detail |
-| 13 | The player-facing names (section 7) | Approve or amend |
+| 1 | The setting | **The real UK.** Named institutions and powers, each verified; a dated starting situation (2.1) |
+| 2 | The first audience | **Policy professionals first**; a public version later |
+| 3 | Campaign length | **Six stages, twelve decisions**, plus surprises |
+| 4 | What is visible in ordinary play | **The recommended layout** (6.1), except whether the map is always on screen, which is still open |
+| 5 | Resource allocation screen | **None in the first version**; resources refill and are spent on options and programmes |
+| 6 | Losing the post | **Observer epilogue**: the world plays on, and the ending separates the player's contribution |
+| 7 | Catastrophe | **Warnings only** in the first version; a labelled stress-test mode later |
+| 8 | Programmes | **Yes, simplified** (4.6) |
+| 9 | Scientific environment | **A hidden tractability level drawn at the start, which a breakthrough can raise** (3.6) |
+| 10 | The player's reach | **A national share of one quarter**, to be tested. **Keep both international and domestic outcomes, and make them interact** (2.4) |
+| 11 | Risk clusters and pathways | **One safety and harm track plus the warning** in the first version; clusters and pathways revisited once defined |
+| 12 | Named endings | **All fourteen**, chosen by ordered rules (5.2) |
+| 13 | Player-facing names | **Plain names as drafted** (section 7), with the framework's terms beside them for professionals |
+
+**Still open**
+
+- Whether the map is always on screen, or shown at chosen moments (for example in briefings and recaps). To discuss.
+- How the international and domestic levels interact, and how strongly (2.4). For the next draft.
 
 ---
 
