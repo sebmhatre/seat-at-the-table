@@ -77,7 +77,7 @@ screens:
   brief:
     title: "Stage {n}: {theme}"
     where: "Where the world is"
-    between: "between {a} and {b}"
+    between: "Close to {b}."
     heading: "If nothing changes, it is heading towards {x}."
     drivers: The forces shaping the world
     uk: The UK
@@ -94,6 +94,7 @@ screens:
     election: "A general election comes at the end of this stage. Public mood decides it."
     thinSupport: "The minister: support is thin. One more stage like this and you are out."
     go: To the decisions
+    lastStage: Last stage
   decision:
     home: At home
     table: At the table

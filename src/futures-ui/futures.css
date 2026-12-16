@@ -111,18 +111,30 @@
 .fx-toggle button { font: 600 .9rem var(--f-display); border: 0; background: var(--surface); color: var(--ink); padding: 10px 14px; min-height: 44px; cursor: pointer; }
 .fx-toggle button.on { background: var(--accent); color: var(--accent-ink); }
 
-/* Map: paper tiles in the picture palette (art/art.css) */
-.fx-map { width: 100%; height: auto; display: block; margin: 0 0 8px; }
-.fx-map-bg { fill: var(--fa-bg); }
-.fx-map-cell { fill: var(--fa-card); }
-.fx-map-cell.gov { fill: var(--fa-mint); }
-.fx-map-cell.near { stroke: var(--fa-ground2); stroke-width: 1.5; stroke-dasharray: 4 3; }
-.fx-map-cell.on { stroke: var(--fa-coral); stroke-width: 2.5; }
-.fx-map-label { font: 10px var(--f-display); fill: var(--fa-ink3); }
-.fx-map-axis { font: 11px var(--f-display); fill: var(--ink2); }
-.fx-map-trail { fill: none; stroke: var(--fa-ink3); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .8; }
-.fx-map-arrow { stroke: var(--fa-ground2); stroke-width: 2.5; stroke-dasharray: 5 4; } .fx-map-arrowhead { fill: var(--fa-ground2); }
-.fx-map-dot { fill: var(--fa-coral); stroke: var(--fa-card); stroke-width: 2.5; } .fx-map-dot.gov { fill: var(--fa-ground2); }
+/* The stage briefing: where the world is, last stage's choices, and tiles for the forces and the UK's measures */
+.fx-where { position: relative; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 14px; padding: 14px 16px; margin: 0 0 12px; box-shadow: var(--shadow); }
+.fx-where.w1 { border-left-color: var(--warn); } .fx-where.w2, .fx-where.w3 { border-left-color: var(--bad); }
+.fx-where h3 { font-size: 1.5rem; margin: 2px 0 6px; }
+.fx-where .fx-warn { position: absolute; top: 12px; right: 12px; }
+.fx-where-move { font: 600 .95rem var(--f-display); color: var(--accent); }
+.fx-where-next { font: 600 .95rem var(--f-display); color: var(--ink2); margin: 0 !important; }
+.fx-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fx-thumb { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.fx-thumb .fx-pic { margin: 0; border-radius: 10px; width: 100%; }
+.fx-thumb small { font: 600 .78rem/1.25 var(--f-display); }
+.fx-thumb .fx-result { font-size: .75rem; padding: 2px 8px; }
+.fx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.fx-tile { background: var(--surface2); border-radius: 12px; padding: 10px 12px; border-top: 4px solid var(--line); }
+.fx-tile.good { border-top-color: var(--good); } .fx-tile.mid { border-top-color: var(--warn); } .fx-tile.bad { border-top-color: var(--bad); }
+.fx-tile-head { display: flex; align-items: center; gap: 8px; font: 600 .9rem/1.2 var(--f-display); margin-bottom: 6px; }
+.fx-icon { width: 24px; height: 24px; flex: none; color: var(--accent); }
+.fx-tile-row { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); font-size: .88rem; }
+.fx-steps { display: flex; gap: 3px; } .fx-steps i { width: 10px; height: 10px; border-radius: 3px; background: var(--line); } .fx-steps i.on { background: var(--accent); }
+.fx-tile.good .fx-steps i.on { background: var(--good); } .fx-tile.mid .fx-steps i.on { background: var(--warn); } .fx-tile.bad .fx-steps i.on { background: var(--bad); }
+.fx-move { font-size: .8rem; color: var(--ink2); } .fx-move.up { color: var(--good); } .fx-move.down { color: var(--bad); }
+.fx-tile .fx-def { display: block; margin: 6px 0 0; }
+.fx-loops { display: grid; gap: 8px; }
+.fx-loop { display: flex; gap: 10px; align-items: flex-start; } .fx-loop b { display: block; font: 600 .95rem var(--f-display); } .fx-loop small { color: var(--ink2); font-size: .85rem; }
 
 /* Sheets */
 .fx-sheet-bg { position: fixed; inset: 0; background: rgba(13, 21, 32, .45); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
