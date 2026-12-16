@@ -5,6 +5,7 @@ id: "TP05"
 type: "surprise"
 tipping: true
 title: "A public turning point"
+text: "Public anger over AI, jobs, bills and power reaches a turning point. It could become a mandate for change, or a collapse of trust."
 why: "Mass backlash over jobs, bills and power gives governments a mandate, or erodes trust (L9 political face): towards S8 or S7."
 changes: {}
 likelihood:
@@ -15,11 +16,21 @@ unready: { text: "Anger without direction: trust falls.", changes: { Leg: "down 
 responses:
   A:
     label: "Turn it into a mandate for reform"
+    what: "Turn it into a mandate for reform."
+    case: "Workers, unions and civil society."
+    upside: "A once-in-a-generation chance to change course."
+    risk: "Raises expectations that must be met."
+    stories: { works: "Reform gains momentum.", half: "Reform gains momentum, but only in part.", fails: "Reform stalls, and anger turns on the government." }
     works: { GN: "up some", Leg: "up a little" }
     pleases: ["workers", "safety"]
     angers: { firms: "some" }
   B:
     label: "Wait for it to pass"
+    what: "Wait for it to pass."
+    case: "Business and the Treasury."
+    upside: "No conflict."
+    risk: "The chance is lost, and trust may fall."
+    stories: { works: "The anger fades.", half: "The anger fades, but only in part.", fails: "The anger stays." }
     works: { A: "up a little" }
     pleases: ["firms"]
     angers: { workers: "some" }

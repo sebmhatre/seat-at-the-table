@@ -3,6 +3,7 @@
 id: "EV08"
 type: "surprise"
 title: "Cooperation opportunity"
+text: "Partners invite the UK to join a new cooperation initiative on AI."
 changes: { GK: "up a little" }
 likelihood:
   requires: [{ var: "GK", atLeast: 2.5 }]
@@ -11,9 +12,19 @@ likelihood:
 responses:
   A:
     label: "Substantial reciprocal commitments"
+    what: "Sign up fully, with binding commitments."
+    case: "Diplomats and safety groups."
+    upside: "Real cooperation and influence."
+    risk: "Ties the UK's hands."
+    stories: { works: "The initiative takes shape with the UK at its heart.", half: "The initiative takes shape with the UK at its heart, but only in part.", fails: "Others commit less than the UK." }
     collective: true
     works: { GK: "up some", FS: "down a little" }
   B:
     label: "Participate selectively"
+    what: "Join the parts that suit the UK."
+    case: "Officials who want options kept open."
+    upside: "Some benefit at little cost."
+    risk: "Less influence."
+    stories: { works: "The UK gains from the parts it joins.", half: "The UK gains from the parts it joins, but only in part.", fails: "Partners see the UK as half-hearted." }
     collective: true
     works: { GK: "up a little" }

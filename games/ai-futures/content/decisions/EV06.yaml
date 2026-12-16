@@ -3,6 +3,7 @@
 id: "EV06"
 type: "surprise"
 title: "Safety or misuse incident"
+text: "An AI system causes serious harm: a dangerous failure, or misuse by criminals. The public wants to know how it happened."
 changes: { H: "up some", S: "down a little" }
 likelihood:
   requires: []
@@ -11,7 +12,17 @@ likelihood:
 responses:
   A:
     label: "Independent investigation and reform"
+    what: "An independent public inquiry, with reforms to oversight once it reports."
+    case: "Safety groups and the public."
+    upside: "Lasting lessons and more trust."
+    risk: "Slow, and the firms involved resist scrutiny."
+    stories: { works: "The inquiry leads to real reforms.", half: "The inquiry leads to real reforms, but only in part.", fails: "The inquiry drags on and changes little." }
     works: { GN: "up a little", Leg: "up a little" }
   B:
     label: "Rapid targeted remediation"
+    what: "Fix the specific problem quickly with the firms involved, and move on."
+    case: "The firms and ministers who want it out of the news."
+    upside: "Quick, with little disruption."
+    risk: "The deeper causes remain."
+    stories: { works: "The problem is fixed quickly.", half: "The problem is fixed quickly, but only in part.", fails: "The fix does not hold, and the harm recurs." }
     works: { S: "up a little" }

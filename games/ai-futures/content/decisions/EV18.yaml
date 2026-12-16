@@ -4,6 +4,7 @@
 id: "EV18"
 type: "surprise"
 title: "Whistleblower at a frontier lab"
+text: "A whistleblower reveals that a frontier lab hid a serious failure in one of its systems."
 why: "Leaked evidence of a hidden failure at a frontier lab: investors wobble and governments demand testing powers (A5 reduced, L9)."
 changes: { GP: "up some", Fin: "down a little", FC: "down a little" }
 likelihood:
@@ -13,12 +14,22 @@ likelihood:
 responses:
   A:
     label: "Independent inquiry and testing powers"
+    what: "An independent inquiry, and powers to test frontier systems."
+    case: "Safety groups and the public."
+    upside: "Real oversight."
+    risk: "The lab and its investors fight it."
+    stories: { works: "The inquiry leads to testing powers.", half: "The inquiry leads to testing powers, but only in part.", fails: "The inquiry is blocked." }
     works: { X: "up a little", GT: "up a little" }
     pleases: ["safety"]
     angers: { firms: "some" }
     asymmetries: { A5: -0.5 }
   B:
     label: "Reassure the markets"
+    what: "Reassure the markets that the problem is contained."
+    case: "The Treasury and the firms."
+    upside: "Calm."
+    risk: "Nothing is fixed."
+    stories: { works: "Markets settle.", half: "Markets settle, but only in part.", fails: "It happens again." }
     works: { Fin: "up a little" }
     pleases: ["firms", "treasury"]
     angers: { safety: "some" }

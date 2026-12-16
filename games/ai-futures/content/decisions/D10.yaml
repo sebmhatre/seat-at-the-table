@@ -12,6 +12,8 @@ stakes: "When a few providers run critical services across many countries, one f
 options:
   A:
     label: "Provider accountability compact"
+    what: "Agree with partners that providers of AI for critical services must allow independent audits, let customers leave without penalty, and keep services running in a crisis."
+    hard: "The providers are among the world's most powerful firms; partners must agree and hold firm together."
     case: "Allies and safety groups: shared rules on audit, exit and continuity make providers answerable."
     upside: "Real leverage over the largest providers, less dependence, and a lasting commitment."
     risk: "The leading firms will fight it hard; hard to agree; impossible if you have just signed away exit rights."
@@ -31,6 +33,8 @@ options:
     closedWhen: { when: [{ chosen: "D09-A", result: "works" }], reason: "The UK cannot demand exit rights it has just signed away." }
   B:
     label: "Shared contingency arrangements"
+    what: "Agree with partners to back each other up: if one country's AI-dependent services fail, others share capacity and expertise."
+    hard: "Partners must be willing to commit capacity they may need themselves."
     case: "Partners: when one country's service fails, others can step in."
     upside: "Better resilience through cooperation."
     risk: "Needs alternatives at home to work; the Treasury grumbles."
@@ -46,6 +50,8 @@ options:
     backing: [{ var: "Alt", atLeast: 3 }]
   C:
     label: "Rely on provider assurances"
+    what: "Accept the providers' own promises about security, audits and recovery, without new rules."
+    hard: "Nothing to agree: the providers are happy to promise."
     case: "The Treasury and the firms: providers know best how to keep their services running."
     upside: "Cheap and easy."
     risk: "Takes providers at their word: if it goes wrong, the damage doubles."

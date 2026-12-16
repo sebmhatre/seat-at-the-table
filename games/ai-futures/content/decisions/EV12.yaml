@@ -4,6 +4,7 @@
 id: "EV12"
 type: "surprise"
 title: "Chip supply shock"
+text: "A disaster or blockade cuts the supply of advanced chips. Computing power becomes scarce and expensive."
 why: "A fab disaster or blockade makes compute scarce: material limits bind (S1 to S5, or towards S7) and the strategic scramble intensifies."
 changes: { CM: "up a lot", FS: "up a little", Fin: "down a little", E: "down a little" }
 likelihood:
@@ -13,12 +14,22 @@ likelihood:
 responses:
   A:
     label: "Secure allied supply"
+    what: "Secure supply through allies."
+    case: "Security officials."
+    upside: "The UK keeps access."
+    risk: "Deeper dependence on allies."
+    stories: { works: "Allies share their supply.", half: "Allies share their supply, but only in part.", fails: "Allies keep it for themselves." }
     cost: { budget: 2 }
     works: { D: "up a little" }
     pleases: ["allies"]
     angers: { treasury: "a little" }
   B:
     label: "Push for an international supply pact"
+    what: "Push for an international agreement to share supply fairly."
+    case: "Diplomats."
+    upside: "Cools the scramble."
+    risk: "Hard to agree in a crisis."
+    stories: { works: "Countries agree to share supply.", half: "Countries agree to share supply, but only in part.", fails: "Each country grabs what it can." }
     collective: true
     works: { GK: "up a little", FS: "down a little" }
     pleases: ["allies", "safety"]

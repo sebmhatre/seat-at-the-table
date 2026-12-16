@@ -4,6 +4,7 @@
 id: "EV20"
 type: "surprise"
 title: "Evaluation breakthrough"
+text: "New methods let outsiders check what frontier AI systems can really do."
 why: "New methods let outsiders check frontier systems: technical governability jumps and the information gap narrows (A5; S5 to S6, S1 to S2)."
 changes: { GT: "up some" }
 likelihood:
@@ -14,12 +15,22 @@ likelihood:
 responses:
   A:
     label: "Make independent testing mandatory"
+    what: "Make independent testing mandatory."
+    case: "Safety groups and regulators."
+    upside: "Real oversight."
+    risk: "The firms object."
+    stories: { works: "Testing becomes routine.", half: "Testing becomes routine, but only in part.", fails: "The rules are resisted." }
     works: { GN: "up a little", S: "up a little" }
     pleases: ["safety"]
     angers: { firms: "some" }
     asymmetries: { A5: -0.5 }
   B:
     label: "Keep it voluntary"
+    what: "Keep testing voluntary."
+    case: "The firms."
+    upside: "No conflict."
+    risk: "Little changes."
+    stories: { works: "Some firms test.", half: "Some firms test, but only in part.", fails: "Few firms test." }
     works: { S: "up a little" }
     pleases: ["firms"]
     angers: { safety: "a little" }

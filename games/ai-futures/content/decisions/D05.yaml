@@ -12,6 +12,8 @@ stakes: "A handful of firms dominate AI. Their scale drives innovation, but it a
 options:
   A:
     label: "Strategic champions"
+    what: "Back a few UK AI firms with public contracts, investment and protection from takeover, so that the country has players of its own."
+    hard: "Money and contracts are in the government's gift, but turning firms into giants is not."
     case: "Industry and the security ministries: the UK needs big national players to compete."
     upside: "National firms with real scale; allies approve."
     risk: "Concentrates power at home; challengers lose out; it rules out leading a coalition against concentration."
@@ -27,6 +29,8 @@ options:
     asymmetries: { A6: 0.5 }
   B:
     label: "Competition enforcement"
+    what: "Use the competition regulator's powers to stop the largest firms tying customers in, buying up rivals and favouring their own products."
+    hard: "The cases take years, the giants have the best lawyers, and they can appeal or lobby ministers to hold back."
     case: "Regulators and challengers: restrictive practices keep new entrants out and customers locked in."
     upside: "More competition, more alternatives, less concentrated power."
     risk: "The giants will fight it in court and in politics, and it gets harder once power is entrenched."
@@ -44,6 +48,8 @@ options:
     asymmetries: { A6: -1 }
   C:
     label: "Interoperability"
+    what: "Require common standards so that customers can move their data and services between AI providers, making it easy to switch."
+    hard: "Standards take time to agree, and providers can comply on paper while making switching hard in practice."
     case: "Buyers and smaller firms: if switching is easy, no one gets locked in."
     upside: "Less dependence and more choice, without a fight in court."
     risk: "Standards take time and can be ignored, and the big firms still dislike it."

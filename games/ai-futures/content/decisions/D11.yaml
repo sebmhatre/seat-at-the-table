@@ -12,6 +12,8 @@ stakes: "By now, power and dependence have built up. Renewing institutions can r
 options:
   A:
     label: "Incremental reform"
+    what: "Improve the institutions the UK has: better coordination between regulators, more expertise and clearer accountability."
+    hard: "Mostly within the government's own reach, with little resistance."
     case: "Existing institutions: improving what we have is more realistic than starting again."
     upside: "Steady improvement with little conflict."
     risk: "May not touch the real sources of power; safety groups and workers want more."
@@ -23,6 +25,8 @@ options:
     angers: { safety: "a little", workers: "a little" }
   B:
     label: "Structural reform"
+    what: "Change the balance of power: a single strong AI regulator, powers to break up or restrict dominant firms, and public alternatives in key services."
+    hard: "Those who hold power fight hardest when it is threatened; the more concentrated power already is, the harder this is."
     case: "Regulators and challengers: the underlying balance of power has to change."
     upside: "Real leverage and alternatives restored."
     risk: "The firms will fight it hard, and it is much harder if power and dependence are already high."
@@ -39,6 +43,8 @@ options:
     asymmetries: { A6: -1, A3: -0.5 }
   C:
     label: "Coalition-led renewal"
+    what: "Build a broad public coalition, with unions, civil society, local government and business, behind long-term reform, and give it a real say in how AI is used."
+    hard: "Coalitions are slow to build and easy to split, and the government must share control."
     case: "Civil society and workers: lasting reform needs broad public backing."
     upside: "Durable legitimacy and stronger institutions."
     risk: "Slow to build, and the Treasury worries about the cost."

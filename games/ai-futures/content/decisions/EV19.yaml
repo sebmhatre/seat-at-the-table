@@ -4,6 +4,7 @@
 id: "EV19"
 type: "surprise"
 title: "Energy price shock"
+text: "Energy prices spike and the grid is strained, partly by the power data centres use."
 why: "Power prices spike and grids strain: material limits bind and frontier spending looks costly (L8; towards S7)."
 changes: { CM: "up some", E: "down a little", FC: "down a little" }
 likelihood:
@@ -13,11 +14,21 @@ likelihood:
 responses:
   A:
     label: "Prioritise power for public services"
+    what: "Make sure public services and homes get power first."
+    case: "The public and local government."
+    upside: "Protects essentials."
+    risk: "AI projects are delayed."
+    stories: { works: "Essential services are protected.", half: "Essential services are protected, but only in part.", fails: "Shortages continue." }
     works: { R: "up a little" }
     pleases: ["workers"]
     angers: { firms: "a little" }
   B:
     label: "Fast-track data-centre power"
+    what: "Fast-track new power for data centres."
+    case: "Industry."
+    upside: "AI keeps growing."
+    risk: "Bills and public anger rise."
+    stories: { works: "New power comes online.", half: "New power comes online, but only in part.", fails: "Delays and costs mount." }
     cost: { budget: 2 }
     works: { A: "up a little", CM: "down a little" }
     pleases: ["firms"]

@@ -12,6 +12,8 @@ stakes: "This is the last big choice of the decade. What the UK commits to now s
 options:
   A:
     label: "Renew leadership strategy"
+    what: "Commit to the frontier for the next decade: new investment, compute and partnerships to keep the UK among the leaders."
+    hard: "It depends on money, and on whether the UK is still in the race at all."
     case: "Industry and security advocates: the next wave of AI may reward staying at the frontier."
     upside: "The UK keeps its place at the frontier."
     risk: "Expensive, it fuels the race, and safety groups object."
@@ -25,6 +27,8 @@ options:
     angers: { safety: "some" }
   B:
     label: "Cooperative settlement"
+    what: "Seek a lasting international settlement on frontier AI: shared limits, verification and a standing body to oversee them."
+    hard: "The great powers must accept limits together; this depends on how much trust has been built in the decade."
     case: "Diplomats and safety groups: credible common rules can contain a destructive race."
     upside: "A more durable international order, and a cooler race."
     risk: "Hard to reach; security officials distrust it; it depends on earlier groundwork."
@@ -41,6 +45,8 @@ options:
     backing: { any: [{ inPlace: "D11-B" }, { inPlace: "D11-C" }, { commitment: "safety_standards" }, { commitment: "coalition" }] }
   C:
     label: "Public-value settlement"
+    what: "Focus on the UK's own public goals for the next decade: services, jobs, resilience and the freedom to choose, whatever the rest of the world does."
+    hard: "Within the UK's reach, but how much it gains depends on the institutions and choices it has inherited."
     case: "Public institutions and workers: public welfare, resilience and the freedom to choose should guide what comes next."
     upside: "Broad public benefit and resilience at home."
     risk: "Little effect on where the world goes; the firms object."

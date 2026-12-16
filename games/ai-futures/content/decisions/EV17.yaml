@@ -4,6 +4,7 @@
 id: "EV17"
 type: "surprise"
 title: "Mass public backlash"
+text: "Protests and strikes over jobs, bills and data centres spread across the country."
 why: "Protests and strikes over jobs, bills and data centres: political will rises and the commercial pull falls (L9 economic and political faces)."
 changes: { GP: "up some", FC: "down a little", Leg: "down a little", A: "down a little" }
 likelihood:
@@ -13,11 +14,21 @@ likelihood:
 responses:
   A:
     label: "Listen and slow deployment"
+    what: "Listen, and slow the roll-out of AI where people are hurting."
+    case: "Workers and the public."
+    upside: "Trust recovers."
+    risk: "Slower adoption, and firms complain."
+    stories: { works: "Protests ease, and trust grows.", half: "Protests ease, and trust grows, but only in part.", fails: "Anger continues." }
     works: { Leg: "up some", A: "down a little" }
     pleases: ["workers", "safety"]
     angers: { firms: "some" }
   B:
     label: "Hold the course"
+    what: "Hold the course."
+    case: "Business and the Treasury."
+    upside: "Adoption continues."
+    risk: "Anger grows."
+    stories: { works: "The protests fade.", half: "The protests fade, but only in part.", fails: "Anger grows." }
     works: { A: "up a little" }
     pleases: ["firms", "treasury"]
     angers: { workers: "some" }

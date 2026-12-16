@@ -12,6 +12,8 @@ stakes: "As the race sharpens, the UK must decide who it stands with. A close al
 options:
   A:
     label: "Strategic alliance with a leading power"
+    what: "Tie the UK closely to one leading power, in practice the US: shared research, priority access to chips and models, and joint security work."
+    hard: "The leading power wants loyal allies, so the offer is there; the price is set by them."
     case: "Security officials: a trusted, powerful partner offers access and protection."
     upside: "Access to compute, chips and intelligence; allies and firms approve."
     risk: "Ties the UK to the partner's race; dependence grows; safety groups object."
@@ -27,6 +29,8 @@ options:
     backing: { any: [{ inPlace: "D01-A" }, { inPlace: "D05-A" }, { var: "A", atLeast: 3.5 }] }
   B:
     label: "Broad public-interest coalition"
+    what: "Build a coalition of middle powers, such as the EU, Canada, Japan, Korea and others, to set common rules on AI markets and safety and to bargain together with the largest firms."
+    hard: "Many governments with different interests must agree and stay together, under pressure from both great powers."
     case: "Diplomats and regulators: many countries together can shape the rules and resist concentration."
     upside: "Collective leverage over the largest firms, and a commitment that eases reform at home."
     risk: "Hard to hold together; the security establishment prefers a close ally; closed if the UK is building its own champions."
@@ -47,6 +51,8 @@ options:
     closedWhen: { when: [{ chosen: "D05-A" }], reason: "The UK cannot argue against concentration while building its own champions." }
   C:
     label: "Go it alone: national capability"
+    what: "Avoid deep alliances and invest in AI capability of the UK's own, so it can act without permission from anyone."
+    hard: "The UK is small next to the giants; building enough of its own is slow and very expensive."
     case: "Those who want the UK able to act without depending on anyone."
     upside: "Capability of its own, and a stronger bargaining position."
     risk: "Expensive; allies are unhappy; the UK has less say in international rules."

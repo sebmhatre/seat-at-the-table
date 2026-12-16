@@ -3,13 +3,24 @@
 id: "EV10"
 type: "surprise"
 title: "Emergency"
+text: "A crisis: AI systems are behaving in ways no one can control or explain. Governments must act now."
 changes: {}
 forced: true
 responses:
   A:
     label: "Coordinated international pause"
+    what: "Work with other countries for an immediate, shared pause on the most powerful systems."
+    case: "Safety groups and partners."
+    upside: "Stops the danger at its source, for everyone."
+    risk: "Needs all to agree, and fast."
+    stories: { works: "Countries agree a coordinated pause.", half: "Countries agree a coordinated pause, but only in part.", fails: "Countries cannot agree, and each acts alone." }
     collective: true
     works: { FS: "down some", GK: "up a little", S: "up a little" }
   B:
     label: "National emergency powers"
+    what: "Take emergency powers at home to stop or control the systems in the UK."
+    case: "Security officials."
+    upside: "Quick and in the UK's own hands."
+    risk: "Does little about systems abroad, and emergency powers worry people."
+    stories: { works: "The UK contains the danger at home.", half: "The UK contains the danger at home, but only in part.", fails: "The powers are hard to use and the danger crosses borders." }
     works: { S: "up some", GN: "up a little", Leg: "down a little" }

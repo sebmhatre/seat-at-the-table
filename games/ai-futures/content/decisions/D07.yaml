@@ -12,6 +12,8 @@ stakes: "AI runs on computing power, and most of it belongs to a few US firms. H
 options:
   A:
     label: "Major provider partnership"
+    what: "Sign a long-term deal with one of the big cloud providers to build and run large data centres in the UK, with public land, power connections and contracts."
+    hard: "The providers want the deals and have the money; it is quick to agree."
     case: "Industry and the Treasury: a big provider can deliver capacity fast and cheaply."
     upside: "Quick, reliable capacity at low cost."
     risk: "Deeper dependence on one provider; challengers lose out; it may break a coalition commitment."
@@ -27,6 +29,8 @@ options:
     programme: { id: "provider_contract", name: "Provider contract", ongoing: { D: 0.1 } }
   B:
     label: "Public and competitive compute"
+    what: "Invest in public computing power and help smaller and newer providers compete, so that researchers, start-ups and public services have alternatives to the giants."
+    hard: "It costs a lot of public money up front, and running large computing facilities well is hard for government."
     case: "Researchers and smaller firms: public and competitive capacity keeps options open."
     upside: "Alternatives to the giants, and less dependence."
     risk: "Expensive and slow; the Treasury objects; harder once dependence is deep."
@@ -44,6 +48,8 @@ options:
     programme: { id: "public_compute", name: "Public compute", ongoing: { Alt: 0.1 } }
   C:
     label: "Conditional public finance"
+    what: "Offer public support for computing only with conditions attached: milestones, fair access, open prices and limits on what the public pays if things go wrong."
+    hard: "The conditions are the government's to set; the risk is that providers walk away or quietly ignore them."
     case: "The Treasury: public money should come with milestones and limits."
     upside: "Discipline over spending, and protection if the bubble bursts."
     risk: "The firms dislike the strings, and it adds no capacity."

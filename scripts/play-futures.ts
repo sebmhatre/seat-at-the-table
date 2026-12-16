@@ -54,6 +54,9 @@ const out = (s = '') => console.log(s);
 const rule = (title = '') => out(`\n── ${title} ${'─'.repeat(Math.max(0, W - title.length - 4))}`);
 const f2 = (x: number) => x.toFixed(2);
 const signed = (x: number) => `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(2)}`;
+// A movement in words (playtest round 2): the default view says how much, not the number.
+const lower = (s: string) => (/^[A-Z][A-Z]/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
+const moveWord = (x: number) => `${x > 0 ? 'up' : 'down'} ${Math.abs(x) < 0.15 ? 'a little' : Math.abs(x) < 0.4 ? 'some' : 'a lot'}`;
 const bar = (x: number) => { const n = Math.round((x - 1) / 4 * 10); return '█'.repeat(n) + '░'.repeat(10 - n); };
 const pad = (s: string, n: number) => (s.length >= n ? s : s + ' '.repeat(n - s.length));
 const wrap = (s: string, indent = '  ') => {
@@ -170,17 +173,30 @@ const WHY: Record<string, string> = {
   'collective action': `${m.asymmetries.A2.name} (A2)`, cooperation: 'world cooperation', standing: 'UK standing', backed: 'backed at home',
   unbacked: 'not backed at home', world: 'world governance', commitment: 'matches a commitment', lockIn: 'lock-in', expertise: 'UK expertise', support: 'Support',
 };
+// Home and table share a stage's Budget and Capacity: the table options a home choice would leave out of reach.
+function tableSqueeze(o: OptionView): string[] {
+  const s = g.current();
+  if (s.t !== 'decision' || s.level !== 'home') return [];
+  const table = Object.values(m.decisions).find((d) => d.stage === s.stage && d.level === 'table');
+  if (!table) return [];
+  const b = g.st.budget - o.cost.budget, c = g.st.capacity - o.cost.capacity;
+  return table.options.filter((x) => (x.cost.budget <= g.st.budget && x.cost.capacity <= g.st.capacity) && (x.cost.budget > b || x.cost.capacity > c)).map((x) => x.label);
+}
+
 function showOption(o: OptionView) {
   const head = `  ${o.letter}  ${o.label}`;
   if (!o.available) { out(`${head}\n     ✗ ${o.closed}`); return; }
   const ch = o.chance ? `${o.word} (${o.chance[0]}% works, ${o.chance[1]}% half, ${o.chance[2]}% fails)` : 'Certain';
   out(`${head}\n     ${ch}`);
   const opt = m.options[o.key];
+  if (opt.what) out(wrap(`What it means: ${opt.what}`, '     '));
   if (opt.case) out(wrap(`Who backs it: ${opt.case}`, '     '));
   if (opt.upside) out(wrap(`Could lead to: ${opt.upside}`, '     '));
   if (opt.risk) out(wrap(`Risk: ${opt.risk}`, '     '));
-  const cost = [o.cost.budget ? `Budget ${o.cost.budget}` : '', o.cost.capacity ? `Capacity ${o.cost.capacity}` : ''].filter(Boolean).join(', ') || 'no cost';
+  const cost = [o.cost.budget ? `Budget ${o.cost.budget} of ${g.st.budget}` : '', o.cost.capacity ? `Capacity ${o.cost.capacity} of ${g.st.capacity}` : ''].filter(Boolean).join(', ') || 'no cost';
   out(`     Cost: ${cost}`);
+  const squeezed = tableSqueeze(o);
+  if (squeezed.length) out(wrap(`! Leaves too little for ${squeezed.map((x) => `“${x}”`).join(' or ')} at the table this stage`, '     '));
   const groupsLine = [...o.pleases.map((x) => `+ ${gname(x)}`), ...Object.entries(o.angers).map(([x, n]) => `− ${gname(x)} (${sizeWord(n)})`)].join('   ');
   if (groupsLine) out(`     Groups: ${groupsLine}`);
   if (o.backed) out(`     ${o.backed === 'backed' ? '✓ Backed at home' : '! Not backed at home: failure costs standing'}`);
@@ -188,7 +204,8 @@ function showOption(o: OptionView) {
   if (o.breaches.length) out(`     ! Breaks the ${o.breaches.map((c) => m.commitments[c].name).join(', ')}`);
   if (!full) {
     const why = o.chance ? chanceReasons(m, o.key, o.modifiers) : null;
-    if (why && (why.helps.length || why.hurts.length)) out(wrap(`The odds now: ${[...why.helps.map((x) => `+ ${x}`), ...why.hurts.map((x) => `− ${x}`)].join(' ')}`, '     '));
+    if (why?.base) out(wrap(`${o.chance![0] >= 50 ? 'Why it is easier' : 'Why it is hard'}: ${why.base}`, '     '));
+    if (why && (why.helps.length || why.hurts.length)) out(wrap(`Right now: ${[...why.helps.map((x) => `+ ${x}`), ...why.hurts.map((x) => `− ${x}`)].join(' ')}`, '     '));
     return;
   }
   const eff = Object.entries(opt.works).map(([k, c]) => `${k} ${signed(c.change)}${m.variables[k].scope === 'global' && !c.full ? ' (shared)' : ''}`).join(', ');
@@ -202,7 +219,8 @@ function showOption(o: OptionView) {
 function explainResult(v: OptionView, result: string) {
   const opt = m.options[v.key], story = (opt.stories as any)[result];
   if (story) out(wrap(story, '  '));
-  if (!v.chance || result === 'works' && !story) return;
+  if (!v.chance) return;
+  if (result === 'works' && !story) return;
   const why = chanceReasons(m, v.key, v.modifiers);
   if (result === 'works') { if (why.helps.length) out(wrap(`It helped that: ${why.helps.join(' ')}`, '  ')); return; }
   if (!why.hurts.length && v.chance[0] >= 40) { out(wrap(`The odds were fair (${v.chance[0]}% works), but plans like this do not always come together.`, '  ')); return; }
@@ -232,7 +250,7 @@ function changesSince(title: string, filter: (cause: string) => boolean = () => 
   const net: Record<string, number> = {};
   for (const e of fresh) net[e.v] = (net[e.v] ?? 0) + e.after - e.before;
   const shown = Object.entries(net).filter(([, x]) => Math.abs(x) >= 0.005);
-  if (shown.length) out(wrap(`${title}: ${shown.map(([k, x]) => `${name(k)} ${signed(x)}`).join(', ')}`));
+  if (shown.length) out(wrap(`${title}: ${shown.map(([k, x]) => `${name(k)} ${full ? signed(x) : moveWord(x)}`).join(', ')}`));
 }
 
 function recapReport() {
@@ -246,11 +264,15 @@ function recapReport() {
   const byCause: Record<string, Record<string, number>> = {};
   for (const e of s.ledger.slice(ledgerSeen)) {
     if (e.cause === 'decision' || e.cause === 'breach') continue;   // reported with the decision
-    const key = e.cause === 'loop' ? loopName(e.source) : e.cause === 'pull' ? 'The pull of the world' : e.cause === 'programme' ? `Programme: ${e.source}` : e.cause === 'consequence' ? 'Consequences' : e.cause;
+    const ev = m.decisions[e.source]?.title;
+    const key = e.cause === 'loop' ? loopName(e.source) : e.cause === 'pull' ? 'The pull of the world' : e.cause === 'programme' ? `Programme: ${e.source}`
+      : e.cause === 'consequence' ? 'Knock-on effects' : (e.cause === 'surprise' || e.cause === 'tipping' || e.cause === 'election') && ev ? ev
+      : e.cause === 'ratification' ? 'Agreements coming into force' : e.cause === 'erosion' ? 'Programmes wearing down' : e.cause;
     byCause[key] ??= {};
     byCause[key][e.v] = (byCause[key][e.v] ?? 0) + e.after - e.before;
   }
   ledgerSeen = s.ledger.length;
+  if (!full) { recapInWords(byCause); return; }
   out('  What moved the world:');
   for (const [k, vs] of Object.entries(byCause)) {
     const shown = Object.entries(vs).filter(([, x]) => Math.abs(x) >= 0.01);
@@ -271,6 +293,30 @@ function recapReport() {
   if (el?.result === 'lost') out('\n  ✗ You lost the general election, and with it the post. The world plays on without you.');
   else if (s.removed && s.removedAt === p.stage) out('\n  ✗ You have lost the post. The world plays on without you.');
   if (g.current().t !== 'end') out(`  Groups for the next stage (after drift): ${Object.keys(m.groups).map((id) => `${gname(id)} ${f2(s.rel[id])}`).join('  ')}`);
+}
+
+// The recap in words (playtest round 2): the three biggest pushes, who did the moving, and what happened to the UK.
+function recapInWords(byCause: Record<string, Record<string, number>>) {
+  const s = g.st, p = place();
+  const pushes = Object.entries(byCause).map(([k, vs]) => [k, Object.entries(vs).filter(([, x]) => Math.abs(x) >= 0.05).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))] as const)
+    .filter(([, vs]) => vs.length).sort((a, b) => b[1].reduce((t, [, x]) => t + Math.abs(x), 0) - a[1].reduce((t, [, x]) => t + Math.abs(x), 0)).slice(0, 3);
+  if (pushes.length) {
+    out('  What moved the world this stage:');
+    for (const [k, vs] of pushes) out(wrap(`• ${k.replace(/ \(L\d+\)$/, '')}: ${vs.slice(0, 3).map(([v, x]) => `${lower(name(v))} ${moveWord(x)}`).join(', ')}`, '    '));
+  }
+  let uk = 0, all = 0;
+  for (const parts of Object.values(DRIVER_PARTS)) { const a = attribution(m, s, p.stage, parts); uk += a.ukShare * a.total; all += a.total; }
+  if (all >= 0.05) { const sh = uk / all; out(wrap(`The UK's own part in that: ${sh < 0.15 ? 'small. The world moved mostly on its own momentum and events.' : sh < 0.35 ? 'real, but most of the movement came from elsewhere.' : 'large. This stage, the UK helped move the world.'}`, '  ')); }
+  for (const id of Object.keys(m.groups)) {
+    if (s.helpAt[id] === p.stage) out(`  + ${m.groups[id].name}: ${m.groups[id].help.name}`);
+    if (s.troubleAt[id] === p.stage) out(`  − ${m.groups[id].name}: ${m.groups[id].trouble.name}`);
+  }
+  if (s.ratified.length || s.failedRatification.length) out(wrap(`Agreements ratified: ${s.ratified.map((c) => m.commitments[c].name).join(', ') || 'none'}${s.failedRatification.length ? `; failed: ${s.failedRatification.map((c) => m.commitments[c].name).join(', ')}` : ''}`, '  '));
+  const el = s.elections.find((e) => e.stage === p.stage);
+  if (el) out(`  General election: ${el.result === 'reelected' ? 'the government is re-elected' : el.result === 'newGovernment' ? 'a new government takes office' : 'the government is defeated'}`);
+  if (el?.result === 'lost') out('\n  ✗ You lost the general election, and with it the post. The world plays on without you.');
+  else if (s.removed && s.removedAt === p.stage) out('\n  ✗ You have lost the post. The world plays on without you.');
+  if (g.current().t !== 'end') out(`  Next stage: Budget ${s.budget}, Capacity ${s.capacity}`);
 }
 
 function endReport() {
@@ -343,6 +389,7 @@ for (let guard = 0; guard < 200; guard++) {
     const d = m.decisions[s.id];
     rule(`${s.level === 'home' ? 'At home' : 'At the table'} · ${d.id} ${d.title}`);
     out(wrap(d.question));
+    if (!learned.has('resources')) { learn('resources'); out(''); }
     if (d.stakes) out(wrap(`Why it matters: ${d.stakes}`, '  '));
     if (d.today) out(wrap(`Today: ${d.today} (to be checked)`, '  '));
     showQuote(s.id);
@@ -357,14 +404,14 @@ for (let guard = 0; guard < 200; guard++) {
     out(`\n  ${v.key} ${v.label}: ${r.result === 'works' ? 'it works' : r.result === 'half' ? 'it half works' : 'it fails'}${r.roll !== null ? ` (rolled ${Math.round(r.roll * 100)})` : ''}`);
     explainResult(v, r.result!);
     const own = g.st.ledger.slice(ledgerSeen).filter((e) => e.cause === 'decision' || e.cause === 'breach');
-    if (own.length) { const net: Record<string, number> = {}; for (const e of own) net[e.v] = (net[e.v] ?? 0) + e.after - e.before; out(wrap(`Changes: ${Object.entries(net).map(([k, x]) => `${name(k)} ${signed(x)}`).join(', ')}`)); }
-    loopEffect(r.loops);
+    if (own.length) { const net: Record<string, number> = {}; for (const e of own) net[e.v] = (net[e.v] ?? 0) + e.after - e.before; out(wrap(`Changes: ${Object.entries(net).filter(([, x]) => Math.abs(x) >= 0.005).map(([k, x]) => `${name(k)} ${full ? signed(x) : moveWord(x)}`).join(', ')}`)); }
+    if (full) loopEffect(r.loops);
     const opt = m.options[v.key];
     if (r.result !== 'fails') for (const [a, x] of Object.entries(opt.asymmetries)) out(`  ${x < 0 ? 'Narrowed' : 'Widened'}: ${asymName(a)}, now ${f2(g.st.asym[a])}`);
-    if (g.st.programmes.length > progBefore && g.st.programmes[g.st.programmes.length - 1].status === 'developing') out(`  ${asymName('A1')}: the new programme takes a stage to start working.`);
+    if (g.st.programmes.length > progBefore && g.st.programmes[g.st.programmes.length - 1].status === 'developing') out(full ? `  ${asymName('A1')}: the new programme takes a stage to start working.` : `  ${m.asymmetries.A1.name}: the new programme takes a stage to start working.`);
     if (opt.collective && opt.commitment && g.st.pending.some((p) => p.option === v.key)) out('  Signed. The rest of its effect comes when it is ratified next stage, if it holds.');
     if (g.st.places.length > placesBefore) recapReport();
-    else { out(`  Groups now: ${Object.keys(m.groups).map((id) => `${gname(id)} ${f2(g.st.rel[id])}`).join('  ')}`); ledgerSeen = g.st.ledger.length; }
+    else { if (full) out(`  Groups now: ${Object.keys(m.groups).map((id) => `${gname(id)} ${f2(g.st.rel[id])}`).join('  ')}`); ledgerSeen = g.st.ledger.length; }
   } else if (s.t === 'surprise') {
     const d = m.decisions[s.id];
     rule(`${d.tipping ? 'Tipping point' : d.election ? 'General election' : 'Surprise'} · ${d.id} ${d.title}`);
@@ -373,7 +420,8 @@ for (let guard = 0; guard < 200; guard++) {
       out(wrap(`The world was ${occ?.ready ? 'ready' : 'not ready'}: ${occ?.ready ? d.readyText : d.unreadyText}`));
       readinessLine();
     }
-    if (d.why) out(wrap(d.why));
+    if (d.text) out(wrap(d.text));
+    if (full && d.why) out(wrap(`Design note: ${d.why}`));
     changesSince('It brings');
     showQuote(s.id);
     for (const o of s.options) showOption(o);
@@ -381,9 +429,9 @@ for (let guard = 0; guard < 200; guard++) {
     const v = s.options.find((o) => o.letter === pick)!;
     const r = g.choose(pick);
     if (v.chance) rolls.push({ option: v.key, chance: v.chance[0], result: r.result! });
-    out(`\n  ${v.label}: ${r.result === 'works' ? 'done' : r.result === 'half' ? 'half done' : 'it fails'}`);
+    out(`\n  ${v.label}: ${r.result === 'works' ? (v.chance ? 'it works' : 'done') : r.result === 'half' ? 'it half works' : 'it fails'}`);
     explainResult(v, r.result!);
-    loopEffect(r.loops);
+    if (full) loopEffect(r.loops);
     recapReport();
   } else if (s.t === 'review') {
     rule('Programme review');

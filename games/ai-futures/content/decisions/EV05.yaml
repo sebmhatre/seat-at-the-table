@@ -3,6 +3,7 @@
 id: "EV05"
 type: "surprise"
 title: "Competitor acceleration"
+text: "A rival power makes a surprise leap in AI, and the security services warn that the UK and its allies are falling behind. The pressure to race grows."
 changes: { FS: "up some" }
 likelihood:
   requires: []
@@ -11,8 +12,18 @@ likelihood:
 responses:
   A:
     label: "Competitive mobilisation"
+    what: "Respond in kind: more money for AI with military and security uses, faster approvals, and fewer limits, to keep up with the rival."
+    case: "The security services: we cannot afford to fall behind."
+    upside: "The UK and its allies keep pace."
+    risk: "The race speeds up, trust between powers falls, and safety comes second."
+    stories: { works: "The UK speeds up its own AI work alongside its allies.", half: "The UK speeds up its own AI work alongside its allies, but only in part.", fails: "The extra effort brings little, and tensions rise." }
     works: { FS: "up a little", GK: { change: "down a little", full: true } }
   B:
     label: "Seek reciprocal assurances"
+    what: "Propose to the rival that both sides make verifiable promises, such as not using AI in nuclear command and sharing safety incidents, so neither has to race blind."
+    case: "Diplomats and safety groups: a race nobody can win needs rules."
+    upside: "Cools the race and opens a channel between rivals."
+    risk: "The rival may refuse or cheat, and hawks call it weakness."
+    stories: { works: "Both sides agree a few verifiable assurances.", half: "Both sides agree a few verifiable assurances, but only in part.", fails: "The rival refuses, and the race goes on." }
     collective: true
     works: { GK: "up a little" }

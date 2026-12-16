@@ -42,13 +42,14 @@ export interface Option {
   worksIf: Test[] | null;
   next: Record<string, any>;
   lapse: boolean;            // an election response that lets the UK's commitments lapse
+  what: string; hard: string;                  // what it means in practice; why it is hard, or easy
   case: string; upside: string; risk: string;   // who backs it and why; what it could lead to, good and bad
   stories: { works: string; half: string; fails: string };  // what happened, in real-world terms
 }
 
 export interface Decision {
   id: string; type: 'decision' | 'surprise'; stage: number | null; level: 'home' | 'table' | null;
-  title: string; question: string; today: string; stakes: string; options: Option[];
+  title: string; question: string; today: string; stakes: string; text: string; options: Option[];
   changes: Effects; tractability: number; likelihood: any; forced: boolean;
   tipping: boolean;                             // a tipping point: its changes depend on readiness (4.8)
   election: boolean;                            // a general-election result (2.7)
@@ -130,7 +131,7 @@ function option(decision: any, letter: string, raw: any, rules: any): Option {
     worksIf: listOf(raw.worksIf),
     next: raw.next ?? {},
     lapse: !!raw.lapse,
-    case: raw.case ?? '', upside: raw.upside ?? '', risk: raw.risk ?? '',
+    what: raw.what ?? '', hard: raw.hard ?? '', case: raw.case ?? '', upside: raw.upside ?? '', risk: raw.risk ?? '',
     stories: { works: raw.stories?.works ?? '', half: raw.stories?.half ?? '', fails: raw.stories?.fails ?? '' },
   };
 }
@@ -144,7 +145,7 @@ export function buildModel(f: FutureFiles): FuturesModel {
     const opts = Object.entries(list).map(([letter, o]) => option(raw, letter, o, rules));
     for (const o of opts) options[o.key] = o;
     decisions[id] = {
-      id, type: raw.type, stage: raw.stage ?? null, level: raw.level ?? null, title: raw.title, question: raw.question ?? '', today: raw.today ?? '', stakes: raw.stakes ?? '',
+      id, type: raw.type, stage: raw.stage ?? null, level: raw.level ?? null, title: raw.title, question: raw.question ?? '', today: raw.today ?? '', stakes: raw.stakes ?? '', text: raw.text ?? '',
       options: opts, changes: effects(raw.changes, rules.scales.sizes, true),
       tractability: raw.changes?.tractability ?? 0, likelihood: raw.likelihood ?? null, forced: !!raw.forced,
       tipping: !!raw.tipping, election: !!raw.election, ready: effects(raw.ready?.changes, rules.scales.sizes, true), unready: effects(raw.unready?.changes, rules.scales.sizes, true),

@@ -12,6 +12,8 @@ stakes: "Chips are scarce and strategic. Joining a bloc secures supply but takes
 options:
   A:
     label: "Join an allied chip and compute bloc"
+    what: "Join an allied arrangement for chips and computing power, accepting its export controls and security rules in return for guaranteed supply."
+    hard: "The allies want members, but expect the UK to follow their rules and their side."
     case: "Security officials and industry: allies can guarantee supply."
     upside: "Secure access to chips and compute; allies and firms approve."
     risk: "Deepens the split between blocs and the UK's dependence; breaks a broad coalition if you made one."
@@ -27,6 +29,8 @@ options:
     backing: { any: [{ commitment: "alliance" }, { inPlace: "D07-A" }] }
   B:
     label: "Pooled international compute for public-interest work"
+    what: "Pool computing power with other countries for research and public-interest uses, open to members of both blocs."
+    hard: "It needs many governments to put in money and trust each other with shared facilities, while the great powers treat chips as strategic."
     case: "Researchers and challengers: shared public compute keeps AI open to more than a few firms."
     upside: "Real alternatives, less concentration, and a lasting commitment."
     risk: "Hard to agree; security officials worry about sharing; costly."
@@ -44,6 +48,8 @@ options:
     backing: { any: [{ inPlace: "D07-B" }, { commitment: "coalition" }] }
   C:
     label: "Secure national access only"
+    what: "Buy and secure computing capacity for the UK alone, outside any bloc."
+    hard: "Chips are scarce and sellers favour bloc members, so the UK pays more and gets less."
     case: "Those who want guaranteed access without taking sides."
     upside: "Some independence from the blocs."
     risk: "Expensive and small in scale."

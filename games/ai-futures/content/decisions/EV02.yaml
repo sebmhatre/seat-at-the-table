@@ -3,6 +3,7 @@
 id: "EV02"
 type: "surprise"
 title: "Scientific disappointment"
+text: "The latest systems disappoint. Bigger models bring smaller gains, and investors start to ask when the money will come back."
 changes: { FC: "down some", Fin: "down a little" }
 likelihood:
   requires: []
@@ -12,12 +13,22 @@ likelihood:
 responses:
   A:
     label: "Maintain frontier commitments"
+    what: "Keep the UK's frontier investment going through the dip."
+    case: "Those who think the gains will return."
+    upside: "The UK keeps its place if progress resumes."
+    risk: "Money may go into a dead end."
+    stories: { works: "The UK holds its position through the slowdown.", half: "The UK holds its position through the slowdown, but only in part.", fails: "The spending brings little." }
     from: "old D07-A"
     cost: { budget: 3 }
     works: { Q: "up a little", FS: "up a little" }
     next: { budget: -1 }
   B:
     label: "Redirect investment to applications"
+    what: "Move public money from frontier research to using today's AI in services and business."
+    case: "The Treasury and public services: use what works now."
+    upside: "Real gains from today's tools, and less exposure to the race."
+    risk: "The UK loses ground at the frontier if progress resumes."
+    stories: { works: "Useful applications spread, and people see benefits.", half: "Useful applications spread, and people see benefits, but only in part.", fails: "The switch is slow and the gains are small." }
     from: "old D07-C"
     works: { A: "up a little", W: "up a little", FC: "down a little" }
     angers: { firms: "a little" }

@@ -6,16 +6,27 @@ type: "surprise"
 election: true
 forced: true
 title: "The general election: a renewed mandate"
+text: "The government is re-elected on its record. It can spend its mandate on harder reforms, or govern carefully to keep its supporters."
 why: "A government re-elected on its record can spend its mandate on harder reforms, or govern carefully to keep its coalition."
 changes: {}
 responses:
   A:
     label: "Spend the mandate on bold reform"
+    what: "Spend the mandate on bold reform."
+    case: "Reformers."
+    upside: "Harder reforms become possible."
+    risk: "Uses up goodwill."
+    stories: { works: "Bold reforms go ahead.", half: "Bold reforms go ahead, but only in part.", fails: "Reforms stall." }
     works: { GN: "up some" }
     pleases: ["safety", "challengers"]
     angers: { firms: "some" }
   B:
     label: "Govern cautiously"
+    what: "Govern cautiously."
+    case: "Those who fear overreach."
+    upside: "Keeps trust and supporters."
+    risk: "Little changes."
+    stories: { works: "Trust holds.", half: "Trust holds, but only in part.", fails: "Trust slips anyway." }
     works: { Leg: "up a little" }
     pleases: ["treasury", "firms"]
     angers: { safety: "a little" }

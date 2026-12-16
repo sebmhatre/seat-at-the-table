@@ -3,6 +3,7 @@
 id: "EV04"
 type: "surprise"
 title: "Investment correction"
+text: "AI shares and investment fall sharply. Some firms go under, pensions take a hit, and jobs built on the boom are at risk."
 changes: { Fin: "down a lot", E: "down some", W: "down a little" }
 likelihood:
   requires: []
@@ -12,8 +13,18 @@ likelihood:
 responses:
   A:
     label: "Strategic rescue"
+    what: "Step in with public money to rescue key AI firms and projects."
+    case: "Industry and the Treasury's growth team."
+    upside: "Protects jobs and capability."
+    risk: "Public money props up firms, and power stays concentrated."
+    stories: { works: "The rescue steadies the sector.", half: "The rescue steadies the sector, but only in part.", fails: "The money is lost and the firms fail anyway." }
     cost: { budget: 3 }
     works: { E: "up a little", P: "up a little" }
   B:
     label: "Managed restructuring"
+    what: "Let weak firms fail, protect workers and savers, and help useful parts find new owners."
+    case: "Regulators and economists."
+    upside: "A healthier market afterwards, with less wasted investment."
+    risk: "Painful in the short run, and some capability is lost."
+    stories: { works: "The sector shrinks to its useful core.", half: "The sector shrinks to its useful core, but only in part.", fails: "The shake-out is messy and slow." }
     works: { FC: "down a little" }

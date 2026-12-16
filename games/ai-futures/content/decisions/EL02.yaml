@@ -7,16 +7,27 @@ type: "surprise"
 election: true
 forced: true
 title: "The general election: a new government"
+text: "A new government takes office and reviews everything, including the promises the UK has made abroad."
 why: "A new government reviews everything. Keeping the UK's word abroad costs effort; letting commitments lapse buys goodwill at home but costs credibility and cooperation."
 changes: {}
 responses:
   A:
     label: "Defend the UK's commitments"
+    what: "Keep the UK's international commitments, even though the new government did not make them."
+    case: "Diplomats and partners."
+    upside: "The UK's word holds."
+    risk: "Costs goodwill at home."
+    stories: { works: "Partners trust the UK's word.", half: "Partners trust the UK's word, but only in part.", fails: "Partners trust the UK's word." }
     works: {}
     pleases: ["allies", "safety"]
     angers: { treasury: "some", firms: "a little" }
   B:
     label: "Let them lapse for a fresh start"
+    what: "Let the old commitments lapse for a fresh start."
+    case: "The new government's supporters."
+    upside: "Goodwill at home."
+    risk: "The UK's word counts for less abroad."
+    stories: { works: "A fresh start at home.", half: "A fresh start at home, but only in part.", fails: "A fresh start at home." }
     lapse: true
     works: {}
     pleases: ["treasury", "firms", "workers"]

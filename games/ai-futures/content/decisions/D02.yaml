@@ -12,6 +12,8 @@ stakes: "No one can govern what they cannot test. Partners are pooling efforts t
 options:
   A:
     label: "Lead a shared testing network"
+    what: "Offer the UK's institute as the hub of a shared network: common tests, shared results, and joint access to the newest models before release."
+    hard: "Partners must agree to share results and access, and the labs must let several governments test their best models before release."
     case: "The safety institute and partner governments: the UK has the expertise to lead, and shared testing is more credible than any one country's."
     upside: "Better testing everywhere, a strong UK voice, and a commitment others can count on."
     risk: "Hard to pull off without strong expertise at home; firms resist outside testing; a failure dents credibility."
@@ -29,6 +31,8 @@ options:
     backing: { any: [{ inPlace: "D01-B" }, { var: "X", atLeast: 3.5 }] }
   B:
     label: "Join a partner's testing arrangement"
+    what: "Join another country's testing programme, usually the US one, as a junior partner."
+    hard: "The partner already wants allies on board, so the door is open."
     case: "Officials who want a quick, low-cost way in."
     upside: "Cheap, likely to work, and access to partners' results."
     risk: "A junior role: less influence, and reliance on a partner's priorities."
@@ -45,6 +49,8 @@ options:
     backing: [{ var: "X", atLeast: 2.5 }]
   C:
     label: "Keep testing national"
+    what: "Test frontier models through the UK's own institute only, with no formal network."
+    hard: "The UK controls it, but the labs decide which models to share, and a single country has little leverage over them."
     case: "Those who want independence and control over sensitive results."
     upside: "Full control, and a stronger national institute."
     risk: "Partners see the UK going alone, and testing stays small."

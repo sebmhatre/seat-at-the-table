@@ -12,6 +12,8 @@ stakes: "Public services are starting to depend on AI. Buying it the easy way no
 options:
   A:
     label: "Integrated platform"
+    what: "Buy one provider's integrated AI platform for public services such as the NHS and councils: simpler, cheaper, and quicker to roll out."
+    hard: "One contract, one supplier, and the supplier is keen."
     case: "Service managers in the NHS and local government: one integrated system is simpler to run."
     upside: "Better services, quickly and cheaply."
     risk: "Locks services into one provider: if it fails, they fail; it closes the door to demanding accountability abroad."
@@ -27,6 +29,8 @@ options:
     programme: { id: "platform_contract", name: "Platform contract", ongoing: { D: 0.1 } }
   B:
     label: "Modular suppliers with independent fallbacks"
+    what: "Buy AI services in parts from several suppliers, built to common standards, with tested ways to switch and to keep running if one fails."
+    hard: "It costs more to design and manage, and departments have little experience of buying this way."
     case: "Digital specialists: interchangeable suppliers and tested fallbacks keep services safe."
     upside: "Less dependence and real resilience."
     risk: "Costly to set up; the big firms and the Treasury object; impossible once dependence is too deep."
@@ -43,6 +47,8 @@ options:
     programme: { id: "fallbacks", name: "Fallbacks", ongoing: { R: 0.1 } }
   C:
     label: "Retained public capability"
+    what: "Keep expert teams inside government who understand, test and can run key AI tools themselves, rather than relying entirely on contractors."
+    hard: "Government pay cannot match the AI firms, so recruiting and keeping experts is the hard part."
     case: "Senior civil servants and unions: if no one inside government understands these systems, no one can check them or replace them."
     upside: "Lasting public expertise and resilience."
     risk: "High running costs every year, and the Treasury objects."

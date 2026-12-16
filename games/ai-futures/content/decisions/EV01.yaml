@@ -3,6 +3,7 @@
 id: "EV01"
 type: "surprise"
 title: "Frontier breakthrough"
+text: "A lab announces a major leap in what AI can do. Capabilities jump ahead of what anyone expected, and others rush to catch up."
 changes: { CS: "down some", Q: "up some", tractability: 0.3 }
 likelihood:
   requires: []
@@ -12,7 +13,17 @@ likelihood:
 responses:
   A:
     label: "Mobilise research and investment"
+    what: "Pour money into UK research and adoption to keep up with the leap."
+    case: "Industry and the security services: do not fall behind now."
+    upside: "Keeps the UK in contention."
+    risk: "Fuels the race, and safety lags further behind."
+    stories: { works: "UK labs and firms move quickly to use the new capabilities.", half: "UK labs and firms move quickly to use the new capabilities, but only in part.", fails: "The money arrives too late to matter." }
     works: { FS: "up a little", A: "up a little" }
   B:
     label: "Coordinate evaluation and safeguards"
+    what: "Work with partners to test the new systems and agree safeguards before they spread."
+    case: "The safety institute and partners: understand it before it spreads."
+    upside: "Catches risks early and builds trust in testing."
+    risk: "Slower to benefit, and firms resent the delay."
+    stories: { works: "Partners test the new systems together and agree basic safeguards.", half: "Partners test the new systems together and agree basic safeguards, but only in part.", fails: "The systems spread before the tests are ready." }
     works: { S: "up a little", GT: "up a little" }

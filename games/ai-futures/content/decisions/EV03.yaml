@@ -3,6 +3,7 @@
 id: "EV03"
 type: "surprise"
 title: "Resource bottleneck"
+text: "Chips, power or data-centre space run short. Whoever controls the supply decides who can build."
 changes: { CM: "up some" }
 likelihood:
   requires: []
@@ -11,9 +12,19 @@ likelihood:
 responses:
   A:
     label: "Secure priority access"
+    what: "Use deals and diplomacy to secure the UK a priority place in the queue."
+    case: "Industry and the security services."
+    upside: "The UK keeps access."
+    risk: "Deeper dependence on the supplier's goodwill."
+    stories: { works: "The UK secures priority access.", half: "The UK secures priority access, but only in part.", fails: "Suppliers serve bigger customers first." }
     cost: { budget: 2 }
     works: { D: "up a little" }
   B:
     label: "Efficiency and sharing"
+    what: "Work with other countries to use scarce capacity more efficiently and share it fairly."
+    case: "Researchers and diplomats."
+    upside: "Less waste, and cooperation grows."
+    risk: "Slow, and others may not play fair."
+    stories: { works: "Partners agree to share and save capacity.", half: "Partners agree to share and save capacity, but only in part.", fails: "Each country looks after itself." }
     collective: true
     works: { GK: "up a little" }

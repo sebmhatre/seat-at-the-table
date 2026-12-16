@@ -595,7 +595,7 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
 | A Frontier leadership (old D01-A) | B3 | Moderate | A +some; D +a little; FS (n) +a little; E −a little | E −some; supporters −some | Firms; Allies | Safety (some) | Programme: national frontier programme (ongoing: A +0.1). Commitment: growth pledge | Backs D06-A |
-| B Governance first, with a public AI institute (old D01-C and D02-A) | B3 C2 | Moderate | GN +some; X +some; Leg +a little; GT (n) +a little | supporters −some | Safety | Firms (some) | Reduces A1 by 0.5 and A5 by 0.5. Programme: public AI institute (ongoing: X +0.1). Commitment: governance pledge | Backs D02-A and D04-B |
+| B Governance first: oversight with legal powers (old D01-C and D02-A) | B3 C2 | Moderate | GN +some; X +some; Leg +a little; GT (n) +a little | supporters −some | Safety | Firms (some) | Reduces A1 by 0.5 and A5 by 0.5. Programme: statutory AI oversight (ongoing: X +0.1). Commitment: governance pledge | Backs D02-A and D04-B |
 | C Applications with industry partners (old D01-B and D02-B) | B2 C1 | Moderate–high | A +some; W +a little; X +a little | none | Firms; Workers; Treasury | Safety (a little) | Half works: D +a little instead of X. Commitment: applications pledge | none |
 
 **D02 Safety testing network** (table; new, grown from old D02-C)

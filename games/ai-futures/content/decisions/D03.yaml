@@ -12,6 +12,8 @@ stakes: "The most powerful systems could cause serious harm, but strict rules co
 options:
   A:
     label: "Enforceable safeguards"
+    what: "A law setting binding safety duties for the developers of the most powerful systems: testing before release, reporting serious incidents, and a regulator with powers to inspect, require changes and fine."
+    hard: "It needs parliamentary time and expert regulators, and the leading firms will fight it in public and in private, warning that investment will go elsewhere."
     case: "Regulators and safety researchers: high-stakes risks need binding rules and real enforcement."
     upside: "Real protection, more public trust, and credibility to push for international rules."
     risk: "The leading firms will fight it hard; it takes capacity; without expertise it may be hard to enforce."
@@ -29,6 +31,8 @@ options:
     asymmetries: { A4: -0.5 }
   B:
     label: "Voluntary commitments"
+    what: "Ask the leading developers to sign public safety pledges, such as testing before release and sharing results with the AI Security Institute, with no legal penalty for breaking them."
+    hard: "Easy to agree, because the firms help write the pledges; what is hard is making them mean anything."
     case: "The developers: flexible pledges can keep up with fast-changing technology."
     upside: "Quick and cheap, with the firms on side."
     risk: "Little real protection; partners see no binding rules to match; safety groups are unhappy."
@@ -42,6 +46,8 @@ options:
     angers: { safety: "a little" }
   C:
     label: "Light-touch, pro-innovation regime"
+    what: "Keep rules for AI light and spread across existing regulators, with a promise not to add new burdens, to attract investment and start-ups."
+    hard: "Easy to do: it largely continues the present approach."
     case: "Industry, start-ups and the Treasury: keep rules light so the UK attracts investment and grows."
     upside: "Faster adoption and investment."
     risk: "Safety falls behind capability; safety groups turn against you; it rules out binding international rules later."

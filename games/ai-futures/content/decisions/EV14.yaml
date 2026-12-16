@@ -4,6 +4,7 @@
 id: "EV14"
 type: "surprise"
 title: "Break-up ruling abroad"
+text: "A court or regulator abroad orders a dominant AI firm to be broken up."
 why: "A court or regulator abroad breaks up a dominant AI firm: power and the frontier's pull both fall, and regulators gain leverage (L6 reversed, S7 to S8)."
 changes: { P: "down some", GL: "up some", FC: "down a little" }
 likelihood:
@@ -13,11 +14,21 @@ likelihood:
 responses:
   A:
     label: "Follow with UK action"
+    what: "Take similar action in the UK while the firm is weakened."
+    case: "Regulators and challengers."
+    upside: "A real chance to open up the market."
+    risk: "The firm fights back here too."
+    stories: { works: "The UK follows with its own remedies.", half: "The UK follows with its own remedies, but only in part.", fails: "The UK case stalls." }
     works: { GL: "up a little", P: "down a little" }
     pleases: ["challengers"]
     angers: { firms: "some" }
   B:
     label: "Stay out of it"
+    what: "Stay out of it."
+    case: "The Treasury and the firms."
+    upside: "No fight."
+    risk: "The chance passes."
+    stories: { works: "Nothing changes.", half: "Nothing changes, but only in part.", fails: "Nothing changes." }
     works: {}
     pleases: ["firms"]
     angers: { challengers: "a little" }

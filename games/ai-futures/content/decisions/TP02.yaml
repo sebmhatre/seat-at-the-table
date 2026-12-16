@@ -5,6 +5,7 @@ id: "TP02"
 type: "surprise"
 tipping: true
 title: "The AI investment bubble bursts"
+text: "The AI investment bubble bursts. Shares collapse, firms fail, and the money stops flowing."
 why: "Frontier returns and incentives weaken (L2 in reverse, L8): S5 to S7, or S5 to S8 if investment is redirected under rules."
 changes: {}
 likelihood:
@@ -15,12 +16,22 @@ unready: { text: "The survivors buy up the wreckage, and jobs and pensions take 
 responses:
   A:
     label: "Redirect investment to public-interest uses"
+    what: "Steer what is left towards useful, public-interest uses of AI."
+    case: "Public services and challengers."
+    upside: "Something better is built from the wreckage."
+    risk: "Costly, and the survivors resist."
+    stories: { works: "Investment flows to useful work.", half: "Investment flows to useful work, but only in part.", fails: "The money goes elsewhere." }
     cost: { budget: 2 }
     works: { W: "up a little", Alt: "up some" }
     pleases: ["challengers", "workers"]
     angers: { firms: "some" }
   B:
     label: "Rescue the national champions"
+    what: "Rescue the national champions."
+    case: "Industry and the Treasury."
+    upside: "Protects jobs and firms."
+    risk: "Public money props up concentrated power."
+    stories: { works: "The champions survive.", half: "The champions survive, but only in part.", fails: "The rescue fails." }
     cost: { budget: 3 }
     works: { E: "up some", P: "up a little" }
     pleases: ["firms"]

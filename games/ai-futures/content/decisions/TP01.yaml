@@ -5,6 +5,7 @@ id: "TP01"
 type: "surprise"
 tipping: true
 title: "A major AI incident with global reach"
+text: "A serious AI incident causes harm in many countries at once. How the world responds depends on whether it was prepared."
 why: "A crisis can lead to rapid, binding international governance change if those involved are well prepared (L9 to L10, L11): S5 to S6, S1 to S2."
 changes: {}
 likelihood:
@@ -15,6 +16,11 @@ unready: { text: "Governments scramble to secure their own capabilities.", chang
 responses:
   A:
     label: "Lead an international response"
+    what: "Lead the international response: convene partners, share evidence and propose binding rules."
+    case: "Diplomats and safety groups."
+    upside: "The UK helps turn a shock into lasting rules."
+    risk: "Costs effort and capital, and may fail."
+    stories: { works: "Partners rally to a UK-led response.", half: "Partners rally to a UK-led response, but only in part.", fails: "Partners go their own way." }
     collective: true
     cost: { capacity: 2 }
     works: { GK: "up some", GT: "up a little" }
@@ -22,6 +28,11 @@ responses:
     angers: { firms: "some" }
   B:
     label: "Follow partners' lead"
+    what: "Follow partners' lead."
+    case: "Officials who want to avoid risk."
+    upside: "Little cost."
+    risk: "Little influence."
+    stories: { works: "The UK joins others' response.", half: "The UK joins others' response, but only in part.", fails: "Others' response is weak." }
     works: { GK: "up a little" }
     pleases: ["treasury"]
     angers: { safety: "a little" }

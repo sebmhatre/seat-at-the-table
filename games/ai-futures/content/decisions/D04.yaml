@@ -12,6 +12,8 @@ stakes: "Rules in one country can push risky work to another. Common standards c
 options:
   A:
     label: "Binding reciprocal standards"
+    what: "Sign up to common, binding safety rules for frontier AI, which each country enforces on its own developers, with checks that the others are doing the same."
+    hard: "Every major country must accept limits on its own firms at once, and none wants to go first while rivals race ahead."
     case: "Diplomats and safety groups: the same rules everywhere remove the fear of being undercut."
     upside: "Real limits on the race, stronger cooperation, and a lasting commitment."
     risk: "Hard to agree; only credible if the UK has binding rules at home; the firms oppose it."
@@ -31,6 +33,8 @@ options:
     closedWhen: { when: [{ any: [{ chosen: "D03-B" }, { chosen: "D03-C" }] }], reason: "The UK cannot ask others to accept binding rules it has not adopted at home." }
   B:
     label: "Common evaluation methods"
+    what: "Agree common ways to test frontier systems, so that results from one country's tests count in another, without yet agreeing what to forbid."
+    hard: "Technical experts can agree on methods, but governments must still trust each other's results."
     case: "Technical experts: agree how to test before agreeing what to forbid."
     upside: "A practical first step that builds trust and shared knowledge."
     risk: "No binding limits: the race carries on."
@@ -47,6 +51,8 @@ options:
     backing: { any: [{ commitment: "testing_network" }, { inPlace: "D01-B" }] }
   C:
     label: "Stay outside and keep flexibility"
+    what: "Stay out of any shared standards, keep the UK's own rules, and market the UK as a flexible place to build AI."
+    hard: "Nothing to negotiate; the cost comes later, in how partners see the UK."
     case: "Those who want the UK free to set its own rules and attract investment."
     upside: "Freedom of action; the firms and the Treasury are pleased."
     risk: "Partners lose faith in the UK, and acting together gets harder for everyone."

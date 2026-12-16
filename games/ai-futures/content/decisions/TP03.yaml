@@ -5,6 +5,7 @@ id: "TP03"
 type: "surprise"
 tipping: true
 title: "Rival powers open talks on frontier limits"
+text: "Rival powers open talks on limits to frontier AI. Whether they lead anywhere depends on how much trust has been built."
 why: "Credible cooperation reduces destructive competition (L10): S5 to S6 to S8."
 changes: {}
 likelihood:
@@ -15,6 +16,11 @@ unready: { text: "Talks stall after a brief thaw.", changes: { FS: "down a littl
 responses:
   A:
     label: "Broker and host the talks"
+    what: "Offer to broker and host the talks."
+    case: "Diplomats."
+    upside: "Real influence over the outcome."
+    risk: "Costly if talks fail."
+    stories: { works: "The talks make progress with the UK's help.", half: "The talks make progress with the UK's help, but only in part.", fails: "The talks stall despite the UK's efforts." }
     collective: true
     cost: { capacity: 2 }
     works: { GK: "up some" }
@@ -22,6 +28,11 @@ responses:
     angers: { firms: "a little" }
   B:
     label: "Observe from the side"
+    what: "Watch from the side."
+    case: "Those who doubt the talks."
+    upside: "No risk."
+    risk: "No influence."
+    stories: { works: "The talks go on without the UK.", half: "The talks go on without the UK, but only in part.", fails: "The talks go on without the UK." }
     works: {}
     pleases: ["treasury"]
     angers: { allies: "a little" }

@@ -91,5 +91,5 @@ export function chanceReasons(m: FuturesModel, key: string, mods: { why: string;
     const text: string | undefined = c.reasons?.[kind]?.[x.add > 0 ? 'up' : 'down'];
     if (text) (x.add > 0 ? helps : hurts).add(text.replace('{group}', arg ? m.groups[arg].name : ''));
   }
-  return { base: (o.feasibility && c.base?.[o.feasibility]) || '', helps: [...helps], hurts: [...hurts] };
+  return { base: o.hard || (o.feasibility && c.base?.[o.feasibility]) || '', helps: [...helps], hurts: [...hurts] };
 }

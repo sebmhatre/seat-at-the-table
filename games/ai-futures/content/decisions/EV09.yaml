@@ -3,6 +3,7 @@
 id: "EV09"
 type: "surprise"
 title: "Economic disruption"
+text: "AI is changing work faster than expected. Jobs are lost in some sectors and towns, and people are anxious."
 changes: { W: "down some", Leg: "down a little" }
 likelihood:
   requires: []
@@ -11,6 +12,11 @@ likelihood:
 responses:
   A:
     label: "Market-led adaptation"
+    what: "Let the market adjust, with existing support for those who lose work."
+    case: "Business and the Treasury."
+    upside: "Cheap, and new jobs may appear."
+    risk: "Those hit lose out, and trust falls."
+    stories: { works: "New work appears in time.", half: "New work appears in time, but only in part.", fails: "Hardship spreads, and anger grows." }
     from: "old D08-A"
     cost: { budget: 1 }
     feasibility: "high"
@@ -21,6 +27,11 @@ responses:
     angers: { workers: "some" }
   B:
     label: "Adjustment and distribution programme"
+    what: "A programme of retraining, income support and help for affected places, paid for from AI's gains."
+    case: "Workers, unions and local government."
+    upside: "Protects people and keeps public trust."
+    risk: "Expensive, and the Treasury objects."
+    stories: { works: "People get through the change, and trust holds.", half: "People get through the change, and trust holds, but only in part.", fails: "The programme is too small and too slow." }
     from: "old D08-B"
     cost: { budget: 3, capacity: 3 }
     works: { W: "up some", Leg: "up some" }

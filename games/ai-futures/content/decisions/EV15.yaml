@@ -4,6 +4,7 @@
 id: "EV15"
 type: "surprise"
 title: "AI-enabled financial attack"
+text: "An AI-enabled attack or flash crash shakes the financial system."
 why: "An AI-enabled attack or flash crash hits the financial system: financing dries up and political will to govern jumps (L9; S5 to S6)."
 changes: { Fin: "down some", E: "down some", H: "up a little", GP: "up some" }
 likelihood:
@@ -13,11 +14,21 @@ likelihood:
 responses:
   A:
     label: "Emergency resilience rules"
+    what: "Emergency rules to make financial systems resilient to AI failures."
+    case: "Regulators."
+    upside: "Protects the system."
+    risk: "The City dislikes new rules."
+    stories: { works: "The rules make the system safer.", half: "The rules make the system safer, but only in part.", fails: "The rules come too late." }
     works: { R: "up some", GN: "up a little" }
     pleases: ["safety", "workers"]
     angers: { firms: "a little" }
   B:
     label: "Coordinate with partners"
+    what: "Coordinate a response with partners."
+    case: "Diplomats and regulators."
+    upside: "Shared protection."
+    risk: "Slow."
+    stories: { works: "Partners act together.", half: "Partners act together, but only in part.", fails: "Partners cannot agree." }
     collective: true
     works: { GK: "up a little", GT: "up a little" }
     pleases: ["allies"]
