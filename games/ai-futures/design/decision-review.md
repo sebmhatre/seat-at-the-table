@@ -5,9 +5,9 @@
 ## What changed
 
 - **Every option now says what it means in practice** (`what`) and **why it is hard or easy** in real-world terms (`hard`). The generic difficulty text is now only a fallback.
-- **D01-B is now "Governance first: oversight with legal powers".**
+- **D01-B is now "Governance first: a whole-of-government approach"** (revised again on the owner's review: a direction for the whole of government, with new legal powers for the AI Security Institute among its parts, leaving a frontier law to D03).
   - It builds on the institutes the UK already has, instead of creating "a public AI institute". The AI Security Institute exists; what governance first would add is legal powers and funded regulators.
-  - Its programme is renamed "Statutory AI oversight".
+  - Its programme is renamed "Whole-of-government AI governance".
   - The `today` line now mentions the AI Security Institute.
   - The numbers are unchanged.
 - **Every surprise, tipping point and election has a description for the player** (`text`). Each response says what it means, who backs it, what it could lead to, the risk, and what happened. The designer's notes (`why`, with loop codes) show only in `--full`.

@@ -3,7 +3,7 @@
 import type { Game, OptionView } from '../futures/core.ts';
 import { attribution, chanceReasons, DRIVER_PARTS } from '../futures/explain.ts';
 import type { FuturesModel } from '../futures/model.ts';
-import { wordFor } from '../futures/state.ts';
+import { derived, wordFor } from '../futures/state.ts';
 
 export const fill = (s: string, vals: Record<string, string | number> = {}) => String(s ?? '').replace(/\{(\w+)\}/g, (_, k) => String(vals[k] ?? ''));
 
@@ -71,6 +71,9 @@ export function recap(m: FuturesModel, g: Game, from: number) {
   return { pushes, ukPart: share === null ? null : share < 0.15 ? 'small' : share < 0.35 ? 'real' : 'large' };
 }
 
+// Sentences joined into one paragraph, leaving out any that are empty.
+const join = (...xs: (string | undefined | null)[]) => xs.filter(Boolean).join(' ');
+
 // A scenario's name inside a sentence: "the expensive race", not "The expensive race".
 const inner = (m: FuturesModel, id: string) => scenName(m, id).replace(/^The /, 'the ');
 
@@ -80,30 +83,54 @@ const inner = (m: FuturesModel, id: string) => scenName(m, id).replace(/^The /, 
 // accurate; every word comes from content/ui.yaml screens.story and the decision files.
 export function story(m: FuturesModel, g: Game, e: { named: string; scenario: string; position: string; mandate: Record<string, { verdict: string }> }) {
   const T = m.ui.screens.story, R = m.ui.screens.recap, st = g.st, world = m.starts.worlds[st.world!];
-  const told = (key: string, result: string) => (m.options[key]?.stories as any)?.[result] ?? '';
+  // What happened: "It worked." and the option's story; a certain response has no result to announce.
+  const told = (key: string, result: string) => {
+    const s = (m.options[key]?.stories as any)?.[result] ?? '';
+    return m.options[key]?.feasibility ? `${T.results?.[result] ?? ''} ${s}`.trim() : s;
+  };
   const paras: { head?: string; text: string[] }[] = [];
+  paras.push({ text: [T.lead] });
   paras.push({ text: [fill(T.opening, { world: world.name, assumption: world.assumption, scenario: inner(m, st.places[0].scenario), description: m.scenarios[st.places[0].scenario].description })] });
-  const last = Math.min(st.stage, m.rules.stages.length);
+  const last = Math.min(st.stage, m.rules.stages.length), toldLoops = new Set<string>();
+  let lastLoop: string | null = null;
   for (let s = 1; s <= last; s++) {
     const def = m.rules.stages[s - 1], text: string[] = [];
     for (const p of st.played.filter((x) => x.stage === s)) {
       const d = m.decisions[p.decision], o = m.options[p.option];
       if (d.type === 'decision') {
-        const cost = p.extra ? fill(T.backed, { price: p.price, n: p.extra }) : p.price ? fill(T.price, { price: p.price }) : T.free;
-        text.push(fill(d.level === 'home' ? T.home : T.table, { label: o.label, cost }), told(p.option, p.result));
+        const res = p.price === 1 ? T.resOne : T.resMany;
+        const cost = p.extra ? fill(T.backed, { price: p.price, n: p.extra, res }) : p.price ? fill(T.price, { price: p.price, res }) : T.free;
+        text.push(join(fill(d.level === 'home' ? T.home : T.table, { label: o.label, cost }), told(p.option, p.result)));
       } else {
         const occ = st.occurred.find((x) => x.id === p.decision && x.stage === s);
-        text.push(d.election ? T.election : fill(d.tipping ? T.tipping : T.event, { title: d.title }));
-        if (d.tipping && occ) text.push(fill(occ.ready ? T.ready : T.notReady, { x: occ.ready ? d.readyText : d.unreadyText }));
-        else if (d.text) text.push(d.text);
-        text.push(fill(T.response, { label: o.label }), told(p.option, p.result));
+        text.push(join(d.election ? T.election : fill(d.tipping ? T.tipping : T.event, { title: d.title }),
+          d.tipping && occ ? fill(occ.ready ? T.ready : T.notReady, { x: occ.ready ? d.readyText : d.unreadyText }) : d.text,
+          fill(T.response, { label: o.label }), told(p.option, p.result)));
       }
     }
-    const a = st.places[s - 1], b = st.places[s];
-    if (a && b) text.push(a.scenario !== b.scenario ? fill(T.moved, { a: inner(m, a.scenario), b: inner(m, b.scenario) }) : fill(T.stayed, { a: inner(m, b.scenario) }));
+    const a = st.places[s - 1], b = st.places[s], reflect: string[] = [];
+    // The framework's contests: the force that moved most this stage, if it moved clearly.
+    if (a && b) {
+      const [k, dx] = (['C', 'F', 'G'] as const).map((x) => [x, (b as any)[x] - (a as any)[x]] as const).sort((p, q) => Math.abs(q[1]) - Math.abs(p[1]))[0];
+      if (Math.abs(dx) >= 0.15 && T.contests?.[k]) reflect.push(T.contests[k][dx > 0 ? 'up' : 'down']);
+    }
+    // The loop that pushed hardest this stage, by how much it moved the world.
+    const push: Record<string, number> = {};
+    for (const x of st.ledger) if (x.cause === 'loop' && x.stage === s) push[x.source] = (push[x.source] ?? 0) + Math.abs(x.after - x.before);
+    // A loop not yet told is preferred when it pushed nearly as hard; one already told is only mentioned again briefly.
+    const ranked = Object.entries(push).sort((p, q) => q[1] - p[1]);
+    const top = ranked.find(([id, x]) => !toldLoops.has(id) && x >= 0.4 * ranked[0][1]) ?? ranked[0];
+    if (top && top[1] >= 0.1 && T.loops?.[top[0]] && top[0] !== lastLoop) {
+      const loop = m.loops[top[0]].name.toLowerCase();
+      reflect.push(toldLoops.has(top[0]) ? fill(T.driverAgain, { loop }) : fill(T.driver, { loop, line: T.loops[top[0]] }));
+      toldLoops.add(top[0]);
+    }
+    lastLoop = top?.[0] ?? null;
+    if (a && b) reflect.push(a.scenario !== b.scenario ? fill(T.moved, { a: inner(m, a.scenario), b: inner(m, b.scenario) }) : fill(T.stayed, { a: inner(m, b.scenario) }));
     const el = st.elections.find((x) => x.stage === s);   // a lost election has no event of its own to tell it
-    if (el?.result === 'lost') text.push(R.defeated);
-    if (st.removed && st.removedAt === s) text.push(T.removed);
+    if (el?.result === 'lost') reflect.push(R.defeated);
+    if (st.removed && st.removedAt === s) reflect.push(T.removed);
+    text.push(join(...reflect));
     paras.push({ head: fill(T.stage, { years: def.years, theme: def.theme }), text: text.filter(Boolean) });
   }
   const named = m.endings.named.find((x: any) => x.id === e.named)?.title ?? m.scenarios[e.scenario].name;
@@ -114,7 +141,14 @@ export function story(m: FuturesModel, g: Game, e: { named: string; scenario: st
     fill(T.ending, { years: m.rules.stages[m.rules.stages.length - 1].years, named, description: m.scenarios[e.scenario].description }),
     fill(T.position, { position: pos }),
     fill(T.mandate, { list }),
-    backedTotal ? fill(T.spent, { n: spent, b: backedTotal }) : fill(T.noneBacked, { n: spent }),
   ] });
+  // The framework's ideas at the end: societal agency, lock-in, the imbalance that tilted the decade, and its insight.
+  const V = derived(m, st.v).V, reflect: string[] = [fill(T.agency, { word: levelWord(m, 'V', V).toLowerCase() })];
+  if (st.v.P >= 4) reflect.push(T.lockP);
+  if (st.v.D >= 4) reflect.push(T.lockD);
+  const [asym, level] = Object.entries(st.asym).sort((p, q) => q[1] - p[1])[0];
+  if (level >= 4 && T.asyms?.[asym]) reflect.push(fill(T.tilt, { asym: ((m.asymmetries[asym] as any).framework ?? m.asymmetries[asym].name).toLowerCase(), line: T.asyms[asym].charAt(0).toLowerCase() + T.asyms[asym].slice(1) }));
+  reflect.push(backedTotal ? fill(T.spent, { n: spent, b: backedTotal }) : fill(T.noneBacked, { n: spent }), T.closing);
+  paras.push({ text: reflect });
   return { title: T.title, paras };
 }

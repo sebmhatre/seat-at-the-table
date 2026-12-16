@@ -1,6 +1,6 @@
 # Words the AI Futures model and screens need that belong to no decision. Placeholders until the writing phase.
 title: AI Futures
-subtitle: Steer the UK through a decade of AI, at home and at the table.
+subtitle: Steer the UK through a decade of AI, at home and internationally.
 # Why an option is closed, when no decision file gives the reason (3.9).
 closed:
   political: "Closed: power is too concentrated to confront. Reopens if our ability to steer AI and trust in public institutions recover."
@@ -207,8 +207,10 @@ screens:
     stage: "{years}: {theme}."
     home: "At home, you chose “{label}”, {cost}."
     table: "At the table, you chose “{label}”, {cost}."
-    price: "for {price} Resources"
-    backed: "for {price} Resources, {n} of them to back it"
+    price: "for {price} {res}"
+    backed: "for {price} {res}, {n} of them to back it"
+    resOne: Resource
+    resMany: Resources
     free: "at no cost"
     event: "Then came a surprise: {title}."
     election: "Then came the general election."
@@ -224,6 +226,39 @@ screens:
     mandate: "Against the aims ministers gave you: {list}."
     spent: "In all, you spent {n} Resources, {b} of them backing choices you wanted to see through."
     noneBacked: "In all, you spent {n} Resources, and never backed a choice with more."
+    lead: "This is the story of the UK's decade with AI: what you chose, what the world did, and where it led."
+    results: { works: "It worked.", half: "It only half worked.", fails: "It failed." }
+    # The framework's ideas, brought in where they explain what happened (design/framework.md).
+    driver: "Underneath it all, one feedback loop pushed hardest: {loop}. {line}"
+    driverAgain: "Once again, {loop} was the loop pushing hardest."
+    loops:
+      L1: "Each advance made the next one easier, and capability kept surging ahead."
+      L2: "Money poured in on the promise of what AI would soon do, and the money bought more progress."
+      L3: "The more AI was used, the more it was needed, and use spread further."
+      L4: "Every step one power took put pressure on the others to match it, and the competition intensified."
+      L5: "Competition wore away the rules that might have contained it."
+      L6: "Those who led in AI turned their lead into market and political power, and used that power to lead further."
+      L7: "The more the UK relied on a few providers, the weaker its alternatives became, and the more it had to rely on them."
+      L8: "Limits of science, chips, power and money began to bite, and bigger efforts brought smaller gains."
+      L9: "Harm, and the fear of it, pushed governments to act."
+      L10: "Cooperation that held built trust, and trust made further cooperation easier."
+      L11: "Government that worked earned public trust, and trust gave it the means to do more."
+    contests:
+      C: { up: "In the contest between acceleration and limits, the limits gained ground.", down: "In the contest between acceleration and limits, acceleration gained ground." }
+      F: { up: "Competition carried on despite disappointing returns, and the race grew fiercer.", down: "Diminishing returns began to cool the race." }
+      G: { up: "In the contest between entrenchment and renewal, the world grew better able to steer AI.", down: "In the contest between entrenchment and renewal, entrenchment gained ground." }
+    agency: "Society's ability to choose, the ability to navigate the landscape and change direction, which the framework calls societal agency, ended {word}."
+    lockP: "Power had concentrated so far that some routes were closed: what the framework calls political lock-in."
+    lockD: "The UK depended so heavily on a few providers that changing course had become hard: operational lock-in."
+    tilt: "All decade, one of the framework's structural imbalances, {asym}, tilted the field: {line}"
+    asyms:
+      A1: "Change ran faster than oversight could follow."
+      A2: "No one country could solve the problem alone, and each waited for the others."
+      A3: "Each new commitment was easier to make than to undo."
+      A4: "The gains went to some, while the risks fell on others."
+      A5: "The developers knew far more about their systems than the regulators did."
+      A6: "Those with power helped write the rules."
+    closing: "The route mattered as much as the destination. In the framework's words, travelling through the landscape changes the landscape itself: the same ending, reached another way, could have left the UK freer or more bound."
   sheets:
     close: Close
     mapTitle: The map of futures

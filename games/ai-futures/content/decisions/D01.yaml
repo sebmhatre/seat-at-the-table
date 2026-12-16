@@ -30,13 +30,13 @@ options:
     angers: { safety: "some" }
     programme: { id: "frontier_programme", name: "National frontier programme", ongoing: { A: 0.1 } }
   B:
-    label: "Governance first: oversight with legal powers"
-    what: "Make safety, oversight and public accountability the strategy's first aim: give the AI Security Institute legal powers to test models and require information, fund the regulators to use them, and tie public support for AI to meeting those rules."
-    hard: "It reverses today's growth-first plan. It needs a bill through Parliament and money from a tight Treasury, and the leading firms will lobby hard and hint at investing elsewhere."
-    case: "Regulators and public-interest groups: the UK already has expert institutes, but they can only ask. Give oversight real powers before risks and dependence pile up."
-    upside: "A lasting ability to understand, test and steer AI, and credibility abroad."
-    risk: "Slow and expensive; the leading firms will lobby hard against it; it can look like the UK is falling behind."
-    stories: { works: "Parliament gives the AI Security Institute legal powers to test models and require information, and the regulators get the staff and money to use them.", half: "A law passes, but the powers are narrow and the regulators are stretched thin.", fails: "The bill is delayed and watered down under pressure from the firms and the Treasury, and priorities drift back to growth." }
+    label: "Governance first: a whole-of-government approach"
+    what: "Make safety, accountability and public benefit the first test for AI across government. A central unit sets the direction, every department and regulator works to the same principles, public money for AI comes with conditions, and the AI Security Institute and the regulators gain new legal powers, staff and funding."
+    hard: "It changes the direction of today's growth-first plan and needs every department to pull the same way, with money from a tight Treasury. The leading firms will lobby hard and hint at investing elsewhere."
+    case: "Regulators, the AI Security Institute and public-interest groups: AI touches every part of government, so oversight cannot sit in one institute. Set the direction before risks and dependence pile up."
+    upside: "Government that understands, tests and steers AI as one, more public trust, and credibility abroad."
+    risk: "Slow and costly; departments may resist being coordinated; the leading firms will push back; it can look as if the UK is falling behind."
+    stories: { works: "Government adopts a single direction for AI: departments and regulators share one framework, the AI Security Institute gains legal powers for the first time, and public money for AI comes with clear conditions.", half: "The direction is set on paper, but departments move at different speeds and the regulators stay stretched thin.", fails: "Departments pull in different directions, the Treasury holds back the money, and priorities drift back to growth." }
     commitment: "pledge_governance"
     from: "old D01-C and D02-A"
     tags: ["approval", "technical", "safeguards"]
@@ -48,7 +48,7 @@ options:
     pleases: ["safety"]
     angers: { firms: "some" }
     asymmetries: { A1: -0.5, A5: -0.5 }
-    programme: { id: "public_institute", name: "Statutory AI oversight", ongoing: { X: 0.1 } }
+    programme: { id: "public_institute", name: "Whole-of-government AI governance", ongoing: { X: 0.1 } }
   C:
     label: "Applications with industry partners"
     what: "Keep today's course: back businesses and public services in using AI that already exists, with the big providers as partners, and leave hard rules for later."
