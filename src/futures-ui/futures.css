@@ -24,6 +24,12 @@
 .fx-list li.good { color: var(--good); } .fx-list li.bad { color: var(--bad); }
 .fx-list li.chosen { font-weight: 700; }
 
+/* The decision's theme beside its kind, in the theme's colour (art/art.css) */
+.fx-theme { margin-left: 8px; padding: 2px 8px; border-radius: 999px; letter-spacing: .04em; }
+.fx-theme.t-safety { background: var(--fa-safety); color: var(--fa-safety-ink); } .fx-theme.t-markets { background: var(--fa-markets); color: var(--fa-markets-ink); }
+.fx-theme.t-compute { background: var(--fa-compute); color: var(--fa-compute-ink); } .fx-theme.t-alliances { background: var(--fa-alliances); color: var(--fa-alliances-ink); }
+.fx-theme.t-services { background: var(--fa-services); color: var(--fa-services-ink); } .fx-theme.t-institutions { background: var(--fa-institutions); color: var(--fa-institutions-ink); }
+
 /* Start */
 .fx-start { max-width: 720px; padding-top: 12px; }
 .fx-hero h1 { font-size: 2.2rem; margin: 18px 0 4px; }

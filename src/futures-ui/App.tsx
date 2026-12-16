@@ -10,6 +10,7 @@ import { chanceReasons, fogRange, heading, quoteFor, readinessParts, tilt } from
 import type { FuturesModel } from '../futures/model.ts';
 import { derived, standing, strengthWord, support, weight, wordFor, WARNINGS } from '../futures/state.ts';
 import { Picture } from './art/Picture.tsx';
+import { images, themes } from './load.ts';
 import { FuturesMap } from './Map.tsx';
 import { changes, fill, levelWord, recap, resultWhy, scenName, tableSqueeze, varName } from './present.ts';
 
@@ -261,7 +262,7 @@ function DecisionScreen({ m, g, step, numbers, onChoose }: { m: FuturesModel; g:
   const kind = step.t === 'decision' ? (step.level === 'home' ? T.home : T.table) : d.tipping ? T.tipping : d.election ? T.election : T.surprise;
   return (
     <section>
-      <p class="fx-kicker">{kind}</p>
+      <p class="fx-kicker">{kind}{images[step.id]?.theme ? <span class={`fx-theme t-${images[step.id].theme}`}>{themes[images[step.id].theme!]}</span> : null}</p>
       <h2>{d.title}</h2>
       <Picture slot={step.id} />
       {step.t === 'decision' ? <p class="fx-lead">{d.question}</p> : d.text && <p class="fx-lead">{d.text}</p>}

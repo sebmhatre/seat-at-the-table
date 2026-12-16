@@ -8,6 +8,10 @@
   --fa-ink: #2F3E4A; --fa-ink2: #4A5C6A; --fa-ink3: #5B6B77;
   --fa-amber: #E3A23B; --fa-amber2: #F2C46B; --fa-coral: #D4644A; --fa-coral2: #F0A08A; --fa-light: #FFD36B;
   --fa-shadow: rgba(20, 24, 30, .28);
+  /* Theme colours (owner's request: 1 + 2): each decision's background and emblem say what kind of issue it is. */
+  --fa-safety: #CFE5E1; --fa-safety-ink: #2A6F70; --fa-markets: #F4E2BE; --fa-markets-ink: #A86C14;
+  --fa-compute: #F5D3C8; --fa-compute-ink: #B84A33; --fa-alliances: #D3DEF2; --fa-alliances-ink: #34539E;
+  --fa-services: #D8EBCF; --fa-services-ink: #457A33; --fa-institutions: #DCD7E8; --fa-institutions-ink: #574A80;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -17,6 +21,9 @@
     --fa-ink: #3B4C5A; --fa-ink2: #566878; --fa-ink3: #8193A1;
     --fa-amber: #E3A847; --fa-amber2: #F0C677; --fa-coral: #D86C53; --fa-coral2: #E9977F; --fa-light: #FFCB55;
     --fa-shadow: rgba(0, 0, 0, .45);
+    --fa-safety: #1D3B3A; --fa-safety-ink: #6FC2BC; --fa-markets: #3B3020; --fa-markets-ink: #E6B25A;
+    --fa-compute: #3E2622; --fa-compute-ink: #EE8E77; --fa-alliances: #1F2B44; --fa-alliances-ink: #8FA9E6;
+    --fa-services: #22341E; --fa-services-ink: #8CC777; --fa-institutions: #2A2540; --fa-institutions-ink: #AFA2DB;
   }
 }
 :root[data-theme="dark"] {
@@ -26,6 +33,9 @@
   --fa-ink: #3B4C5A; --fa-ink2: #566878; --fa-ink3: #8193A1;
   --fa-amber: #E3A847; --fa-amber2: #F0C677; --fa-coral: #D86C53; --fa-coral2: #E9977F; --fa-light: #FFCB55;
   --fa-shadow: rgba(0, 0, 0, .45);
+  --fa-safety: #1D3B3A; --fa-safety-ink: #6FC2BC; --fa-markets: #3B3020; --fa-markets-ink: #E6B25A;
+  --fa-compute: #3E2622; --fa-compute-ink: #EE8E77; --fa-alliances: #1F2B44; --fa-alliances-ink: #8FA9E6;
+  --fa-services: #22341E; --fa-services-ink: #8CC777; --fa-institutions: #2A2540; --fa-institutions-ink: #AFA2DB;
 }
 
 .fx-pic { position: relative; margin: 0 0 12px; border-radius: 14px; overflow: hidden; line-height: 0; background: var(--fa-bg); }

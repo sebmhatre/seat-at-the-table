@@ -1,6 +1,6 @@
 // Motifs for the AI Futures paper-cut pictures (style A): small groups of flat shapes in a 240 x 150 picture, cut
 // from paper and lifted by a soft shadow. Colours come from the CSS variables in art.css.
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, JSX } from 'preact';
 import { useId } from 'preact/hooks';
 
 export const C = {
@@ -147,4 +147,50 @@ export const Coins = ({ x, y = 120, n = 3 }: { x: number; y?: number; n?: number
 // A paper path from one point to another, broad at the near end.
 export const Path = ({ x1, y1, x2, y2, w1 = 12, w2 = 6, fill = C.card }: { x1: number; y1: number; x2: number; y2: number; w1?: number; w2?: number; fill?: string }) => (
   <path d={`M${x1 - w1 / 2} ${y1} L${x2 - w2 / 2} ${y2} L${x2 + w2 / 2} ${y2} L${x1 + w1 / 2} ${y1}Z`} fill={fill} />
+);
+
+// ── Close-up metaphors (owner's request: one big metaphor per decision, on its theme's colour) ───────────────────
+export const THEMES = ['safety', 'markets', 'compute', 'alliances', 'services', 'institutions'] as const;
+export type Theme = typeof THEMES[number];
+export const T = (theme: Theme) => ({ bg: `var(--fa-${theme})`, ink: `var(--fa-${theme}-ink)` });
+
+// The theme's emblem, a small badge in the top-left corner.
+export function Emblem({ theme }: { theme: Theme }) {
+  const ink = T(theme).ink, c = C.card;
+  const icon: Record<Theme, JSX.Element> = {
+    safety: <path d="M0 -6 l6 2.5 v4 c0 4 -3 6 -6 7.5 c-3 -1.5 -6 -3.5 -6 -7.5 v-4z" fill={c} />,
+    markets: <g fill="none" stroke={c} stroke-width="1.6"><path d="M0 -6 v12 M-6 -3 h12 M-6 -3 l-2.5 5 h5z M6 -3 l-2.5 5 h5z M-3 6 h6" /></g>,
+    compute: <g><rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" fill={c} /><path d="M-2 -7v2.5M2 -7v2.5M-2 4.5v2.5M2 4.5v2.5M-7 -2h2.5M-7 2h2.5M4.5 -2h2.5M4.5 2h2.5" stroke={c} stroke-width="1.4" /></g>,
+    alliances: <g fill="none" stroke={c} stroke-width="1.8"><circle cx="-2.5" cy="0" r="4" /><circle cx="2.5" cy="0" r="4" /></g>,
+    services: <path d="M-2 -6h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill={c} />,
+    institutions: <g fill={c}><path d="M-7 -3 L0 -7 L7 -3z" /><rect x="-5.5" y="-2" width="2" height="7" /><rect x="-1" y="-2" width="2" height="7" /><rect x="3.5" y="-2" width="2" height="7" /><rect x="-7" y="5" width="14" height="1.8" /></g>,
+  };
+  return <g transform="translate(17 17)"><circle r="11" fill={ink} />{icon[theme]}</g>;
+}
+
+// A close-up picture: the theme's colour, a soft light behind the subject, the cut-paper layer and the emblem.
+export function Closeup({ theme, children, glow = true }: { theme: Theme; children: ComponentChildren; glow?: boolean }) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  return (
+    <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id={`f${id}`} x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="var(--fa-shadow)" flood-opacity="1" /></filter>
+        <radialGradient id={`g${id}`} cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="var(--fa-card)" stop-opacity=".55" /><stop offset="1" stop-color="var(--fa-card)" stop-opacity="0" /></radialGradient>
+      </defs>
+      <rect width="240" height="150" fill={T(theme).bg} />
+      {glow && <rect width="240" height="150" fill={`url(#g${id})`} />}
+      <g filter={`url(#f${id})`}>{children}</g>
+      <Emblem theme={theme} />
+    </svg>
+  );
+}
+
+// A paper hand reaching in from its sleeve, pointing right; rotate and place it with x, y and rot.
+export const Hand = ({ x, y, rot = 0, s = 1, sleeve = C.ink2, skin = C.card }: { x: number; y: number; rot?: number; s?: number; sleeve?: string; skin?: string }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <rect x="-40" y="-8" width="30" height="16" rx="3" fill={sleeve} />
+    <rect x="-14" y="-7" width="20" height="14" rx="6" fill={skin} />
+    <path d="M-6 -7 q4 -7 9 -4" fill="none" stroke={skin} stroke-width="4" stroke-linecap="round" />
+    <path d="M-12 -2 h-2 M-12 2 h-2" stroke={C.card2} stroke-width="1" />
+  </g>
 );

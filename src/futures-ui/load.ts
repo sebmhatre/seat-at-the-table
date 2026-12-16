@@ -23,4 +23,6 @@ export function loadModel(rules = new URLSearchParams(location.search).get('rule
 }
 
 // The picture slots (content/images.yaml): each slot's drawing and its alt text.
-export const images: Record<string, { draw: string; alt: string }> = file('content/images.yaml')?.slots ?? {};
+export const images: Record<string, { draw: string; alt: string; theme?: string }> = file('content/images.yaml')?.slots ?? {};
+// The picture themes' names (content/images.yaml themes), shown on decision screens.
+export const themes: Record<string, string> = file('content/images.yaml')?.themes ?? {};

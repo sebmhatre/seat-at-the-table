@@ -1,17 +1,29 @@
 # Pictures (paper-cut style A, chosen by the owner on 16 December 2026; the "AI Futures Picture Styles" canvas).
-# Each slot names a built-in drawing (src/futures-ui/art/pictures.tsx) and its alt text, which screen readers read.
-# Placeholder alt text. Surprises, tipping points, elections and endings come next.
+# Each decision is one big close-up metaphor on its theme's colour, with the theme's emblem in the corner, so its
+# subject is clear at a glance (owner's request, same day). Each slot names a built-in drawing
+# (src/futures-ui/art/pictures.tsx), its theme and its alt text, which screen readers read. Placeholder alt text.
+# Surprises, tipping points, elections and endings come next.
+
+# The themes: each has its own colour (src/futures-ui/art/art.css) and emblem; the name shows on decision screens.
+themes:
+  safety: Safety
+  markets: Markets
+  compute: Compute and chips
+  alliances: Alliances
+  services: Public services
+  institutions: Strategy and institutions
+
 slots:
   opening: { draw: opening, alt: "A chip rises like a sun over data centres, while two rival towers fly their flags." }
-  D01: { draw: D01, alt: "Three paper paths lead out from Westminster: to a frontier lab, an oversight institute and a hospital." }
-  D02: { draw: D02, alt: "The safety institute examines a chip through a magnifying glass, with threads to partners' flags." }
-  D03: { draw: D03, alt: "A powerful chip stands behind a fence of rules with a padlock; a sealed rulebook lies nearby." }
-  D04: { draw: D04, alt: "Flags of several countries stand around a round table with a sealed agreement at its centre." }
-  D05: { draw: D05, alt: "One giant firm's tower casts its shadow over small shops; a young firm grows in the light." }
-  D06: { draw: D06, alt: "Two great towers stand at either side; between them, a ring of middle powers' flags and the UK choosing." }
-  D07: { draw: D07, alt: "A crane builds a data hall, fed by power pylons and paid for with stacks of coins." }
-  D08: { draw: D08, alt: "A boat carries a crate of chips across the sea between two shores, past a raised barrier." }
-  D09: { draw: D09, alt: "A hospital and a town hall are plugged into one cloud, with a dashed backup line between them." }
-  D10: { draw: D10, alt: "Homes in several countries are wired to one provider's cloud; a shield of shared rules sits between them, and one line sparks." }
-  D11: { draw: D11, alt: "A public institution stands under scaffolding beside Westminster, with people at its foot." }
-  D12: { draw: D12, alt: "Dawn rises over a signed settlement on a table; and the rival towers are lowered." }
+  D01: { draw: D01, theme: institutions, alt: "A signpost with three arms: one marked with a chip, one with a shield, one with a hospital cross." }
+  D02: { draw: D02, theme: safety, alt: "A giant magnifying glass examines a chip with a warning sign, with threads running out to partners' flags." }
+  D03: { draw: D03, theme: safety, alt: "A glowing, powerful chip sits inside a birdcage whose door hangs open." }
+  D04: { draw: D04, theme: safety, alt: "Four hands from different countries hold one sealed sheet of common rules." }
+  D05: { draw: D05, theme: markets, alt: "A giant hand works the strings of four small shops, like a puppeteer." }
+  D06: { draw: D06, theme: alliances, alt: "Two great magnets pull at a small figure standing between them, while middle powers' flags look on." }
+  D07: { draw: D07, theme: compute, alt: "A giant coin drops into the slot of a server rack, beside stacks of coins and a power plug." }
+  D08: { draw: D08, theme: compute, alt: "Two hands from rival powers pull a rope in a tug of war, with a chip hanging from the middle." }
+  D09: { draw: D09, theme: services, alt: "All the eggs in one basket: eggs marked as a hospital, a school and a town hall sit in a single provider's basket." }
+  D10: { draw: D10, theme: services, alt: "A line of dominoes, each with a country's flag, topples after the first, a provider's cloud, falls." }
+  D11: { draw: D11, theme: institutions, alt: "A crane lowers a new block into a cracked classical pillar while people watch." }
+  D12: { draw: D12, theme: alliances, alt: "A pen signs a settlement with two seals under a rising sun." }
