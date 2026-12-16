@@ -80,6 +80,6 @@ slots:
   position-bridge_builder: { draw: position-bridge_builder, alt: "The UK, carrying the Union Jack, lays the last plank of a bridge between two cliffs, each flying a rival power's flag." }
   position-shelter: { draw: position-shelter, alt: "The UK, carrying the Union Jack, holds a great umbrella over its people while a storm rages around them." }
   position-client_state: { draw: position-client_state, alt: "The UK, carrying the Union Jack, hangs like a puppet from strings worked by a giant provider's hand." }
-  position-bystander: { draw: position-bystander, alt: "The UK sits on the bench with the Union Jack drooping, while rival robots play the game on the pitch." }
-  position-rule_taker: { draw: position-rule_taker, alt: "Other countries write the rulebook; the UK, carrying the Union Jack, receives its copy and ticks the box." }
+  position-bystander: { draw: position-bystander, alt: "On the outside looking in: the UK stands in the cold, face to the window, while the powers decide at a warm, lit table inside." }
+  position-rule_taker: { draw: position-rule_taker, alt: "Toeing the line: another power's hand paints a winding line on the ground, and the UK walks carefully along it." }
   position-carried_along: { draw: position-carried_along, alt: "The UK, carrying the Union Jack, rides a conveyor belt towards an AI machine at its end." }

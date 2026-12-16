@@ -2,8 +2,8 @@
 // style of the other pictures. The UK is always the same small figure carrying the Union Jack, so the player can find
 // it. Slots and alt text are in content/images.yaml, under position-<id>; shown only on the ending.
 import type { ComponentChildren, JSX } from 'preact';
-import { AIBrain, Box, Robot, UnionJack } from './metaphors.tsx';
-import { C, Chip, Closeup, Cloud, Flag, Person, T } from './motifs.tsx';
+import { AIBrain, Box, UnionJack } from './metaphors.tsx';
+import { C, Closeup, Cloud, Flag, Hand, Person, T } from './motifs.tsx';
 
 const A = T('alliances');
 const Pos = ({ bg, children }: { bg: string; children: ComponentChildren }) => <Closeup theme="alliances" bg={bg} emblem={false}>{children}</Closeup>;
@@ -66,32 +66,34 @@ export const POSITIONS: Record<string, () => JSX.Element> = {
       <UK x={118} y={138} s={1.5} />
     </Pos>
   ),
-  // Bystander: the UK sits on the bench at the side of the pitch while the powers play the game.
+  // Bystander: on the outside looking in. The UK stands out in the cold, face to the window, while the powers decide
+  // at a warm, lit table inside.
   'position-bystander': () => (
-    <Pos bg={C.sky}>
-      <path d="M0 60 L240 60 L240 120 L0 120Z" fill={C.ground} />
-      <path d="M0 90 H240 M120 60 V120" stroke={C.card} stroke-width="2" opacity=".8" /><circle cx="120" cy="90" r="14" fill="none" stroke={C.card} stroke-width="2" opacity=".8" />
-      <g transform="rotate(-8 92 96)"><Robot x={92} y={100} s={0.55} fill={C.coral} /></g>
-      <g transform="rotate(8 168 96)"><Robot x={168} y={100} s={0.55} fill={C.ink} /></g>
-      <Chip x={124} y={88} s={10} />
-      <rect x="24" y="126" width="80" height="6" rx="2" fill={C.ink2} /><path d="M30 132 v12 M98 132 v12" stroke={C.ink2} stroke-width="4" />
-      <g><circle cx="58" cy="106" r="6" fill={A.ink} /><path d="M50 126 v-8 a8 8 0 0 1 16 0 v8z" fill={A.ink} /></g>
-      <path d="M68 126 v-24" stroke={C.ink} stroke-width="2" /><g transform="rotate(30 68 102)"><UnionJack x={68} y={102} w={18} /></g>
-      <Person x={36} y={126} fill={C.ink3} s={0.85} />
+    <Pos bg={C.storm}>
+      <rect x="96" y="14" width="136" height="124" fill={C.ink2} />
+      <rect x="108" y="26" width="112" height="80" fill={C.amber2} />
+      <path d="M164 26 V106 M108 66 H220" stroke={C.ink2} stroke-width="4" />
+      <rect x="120" y="82" width="88" height="6" rx="2" fill={C.ink} />
+      <Person x={136} y={82} fill={C.coral} s={0.8} /><Person x={164} y={80} fill={C.ink} s={0.8} /><Person x={192} y={82} fill={C.ground2} s={0.8} />
+      <Flag x={150} y={82} fill={C.coral} /><Flag x={178} y={82} fill={C.ink} />
+      <rect x="104" y="104" width="120" height="6" fill={C.card2} />
+      <g fill={C.card}>{[[20, 20], [50, 44], [30, 76], [70, 16], [80, 60], [14, 110]].map(([x, y]) => <circle cx={x} cy={y} r="2.2" />)}</g>
+      <path d="M0 138 H96" stroke={C.card} stroke-width="6" />
+      <UK x={76} y={138} s={1.15} />
+      <path d="M86 108 l8 -4" stroke={C.ink3} stroke-width="2" stroke-dasharray="2 2" />
     </Pos>
   ),
-  // Rule-taker: other countries write the rulebook; the UK receives its copy and ticks the box.
+  // Rule-taker: toeing the line. Another power's hand paints the line on the ground, and the UK walks carefully along
+  // it, wherever it goes.
   'position-rule_taker': () => (
     <Pos bg={C.sky2}>
-      <path d="M50 14 h70 v60 h-70z M120 14 h70 v60 h-70z" fill={C.card} /><path d="M120 14 V74" stroke={C.card2} stroke-width="2" />
-      <path d="M58 28 h52 M58 38 h48 M58 48 h52 M58 58 h40 M128 28 h52 M128 38 h44" stroke={C.card2} stroke-width="3" />
-      <Flag x={62} y={92} fill={C.coral} /><Flag x={178} y={92} fill={A.ink} />
-      <g transform="rotate(-36 186 46)"><rect x="180" y="20" width="9" height="40" rx="3" fill={C.ink} /><path d="M180 60 h9 l-4.5 9z" fill={C.amber} /></g>
-      <rect x="196" y="10" width="44" height="18" rx="3" fill={C.coral} transform="rotate(-36 196 20)" />
-      <path d="M120 80 v22" stroke={C.ink3} stroke-width="2" stroke-dasharray="3 3" /><path d="M115 98 l5 6 l5 -6" fill="none" stroke={C.ink3} stroke-width="2" />
-      <UK x={108} y={142} s={1} />
-      <Book x={122} y={112} w={22} />
-      <path d="M150 120 l5 6 l10 -12" fill="none" stroke={T('safety').ink} stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M0 132 C40 132 50 104 90 104 S140 128 170 112 S200 84 206 74" fill="none" stroke={C.card} stroke-width="7" stroke-linecap="round" />
+      <path d="M0 132 C40 132 50 104 90 104 S140 128 170 112" fill="none" stroke={C.card2} stroke-width="2" stroke-dasharray="1 6" />
+      <path d="M206 74 L214 50" stroke={C.amber} stroke-width="5" stroke-linecap="round" /><path d="M201 82 l5 -10 l6 3 l-3 10z" fill={C.card} />
+      <Hand x={218} y={40} rot={118} s={1.1} sleeve={C.coral} />
+      <UK x={84} y={106} s={1} />
+      <path d="M68 116 l-8 2 M64 108 l-8 0" stroke={C.ink3} stroke-width="2" stroke-linecap="round" />
+      <path d="M100 96 q12 -4 20 4" fill="none" stroke={C.ink3} stroke-width="2" stroke-dasharray="3 3" /><path d="M116 96 l5 4 l-6 2" fill="none" stroke={C.ink3} stroke-width="2" />
     </Pos>
   ),
   // Carried along: the UK rides a conveyor belt it did not choose, towards the machine at its end.
