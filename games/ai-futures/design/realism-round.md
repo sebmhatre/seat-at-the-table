@@ -100,3 +100,35 @@ A tipping point may now open in a stage with an election. The crisis comes first
 - The shipped start worlds: S8 wall 8 → 19, power crunch 7 → 15, deeper trust 29 → 36. The sprint now reaches the expensive race at 20%, just under the bar.
 - Debrief what-if: changes the ending in 11 of 100 games (was 17).
 - Not re-run: the 12,000 pathways and T3 (no change to the loops).
+
+## Batch test: one pool of Resources and backing (16 December 2026)
+
+After Budget and Capacity were merged into Resources (start 10, about 6 a stage, cap 12), with backing a choice (+10 points per extra Resource, up to 2) and programmes kept or ended in the briefing. Outputs in `review/batch/` (`*-res`).
+
+**The study worlds** (players aiming at each ending; before the merge → after):
+
+| World | S1 | S2 | S5 | S6 | S7 | S8 | Steerable at 25% |
+|---|---|---|---|---|---|---|---|
+| The sprint | 78 → 79 | 25 → 32 | 26 → 29 | 15 → 17 | 0 | 1 | S1 S2 S5 |
+| The wall | 0 | 0 | 51 → 53 | 7 → 8 | 57 → 59 | 21 → 25 | S5 S7 S8 (S8 back at 25%) |
+| The power crunch | 0 | 0 | 74 → 83 | 6 → 8 | 45 → 48 | 20 → 21 | S5 S7 |
+| Thin cooperation | 6 | 0 | 87 | 4 → 7 | 23 → 26 | 2 → 4 | S5 S7 (S7 now at 25%) |
+| Deeper trust, worried | 6 | 8 → 6 | 61 → 66 | 40 → 41 | 31 | 29 → 32 | S5 S6 S7 S8 |
+| The quiet giant | 26 → 27 | 11 → 13 | 84 → 83 | 30 → 40 | 8 → 7 | 9 → 10 | S1 S5 S6 |
+
+**The shipped start worlds, with players who back their choices** (plain → backing):
+
+| World | S1 | S5 | S6 | S7 | S8 |
+|---|---|---|---|---|---|
+| The sprint | 87 → 70 | 21 → 18 | 13 → 16 | 0 | 2 |
+| The wall | 0 | 60 → 67 | 8 → 12 | 56 → 54 | **23 → 39** |
+| The power crunch | 0 | 84 → 85 | 12 → 17 | 42 → 35 | **15 → 31** |
+| Thin cooperation | 4 → 3 | 91 | 3 → 9 | 18 → 22 | 5 → 10 |
+| Deeper trust | 4 → 6 | 64 → 59 | 34 → 32 | 32 | 36 → 44 |
+
+- **The merge on its own changes little.** The endings are within a few points of before, and the wall reaches governed expansion at 25% again.
+- **Backing matters most for the governed endings.** Players who put spare Resources behind their choices reach governed expansion about twice as often in the wall and the power crunch. Skilful use of Resources is rewarded, which was the aim.
+- **Cost still bites about as often as before:** an option is closed by cost in 15–19% of decisions for seekers and random players, and 2% for one who reads the odds. Players hold about 6 Resources at a home decision.
+- **Backing is used a lot:** 45–80% of decisions are backed. It may be too cheap to be a hard choice; a calibration question (price 2 per +10, or a cap of 1).
+- **Pathways** (12,000): governed expansion rises from 4.9% to 8.0% of all pathways, partly from the earlier election-stage fix. The computer players do not back choices there.
+- **T3 holds;** the elections behave as before (a new government in about two thirds; the post is never lost; a new government almost never undoes a governed world).

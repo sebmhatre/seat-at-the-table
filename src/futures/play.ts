@@ -20,7 +20,7 @@ export function playGame(m: FuturesModel, seed: number, player: Player, opts: Ga
     const choice = g.st.removed ? g.autoChoice() : player(s, g);
     const r = g.choose(choice);
     if (s.t !== 'review' && r.result) {
-      const v = s.options.find((o) => o.letter === choice)!;
+      const v = s.options.find((o) => o.letter === choice.split('+')[0])!;   // "A+2": backed with 2 extra Resources
       if (v.chance) rolls.push({ option: v.key, chance: v.chance[0], result: r.result });
     }
   }
@@ -44,6 +44,19 @@ export const PLAYERS: Record<string, (rng: Rng) => Player> = {
   first: () => (s) => (s.t === 'review' ? 'keep' : open(s)[0].letter),
   readsOdds: () => (s) => (s.t === 'review' ? 'keep' : [...open(s)].sort((a, b) => (b.chance?.[0] ?? 100) - (a.chance?.[0] ?? 100))[0].letter),
 };
+
+// A player who backs its choices with spare Resources (owner's decision, 16 December 2026): at the table and in
+// surprises as much as it can, at home one extra only if enough is left for the table.
+export function backing(player: Player, keepForTable = 4): Player {
+  return (s, g) => {
+    const c = player(s, g);
+    if (s.t !== 'decision' && s.t !== 'surprise') return c;
+    const v = s.options.find((o) => o.letter === c);
+    if (!v || !v.boostMax) return c;
+    const n = s.t === 'decision' && s.level === 'home' ? (g.st.budget - v.cost.budget - 1 >= keepForTable ? 1 : 0) : v.boostMax;
+    return n ? `${c}+${n}` : c;
+  };
+}
 
 // A player who steers towards one scenario: at each choice, the open option whose expected effects bring the drivers
 // (C, F, G) closest to that scenario's anchors (content/scenarios.yaml). It looks one choice ahead only, so it shows
