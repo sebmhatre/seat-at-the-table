@@ -72,6 +72,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
 
   let phase: Phase = 'home';
   let surprise: string | null = null;
+  let electionNext = false;   // a tipping point opened in an election stage: the vote follows its response
   const choices: string[] = [];
   const stageDef = () => m.rules.stages[st.stage - 1];
 
@@ -376,10 +377,12 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   }
 
   // After the table decision: the surprise (if any), then the world update and the recap.
-  // The general election (2.7): at the end of its stage, in place of the surprise, decided by public mood.
+  // The general election (2.7): at the end of its stage, in place of the ordinary surprise, decided by public mood.
+  // A tipping point may still open first (batch test, 16 December 2026): the crisis comes, then the vote.
+  const electionDue = () => { const E = m.rules.election; return !!E?.on && E.stages.includes(st.stage) && !st.elections.some((e) => e.stage === st.stage) && !st.removed; };
   function drawElection(): string | null {
     const E = m.rules.election;
-    if (!E?.on || !E.stages.includes(st.stage) || st.elections.some((e) => e.stage === st.stage) || st.removed) return null;
+    if (!electionDue()) return null;
     const s = publicMood(m, st);
     const result = s < E.loseAt ? 'lost' : s >= E.reelectAt ? 'reelected' : 'newGovernment';
     st.elections.push({ stage: st.stage, result, mood: s });
@@ -387,10 +390,18 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     if (result === 'lost') { st.removed = true; st.removedAt = st.stage; return null; }
     return result === 'reelected' ? E.reelected.id : E.newGovernment.id;
   }
-  function afterTable() {
+  function holdElection() {
     const elect = drawElection();
-    if (st.election === 'lost' && st.removedAt === st.stage) { endOfStage(); return; }
-    surprise = elect ?? drawTipping() ?? drawSurprise();
+    if (elect) { surprise = elect; startSurprise(elect); phase = 'surprise'; return; }
+    endOfStage();
+  }
+  function afterTable() {
+    if (electionDue()) {
+      const tip = drawTipping();
+      if (tip) { electionNext = true; surprise = tip; startSurprise(tip); phase = 'surprise'; return; }
+      holdElection(); return;
+    }
+    surprise = drawTipping() ?? drawSurprise();
     if (surprise) { startSurprise(surprise); phase = 'surprise'; return; }
     endOfStage();
   }
@@ -432,6 +443,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     const loops = Object.fromEntries(Object.keys(after).map((id) => [id, after[id] - before[id]]).filter(([, x]) => Math.abs(x as number) >= 0.01));
     if (step.t === 'decision' && step.level === 'home') phase = 'table';
     else if (step.t === 'decision') afterTable();
+    else if (electionNext) { electionNext = false; holdElection(); }
     else endOfStage();
     return { step, choice, result: r.result, roll: r.roll, loops };
   }

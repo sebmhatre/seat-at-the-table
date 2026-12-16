@@ -103,7 +103,8 @@ diplomacy:
   ratifyTolerance: 0.25
 
 # General elections (2.7, realism round 16 December 2026): at the end of stages 2 (2028–29) and 5 (2034–35), on the
-# five-year cycle, each in place of that stage's surprise. Voters decide, not lobbies: public mood is groupsWeight × how the public-facing groups feel, plus
+# five-year cycle, each in place of that stage's ordinary surprise; a tipping point may still open first, and the vote
+# follows its response (batch test). Voters decide, not lobbies: public mood is groupsWeight × how the public-facing groups feel, plus
 # welfareWeight × public welfare (W) and trustWeight × trust in institutions (Leg). At or above reelectAt:
 # re-elected (EL01); below loseAt: the player loses the post; between: a new government (EL02), which resets the
 # groups and ends the most recent programme.

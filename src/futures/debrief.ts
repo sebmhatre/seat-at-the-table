@@ -16,7 +16,7 @@ export function decisiveMoment(m: FuturesModel, st: State) {
   let i = route.length - 1;
   while (i > 0 && route[i - 1] === end) i--;
   const stage = st.places[i].stage;
-  const event = st.occurred.find((o) => o.stage === stage) ?? null;
+  const event = st.occurred.find((o) => o.stage === stage && m.decisions[o.id].tipping) ?? st.occurred.find((o) => o.stage === stage) ?? null;
   const chosen = Object.entries(st.chosen).filter(([d]) => m.decisions[d].stage === stage).map(([d, c]) => ({ decision: d, option: `${d}-${c.letter}`, result: c.result }));
   return { stage, years: m.rules.stages[stage - 1]?.years ?? '', from: route[i - 1], to: end, event: event ? { ...event, title: m.decisions[event.id].title, tipping: m.decisions[event.id].tipping } : null, chosen };
 }

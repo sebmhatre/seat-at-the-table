@@ -61,3 +61,42 @@ Deciding the election by public mood, which is voters and not lobbies, fixed thi
 3. **Ratification:** make failure more likely when a new government arrives or cooperation falls. For now it is rarely seen.
 4. **Thin cooperation** may need a second assumption to keep two steerable endings (`start-worlds.md`, question 2).
 5. **Welfare calibration** belongs to step 5.
+
+## Batch test (16 December 2026)
+
+The second election, the learning layer and the playtest round, tested together with the same scripts as above. Outputs are in `review/batch/`.
+
+| World | S1 | S2 | S5 | S6 | S7 | S8 | Steerable at 25% |
+|---|---|---|---|---|---|---|---|
+| The sprint | 70 → 77 | 32 → 29 | 33 → 25 | 18 → 12 | 0 | 1 | S1 S2 S5 (unchanged) |
+| The wall | 0 | 0 | 67 → 62 | 6 → 5 | 47 | 23 → 16 | S5 S7 |
+| The power crunch | 0 | 0 | 78 → 80 | 5 | 33 → 36 | 24 → 15 | S5 S7 |
+| Thin cooperation | 7 → 8 | 0 → 1 | 87 → 88 | 7 | 13 → 10 | 6 → 3 | S5 |
+| Deeper trust, worried | 7 → 6 | 8 → 9 | 62 → 71 | 41 → 45 | 28 → 17 | 31 → 26 | S5 S6 S8 (lost S7) |
+| The quiet giant | 24 | 13 → 12 | 89 → 90 | 50 → 42 | 2 | 7 → 8 | S5 S6 |
+
+- **All six endings are still covered at 25%**, but governed expansion (S8) now depends on deeper trust alone.
+- **Cause:** the second election takes stage 5's surprise slot, so no tipping point can open in stage 5 (3,081 of them in 12,000 pathways before, none now). Governed expansion needs a ready tipping point late, and fell from 7.5% to 4.9% of all pathways.
+- **The election does not undo governance.** Of worlds governed at stage 5, 96% keep a governed ending whether the government is re-elected or replaced. Rise-and-fall stories still do not happen.
+- **Elections:** a new government in 64% at stage 5 (74% at stage 2). Governed endings are re-elected far more often (S8 83%, S6 68%, S2 69%) than the race and acceleration (22%). The post is never lost.
+- **T3 holds:** growth and entrenchment beat correction and renewal in every passive game.
+- **The shipped start worlds** (`content/starts.yaml`, UK at today's values) match the study worlds, with S8 lower: wall 8%, power crunch 7%, deeper trust 29%.
+- **Debrief what-if:** another choice at the player's most decisive decision changes the ending in 17 of 100 games. Usually it shows that one decision alone would not have changed the outcome. Each debrief replay costs about 13 ms.
+
+### Fix: tipping points in election stages (16 December 2026)
+
+A tipping point may now open in a stage with an election. The crisis comes first, and the vote follows its response; the ordinary surprise is still replaced by the election. Results (first batch → after the fix):
+
+| World | S1 | S2 | S5 | S6 | S7 | S8 | Steerable at 25% |
+|---|---|---|---|---|---|---|---|
+| The sprint | 77 → 78 | 29 → 25 | 25 → 26 | 12 → 15 | 0 | 1 | S1 S2 S5 |
+| The wall | 0 | 0 | 62 → 51 | 5 → 7 | 47 → 57 | **16 → 21** | S5 S7 (S8 at 20%) |
+| The power crunch | 0 | 0 | 80 → 74 | 5 → 6 | 36 → 45 | **15 → 20** | S5 S7 (S8 at 20%) |
+| Thin cooperation | 8 → 6 | 1 → 0 | 88 → 87 | 7 → 4 | 10 → 23 | 3 → 2 | S5 (S7 at 20%) |
+| Deeper trust, worried | 6 | 9 → 8 | 71 → 61 | 45 → 40 | 17 → 31 | 26 → 29 | S5 S6 S7 S8 (S7 back) |
+| The quiet giant | 24 → 26 | 12 → 11 | 90 → 84 | 42 → 30 | 2 → 8 | 8 → 9 | S1 S5 S6 (S1 back) |
+
+- Governed expansion is back to about where it was before the second election (wall 23, power crunch 24, deeper trust 31), and the governance-pressure endings are stronger.
+- The shipped start worlds: S8 wall 8 → 19, power crunch 7 → 15, deeper trust 29 → 36. The sprint now reaches the expensive race at 20%, just under the bar.
+- Debrief what-if: changes the ending in 11 of 100 games (was 17).
+- Not re-run: the 12,000 pathways and T3 (no change to the loops).

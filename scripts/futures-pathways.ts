@@ -48,7 +48,7 @@ export function playPathway(m: any, startKey: string, env: string, playerName: s
     const placesBefore = g.st.places.length, stage = g.st.stage;
     const r = g.choose(choice);
     if (s.t === 'decision') cur[s.level] = { id: s.id, opt: choice, result: r.result! };
-    if (s.t === 'surprise') {
+    if (s.t === 'surprise' && !(cur.event?.tipping && mm.decisions[s.id].election)) {   // a tipping point outranks the election that follows it
       const d = mm.decisions[s.id], occ = g.st.occurred.find((o: any) => o.id === s.id && o.stage === stage);
       cur.event = { id: s.id, tipping: d.tipping, ready: d.tipping ? !!occ?.ready : null, response: choice, result: r.result };
     }

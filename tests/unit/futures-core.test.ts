@@ -399,14 +399,32 @@ describe('realism round (16 December 2026)', () => {
       const p = playGame(on, s, PLAYERS.random(mulberry32(s)), { environment: 'tractable' });
       const tip = p.game.st.occurred.find((o) => on.decisions[o.id].tipping && o.ready);
       if (!tip) continue;
-      const rats = p.game.st.ledger.filter((e) => e.cause === 'ratification' && e.stage === tip.stage);
-      if (!rats.length) continue;
+      // Ordinary ratification comes at a stage's start; one after the tipping point, in its stage, is the crisis speed-up.
       const tipAt = p.game.st.ledger.findIndex((e) => e.cause === 'tipping' && e.source === tip.id);
-      const ratAt = p.game.st.ledger.findIndex((e) => e.cause === 'ratification' && e.stage === tip.stage);
-      expect(ratAt).toBeGreaterThan(tipAt);                     // ratified in the crisis, not at the next stage's start
+      const after = p.game.st.ledger.slice(tipAt + 1).filter((e) => e.cause === 'ratification' && e.stage === tip.stage);
+      if (!after.length) continue;
+      expect(p.game.st.pending.some((x) => x.stage === tip.stage - 1)).toBe(false);   // nothing signed before it is left waiting
       return;
     }
     throw new Error('no game where a ready tipping point found a pending agreement');
+  });
+});
+
+describe('batch test fixes (16 December 2026)', () => {
+  it('lets a tipping point open in an election stage, with the vote after its response', () => {
+    const on = structuredClone(m); on.rules.surprises.exclude = []; on.rules.tipping.chance = 1;
+    for (let s = 1; s <= 300; s++) {
+      const p = playGame(on, s, PLAYERS.random(mulberry32(s)), { environment: 'tractable' });
+      const st = p.game.st;
+      const tip = st.occurred.find((o) => on.decisions[o.id].tipping && on.rules.election.stages.includes(o.stage));
+      if (!tip) continue;
+      const vote = st.occurred.find((o) => on.decisions[o.id].election && o.stage === tip.stage);
+      if (!vote) continue;                                       // the post can be lost at the vote: no response then
+      expect(st.occurred.indexOf(vote)).toBeGreaterThan(st.occurred.indexOf(tip));
+      expect(st.elections.some((e) => e.stage === tip.stage)).toBe(true);
+      return;
+    }
+    throw new Error('no game with a tipping point in an election stage');
   });
 });
 
