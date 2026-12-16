@@ -1,0 +1,413 @@
+// AI Futures screens (build plan step 6; specification 6.1): the start, each stage's briefing, the decisions and
+// surprises, each outcome, the recap, the programme review and the ending with its debrief. A game is a seed, a start
+// world and the choices, saved on this device so it can be resumed. Every word comes from the game's files.
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
+import { makeGame, type ChoiceResult, type Game, type OptionView, type Step } from '../futures/core.ts';
+import { decisiveMoment, otherFutures, otherWorlds, whatIf } from '../futures/debrief.ts';
+import { ending } from '../futures/ending.ts';
+import { chanceReasons, fogRange, heading, quoteFor, readinessParts, tilt } from '../futures/explain.ts';
+import type { FuturesModel } from '../futures/model.ts';
+import { derived, standing, strengthWord, support, weight, wordFor, WARNINGS } from '../futures/state.ts';
+import { FuturesMap } from './Map.tsx';
+import { changes, fill, levelWord, recap, resultWhy, scenName, tableSqueeze, varName } from './present.ts';
+
+const SAVE = 'ai-futures-save-v1';
+interface Saved { seed: number; world: string; choices: string[]; numbers: boolean; rolls: { option: string; chance: number; result: string }[] }
+const load = (): Saved | null => { try { const s = localStorage.getItem(SAVE); return s ? JSON.parse(s) : null; } catch { return null; } };
+const store = (s: Saved | null) => { try { if (s) localStorage.setItem(SAVE, JSON.stringify(s)); else localStorage.removeItem(SAVE); } catch { /* storage unavailable: the game still plays */ } };
+
+type View =
+  | { k: 'start' } | { k: 'brief' } | { k: 'step' } | { k: 'recap' } | { k: 'end' }
+  | { k: 'outcome'; v: OptionView; id: string; r: ChoiceResult; from: number; placesBefore: number; progBefore: number };
+
+export function App({ m }: { m: FuturesModel }) {
+  const T = m.ui.screens;
+  const [saved, setSaved] = useState<Saved | null>(load);
+  const [game, setGame] = useState<Game | null>(null);
+  const [view, setView] = useState<View>({ k: 'start' });
+  const [sheet, setSheet] = useState<'map' | 'groups' | null>(null);
+
+  useEffect(() => { window.scrollTo(0, 0); }, [view.k, view.k === 'outcome' ? view.id : '', game?.choices.length]);
+
+  function begin(world: string, numbers: boolean) {
+    const ids = Object.keys(m.starts.worlds), seed = Math.floor(Math.random() * 1e9);
+    const w = world === 'random' ? ids[seed % ids.length] : world;
+    const s: Saved = { seed, world: w, choices: [], numbers, rolls: [] };
+    store(s); setSaved(s); setGame(makeGame(m, seed, { world: w })); setView({ k: 'brief' });
+  }
+  function resume(s: Saved) {
+    const g = makeGame(m, s.seed, { world: s.world });
+    for (const c of s.choices) g.choose(c);
+    setGame(g); setView({ k: g.current().t === 'end' ? 'end' : 'step' });
+  }
+  function save(g: Game, roll?: { option: string; chance: number; result: string }) {
+    const s = { ...saved!, choices: [...g.choices], rolls: roll ? [...saved!.rolls, roll] : saved!.rolls };
+    store(s); setSaved(s);
+  }
+  // After an outcome or a recap: the next screen, with a briefing at the start of each stage.
+  function next(g: Game) {
+    if (g.st.removed && g.current().t !== 'end') { g.autoFinish(); save(g); }
+    const s = g.current();
+    if (s.t === 'end') return setView({ k: 'end' });
+    setView({ k: s.t === 'decision' && s.level === 'home' ? 'brief' : 'step' });
+  }
+  function choose(g: Game, v: OptionView) {
+    const s = g.current() as Exclude<Step, { t: 'end' | 'review' }>;
+    const from = g.st.ledger.length, placesBefore = g.st.places.length, progBefore = g.st.programmes.length;
+    const r = g.choose(v.letter);
+    save(g, v.chance ? { option: v.key, chance: v.chance[0], result: r.result! } : undefined);
+    setView({ k: 'outcome', v, id: s.id, r, from, placesBefore, progBefore });
+  }
+  function review(g: Game, end: string[]) {
+    g.choose(end.length ? `end:${end.join(',')}` : 'keep'); save(g); next(g);
+  }
+  function restart() { store(null); setSaved(null); setGame(null); setView({ k: 'start' }); }
+
+  if (!game || view.k === 'start') return <Start m={m} saved={saved} onBegin={begin} onResume={resume} />;
+  const g = game, s = g.current(), numbers = saved?.numbers ?? false;
+  let body: ComponentChildren;
+  if (view.k === 'brief') body = <Briefing m={m} g={g} seed={saved!.seed} onGo={() => setView({ k: 'step' })} />;
+  else if (view.k === 'outcome') body = <Outcome m={m} g={g} view={view} onGo={() => (g.st.places.length > view.placesBefore ? setView({ k: 'recap' }) : next(g))} />;
+  else if (view.k === 'recap') body = <Recap m={m} g={g} onGo={() => next(g)} />;
+  else if (view.k === 'end' || s.t === 'end') body = <Ending m={m} g={g} saved={saved!} onAgain={restart} />;
+  else if (s.t === 'review') body = <Review m={m} g={g} step={s} onGo={(end) => review(g, end)} />;
+  else body = <DecisionScreen m={m} g={g} step={s} numbers={numbers} onChoose={(v) => choose(g, v)} />;
+
+  return (
+    <div class="fx">
+      <Header m={m} g={g} onSheet={setSheet} />
+      <div class="fx-cols">
+        <main class="fx-main" key={`${view.k}-${g.choices.length}`}>{body}</main>
+        <aside class="fx-side" aria-label={T.sheets.mapTitle}><SidePanel m={m} g={g} seed={saved!.seed} /></aside>
+      </div>
+      {sheet && (
+        <Sheet title={sheet === 'map' ? T.sheets.mapTitle : T.sheets.groupsTitle} close={T.sheets.close} onClose={() => setSheet(null)}>
+          {sheet === 'map' ? <MapBlock m={m} g={g} /> : <Groups m={m} g={g} seed={saved!.seed} more />}
+        </Sheet>
+      )}
+      <p class="fx-foot">{T.playtest} <button class="fx-link" onClick={restart}>{T.start.restart}</button></p>
+    </div>
+  );
+}
+
+// ── Start ────────────────────────────────────────────────────────────────────────────────────────────────────────
+function Start({ m, saved, onBegin, onResume }: { m: FuturesModel; saved: Saved | null; onBegin: (w: string, numbers: boolean) => void; onResume: (s: Saved) => void }) {
+  const T = m.ui.screens.start, [world, setWorld] = useState('random'), [numbers, setNumbers] = useState(false);
+  return (
+    <div class="fx fx-start">
+      <header class="fx-hero"><h1>{m.ui.title}</h1><p>{m.ui.subtitle}</p></header>
+      {saved && saved.choices.length > 0 && <button class="fx-btn" onClick={() => onResume(saved)}>{T.resume}</button>}
+      <section class="fx-card fx-beats">{(m.starts.beats ?? [m.starts.common]).map((b: string) => <p>{b}</p>)}
+        <p class="fx-note">{fill(m.ui.learn.play, { stages: m.rules.stages.length })}</p></section>
+      <section class="fx-card">
+        <p>{T.chooseWorld}</p>
+        <div class="fx-worlds" role="radiogroup">
+          <label class={world === 'random' ? 'on' : ''}><input type="radio" name="world" checked={world === 'random'} onChange={() => setWorld('random')} /><b>{T.random}</b></label>
+          {Object.entries<any>(m.starts.worlds).map(([id, w]) => (
+            <label class={world === id ? 'on' : ''}><input type="radio" name="world" checked={world === id} onChange={() => setWorld(id)} />
+              <b>{w.name}</b><span>{w.assumption}</span></label>
+          ))}
+        </div>
+        <label class="fx-check"><input type="checkbox" checked={numbers} onChange={(e) => setNumbers((e.target as HTMLInputElement).checked)} /> {T.numbers}</label>
+        <button class="fx-btn" onClick={() => onBegin(world, numbers)}>{T.begin}</button>
+      </section>
+      <p class="fx-foot">{m.ui.screens.playtest}</p>
+    </div>
+  );
+}
+
+// ── Header and side column ───────────────────────────────────────────────────────────────────────────────────────
+const UK = ['S', 'W', 'R', 'E'];
+function Header({ m, g, onSheet }: { m: FuturesModel; g: Game; onSheet: (s: 'map' | 'groups') => void }) {
+  const T = m.ui.screens.header, st = g.st, stage = Math.min(st.stage, m.rules.stages.length), def = m.rules.stages[stage - 1];
+  const p = st.places[st.places.length - 1], sup = support(m, st);
+  return (
+    <header class="fx-head">
+      <div class="fx-head-row">
+        <span class="fx-stage">{fill(T.stage, { n: stage, total: m.rules.stages.length })} · {def.years}</span>
+        <span class="fx-progress" aria-hidden="true">{m.rules.stages.map((_: any, i: number) => <i class={i < stage ? 'on' : ''} />)}</span>
+      </div>
+      <div class="fx-head-row">
+        <button class="fx-chip" onClick={() => onSheet('map')}>{scenName(m, p.scenario)}</button>
+        <span class={`fx-warn w${p.warning}`}>{fill(T.warning, { x: WARNINGS[p.warning] })}</span>
+      </div>
+      <div class="fx-head-row fx-res">
+        <span>{T.budget} <b>{st.budget}</b></span><span>{T.capacity} <b>{st.capacity}</b></span>
+        <button class="fx-chip small" onClick={() => onSheet('groups')}>{T.support} <b>{wordFor(m.rules.groups.words, sup)}</b></button>
+      </div>
+      <div class="fx-strip">{UK.map((k) => <span><small>{varName(m, k)}</small> {levelWord(m, k, st.v[k])}</span>)}</div>
+    </header>
+  );
+}
+
+function SidePanel({ m, g, seed }: { m: FuturesModel; g: Game; seed: number }) {
+  const T = m.ui.screens, st = g.st;
+  return (
+    <div class="fx-side-in">
+      <MapBlock m={m} g={g} />
+      <h3>{T.brief.uk}</h3>
+      <Measures m={m} g={g} seed={seed} ids={[...UK, 'V']} />
+      <p class="fx-small">{T.header.standing}: <b>{wordFor(m.rules.standing.words, standing(m, st))}</b></p>
+      <h3>{T.sheets.groupsTitle}</h3>
+      <Groups m={m} g={g} seed={seed} />
+    </div>
+  );
+}
+
+function MapBlock({ m, g }: { m: FuturesModel; g: Game }) {
+  const T = m.ui.screens.sheets, h = heading(m, g.st);
+  return (<div class="fx-mapblock"><FuturesMap m={m} places={g.st.places} labels={T} />
+    <p class="fx-small">{T.mapText}</p>
+    {h && <p class="fx-small"><b>{fill(m.ui.screens.brief.heading, { x: scenName(m, h.scenario) })}</b></p>}</div>);
+}
+
+function Measures({ m, g, seed, ids }: { m: FuturesModel; g: Game; seed: number; ids: string[] }) {
+  const d = derived(m, g.st.v);
+  return (
+    <ul class="fx-measures">
+      {ids.map((k) => {
+        const x = k in m.variables ? g.st.v[k] : d[k], fog = fogRange(m, g.st, k, seed);
+        return (<li><span>{varName(m, k)}</span><Bar x={fog ? null : x} /><b>{fog ? m.ui.screens.brief.fog : levelWord(m, k, x)}</b></li>);
+      })}
+    </ul>
+  );
+}
+const Bar = ({ x }: { x: number | null }) => <span class={`fx-bar${x === null ? ' fog' : ''}`} aria-hidden="true"><i style={{ width: x === null ? '100%' : `${((x - 1) / 4) * 100}%` }} /></span>;
+
+function Groups({ m, g, seed, more }: { m: FuturesModel; g: Game; seed: number; more?: boolean }) {
+  const T = m.ui.screens.sheets, st = g.st;
+  return (
+    <div class="fx-groups">
+      {more && <p class="fx-small">{T.groupsText}</p>}
+      <ul>{Object.keys(m.groups).map((id) => (
+        <li><span>{m.groups[id].name}</span><b class={`rel r${Math.round(st.rel[id])}`}>{wordFor(m.rules.groups.words, st.rel[id])}</b>
+          <span class="fx-dots" title={T.weight}>{'●'.repeat(Math.max(1, Math.round(weight(m, st, id) * 2)))}</span></li>
+      ))}</ul>
+      {more && <>
+        <p class="fx-small">{fill(T.mood, { x: wordFor(m.rules.groups.words, g.publicMood()) })}</p>
+        <Readiness m={m} g={g} />
+        <h3>{T.more}</h3>
+        <Measures m={m} g={g} seed={seed} ids={['Q', 'A', 'P', 'D', 'GN', 'X', 'Alt', 'Leg', 'H']} />
+      </>}
+    </div>
+  );
+}
+
+function Readiness({ m, g }: { m: FuturesModel; g: Game }) {
+  const r = readinessParts(m, g.st), T = m.ui.screens.decision;
+  return (<div class="fx-ready"><p class="fx-small">{fill(T.readiness, { x: r.ready ? T.readyWord : T.notReadyWord })}</p>
+    <span class="fx-bar ready" aria-hidden="true"><i style={{ width: `${Math.min(100, (r.value / 5) * 100)}%` }} /><em style={{ left: `${(r.readyAt / 5) * 100}%` }} /></span></div>);
+}
+
+function Sheet({ title, close, onClose, children }: { title: string; close: string; onClose: () => void; children: ComponentChildren }) {
+  useEffect(() => { const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, []);
+  return (
+    <div class="fx-sheet-bg" onClick={onClose}>
+      <div class="fx-sheet" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+        <div class="fx-sheet-head"><h2>{title}</h2><button class="fx-btn ghost" onClick={onClose}>{close}</button></div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ── Briefing ─────────────────────────────────────────────────────────────────────────────────────────────────────
+function Briefing({ m, g, seed, onGo }: { m: FuturesModel; g: Game; seed: number; onGo: () => void }) {
+  const T = m.ui.screens.brief, L = m.ui.learn, st = g.st, def = m.rules.stages[st.stage - 1], p = st.places[st.places.length - 1];
+  const d = derived(m, st.v), world = m.starts.worlds[st.world!];
+  const loops = Object.entries(st.loopStrengths).filter(([, x]) => x >= m.rules.loops.strength.none).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const commitments = Object.keys(st.commitments);
+  return (
+    <section>
+      <h2>{fill(T.title, { n: st.stage, theme: def.theme })}</h2>
+      {st.stage === 1 && <div class="fx-card"><p><b>{world.name}.</b> {world.assumption}</p><p>{world.text}</p></div>}
+      <div class="fx-card fx-phone-only"><h3>{T.where}</h3><MapBlock m={m} g={g} /></div>
+      <p class="fx-lead">{T.where}: <b>{scenName(m, p.scenario)}</b>{p.between ? ` (${fill(T.between, { a: scenName(m, p.scenario), b: scenName(m, p.between) })})` : ''}. {m.scenarios[p.scenario].description}</p>
+      <div class="fx-card">
+        <h3>{T.drivers}</h3>{st.stage === 1 && <p class="fx-note">{L.drivers}</p>}
+        <ul class="fx-measures">{(['C', 'F', 'G'] as const).map((k) => <li><span>{varName(m, k)}</span><Bar x={d[k]} /><b>{levelWord(m, k, d[k])}</b></li>)}</ul>
+      </div>
+      <div class="fx-card">
+        <h3>{T.uk}</h3>{st.stage === 1 && <p class="fx-note">{L.uk}</p>}
+        <Measures m={m} g={g} seed={seed} ids={[...UK, 'V']} />
+        {fogRange(m, st, 'S', seed) && <p class="fx-note">{T.fogNote}</p>}
+      </div>
+      {loops.length > 0 && <div class="fx-card"><h3>{T.loops}</h3>{st.stage === 2 && <p class="fx-note">{L.loops}</p>}
+        <ul class="fx-list">{loops.map(([id, x]) => { const t = tilt(m, st, id), pct = Math.round((t.factor - 1) * 100); return (
+          <li><b>{m.loops[id].name}</b> · {strengthWord(m, x)}{pct !== 0 && <span class="fx-small"> — {fill(T.tilted, { dir: pct > 0 ? T.stronger : T.weaker, asym: m.asymmetries[t.asym].name.toLowerCase() })}</span>}</li>); })}</ul>
+        {st.stage === 2 && <p class="fx-note">{L.asymmetries}</p>}</div>}
+      {(st.programmes.length > 0 || commitments.length > 0) && <div class="fx-card">
+        {st.programmes.length > 0 && <><h3>{T.programmes}</h3><ul class="fx-list">{st.programmes.map((x) => <li>{x.name}</li>)}</ul></>}
+        {commitments.length > 0 && <><h3>{T.commitments}</h3><p class="fx-note">{L.commitments}</p>
+          <ul class="fx-list">{commitments.map((c) => <li>{m.commitments[c].name}{st.pending.some((x) => x.commitment === c) ? ` (${T.awaiting})` : ''}</li>)}</ul></>}
+      </div>}
+      {st.stage > 1 && <div class="fx-card"><h3>{m.ui.screens.sheets.groupsTitle}</h3>{st.stage === 2 && <p class="fx-note">{L.groups}</p>}<Groups m={m} g={g} seed={seed} /></div>}
+      {m.rules.election?.on && m.rules.election.stages.includes(st.stage) && <p class="fx-alert">{T.election}</p>}
+      {st.supportLowRun === 1 && <p class="fx-alert">{T.thinSupport}</p>}
+      <button class="fx-btn" onClick={onGo}>{T.go}</button>
+    </section>
+  );
+}
+
+// ── Decisions and surprises ──────────────────────────────────────────────────────────────────────────────────────
+function DecisionScreen({ m, g, step, numbers, onChoose }: { m: FuturesModel; g: Game; step: Exclude<Step, { t: 'end' | 'review' }>; numbers: boolean; onChoose: (v: OptionView) => void }) {
+  const T = m.ui.screens.decision, d = m.decisions[step.id];
+  const quote = useMemo(() => quoteFor(m, step.id, new Set()), [step.id]);
+  const occ = g.st.occurred.find((o) => o.id === step.id && o.stage === g.st.stage);
+  const brings = step.t === 'surprise' ? changes(m, g, 0, (c, src) => (c === 'surprise' || c === 'tipping' || c === 'election') && src === step.id).filter(() => true) : [];
+  const kind = step.t === 'decision' ? (step.level === 'home' ? T.home : T.table) : d.tipping ? T.tipping : d.election ? T.election : T.surprise;
+  return (
+    <section>
+      <p class="fx-kicker">{kind}</p>
+      <h2>{d.title}</h2>
+      {step.t === 'decision' ? <p class="fx-lead">{d.question}</p> : d.text && <p class="fx-lead">{d.text}</p>}
+      {d.tipping && occ && <p class={`fx-alert ${occ.ready ? 'good' : ''}`}>{occ.ready ? T.ready : T.notReady} {occ.ready ? d.readyText : d.unreadyText}</p>}
+      {brings.length > 0 && <p class="fx-small"><b>{T.brings}:</b> {brings.map((c) => `${c.name} ${c.word}`).join(', ')}</p>}
+      {step.t === 'decision' && step.stage === 1 && step.level === 'home' && <p class="fx-note">{m.ui.learn.resources}</p>}
+      {d.stakes && <div class="fx-card"><h3>{T.stakes}</h3><p>{d.stakes}</p>
+        {d.today && <p class="fx-small"><b>{T.today}:</b> {d.today} <i>{T.check}</i></p>}</div>}
+      {quote && <blockquote class="fx-quote"><p>“{quote.text}”</p><footer>— {quote.source}</footer></blockquote>}
+      {step.t === 'decision' && step.level === 'table' && <div class="fx-card">{step.stage === 1 && <p class="fx-note">{m.ui.learn.readiness}</p>}<Readiness m={m} g={g} /></div>}
+      <div class="fx-options">{step.options.map((o) => <OptionCard m={m} g={g} o={o} numbers={numbers} surprise={step.t === 'surprise'} onChoose={() => onChoose(o)} />)}</div>
+    </section>
+  );
+}
+
+function OptionCard({ m, g, o, numbers, surprise, onChoose }: { m: FuturesModel; g: Game; o: OptionView; numbers: boolean; surprise: boolean; onChoose: () => void }) {
+  const T = m.ui.screens.decision, opt = m.options[o.key], sizes: Record<string, number> = m.rules.scales.sizes;
+  const why = o.chance ? chanceReasons(m, o.key, o.modifiers) : null, squeeze = tableSqueeze(m, g, o);
+  const dots = (n: number) => '●'.repeat(Math.max(1, Math.round(n / (sizes.some ?? 0.5))));
+  const cost = [o.cost.budget ? `${m.ui.screens.header.budget} ${fill(T.of, { n: o.cost.budget, left: g.st.budget })}` : '', o.cost.capacity ? `${m.ui.screens.header.capacity} ${fill(T.of, { n: o.cost.capacity, left: g.st.capacity })}` : ''].filter(Boolean).join(' · ') || T.noCost;
+  return (
+    <article class={`fx-option${o.available ? '' : ' closed'}`}>
+      <header><span class="fx-letter">{o.letter}</span><h3>{o.label}</h3></header>
+      <p class="fx-odds"><b>{o.chance ? o.word : T.certain}</b>{o.chance && numbers && <span> · {o.chance[0]}% / {o.chance[1]}% / {o.chance[2]}%</span>}<span class="fx-cost">{cost}</span></p>
+      {!o.available && <p class="fx-alert">{o.closed}</p>}
+      {opt.what && <p>{opt.what}</p>}
+      {(o.pleases.length > 0 || Object.keys(o.angers).length > 0) && <p class="fx-marks">
+        {o.pleases.map((x) => <span class="plus">+ {m.groups[x].short}</span>)}
+        {Object.entries(o.angers).map(([x, n]) => <span class="minus">− {m.groups[x].short} {dots(n)}</span>)}</p>}
+      {squeeze.length > 0 && <p class="fx-alert">{fill(T.squeeze, { x: squeeze.map((x) => `“${x}”`).join(' / ') })}</p>}
+      {o.breaches.length > 0 && <p class="fx-alert">{fill(T.breaks, { x: o.breaches.map((c) => m.commitments[c].name).join(', ') })}</p>}
+      {o.matches.length > 0 && <p class="fx-good">{fill(T.fits, { x: o.matches.map((c) => m.commitments[c].name).join(', ') })}</p>}
+      <details>
+        <summary>{T.backs} · {T.lead} · {T.risk}</summary>
+        {opt.case && <p><b>{T.backs}:</b> {opt.case}</p>}
+        {opt.upside && <p><b>{T.lead}:</b> {opt.upside}</p>}
+        {opt.risk && <p><b>{T.risk}:</b> {opt.risk}</p>}
+        {why?.base && <p><b>{o.chance![0] >= 50 ? T.easier : T.harder}:</b> {why.base}</p>}
+        {why && (why.helps.length > 0 || why.hurts.length > 0) && <p><b>{T.now}:</b> {[...why.helps.map((x) => `+ ${x}`), ...why.hurts.map((x) => `− ${x}`)].join(' ')}</p>}
+        {o.backed && <p class="fx-small">{o.backed === 'backed' ? T.backed : T.unbacked}</p>}
+        {opt.collective && opt.commitment && m.rules.diplomacy?.on && <p class="fx-small">{T.agreement}</p>}
+      </details>
+      <button class="fx-btn" disabled={!o.available} onClick={onChoose}>{o.available ? (surprise ? T.respond : T.choose) : T.closed}</button>
+    </article>
+  );
+}
+
+// ── Outcome ──────────────────────────────────────────────────────────────────────────────────────────────────────
+function Outcome({ m, g, view, onGo }: { m: FuturesModel; g: Game; view: Extract<View, { k: 'outcome' }>; onGo: () => void }) {
+  const T = m.ui.screens.outcome, { v, r } = view, opt = m.options[v.key];
+  const res = r.result ?? 'works', w = resultWhy(m, v, res);
+  const own = changes(m, g, view.from, (c, src) => (c === 'decision' || c === 'breach') && src.startsWith(view.id));
+  const title = !v.chance ? T.done : T[res];
+  return (
+    <section>
+      <p class="fx-kicker">{m.decisions[view.id].title}</p>
+      <h2>{v.label}</h2>
+      <p class={`fx-result ${res}`}>{title}</p>
+      {w.story && <p class="fx-lead">{w.story}</p>}
+      {w.why && <div class="fx-card"><h3>{w.why.title}</h3><p>{w.why.text}</p></div>}
+      {own.length > 0 && <div class="fx-card"><h3>{T.changes}</h3><ul class="fx-list">{own.map((c) => <li class={c.good ? (c.up === (c.good === 'up') ? 'good' : 'bad') : ''}>{c.name} {c.word}</li>)}</ul></div>}
+      {g.st.programmes.length > view.progBefore && g.st.programmes[g.st.programmes.length - 1].status === 'developing' && <p class="fx-note">{T.programme}</p>}
+      {opt.collective && opt.commitment && g.st.pending.some((p) => p.option === v.key) && <p class="fx-note">{T.signed}</p>}
+      <button class="fx-btn" onClick={onGo}>{T.next}</button>
+    </section>
+  );
+}
+
+// ── Recap ────────────────────────────────────────────────────────────────────────────────────────────────────────
+function Recap({ m, g, onGo }: { m: FuturesModel; g: Game; onGo: () => void }) {
+  const T = m.ui.screens.recap, st = g.st, p = st.places[st.places.length - 1], q = st.places[st.places.length - 2];
+  const from = st.ledger.findIndex((e) => e.stage === p.stage), r = recap(m, g, from < 0 ? st.ledger.length : from);
+  const el = st.elections.find((e) => e.stage === p.stage), h = heading(m, st);
+  return (
+    <section>
+      <h2>{fill(T.title, { n: p.stage })}</h2>
+      <p class="fx-lead">{q && q.scenario !== p.scenario ? fill(T.moved, { a: scenName(m, q.scenario), b: scenName(m, p.scenario) }) : fill(T.stays, { a: scenName(m, p.scenario) })}
+        {p.between ? ` ${fill(T.close, { b: scenName(m, p.between) })}` : ''}</p>
+      {h && <p>{fill(m.ui.screens.brief.heading, { x: scenName(m, h.scenario) })}</p>}
+      <div class="fx-card fx-phone-only"><MapBlock m={m} g={g} /></div>
+      {r.pushes.length > 0 && <div class="fx-card"><h3>{T.pushes}</h3><ul class="fx-list">{r.pushes.map((x) => <li><b>{x.cause}:</b> {x.moves.map((y) => `${y.name.charAt(0).toLowerCase() + y.name.slice(1)} ${y.word}`).join(', ')}</li>)}</ul>
+        {r.ukPart && <p class="fx-small">{T[r.ukPart]}</p>}</div>}
+      {Object.keys(m.groups).filter((id) => st.helpAt[id] === p.stage || st.troubleAt[id] === p.stage).map((id) => (
+        <p class={st.helpAt[id] === p.stage ? 'fx-good' : 'fx-alert'}>{m.groups[id].name}: {st.helpAt[id] === p.stage ? m.groups[id].help.name : m.groups[id].trouble.name}</p>))}
+      {st.ratified.length > 0 && <p class="fx-small">{fill(T.ratified, { x: st.ratified.map((c) => m.commitments[c].name).join(', ') })}</p>}
+      {st.failedRatification.length > 0 && <p class="fx-small">{fill(T.failed, { x: st.failedRatification.map((c) => m.commitments[c].name).join(', ') })}</p>}
+      {el && <p class="fx-lead">{el.result === 'reelected' ? T.reelected : el.result === 'newGovernment' ? T.newGovernment : T.defeated}</p>}
+      {el?.result === 'lost' ? <p class="fx-alert">{T.lostElection}</p> : st.removed && st.removedAt === p.stage && <p class="fx-alert">{T.removed}</p>}
+      {g.current().t !== 'end' && !st.removed && <p class="fx-small">{fill(T.next, { b: st.budget, c: st.capacity })}</p>}
+      <button class="fx-btn" onClick={onGo}>{T.go}</button>
+    </section>
+  );
+}
+
+// ── Programme review ─────────────────────────────────────────────────────────────────────────────────────────────
+function Review({ m, g, step, onGo }: { m: FuturesModel; g: Game; step: Extract<Step, { t: 'review' }>; onGo: (end: string[]) => void }) {
+  const T = m.ui.screens.review, [end, setEnd] = useState<string[]>([]);
+  return (
+    <section>
+      <h2>{T.title}</h2><p>{T.text}</p>
+      {g.st.asym.A3 >= 3.5 && <p class="fx-note">{T.exitCost}</p>}
+      {step.programmes.map((p) => (
+        <div class="fx-card fx-prog"><div><b>{p.name}</b><p class="fx-small">{fill(T.upkeep, { n: m.rules.programmes.upkeep })}</p></div>
+          <div class="fx-toggle"><button class={end.includes(p.id) ? '' : 'on'} onClick={() => setEnd(end.filter((x) => x !== p.id))}>{T.keep}</button>
+            <button class={end.includes(p.id) ? 'on' : ''} onClick={() => setEnd([...end.filter((x) => x !== p.id), p.id])}>{T.end}</button></div></div>
+      ))}
+      <button class="fx-btn" onClick={() => onGo(end)}>{T.go}</button>
+    </section>
+  );
+}
+
+// ── Ending and debrief ───────────────────────────────────────────────────────────────────────────────────────────
+function Ending({ m, g, saved, onAgain }: { m: FuturesModel; g: Game; saved: Saved; onAgain: () => void }) {
+  const T = m.ui.screens.ending, e = ending(m, g.st, saved.rolls);
+  const named = m.endings.named.find((x: any) => x.id === e.named)?.title ?? m.scenarios[e.scenario].name;
+  const pos = m.endings.positions.find((x: any) => x.id === e.position)?.title;
+  const dm = decisiveMoment(m, g.st);
+  const [deb, setDeb] = useState<null | { what: ReturnType<typeof whatIf> | null; top: string | null; futures: ReturnType<typeof otherFutures>; worlds: ReturnType<typeof otherWorlds> }>(null);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const opts = { world: saved.world }, top = e.contributions[0]?.decision ?? null;
+      setDeb({ top, what: top ? whatIf(m, saved.seed, opts, g.choices, top) : null, futures: otherFutures(m, opts), worlds: otherWorlds(m, saved.seed, opts, g.choices) });
+    }, 50);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <section>
+      <p class="fx-kicker">{T.title}</p>
+      <h2>{named}</h2>
+      <p class="fx-lead">{T.position}: <b>{pos}</b></p>
+      <p>{T.where}: <b>{scenName(m, e.scenario)}</b>. {m.scenarios[e.scenario].description}</p>
+      <p class="fx-small">{T.route}: {e.route.map((s) => scenName(m, s)).join(' → ')}</p>
+      {e.removed && <p class="fx-alert">{fill(T.removed, { n: e.removedAt ?? '' })}</p>}
+      <div class="fx-card"><h3>{T.mandate}</h3><ul class="fx-measures">{Object.entries(e.mandate).map(([id, x]) => <li><span>{m.endings.mandate.aims[id].name}</span><Bar x={x.score} /><b>{x.verdict}</b></li>)}</ul></div>
+      <div class="fx-card"><h3>{T.contributions}</h3><ul class="fx-list">{e.contributions.map((c) => <li>{m.decisions[c.decision].title}: <b>{m.options[c.option].label}</b></li>)}</ul>
+        {e.luck.length > 0 && <p class="fx-small">{T.luck}: {e.luck.map((l) => `${m.options[l.option].label} (${(m.ui.screens.outcome as any)[l.result]})`).join('; ')}</p>}</div>
+      <h2>{T.debrief}</h2>
+      <div class="fx-card">
+        {dm ? <p>{fill(T.decisive, { years: dm.years, a: scenName(m, dm.from), b: scenName(m, dm.to) })}{dm.event ? ` ${m.decisions[dm.event.id].title}.` : ''}</p> : <p>{fill(T.never, { a: scenName(m, e.route[0]) })}</p>}
+      </div>
+      {!deb ? <p class="fx-small">{T.working}</p> : <>
+        {deb.what && deb.top && <div class="fx-card"><h3>{fill(T.whatIf, { d: m.decisions[deb.top].title })}</h3>
+          <ul class="fx-list">{deb.what.map((w) => <li class={w.chosen ? 'chosen' : ''}>{w.label} → <b>{scenName(m, w.scenario)}</b></li>)}</ul></div>}
+        <div class="fx-card"><h3>{fill(T.futures, { w: m.starts.worlds[saved.world].name })}</h3>
+          <ul class="fx-measures">{deb.futures.map((f) => <li><span>{scenName(m, f.scenario)}</span><Bar x={1 + 4 * f.share} /><b>{Math.round(100 * f.share)}%</b></li>)}</ul></div>
+        <div class="fx-card"><h3>{T.worlds}</h3><ul class="fx-list">{deb.worlds.map((w) => <li>{w.name} → <b>{scenName(m, w.scenario)}</b></li>)}</ul></div>
+      </>}
+      <p class="fx-lead">{T.questions}</p>
+      <button class="fx-btn" onClick={onAgain}>{T.again}</button>
+    </section>
+  );
+}

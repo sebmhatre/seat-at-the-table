@@ -24,13 +24,5 @@ export function loadFutureFiles(gameDir: string): FutureFiles {
   };
 }
 
-// Applies a patch of dotted paths to a built model ({"rules.surprises.drawChance": 1, ...}), as the studies do, and
-// returns it. Used to play the game with trial tuning that is not yet in the files.
-export function applyPatch<T>(model: T, patch: Record<string, unknown>): T {
-  for (const [path, value] of Object.entries(patch)) {
-    const keys = path.split('.'); let o: any = model;
-    for (const k of keys.slice(0, -1)) o = o[k];
-    o[keys[keys.length - 1]] = value;
-  }
-  return model;
-}
+// applyPatch lives in the model core so the browser can use it too.
+export { applyPatch } from '../../src/futures/model.ts';

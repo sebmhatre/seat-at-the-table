@@ -162,3 +162,14 @@ export function buildModel(f: FutureFiles): FuturesModel {
     groups: f.groups.groups, commitments: f.commitments.commitments, endings: f.endings, rules, ui: f.ui ?? {}, starts: f.starts ?? { worlds: {} }, quotes: f.quotes?.quotes ?? [], decisions, options,
   };
 }
+
+// Applies a patch of dotted paths to a built model ({"rules.surprises.drawChance": 1, ...}), as the studies do, and
+// returns it. Used to play the game with trial tuning that is not yet in the files.
+export function applyPatch<T>(model: T, patch: Record<string, unknown>): T {
+  for (const [path, value] of Object.entries(patch)) {
+    const keys = path.split('.'); let o: any = model;
+    for (const k of keys.slice(0, -1)) o = o[k];
+    o[keys[keys.length - 1]] = value;
+  }
+  return model;
+}

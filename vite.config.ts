@@ -50,6 +50,7 @@ export default defineConfig({
     rollupOptions: {
       input: PUBLIC ? { main: resolve(import.meta.dirname, 'index.html') } : {
         main: resolve(import.meta.dirname, 'index.html'),
+        futures: resolve(import.meta.dirname, 'futures/index.html'),
         smoke: resolve(import.meta.dirname, 'smoke.html'),
         styleTiles: resolve(import.meta.dirname, 'dev/style-tiles/index.html'),
         scenes: resolve(import.meta.dirname, 'dev/scenes/index.html'),

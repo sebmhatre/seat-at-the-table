@@ -26,6 +26,7 @@
     "check:balance": "node scripts/check-balance.ts",
     "check:futures-spec": "node scripts/check-futures-spec.ts",
     "play:futures": "node scripts/play-futures.ts",
+    "dev:futures": "vite --open /futures/",
     "compare": "node scripts/compare.ts",
     "game:new": "node scripts/game-new.ts",
     "explore:narrative": "node scripts/explore-narrative.ts"

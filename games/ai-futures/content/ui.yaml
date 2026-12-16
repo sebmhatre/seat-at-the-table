@@ -49,3 +49,153 @@ learn:
   asymmetries: "Built-in imbalances tilt the world towards growth and concentration, and away from governance. Some of your choices narrow them."
   commitments: "What you promise becomes a commitment: choices that fit it come easier, and breaking it costs trust."
   resources: "Budget is money; what you do not spend carries over, and each stage adds more, depending on how healthy the public finances are. Capacity is the time and expertise of officials; it resets each stage, and more when the UK governs well. A stage's home and table decisions share both, so a costly choice at home can put an option at the table out of reach. Programmes cost 1 Budget a stage to keep."
+# The browser screens (build plan step 6, playtest version). {x} marks a value filled in by the game. Placeholder.
+screens:
+  playtest: "Playtest version: placeholder words and uncalibrated numbers."
+  move: { up: up, down: down }
+  start:
+    begin: Begin
+    resume: Continue your game
+    restart: Start a new game
+    chooseWorld: "Choose the world you start in, or let chance decide. Each world is today's world with one assumption that differs."
+    random: Let chance decide
+    numbers: Show the odds as percentages
+  header:
+    stage: "Stage {n} of {total}"
+    years: "{years}"
+    budget: Budget
+    capacity: Capacity
+    support: Support
+    standing: Standing
+    warning: "Warning: {x}"
+    map: Map
+    groups: Groups
+  levels:
+    good: [{ from: 4, word: Strong }, { from: 3.25, word: Fair }, { from: 2.5, word: Strained }, { from: 0, word: Poor }]
+    bad: [{ from: 4, word: Very high }, { from: 3.25, word: High }, { from: 2.5, word: Moderate }, { from: 0, word: Low }]
+    plain: [{ from: 4, word: Very high }, { from: 3.25, word: High }, { from: 2.5, word: Moderate }, { from: 0, word: Low }]
+  brief:
+    title: "Stage {n}: {theme}"
+    where: "Where the world is"
+    between: "between {a} and {b}"
+    heading: "If nothing changes, it is heading towards {x}."
+    drivers: The forces shaping the world
+    uk: The UK
+    fog: Unclear
+    fogNote: "Fog: no one can yet measure how safe these systems are, so safety shows as unclear. Public expertise narrows the fog."
+    loops: Feedback loops pushing hardest
+    tilted: "{dir} by {asym}"
+    stronger: strengthened
+    weaker: weakened
+    programmes: Programmes running
+    commitments: Commitments in force
+    awaiting: signed, awaiting ratification
+    election: "A general election comes at the end of this stage. Public mood decides it."
+    thinSupport: "The minister: support is thin. One more stage like this and you are out."
+    go: To the decisions
+  decision:
+    home: At home
+    table: At the table
+    surprise: Something happens
+    tipping: A tipping point
+    election: General election
+    stakes: Why it matters
+    today: "Today"
+    check: "(to be checked)"
+    what: What it means
+    backs: Who backs it
+    lead: Could lead to
+    risk: Risk
+    cost: Cost
+    noCost: No cost
+    of: "{n} of {left}"
+    harder: Why it is hard
+    easier: Why it is easier
+    now: Right now
+    backed: "Backed at home: the UK does what it asks of others."
+    unbacked: "Not backed at home: failure costs standing."
+    fits: "Fits the {x}"
+    breaks: "Breaks the {x}"
+    squeeze: "Leaves too little for {x} at the table this stage."
+    agreement: "An agreement: half its effect when signed, the rest when ratified next stage."
+    certain: Certain
+    choose: Choose this
+    respond: Respond this way
+    closed: Not open
+    ready: "The world was ready."
+    notReady: "The world was not ready."
+    readiness: "Readiness for a crisis: {x}"
+    readyWord: ready
+    notReadyWord: not yet ready
+    brings: It brings
+  outcome:
+    works: It works
+    half: It half works
+    fails: It fails
+    done: Done
+    helped: It helped that
+    hard: Why it was hard
+    fair: "The odds were fair ({n} in 100), but plans like this do not always come together."
+    changes: What changed
+    programme: "The new programme takes a stage to start working, because change outpaces oversight."
+    signed: "Signed. The rest of its effect comes when it is ratified next stage, if it holds."
+    next: Continue
+  recap:
+    title: "End of stage {n}"
+    moved: "The world moved from {a} to {b}."
+    stays: "The world stays in {a}."
+    close: "It is close to {b}."
+    pushes: What moved the world this stage
+    small: "The UK's part was small. The world moved mostly on its own momentum and events."
+    real: "The UK's part was real, but most of the movement came from elsewhere."
+    large: "The UK's part was large. This stage, the UK helped move the world."
+    ratified: "Agreements ratified: {x}"
+    failed: "Agreements that failed: {x}"
+    reelected: "General election: the government is re-elected."
+    newGovernment: "General election: a new government takes office."
+    defeated: "General election: the government is defeated."
+    lostElection: "You lost the general election, and with it the post. The world plays on without you."
+    removed: "You have lost the post. The world plays on without you."
+    next: "Next stage: Budget {b}, Capacity {c}."
+    go: Continue
+    causes: { pull: The pull of the wider world, consequence: Knock-on effects, ratification: Agreements coming into force, erosion: Programmes wearing down, help: Help from a group, trouble: Trouble from a group }
+  review:
+    title: Programme review
+    text: "Programmes cost 1 Budget a stage to keep. End any you no longer need."
+    upkeep: "Upkeep {n} a stage"
+    exitCost: "Ending a programme now costs its upkeep once more, because it is easier to start than to undo."
+    keep: Keep
+    end: End
+    go: Confirm
+  ending:
+    title: The ending
+    position: "The UK's position"
+    where: "Where the world ended"
+    route: The route
+    mandate: Your mandate
+    contributions: Your largest contributions
+    luck: Luck
+    removed: "You lost the post after stage {n}."
+    debrief: Debrief
+    decisive: "The decisive moment: {years}, when the world moved from {a} to {b}."
+    never: "The world never left {a}."
+    whatIf: "What if, at {d}, you had chosen differently? Everything else as you chose; the dice may fall differently."
+    futures: "The futures within reach of {w}: how often a player aiming at each gets there"
+    worlds: Your choices, as far as they fit, in the other worlds
+    working: Working out the debrief…
+    questions: "Which of these worlds do you think we are in today? Which of your decisions would you make again, and why?"
+    again: Play again
+  sheets:
+    close: Close
+    mapTitle: The map of futures
+    mapText: "Across: the limits on AI progress. Up: the pull of the race. Shaded half: the world steers AI well. The dot is where the world is; the arrow, where the loops are pushing it."
+    limits: Limits on AI progress →
+    pull: Pull of the race →
+    governed: well governed
+    ungoverned: weakly governed
+    groupsTitle: Groups
+    groupsText: "Each choice pleases some groups and angers others. Angry, influential groups make your next choices harder."
+    feeling: Feeling
+    weight: Influence
+    mood: "Public mood (decides elections): {x}"
+    more: Under the surface
