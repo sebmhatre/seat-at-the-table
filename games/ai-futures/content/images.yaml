@@ -23,7 +23,7 @@ slots:
   D05: { draw: D05, theme: markets, alt: "A giant hand works the strings of four small shops, like a puppeteer." }
   D06: { draw: D06, theme: alliances, alt: "Two great magnets pull at a small figure standing between them, while middle powers' flags look on." }
   D07: { draw: D07, theme: compute, alt: "A giant coin drops into the slot of a server rack, beside stacks of coins and a power plug." }
-  D08: { draw: D08, theme: compute, alt: "Two hands from rival powers pull a rope in a tug of war, with a chip hanging from the middle." }
+  D08: { draw: D08, theme: alliances, alt: "Across a border, a hand in red offers an open box of free chips, while the UK's hand holds a magnifying glass over it." }
   D09: { draw: D09, theme: services, alt: "All the eggs in one basket: eggs marked as a hospital, a school and a town hall sit in a single provider's basket." }
   D10: { draw: D10, theme: services, alt: "A line of dominoes, each with a country's flag, topples after the first, a provider's cloud, falls." }
   D11: { draw: D11, theme: institutions, alt: "A crane lowers a new block into a cracked classical pillar while people watch." }

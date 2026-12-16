@@ -14,16 +14,12 @@ commitments:
     breaches: [EV01-A, EV05-A]
   alliance:
     name: Alliance
-    matches: [D07-A, D08-A]
-    breaches: []
+    matches: [D07-A, D08-C]
+    breaches: [D08-A]
   coalition:
     name: Coalition
     matches: [D07-B, D09-B, D11-B]
-    breaches: [D07-A, D08-A]
-  compute_pact:
-    name: Compute pact
-    matches: [D09-B]
-    breaches: [D09-A]
+    breaches: [D07-A]
   accountability_compact:
     name: Accountability compact
     matches: [D11-B]

@@ -4,6 +4,7 @@
 // Surprises, tipping points, elections and endings come next.
 import type { JSX } from 'preact';
 import { C, Chip, Closeup, Cloud, Coins, DataCentre, Flag, Frame, Hand, Person, Shield, T, Tower } from './motifs.tsx';
+import { UnionJack } from './metaphors.tsx';
 
 const S = T('safety'), A = T('alliances'), P = T('services'), I = T('institutions');
 
@@ -120,15 +121,19 @@ export const PICTURES: Record<string, () => JSX.Element> = {
     </Closeup>
   ),
 
-  // D08 Chips, compute and access: a tug of war over a chip between two powers' hands.
+  // D08 Open models from China: across a border, a hand in China's red offers an open box of free chips; the UK's hand
+  // holds a magnifying glass over it, checking before it takes it.
   D08: () => (
-    <Closeup theme="compute">
-      <path d="M44 76 Q120 86 196 76" fill="none" stroke={C.ink2} stroke-width="5" />
-      <path d="M44 76 Q120 86 196 76" fill="none" stroke={C.amber2} stroke-width="5" stroke-dasharray="4 4" />
-      <path d="M120 82 v10" stroke={C.ink} stroke-width="2" />
-      <Chip x={100} y={92} s={40} fill={C.ink} core={C.coral} />
-      <Hand x={50} y={76} rot={0} s={1.15} sleeve={C.coral} />
-      <Hand x={190} y={76} rot={180} s={1.15} sleeve={A.ink} />
+    <Closeup theme="alliances">
+      <path d="M120 0 V150" stroke={C.card} stroke-width="3" stroke-dasharray="6 6" />
+      <path d="M44 66 v-36" stroke={C.ink} stroke-width="2" /><rect x="44" y="30" width="26" height="16" fill={C.coral} /><path d="M51 34 l1.4 3 3.2 .3 -2.4 2 .8 3.2 -3 -1.7 -3 1.7 .8 -3.2 -2.4 -2 3.2 -.3z" fill={C.amber2} />
+      <path d="M210 142 v-34" stroke={C.ink} stroke-width="2" /><UnionJack x={210} y={108} w={26} />
+      <Hand x={64} y={100} rot={-6} s={1.3} sleeve={C.coral} />
+      <path d="M80 80 h46 v32 h-46z" fill={C.amber} /><path d="M80 80 l-6 -10 h46 l6 10z" fill={C.amber2} />
+      {[[86, 54], [101, 44], [116, 56]].map(([x, y]) => <Chip x={x} y={y} s={12} fill={C.ink} core={C.coral} />)}
+      <path d="M150 62 l18 -16" stroke={C.ink} stroke-width="5" stroke-linecap="round" />
+      <circle cx="138" cy="72" r="16" fill={C.card} opacity=".55" /><circle cx="138" cy="72" r="16" fill="none" stroke={C.ink} stroke-width="4" />
+      <Hand x={186} y={40} rot={150} s={1.15} sleeve={A.ink} />
     </Closeup>
   ),
 

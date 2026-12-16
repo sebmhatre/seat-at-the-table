@@ -1,63 +1,62 @@
-# D08 Chips, compute and access (specification 4.7). Text is placeholder until the writing phase.
+# D08 Open models from China (specification 4.7; owner's request, 16 December 2026, replacing "Chips, compute and
+# access"). Text is placeholder until the writing phase.
 
 id: "D08"
 type: "decision"
 stage: 4
 level: "table"
-title: "Chips, compute and access"
-question: "Who should the UK share chips and computing power with?"
+title: "Open models from China"
+question: "Chinese labs are releasing powerful AI models that anyone can download and run for free. Allies want them kept out. What does the UK do?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "The US restricts exports of advanced AI chips, and almost all leading AI chips are made by one company in Taiwan."
-stakes: "Chips are scarce and strategic. Joining a bloc secures supply but takes sides; pooling compute builds alternatives; going alone keeps freedom but costs money."
+today: "Chinese labs such as DeepSeek and Alibaba (Qwen) publish open-weight models that compete with the best American ones. In 2025 several governments, including Italy, Australia, South Korea and Taiwan, restricted DeepSeek's app over data or security concerns; the UK has not banned these models."
+stakes: "These models are cheap and capable, and because they can run on the UK's own computers they offer something rare: an alternative to depending on a few American firms. But they were built under another government's rules, may carry hidden behaviours or censorship, and the UK's closest allies see them as a security risk. Whatever the UK chooses signals which side of a widening divide it stands on."
 options:
   A:
-    label: "Join an allied chip and compute bloc"
-    what: "Join an allied arrangement for chips and computing power, accepting its export controls and security rules in return for guaranteed supply."
-    hard: "The allies want members, but expect the UK to follow their rules and their side."
-    case: "Security officials and industry: allies can guarantee supply."
-    upside: "Secure access to chips and compute; allies and firms approve."
-    risk: "Deepens the split between blocs and the UK's dependence; breaks a broad coalition if you made one."
-    stories: { works: "The UK secures supply within an allied bloc.", half: "Supply improves, on the bloc's terms.", fails: "Allies put their own needs first." }
+    label: "Test them, then use them on UK soil"
+    what: "The AI Security Institute tests selected Chinese open models for hidden behaviours and security flaws. Those that pass may be used by UK firms and public services, as long as they run on UK computers, so no data leaves the country."
+    hard: "Testing a model thoroughly is slow and uncertain, and allies may treat the UK as a weak link."
+    case: "UK start-ups, the Treasury and alternative providers: free, capable models are the fastest way to break the American giants' hold."
+    upside: "Real alternatives, lower costs and less dependence on a few providers."
+    risk: "Washington is angered and may limit what it shares; testing may miss what is hidden; the security services object."
+    stories: { works: "Certified Chinese models run in UK data centres, and prices for AI services fall.", half: "A few models pass, but firms hesitate to use them.", fails: "A flaw is found after release, and the UK is forced into an embarrassing U-turn." }
+    national: true
+    tags: ["technical"]
+    cost: { budget: 2, capacity: 1 }
+    feasibility: "moderate"
+    works: { Alt: "up some", D: "down a little", P: "down a little", A: "up a little" }
+    fails: { S: "down a little", GK: { change: "down a little", full: true } }
+    pleases: ["challengers", "treasury"]
+    angers: { allies: "a lot", firms: "some" }
+    asymmetries: { A6: -0.5 }
+  B:
+    label: "Keep them out of government, allow them elsewhere"
+    what: "Ban Chinese models from government, defence and critical infrastructure, but let businesses and the public choose for themselves, with official guidance."
+    hard: "These restrictions are already being drawn in many countries, so there is a template."
+    case: "Officials who want to protect sensitive systems without picking a fight over the whole economy."
+    upside: "The most sensitive systems protected, and some choice left for business."
+    risk: "A patchy line that is hard to police; neither allies nor start-ups are satisfied."
+    stories: { works: "Government systems stay clear, and businesses use the models with care.", half: "The line blurs, and the models creep into contractors' systems.", fails: "The ban is widely ignored outside government." }
+    national: true
+    cost: { capacity: 2 }
+    feasibility: "moderate-high"
+    works: { R: "up a little", S: "up a little", Alt: "up a little" }
+    fails: {}
+    pleases: ["safety"]
+    angers: { challengers: "a little" }
+  C:
+    label: "Ban them alongside allies"
+    what: "Join allied restrictions: no Chinese models in the UK's public or critical systems, and pressure on firms not to use them."
+    hard: "Allies are already moving this way and welcome the UK joining."
+    case: "The security services, allies and the leading American firms."
+    upside: "Closer allied trust, and fewer security unknowns."
+    risk: "Deeper dependence on American providers and fewer alternatives; start-ups lose a cheap foundation; it closes a door for good."
+    stories: { works: "Allies coordinate their restrictions, and trust grows between them.", half: "The ban holds in government but leaks elsewhere.", fails: "Chinese models spread anyway, through other countries' services." }
     collective: true
     cost: { budget: 1 }
-    feasibility: "moderate-high"
-    works: { CM: "down a little", A: "up a little", D: "up a little", FS: "up a little" }
+    feasibility: "high"
+    works: { GK: "up a little", S: "up a little", D: "up a little", Alt: "down a little" }
     fails: {}
     pleases: ["allies", "firms"]
-    angers: { challengers: "a little", safety: "a little" }
+    angers: { challengers: "some", treasury: "a little" }
     asymmetries: { A2: 0.5 }
     backing: { any: [{ commitment: "alliance" }, { inPlace: "D07-A" }] }
-  B:
-    label: "Pooled international compute for public-interest work"
-    what: "Pool computing power with other countries for research and public-interest uses, open to members of both blocs."
-    hard: "It needs many governments to put in money and trust each other with shared facilities, while the great powers treat chips as strategic."
-    case: "Researchers and challengers: shared public compute keeps AI open to more than a few firms."
-    upside: "Real alternatives, less concentration, and a lasting commitment."
-    risk: "Hard to agree; security officials worry about sharing; costly."
-    stories: { works: "Partners pool compute for research and public services.", half: "Participation stays narrow.", fails: "Partners put their own needs first." }
-    from: "old D03-C"
-    collective: true
-    cost: { budget: 2 }
-    feasibility: "low-moderate"
-    works: { Alt: "up some", GK: "up a little", GT: "up a little", D: "down a little" }
-    fails: { GK: "down a little" }
-    pleases: ["challengers", "safety"]
-    angers: { allies: "some", firms: "a little" }
-    asymmetries: { A6: -0.5 }
-    commitment: "compute_pact"
-    backing: { any: [{ inPlace: "D07-B" }, { commitment: "coalition" }] }
-  C:
-    label: "Secure national access only"
-    what: "Buy and secure computing capacity for the UK alone, outside any bloc."
-    hard: "Chips are scarce and sellers favour bloc members, so the UK pays more and gets less."
-    case: "Those who want guaranteed access without taking sides."
-    upside: "Some independence from the blocs."
-    risk: "Expensive and small in scale."
-    stories: { works: "The UK secures some capacity of its own.", half: "A little capacity is secured, at a high price.", fails: "Costs rise with little capacity gained." }
-    national: true
-    cost: { budget: 3 }
-    feasibility: "moderate"
-    works: { Alt: "up a little", D: "down a little" }
-    fails: { E: "down a little" }
-    pleases: ["allies"]
-    angers: { treasury: "a little" }

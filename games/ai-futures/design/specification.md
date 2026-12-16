@@ -485,9 +485,9 @@ In S1 and S2 the warning rises one level, since the framework places existential
 | A3 Reversibility | L7 up | Ending a programme or leaving a commitment costs its upkeep again | D05-C, D06-C, D09-B, D10-A, D11-B |
 | A4 Incentives | L2, L5 up; L8 down | | D03-A, D07-C, EV09 response B |
 | A5 Information | L9 down | At 4 or more, capability, safety and harm are shown as ranges (fog) | D01-B, D02-A, D02-C, D04-B, D09-C |
-| A6 Power | L6 up | Options confronting power are less feasible (3.9) | D05-B, D06-B, D07-B, D08-B, D10-A, D11-B, D11-C |
+| A6 Power | L6 up | Options confronting power are less feasible (3.9) | D05-B, D06-B, D07-B, D08-A, D10-A, D11-B, D11-C |
 
-Some options raise an asymmetry (for example strategic champions, D05-A, raise A6; a chip bloc, D08-A, raises A2). Asymmetries change by the amounts in the option catalogue, kept between 1 and 5.
+Some options raise an asymmetry (for example strategic champions, D05-A, raise A6; a joint ban on Chinese models, D08-C, raises A2). Asymmetries change by the amounts in the option catalogue, kept between 1 and 5.
 
 ---
 
@@ -502,7 +502,7 @@ Six stages over about ten years. Each stage has a decision at home and then one 
 | 1 | 2027 | Choosing the UK's stance | D01 National strategy | D02 The G20 presidency |
 | 2 | 2028–29 | Frontier safeguards | D03 Frontier safeguards | D04 International safety standards |
 | 3 | 2030–31 | Competition and alliances | D05 Market structure | D06 Alliances and coalitions |
-| 4 | 2032–33 | Compute and investment | D07 Compute and investment | D08 Chips, compute and access |
+| 4 | 2032–33 | Compute and investment | D07 Compute and investment | D08 Open models from China |
 | 5 | 2034–35 | Dependency and resilience | D09 Procurement and resilience | D10 Cross-border resilience and provider accountability |
 | 6 | 2036 | Renewal and settlement | D11 Institutional renewal | D12 Strategic settlement |
 
@@ -579,9 +579,8 @@ Decisions are numbered in campaign order: each stage's home decision is odd and 
 |---|---|---|---|
 | Testing network | D02-A, D02-B | D03-A | D03-C |
 | Safety standards | D04-A | D11-B | EV01 response A, EV05 response A |
-| Alliance | D06-A | D07-A, D08-A | none scheduled |
-| Coalition | D06-B | D07-B, D09-B, D11-B | D07-A, D08-A |
-| Compute pact | D08-B | D09-B | D09-A |
+| Alliance | D06-A | D07-A, D08-C | D08-A |
+| Coalition | D06-B | D07-B, D09-B, D11-B | D07-A |
 | Accountability compact | D10-A | D11-B | EV07 response A |
 | Growth pledge | D01-A | D03-C, D05-A, D07-A, D12-A | D03-A, D05-B, D11-B |
 | Governance pledge | D01-B | D03-A, D05-B, D09-C, D11-B | D03-C, D05-A, D09-A |
@@ -650,17 +649,19 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
-| A Major provider partnership (old D03-A) | B2 | High | A +some; D +some; P +a little; CM (n) −a little | E −a little | Firms; Treasury | Challengers (some); Workers (a little) | Raises A3 by 0.5. Programme: provider contract (ongoing: D +0.1) | Backs D08-A |
-| B Public and competitive compute (old D03-B) | B3 C3 | Moderate | Alt +some; D −a little; P −a little | E −a little | Challengers; Safety | Treasury (some); Firms (a little) | Reduces A6 by 0.5. Operational lock-in applies. Programme: public compute (ongoing: Alt +0.1) | Backs D08-B |
+| A Major provider partnership (old D03-A) | B2 | High | A +some; D +some; P +a little; CM (n) −a little | E −a little | Firms; Treasury | Challengers (some); Workers (a little) | Raises A3 by 0.5. Programme: provider contract (ongoing: D +0.1) | Backs D08-C |
+| B Public and competitive compute (old D03-B) | B3 C3 | Moderate | Alt +some; D −a little; P −a little | E −a little | Challengers; Safety | Treasury (some); Firms (a little) | Reduces A6 by 0.5. Operational lock-in applies. Programme: public compute (ongoing: Alt +0.1) | none |
 | C Conditional public finance (old D07-B) | C2 | Moderate–high | E +some; Fin (n) −a little | none | Treasury | Firms (a little) | Reduces A4 by 0.5. Sets "conditional finance" (protects against EV04) | none |
 
-**D08 Chips, compute and access** (table; new, grown from old D03-C)
+**D08 Open models from China** (table; new, 16 December 2026, at the owner's request, replacing "Chips, compute and access": whether countries should use Chinese open-weight models. It sets society's ability to choose, through alternatives and dependence, against safety and the alliance)
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
-| A Join an allied chip and compute bloc | B1 | Moderate–high | CM −a little; A +a little; D +a little; FS +a little | none | Allies; Firms | Challengers (a little); Safety (a little) | Collective. Raises A2 by 0.5 (blocs divide the world) | Backed by the alliance commitment or D07-A in place |
-| B Pooled international compute for public-interest work (old D03-C) | B2 | Low–moderate | Alt +some; GK +a little; GT +a little; D −a little | GK −a little | Challengers; Safety | Allies (some); Firms (a little) | Collective. Reduces A6 by 0.5. Commitment: compute pact | Backed by D07-B in place or the coalition commitment |
-| C Secure national access only | B3 | Moderate | Alt +a little; D −a little | E −a little | Allies | Treasury (a little) | National | none needed |
+| A Test them, then use them on UK soil | B2 C1 | Moderate | Alt +some; D −a little; P −a little; A +a little | S −a little; GK −a little | Challengers; Treasury | Allies (a lot); Firms (some) | National. Reduces A6 by 0.5 | none needed |
+| B Keep them out of government, allow them elsewhere | C2 | Moderate–high | R +a little; S +a little; Alt +a little | none | Safety | Challengers (a little) | National | none needed |
+| C Ban them alongside allies | B1 | High | GK +a little; S +a little; D +a little; Alt −a little | none | Allies; Firms | Challengers (some); Treasury (a little) | Collective. Raises A2 by 0.5 (blocs divide the world) | Backed by the alliance commitment or D07-A in place |
+
+The old D08 (an allied chip bloc, pooled public-interest compute, national access only) is retired: joining a bloc is D06-A, chip scarcity comes through EV03 and EV12, and national access alone was not a real choice. Its compute pact goes with it.
 
 #### Stage 5 (2034–35): dependency and resilience
 
@@ -1024,7 +1025,7 @@ Building the data files and the model core (build plan, steps 1 and 2) needed an
 | G5 | Your contribution (5.1) | Each decision's direct effects as recorded, summed as absolute changes to driver components and outcomes (after the national share). The two or three largest are named. Luck: a "works" when its chance was below 35%, or a "fails" when it was 60% or more. No counterfactual replay in the first version. |
 | G6 | Test thresholds (section 9) | In the build plan's test table (step 4); the main ones: "reachable" means the final scenario in at least 2% of games for some player in some environment; "rarely last" means an average stay under two stages; "more" or "differ" means by at least 0.3 on the 1–5 scale or 10 points of chance. |
 | G7 | Order within a stage (3.3) | (1) Start: Budget and Capacity refill, programme upkeep is paid or the programme erodes, relationships drift. (2) Home decision: costs and angered groups at once, roll, effects, pleased or let-down groups, programmes and flags; standing recalculated. (3) Table decision: the same, plus commitments made or breached; standing recalculated. (4) Surprise: draw, response, effects. (5) World: the world pull, then the loops, then the consequence rules, then drivers, agency, safeguards, the warning and the scenario. (6) Recap: help and trouble, Support, the removal check, the standing record fades, programme review. |
-| G8 | Which options are "technical" or "need approval" (4.4) | Tagged in each decision file. Technical (+10 at X ≥ 3.5): D01-B, D02-A, D02-B, D02-C, D04-B, D09-C. Needs approval (+10 at Support ≥ 4): D01-A, D01-B, D04-A, D05-A, D05-B, D06-B, D07-B, D10-A, D11-C, D12-B. Options whose own modifiers already use X or Support (D03-A, D11-B) do not count it twice. |
+| G8 | Which options are "technical" or "need approval" (4.4) | Tagged in each decision file. Technical (+10 at X ≥ 3.5): D01-B, D02-A, D02-B, D02-C, D04-B, D08-A, D09-C. Needs approval (+10 at Support ≥ 4): D01-A, D01-B, D04-A, D05-A, D05-B, D06-B, D07-B, D10-A, D11-C, D12-B. Options whose own modifiers already use X or Support (D03-A, D11-B) do not count it twice. |
 | G9 | Surprise responses (4.8) | Certain: no roll, unless the file says otherwise (EV07's "activate alternatives" works only if its condition holds). |
 | G10 | Emergency (3.10) | "An emergency response is offered as a surprise": a tenth surprise, **EV10 Emergency**, forced (not drawn) when the warning has been critical for two stages running. Its two responses are placeholders in its file. [DECIDE] |
 | G11 | "Q rose little last stage" (L8) | Q rose by less than 0.1. |
