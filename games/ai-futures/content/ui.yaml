@@ -11,3 +11,40 @@ error:
   heading: Something went wrong
   text: The game hit a problem. Your saved game is still on this device.
   retry: Try again
+# What makes an option harder or easier, in real-world terms (the chance modifiers, 4.4). up: when it helps; down:
+# when it hurts. {group} is the group's name. The text play shows these beside the odds and with each result.
+chance:
+  base:
+    high: "Mostly in the government's own hands."
+    moderate-high: "Achievable, with some obstacles."
+    moderate: "Achievable, but others must play their part."
+    low-moderate: "Hard: it needs others to cooperate, and they can say no."
+    low: "Very hard: it needs many to act together, and any of them can block it."
+  reasons:
+    expertise: { up: "The UK has the expertise in government to do this well." }
+    support: { up: "Broad public and political backing makes it easier to push through." }
+    hostile: { down: "{group} are already hostile and influential, and will work to block it." }
+    cooperation: { up: "Other countries are in a cooperative mood.", down: "Other countries trust each other too little to commit." }
+    collective action: { down: "Each country is waiting for the others to go first." }
+    standing: { up: "Partners take the UK seriously.", down: "Partners doubt the UK will deliver." }
+    backed: { up: "The UK's own rules back up what it is asking of others." }
+    unbacked: { down: "The UK is asking others to do what it has not done at home." }
+    world: { up: "Other countries are regulating too, so acting does not leave the UK exposed.", down: "Few other countries are regulating, so acting alone looks risky to investors and ministers." }
+    commitment: { up: "It fits what the UK has already promised, so the machinery is in place." }
+    lockIn: { down: "Power is so concentrated that the firms can resist almost anything." }
+    group: { up: "Recent events have made people more willing to act.", down: "Recent events have made people less willing to act." }
+    option:X: { up: "The UK has the expertise in government to do this well." }
+    option:P: { down: "A few firms hold so much power that they can resist it." }
+    option:D: { down: "The UK depends so much on a few providers that changing course is hard." }
+    option:Support: { up: "Broad public and political backing makes it easier to push through." }
+    option:Leg: { up: "People trust public institutions enough to back it." }
+# One-line introductions, each shown the first time the idea matters in a game (playtest round). Placeholder.
+learn:
+  play: "A decade in {stages} stages. In each, you face decisions at home and at the international table, and the world may surprise you. The UK cannot steer the world alone, but it can set an example and bring others together."
+  drivers: "Three forces decide where the world goes: what AI can do, who controls it, and how well it is governed. The UK can nudge them, not set them."
+  uk: "At home you are judged on four things: safety, people's wellbeing, the country's resilience, and economic gain."
+  groups: "Every choice pleases some groups and angers others. Angry, influential groups make your next choices harder, and public mood decides elections."
+  readiness: "At the table, what counts is whether the world is ready to act together when a crisis comes. Readiness grows with cooperation, governance, the agreements in force and the UK's standing."
+  loops: "Feedback loops: once a trend starts, it feeds itself. These were the strongest last stage, and they keep pushing unless something breaks them."
+  asymmetries: "Built-in imbalances tilt the world towards growth and concentration, and away from governance. Some of your choices narrow them."
+  commitments: "What you promise becomes a commitment: choices that fit it come easier, and breaking it costs trust."

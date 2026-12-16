@@ -80,3 +80,16 @@ export function tilt(m: FuturesModel, st: State, loopId: string) {
 export function quoteFor(m: FuturesModel, id: string, shown: Set<string>) {
   return [...m.quotes].filter((q) => (q.at ?? []).includes(id) && !shown.has(q.id)).sort((a, b) => b.rating - a.rating || a.id.localeCompare(b.id))[0] ?? null;
 }
+
+// An option's chance in real-world words (playtest round, 16 December 2026): how hard it is to begin with, then what
+// helps and what hurts now, from content/ui.yaml chance. A modifier with no words is left out rather than shown as code.
+export function chanceReasons(m: FuturesModel, key: string, mods: { why: string; add: number }[]) {
+  const c = m.ui.chance ?? {}, o = m.options[key];
+  const helps = new Set<string>(), hurts = new Set<string>();
+  for (const x of mods) {
+    const [kind, arg] = x.why.startsWith('hostile:') ? ['hostile', x.why.slice(8)] : x.why.startsWith('group:') ? ['group', ''] : [x.why, ''];
+    const text: string | undefined = c.reasons?.[kind]?.[x.add > 0 ? 'up' : 'down'];
+    if (text) (x.add > 0 ? helps : hurts).add(text.replace('{group}', arg ? m.groups[arg].name : ''));
+  }
+  return { base: (o.feasibility && c.base?.[o.feasibility]) || '', helps: [...helps], hurts: [...hurts] };
+}

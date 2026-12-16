@@ -8,9 +8,14 @@ title: "Institutional renewal"
 question: "How far should the UK go in renewing its institutions?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "Trust in UK government is low, and oversight of AI is spread across many sector regulators."
+stakes: "By now, power and dependence have built up. Renewing institutions can restore the country's ability to steer, but the deeper the reform, the stronger the resistance."
 options:
   A:
     label: "Incremental reform"
+    case: "Existing institutions: improving what we have is more realistic than starting again."
+    upside: "Steady improvement with little conflict."
+    risk: "May not touch the real sources of power; safety groups and workers want more."
+    stories: { works: "Oversight and accountability improve.", half: "Procedures improve, but real leverage does not return.", fails: "Vested interests absorb the reforms." }
     feasibility: "moderate-high"
     works: { GN: "up a little", Leg: "up a little" }
     fails: {}
@@ -18,6 +23,10 @@ options:
     angers: { safety: "a little", workers: "a little" }
   B:
     label: "Structural reform"
+    case: "Regulators and challengers: the underlying balance of power has to change."
+    upside: "Real leverage and alternatives restored."
+    risk: "The firms will fight it hard, and it is much harder if power and dependence are already high."
+    stories: { works: "Reform breaks up concentrations and restores public leverage.", half: "Reform succeeds in some sectors only.", fails: "Opposition and the costs of change defeat the reform." }
     lockIn: "political"
     cost: { capacity: 3 }
     feasibility: "moderate"
@@ -30,6 +39,10 @@ options:
     asymmetries: { A6: -1, A3: -0.5 }
   C:
     label: "Coalition-led renewal"
+    case: "Civil society and workers: lasting reform needs broad public backing."
+    upside: "Durable legitimacy and stronger institutions."
+    risk: "Slow to build, and the Treasury worries about the cost."
+    stories: { works: "A broad coalition backs the reform and keeps it going.", half: "Agreement is narrower than hoped.", fails: "The coalition splinters." }
     tags: ["approval"]
     cost: { capacity: 2 }
     feasibility: "low-moderate"

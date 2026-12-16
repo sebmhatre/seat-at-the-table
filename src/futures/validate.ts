@@ -4,7 +4,7 @@ import { effectNumber, type FutureFiles } from './model.ts';
 
 const DECISION_FIELDS = new Set(['label', 'from', 'collective', 'national', 'tags', 'lockIn', 'cost', 'feasibility', 'modifiers',
   'works', 'half', 'fails', 'supporters', 'pleases', 'angers', 'asymmetries', 'programme', 'commitment', 'flags', 'backing',
-  'closedWhen', 'worksIf', 'breaks', 'next', 'lapse']);
+  'closedWhen', 'worksIf', 'breaks', 'next', 'lapse', 'case', 'upside', 'risk', 'stories']);
 const WRITTEN_TAGS = new Set(['technical', 'approval', 'safeguards']);
 const CONDITION_KEYS = ['high', 'low', 'above', 'warning', 'qRoseBelow', 'any', 'all'];
 const WARNING_LEVELS = ['limited', 'serious', 'critical', 'emergency'];

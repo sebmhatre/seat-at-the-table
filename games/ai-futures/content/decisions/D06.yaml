@@ -8,9 +8,14 @@ title: "Alliances and coalitions"
 question: "Who should the UK stand with as the race sharpens?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "The UK signed a technology partnership with the US in 2025 and also works on AI with the EU and other partners."
+stakes: "As the race sharpens, the UK must decide who it stands with. A close alliance brings access and security; a broad coalition can shape the rules; going alone protects independence."
 options:
   A:
     label: "Strategic alliance with a leading power"
+    case: "Security officials: a trusted, powerful partner offers access and protection."
+    upside: "Access to compute, chips and intelligence; allies and firms approve."
+    risk: "Ties the UK to the partner's race; dependence grows; safety groups object."
+    stories: { works: "A close AI partnership gives the UK privileged access.", half: "Access improves, with more strings attached.", fails: "The partner puts its own interests first." }
     from: "old D05-A"
     collective: true
     feasibility: "moderate-high"
@@ -22,6 +27,10 @@ options:
     backing: { any: [{ inPlace: "D01-A" }, { inPlace: "D05-A" }, { var: "A", atLeast: 3.5 }] }
   B:
     label: "Broad public-interest coalition"
+    case: "Diplomats and regulators: many countries together can shape the rules and resist concentration."
+    upside: "Collective leverage over the largest firms, and a commitment that eases reform at home."
+    risk: "Hard to hold together; the security establishment prefers a close ally; closed if the UK is building its own champions."
+    stories: { works: "A coalition of countries agrees common rules on AI markets and safety.", half: "The coalition agrees only limited standards.", fails: "Members' priorities clash, and the coalition stalls." }
     from: "old D05-B"
     collective: true
     tags: ["approval"]
@@ -38,6 +47,10 @@ options:
     closedWhen: { when: [{ chosen: "D05-A" }], reason: "The UK cannot argue against concentration while building its own champions." }
   C:
     label: "Go it alone: national capability"
+    case: "Those who want the UK able to act without depending on anyone."
+    upside: "Capability of its own, and a stronger bargaining position."
+    risk: "Expensive; allies are unhappy; the UK has less say in international rules."
+    stories: { works: "The UK builds capability of its own.", half: "Some dependence on others falls.", fails: "Costs mount, and the UK cannot reach the scale it needs." }
     from: "old D05-C"
     national: true
     cost: { budget: 3 }

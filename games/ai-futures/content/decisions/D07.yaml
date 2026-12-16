@@ -8,9 +8,14 @@ title: "Compute and investment"
 question: "How should the UK secure the computing power it needs?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "The UK is building public computing power, such as the Isambard-AI supercomputer, and AI Growth Zones, while most capacity belongs to a few US firms."
+stakes: "AI runs on computing power, and most of it belongs to a few US firms. How the UK secures compute decides how fast it can move, and how dependent it becomes."
 options:
   A:
     label: "Major provider partnership"
+    case: "Industry and the Treasury: a big provider can deliver capacity fast and cheaply."
+    upside: "Quick, reliable capacity at low cost."
+    risk: "Deeper dependence on one provider; challengers lose out; it may break a coalition commitment."
+    stories: { works: "A major provider builds large capacity in the UK.", half: "Costs and commitments rise before the capacity arrives.", fails: "The promised capacity is late and disappoints." }
     from: "old D03-A"
     cost: { budget: 2 }
     feasibility: "high"
@@ -22,6 +27,10 @@ options:
     programme: { id: "provider_contract", name: "Provider contract", ongoing: { D: 0.1 } }
   B:
     label: "Public and competitive compute"
+    case: "Researchers and smaller firms: public and competitive capacity keeps options open."
+    upside: "Alternatives to the giants, and less dependence."
+    risk: "Expensive and slow; the Treasury objects; harder once dependence is deep."
+    stories: { works: "Public and competitive capacity comes on stream.", half: "Costs rise and access stays limited.", fails: "The infrastructure proves costly and badly run." }
     from: "old D03-B"
     tags: ["approval"]
     lockIn: "operational"
@@ -35,6 +44,10 @@ options:
     programme: { id: "public_compute", name: "Public compute", ongoing: { Alt: 0.1 } }
   C:
     label: "Conditional public finance"
+    case: "The Treasury: public money should come with milestones and limits."
+    upside: "Discipline over spending, and protection if the bubble bursts."
+    risk: "The firms dislike the strings, and it adds no capacity."
+    stories: { works: "Support is tied to milestones, and the public's exposure is limited.", half: "Exemptions weaken the conditions.", fails: "The conditions are set but ignored in practice." }
     from: "old D07-B"
     cost: { capacity: 2 }
     feasibility: "moderate-high"

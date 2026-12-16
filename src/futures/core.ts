@@ -101,7 +101,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     if (!o.feasibility) return { chance: null, mods: [] };
     const r = m.rules, mods: { why: string; add: number }[] = [];
     const add = (why: string, n: number) => mods.push({ why, add: n });
-    for (const x of o.modifiers) if (holds(m, st, x.when, level)) add('option', x.add);
+    for (const x of o.modifiers) if (holds(m, st, x.when, level)) add(`option:${x.when[0]?.var ?? ''}`, x.add);
     if (o.tags.includes('technical') && holds(m, st, r.modifiers.technical.when, level)) add('expertise', r.modifiers.technical.add);
     if (o.tags.includes('approval') && holds(m, st, r.modifiers.approval.when, level)) add('support', r.modifiers.approval.add);
     for (const g of Object.keys(o.angers))

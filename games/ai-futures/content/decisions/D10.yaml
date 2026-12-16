@@ -8,9 +8,14 @@ title: "Cross-border resilience and provider accountability"
 question: "Partners want common rules for AI in public services. What does the UK offer?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "UK financial regulators can now oversee critical third parties, such as the technology providers that banks and insurers depend on."
+stakes: "When a few providers run critical services across many countries, one failure can hit them all. Common rules could make providers answerable, if countries act together."
 options:
   A:
     label: "Provider accountability compact"
+    case: "Allies and safety groups: shared rules on audit, exit and continuity make providers answerable."
+    upside: "Real leverage over the largest providers, less dependence, and a lasting commitment."
+    risk: "The leading firms will fight it hard; hard to agree; impossible if you have just signed away exit rights."
+    stories: { works: "Partners agree common rules on audit, exit and continuity.", half: "The rules are agreed but cover only some services.", fails: "The firms and some partners block the compact." }
     collective: true
     tags: ["approval"]
     lockIn: "political"
@@ -26,6 +31,10 @@ options:
     closedWhen: { when: [{ chosen: "D09-A", result: "works" }], reason: "The UK cannot demand exit rights it has just signed away." }
   B:
     label: "Shared contingency arrangements"
+    case: "Partners: when one country's service fails, others can step in."
+    upside: "Better resilience through cooperation."
+    risk: "Needs alternatives at home to work; the Treasury grumbles."
+    stories: { works: "Partners agree to back each other up.", half: "Coverage stays incomplete.", fails: "The arrangements exist on paper only." }
     from: "old D10-C"
     collective: true
     cost: { capacity: 2 }
@@ -37,6 +46,10 @@ options:
     backing: [{ var: "Alt", atLeast: 3 }]
   C:
     label: "Rely on provider assurances"
+    case: "The Treasury and the firms: providers know best how to keep their services running."
+    upside: "Cheap and easy."
+    risk: "Takes providers at their word: if it goes wrong, the damage doubles."
+    stories: { works: "Providers promise, and deliver, better recovery plans.", half: "Common weak points remain.", fails: "The assurances quietly fall short." }
     from: "old D10-A"
     national: true
     cost: { budget: 1 }

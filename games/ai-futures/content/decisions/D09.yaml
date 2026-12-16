@@ -8,9 +8,14 @@ title: "Procurement and resilience"
 question: "How should public services buy AI from now on?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "Much of UK government runs on a few US cloud providers, and the Competition and Markets Authority has found competition concerns in cloud services."
+stakes: "Public services are starting to depend on AI. Buying it the easy way now can lock them in for years; keeping options open costs more today."
 options:
   A:
     label: "Integrated platform"
+    case: "Service managers in the NHS and local government: one integrated system is simpler to run."
+    upside: "Better services, quickly and cheaply."
+    risk: "Locks services into one provider: if it fails, they fail; it closes the door to demanding accountability abroad."
+    stories: { works: "Services improve on a single integrated platform.", half: "Gains come with integration problems.", fails: "Outages hit services, and the contract is hard to leave." }
     from: "old D09-A"
     cost: { budget: 2 }
     feasibility: "high"
@@ -22,6 +27,10 @@ options:
     programme: { id: "platform_contract", name: "Platform contract", ongoing: { D: 0.1 } }
   B:
     label: "Modular suppliers with independent fallbacks"
+    case: "Digital specialists: interchangeable suppliers and tested fallbacks keep services safe."
+    upside: "Less dependence and real resilience."
+    risk: "Costly to set up; the big firms and the Treasury object; impossible once dependence is too deep."
+    stories: { works: "Services can switch suppliers, and keep running if one fails.", half: "Migration is slow and costly.", fails: "Fragmented systems make services worse." }
     from: "old D09-B and D10-B"
     lockIn: "operational"
     cost: { capacity: 3, budget: 2 }
@@ -34,6 +43,10 @@ options:
     programme: { id: "fallbacks", name: "Fallbacks", ongoing: { R: 0.1 } }
   C:
     label: "Retained public capability"
+    case: "Senior civil servants and unions: if no one inside government understands these systems, no one can check them or replace them."
+    upside: "Lasting public expertise and resilience."
+    risk: "High running costs every year, and the Treasury objects."
+    stories: { works: "Expert teams stay in government and can test and run their own tools.", half: "Expert teams survive only in priority services.", fails: "Private pay pulls the experts away faster than departments can hire." }
     from: "old D09-C"
     tags: ["technical", "safeguards"]
     cost: { budget: 3 }

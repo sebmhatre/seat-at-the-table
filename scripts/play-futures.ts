@@ -10,7 +10,7 @@
 //   npm run play:futures -- --seed 42 --env persistent
 //   npm run play:futures -- --rules files        the rules as they are in the files, without the trial tuning
 //   npm run play:futures -- --auto random        let a computer player choose (random, first, readsOdds)
-//   npm run play:futures -- --quiet              shorter briefings
+//   npm run play:futures -- --full               the developer view: every number, from the first stage
 //   npm run play:futures -- --no-debrief         skip the replays at the ending (faster)
 // At a prompt: a letter to choose, "?" to see the groups and readiness, "q" to stop.
 import { createInterface } from 'node:readline/promises';
@@ -24,14 +24,14 @@ import { ending } from '../src/futures/ending.ts';
 import { PLAYERS } from '../src/futures/play.ts';
 import { mulberry32 } from '../src/engine/rng.ts';
 import { derived, standing, strengthWord, support, weight, wordFor, WARNINGS } from '../src/futures/state.ts';
-import { attribution, DRIVER_PARTS, fogRange, heading, quoteFor, readinessParts, tilt } from '../src/futures/explain.ts';
+import { attribution, chanceReasons, DRIVER_PARTS, fogRange, heading, quoteFor, readinessParts, tilt } from '../src/futures/explain.ts';
 import { decisiveMoment, otherFutures, otherWorlds, whatIf } from '../src/futures/debrief.ts';
 
 const arg = (name: string) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const seed = Number(arg('seed') ?? Math.floor(Math.random() * 1e6));
 const env = arg('env');
 const auto = arg('auto');
-const quiet = process.argv.includes('--quiet');
+const full = process.argv.includes('--full');
 const debrief = !process.argv.includes('--no-debrief');
 const rules = arg('rules') ?? 'trial';
 
@@ -73,6 +73,9 @@ const groupWord = (x: number) => wordFor(m.rules.groups.words, x);
 const asymName = (a: string) => `${m.asymmetries[a].name} (${a})`;
 const loopName = (id: string) => `${m.loops[id].name} (${id})`;
 const shownQuotes = new Set<string>();
+// Ideas introduced so far (playtest round): each gets its one-line introduction the first time it matters.
+const learned = new Set<string>();
+const learn = (id: string, indent = '  ') => { if (learned.has(id)) return; learned.add(id); const s = m.ui.learn?.[id]; if (s) out(wrap(s.replace('{stages}', String(m.rules.stages.length)), indent)); };
 let ledgerSeen = 0;
 
 // A variable's value, or a range under fog (A5 Information).
@@ -83,10 +86,11 @@ const barOf = (k: string) => (fogRange(m, g.st, k, seed) ? '░'.repeat(10) : ba
 function opening() {
   const w = m.starts.worlds[g.st.world!];
   rule('AI Futures');
-  out(wrap(m.starts.common));
-  out('');
+  for (const b of m.starts.beats ?? [m.starts.common]) { out(wrap(b)); out(''); }
   out(`  Your world: ${w.name}. ${w.assumption}`);
   out(wrap(w.text));
+  out('');
+  learn('play');
 }
 
 function header() {
@@ -96,7 +100,8 @@ function header() {
   out(`  Where the world is: ${scen(p.scenario)}${p.between ? `, between it and ${scen(p.between)}` : ''}`);
   const h = heading(m, s);
   if (h) out(`  If nothing changes, it is heading towards: ${scen(h.scenario)}`);
-  out(`  Warning: ${WARNINGS[s.warning]}    Tractability: ${s.environment} (T ${f2(g.tractability())})`);
+  if (full) out(`  Warning: ${WARNINGS[s.warning]}    Tractability: ${s.environment} (T ${f2(g.tractability())})`);
+  if (!full) { out(`  Budget ${s.budget}   Capacity ${s.capacity}   Support ${groupWord(support(m, s))}   Standing ${wordFor(m.rules.standing.words, standing(m, s))}`); return; }
   out(`  Budget ${s.budget}   Capacity ${s.capacity}   Support ${f2(support(m, s))} (${groupWord(support(m, s))})   Standing ${f2(standing(m, s))} (${wordFor(m.rules.standing.words, standing(m, s))})   Share ${f2(g.share())}`);
 }
 
@@ -113,17 +118,19 @@ function briefing() {
   header();
   const s = g.st, d = derived(m, s.v), p = place(), q = prevPlace();
   out('\n  The drivers');
+  learn('drivers', '    ');
   for (const k of ['C', 'F', 'G'] as const) {
     const change = q ? (p as any)[k] - (q as any)[k] : 0;
     const contest = Object.values<any>(m.contests).find((c) => c.driver === k);
     out(`    ${pad(name(k), 34)} ${bar(d[k])} ${f2(d[k])} ${q ? signed(change) : ''}   ${contest?.name ?? ''}`);
   }
   out('\n  The UK');
+  learn('uk', '    ');
   for (const k of ['S', 'W', 'R', 'E']) out(`    ${pad(name(k), 34)} ${barOf(k)} ${valueOf(k)}`);
+  if (!full && fogRange(m, s, 'S', seed) && !learned.has('fog')) { learned.add('fog'); out(wrap('Fog: no one can yet measure how safe these systems are, so safety shows only as a range. Public expertise narrows it.', '    ')); }
   out(`    ${pad(name('V'), 34)} ${bar(d.V)} ${f2(d.V)}`);
-  out('');
-  readinessLine();
-  if (!quiet) {
+  if (full) { out(''); readinessLine(); }
+  if (full) {
     out('\n  Under the surface');
     for (const k of ['Q', 'A', 'P', 'D', 'GN', 'X', 'Alt', 'Leg', 'H', 'GK']) out(`    ${pad(name(k), 34)} ${barOf(k)} ${valueOf(k)}`);
     out('    The asymmetries (higher tilts the world towards growth and entrenchment):');
@@ -133,19 +140,26 @@ function briefing() {
   const loops = Object.entries(s.loopStrengths).filter(([, x]) => x >= m.rules.loops.strength.none).sort((a, b) => b[1] - a[1]).slice(0, 4);
   if (loops.length) {
     out('\n  Strongest loops last stage');
+    learn('loops', '    ');
     for (const [id, x] of loops) {
       const t = tilt(m, s, id), pct = Math.round((t.factor - 1) * 100);
       out(`    ${pad(`${m.loops[id].name} (${id} ${m.loops[id].framework})`, 62)} ${strengthWord(m, x)} ${f2(x)}`);
+      if (pct && !learned.has('asymmetries')) learn('asymmetries', '      ');
       if (pct) out(`      ${pct > 0 ? 'strengthened' : 'weakened'} ${Math.abs(pct)}% by ${asymName(t.asym)}`);
     }
   }
   if (s.programmes.length) out(`\n  Programmes: ${s.programmes.map((pr) => `${pr.name} (${pr.status}${pr.paused ? ', paused' : ''}${pr.eroded ? ', eroding' : ''})`).join('; ')}`);
+  if (Object.keys(s.commitments).length) learn('commitments');
   if (Object.keys(s.commitments).length) out(`  Commitments: ${Object.keys(s.commitments).map((c) => `${m.commitments[c].name}${s.pending.some((p) => p.commitment === c) ? ' (signed, awaiting ratification)' : ''}`).join(', ')}`);
   if (m.rules.election?.on && m.rules.election.stages.includes(s.stage)) out('\n  ! A general election comes at the end of this stage. Public mood decides it.');
   if (s.supportLowRun === 1) out(`\n  ! The minister: support is thin. One more stage like this and you are out.`);
 }
 
 function groups(withReadiness = false) {
+  if (withReadiness && !full) {
+    out('\n  Under the surface');
+    for (const k of ['Q', 'A', 'P', 'D', 'GN', 'X', 'Alt', 'Leg', 'H', 'GK']) out(`    ${pad(name(k), 34)} ${barOf(k)} ${valueOf(k)}`);
+  }
   out('\n  Groups                          feeling        weight');
   for (const id of Object.keys(m.groups)) out(`    ${pad(m.groups[id].name, 30)} ${pad(`${groupWord(g.st.rel[id])} ${f2(g.st.rel[id])}`, 15)} ${f2(weight(m, g.st, id))}`);
   out(`    Public mood (decides elections): ${f2(g.publicMood())}`);
@@ -161,6 +175,10 @@ function showOption(o: OptionView) {
   if (!o.available) { out(`${head}\n     ✗ ${o.closed}`); return; }
   const ch = o.chance ? `${o.word} (${o.chance[0]}% works, ${o.chance[1]}% half, ${o.chance[2]}% fails)` : 'Certain';
   out(`${head}\n     ${ch}`);
+  const opt = m.options[o.key];
+  if (opt.case) out(wrap(`Who backs it: ${opt.case}`, '     '));
+  if (opt.upside) out(wrap(`Could lead to: ${opt.upside}`, '     '));
+  if (opt.risk) out(wrap(`Risk: ${opt.risk}`, '     '));
   const cost = [o.cost.budget ? `Budget ${o.cost.budget}` : '', o.cost.capacity ? `Capacity ${o.cost.capacity}` : ''].filter(Boolean).join(', ') || 'no cost';
   out(`     Cost: ${cost}`);
   const groupsLine = [...o.pleases.map((x) => `+ ${gname(x)}`), ...Object.entries(o.angers).map(([x, n]) => `− ${gname(x)} (${sizeWord(n)})`)].join('   ');
@@ -168,12 +186,27 @@ function showOption(o: OptionView) {
   if (o.backed) out(`     ${o.backed === 'backed' ? '✓ Backed at home' : '! Not backed at home: failure costs standing'}`);
   if (o.matches.length) out(`     Fits the ${o.matches.map((c) => m.commitments[c].name).join(', ')}`);
   if (o.breaches.length) out(`     ! Breaks the ${o.breaches.map((c) => m.commitments[c].name).join(', ')}`);
-  const opt = m.options[o.key];
+  if (!full) {
+    const why = o.chance ? chanceReasons(m, o.key, o.modifiers) : null;
+    if (why && (why.helps.length || why.hurts.length)) out(wrap(`The odds now: ${[...why.helps.map((x) => `+ ${x}`), ...why.hurts.map((x) => `− ${x}`)].join(' ')}`, '     '));
+    return;
+  }
   const eff = Object.entries(opt.works).map(([k, c]) => `${k} ${signed(c.change)}${m.variables[k].scope === 'global' && !c.full ? ' (shared)' : ''}`).join(', ');
   if (eff) out(`     If it works: ${eff}`);
   for (const [a, x] of Object.entries(opt.asymmetries)) out(`     ${x < 0 ? 'Narrows' : 'Widens'}: ${asymName(a)} by ${Math.abs(x)}`);
   if (opt.collective && opt.commitment && m.rules.diplomacy?.on) out('     An agreement: half its effect when signed, the rest when ratified next stage');
   if (o.modifiers.length) out(`     Chance moved by: ${o.modifiers.map((x) => `${WHY[x.why] ?? x.why} ${x.add > 0 ? '+' : ''}${x.add}`).join(', ')}`);
+}
+
+// What happened, in real-world terms (playtest round): the option's story for the result, then what weighed on it.
+function explainResult(v: OptionView, result: string) {
+  const opt = m.options[v.key], story = (opt.stories as any)[result];
+  if (story) out(wrap(story, '  '));
+  if (!v.chance || result === 'works' && !story) return;
+  const why = chanceReasons(m, v.key, v.modifiers);
+  if (result === 'works') { if (why.helps.length) out(wrap(`It helped that: ${why.helps.join(' ')}`, '  ')); return; }
+  if (!why.hurts.length && v.chance[0] >= 40) { out(wrap(`The odds were fair (${v.chance[0]}% works), but plans like this do not always come together.`, '  ')); return; }
+  out(wrap(`Why it was hard: ${[why.base, ...why.hurts].filter(Boolean).join(' ')}`, '  '));
 }
 
 function showQuote(id: string) {
@@ -294,25 +327,26 @@ async function ask(prompt: string, valid: (s: string) => boolean, step: Exclude<
     if (a === 'q') { out(`Stopped. Seed ${seed}, world ${g.st.world}, choices so far: ${g.choices.join(' ')}`); process.exit(0); }
     if (a === '?') { groups(true); continue; }
     if (valid(a)) return a;
-    out('  Not a choice here. Type a letter shown, "?" for the groups and readiness, or "q" to stop.');
+    out('  Not a choice here. Type a letter shown, "?" for the groups, readiness and the values under the surface, or "q" to stop.');
   }
 }
 
 out(`AI Futures · text play · seed ${seed}${env ? ` · ${env}` : ''} · rules: ${rules === 'trial' ? 'trial tuning, with candidate surprises and tipping points' : 'as in the files'}`);
-out(wrap('A developer view of the real model with placeholder words and uncalibrated numbers. Type a letter to choose, "?" to see the groups and readiness, "q" to stop.', ''));
+out(wrap('A developer view of the real model with placeholder words and uncalibrated numbers. Type a letter to choose, "?" to see more, "q" to stop. Add --full for every number.', ''));
 opening();
 let lastStage = 0;
 for (let guard = 0; guard < 200; guard++) {
   const s = g.current();
   if (s.t === 'end') break;
   if (s.t === 'decision') {
-    if (s.stage !== lastStage) { briefing(); groups(); lastStage = s.stage; ledgerSeen = g.st.ledger.length; }
+    if (s.stage !== lastStage) { briefing(); if (full || s.stage > 1) { groups(); learn('groups', '    '); } lastStage = s.stage; ledgerSeen = g.st.ledger.length; }
     const d = m.decisions[s.id];
     rule(`${s.level === 'home' ? 'At home' : 'At the table'} · ${d.id} ${d.title}`);
     out(wrap(d.question));
+    if (d.stakes) out(wrap(`Why it matters: ${d.stakes}`, '  '));
     if (d.today) out(wrap(`Today: ${d.today} (to be checked)`, '  '));
     showQuote(s.id);
-    if (s.level === 'table') readinessLine();
+    if (s.level === 'table') { if (!learned.has('readiness')) learn('readiness'); readinessLine(); }
     out('');
     for (const o of s.options) showOption(o);
     const pick = (await ask('\n  Your choice: ', (a) => s.options.some((o) => o.letter === a.toUpperCase() && o.available), s)).toUpperCase();
@@ -321,6 +355,7 @@ for (let guard = 0; guard < 200; guard++) {
     const r = g.choose(pick);
     if (v.chance) rolls.push({ option: v.key, chance: v.chance[0], result: r.result! });
     out(`\n  ${v.key} ${v.label}: ${r.result === 'works' ? 'it works' : r.result === 'half' ? 'it half works' : 'it fails'}${r.roll !== null ? ` (rolled ${Math.round(r.roll * 100)})` : ''}`);
+    explainResult(v, r.result!);
     const own = g.st.ledger.slice(ledgerSeen).filter((e) => e.cause === 'decision' || e.cause === 'breach');
     if (own.length) { const net: Record<string, number> = {}; for (const e of own) net[e.v] = (net[e.v] ?? 0) + e.after - e.before; out(wrap(`Changes: ${Object.entries(net).map(([k, x]) => `${name(k)} ${signed(x)}`).join(', ')}`)); }
     loopEffect(r.loops);
@@ -347,6 +382,7 @@ for (let guard = 0; guard < 200; guard++) {
     const r = g.choose(pick);
     if (v.chance) rolls.push({ option: v.key, chance: v.chance[0], result: r.result! });
     out(`\n  ${v.label}: ${r.result === 'works' ? 'done' : r.result === 'half' ? 'half done' : 'it fails'}`);
+    explainResult(v, r.result!);
     loopEffect(r.loops);
     recapReport();
   } else if (s.t === 'review') {

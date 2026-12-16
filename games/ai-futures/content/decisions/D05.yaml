@@ -8,9 +8,14 @@ title: "Market structure"
 question: "How should the UK shape the market for AI?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "The Digital Markets, Competition and Consumers Act 2024 lets the Competition and Markets Authority set rules for firms with strategic market status."
+stakes: "A handful of firms dominate AI. Their scale drives innovation, but it also builds power and dependence that are hard to undo later."
 options:
   A:
     label: "Strategic champions"
+    case: "Industry and the security ministries: the UK needs big national players to compete."
+    upside: "National firms with real scale; allies approve."
+    risk: "Concentrates power at home; challengers lose out; it rules out leading a coalition against concentration."
+    stories: { works: "UK champions grow and win major contracts.", half: "Support helps, but the champions stay small next to the giants.", fails: "Public money props up firms that do not deliver." }
     from: "old D06-A"
     tags: ["approval"]
     cost: { budget: 3 }
@@ -22,6 +27,10 @@ options:
     asymmetries: { A6: 0.5 }
   B:
     label: "Competition enforcement"
+    case: "Regulators and challengers: restrictive practices keep new entrants out and customers locked in."
+    upside: "More competition, more alternatives, less concentrated power."
+    risk: "The giants will fight it in court and in politics, and it gets harder once power is entrenched."
+    stories: { works: "The regulator opens up key markets, and new suppliers get a foothold.", half: "Narrow remedies leave the giants' wider advantages in place.", fails: "Legal and political pushback defeats the case." }
     from: "old D06-B"
     tags: ["approval"]
     lockIn: "political"
@@ -35,6 +44,10 @@ options:
     asymmetries: { A6: -1 }
   C:
     label: "Interoperability"
+    case: "Buyers and smaller firms: if switching is easy, no one gets locked in."
+    upside: "Less dependence and more choice, without a fight in court."
+    risk: "Standards take time and can be ignored, and the big firms still dislike it."
+    stories: { works: "Common standards make it possible to switch providers.", half: "Standards exist, but few use them.", fails: "Standards add complexity without improving choice." }
     from: "old D06-C"
     cost: { capacity: 2, budget: 2 }
     feasibility: "moderate"

@@ -12,6 +12,13 @@ common: >-
   on AI. Ministers want three things from you: keep people safe from the worst risks, make sure ordinary people gain,
   and keep the country free to choose its own path.
 
+# The opening as three short beats for the screens and text play (playtest round): the same story as common, told in
+# the order a player needs it. Placeholder.
+beats:
+  - "2027. A handful of companies, most of them American, are spending more on AI than any industry has spent on anything. Washington and Beijing call it a race. No one knows how far the systems will go."
+  - "The UK has world-class researchers and one of the best AI safety institutes anywhere. But it runs on other countries' technology, money is tight, and trust in government is fragile."
+  - "You are the government's senior adviser on AI. Ministers want three things: keep people safe from the worst risks, make sure ordinary people gain, and keep the country free to choose its own path."
+
 uk: { A: 3, P: 3.5, D: 4, GN: 3, X: 3, Alt: 2, Leg: 2.5, S: 3, W: 3, R: 2.5, E: 2.5, H: 1 }
 
 worlds:

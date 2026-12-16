@@ -8,9 +8,14 @@ title: "Chips, compute and access"
 question: "Who should the UK share chips and computing power with?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "The US restricts exports of advanced AI chips, and almost all leading AI chips are made by one company in Taiwan."
+stakes: "Chips are scarce and strategic. Joining a bloc secures supply but takes sides; pooling compute builds alternatives; going alone keeps freedom but costs money."
 options:
   A:
     label: "Join an allied chip and compute bloc"
+    case: "Security officials and industry: allies can guarantee supply."
+    upside: "Secure access to chips and compute; allies and firms approve."
+    risk: "Deepens the split between blocs and the UK's dependence; breaks a broad coalition if you made one."
+    stories: { works: "The UK secures supply within an allied bloc.", half: "Supply improves, on the bloc's terms.", fails: "Allies put their own needs first." }
     collective: true
     cost: { budget: 1 }
     feasibility: "moderate-high"
@@ -22,6 +27,10 @@ options:
     backing: { any: [{ commitment: "alliance" }, { inPlace: "D07-A" }] }
   B:
     label: "Pooled international compute for public-interest work"
+    case: "Researchers and challengers: shared public compute keeps AI open to more than a few firms."
+    upside: "Real alternatives, less concentration, and a lasting commitment."
+    risk: "Hard to agree; security officials worry about sharing; costly."
+    stories: { works: "Partners pool compute for research and public services.", half: "Participation stays narrow.", fails: "Partners put their own needs first." }
     from: "old D03-C"
     collective: true
     cost: { budget: 2 }
@@ -35,6 +44,10 @@ options:
     backing: { any: [{ inPlace: "D07-B" }, { commitment: "coalition" }] }
   C:
     label: "Secure national access only"
+    case: "Those who want guaranteed access without taking sides."
+    upside: "Some independence from the blocs."
+    risk: "Expensive and small in scale."
+    stories: { works: "The UK secures some capacity of its own.", half: "A little capacity is secured, at a high price.", fails: "Costs rise with little capacity gained." }
     national: true
     cost: { budget: 3 }
     feasibility: "moderate"

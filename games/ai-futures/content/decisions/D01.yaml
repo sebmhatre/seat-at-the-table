@@ -8,9 +8,14 @@ title: "National strategy"
 question: "What should the UK's national AI strategy put first?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "The UK's AI Opportunities Action Plan (January 2025) puts growth and adoption first, and the UK has no general AI law."
+stakes: "The first choice sets the direction for everything that follows. Growth, safety and public benefit compete for the same money and attention. The strategy you pick becomes a pledge: later choices that fit it come easier, and U-turns cost trust."
 options:
   A:
     label: "Frontier leadership"
+    case: "Industry and the security services: being at the frontier could bring lasting economic and strategic advantage."
+    upside: "Investment, talent and influence with the leading labs."
+    risk: "Costly; deepens reliance on a few big firms; safety groups will push back."
+    stories: { works: "Major labs expand in the UK and new frontier investment arrives.", half: "Promises of investment run ahead of what actually gets built.", fails: "Investors hold back. The money is spent with little to show, and the government loses face." }
     commitment: "pledge_growth"
     from: "old D01-A"
     tags: ["approval"]
@@ -24,6 +29,10 @@ options:
     programme: { id: "frontier_programme", name: "National frontier programme", ongoing: { A: 0.1 } }
   B:
     label: "Governance first, with a public AI institute"
+    case: "Regulators and public-interest groups: build the institutions and expertise to oversee AI before risks and dependence pile up."
+    upside: "A lasting ability to understand, test and steer AI, and credibility abroad."
+    risk: "Slow and expensive; the leading firms will lobby hard against it; it can look like the UK is falling behind."
+    stories: { works: "The institute is set up, recruits strong experts and gets a clear mandate.", half: "The institute opens, but with gaps in its powers and too few experts.", fails: "Recruitment stalls, and ministers' priorities shift before the institute gets going." }
     commitment: "pledge_governance"
     from: "old D01-C and D02-A"
     tags: ["approval", "technical", "safeguards"]
@@ -38,6 +47,10 @@ options:
     programme: { id: "public_institute", name: "Public AI institute", ongoing: { X: 0.1 } }
   C:
     label: "Applications with industry partners"
+    case: "Businesses and public services: today's AI can already improve services and productivity, so put it to work."
+    upside: "Visible gains in services and productivity, quickly; firms, workers and the Treasury like it."
+    risk: "Little independent expertise, and the UK leans further on providers it does not control."
+    stories: { works: "Useful tools spread through services and businesses, and expertise grows with them.", half: "Gains arrive, but only in a few sectors, and dependence on providers grows.", fails: "Pilots fail to scale, and the promised productivity gains do not appear." }
     commitment: "pledge_applications"
     from: "old D01-B and D02-B"
     cost: { budget: 2, capacity: 1 }

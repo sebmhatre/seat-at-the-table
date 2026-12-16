@@ -8,9 +8,14 @@ title: "Frontier safeguards"
 question: "How should the UK govern the most powerful AI systems?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "In the UK, frontier developers' safety commitments are voluntary; legislation for the most powerful models has been promised but not passed."
+stakes: "The most powerful systems could cause serious harm, but strict rules could push investment elsewhere. What the UK does at home also decides what it can credibly ask of other countries."
 options:
   A:
     label: "Enforceable safeguards"
+    case: "Regulators and safety researchers: high-stakes risks need binding rules and real enforcement."
+    upside: "Real protection, more public trust, and credibility to push for international rules."
+    risk: "The leading firms will fight it hard; it takes capacity; without expertise it may be hard to enforce."
+    stories: { works: "A law sets binding safety duties for the most powerful systems, with powers to check them.", half: "Rules pass, but with exemptions and slow enforcement.", fails: "Legal and political opposition stops the rules, or leaves them unenforceable." }
     from: "old D04-A"
     tags: ["safeguards"]
     cost: { capacity: 3 }
@@ -24,6 +29,10 @@ options:
     asymmetries: { A4: -0.5 }
   B:
     label: "Voluntary commitments"
+    case: "The developers: flexible pledges can keep up with fast-changing technology."
+    upside: "Quick and cheap, with the firms on side."
+    risk: "Little real protection; partners see no binding rules to match; safety groups are unhappy."
+    stories: { works: "Leading developers sign and follow useful safety practices.", half: "Some sign; compliance is patchy and hard to check.", fails: "The pledges turn out to be words, with little change in practice." }
     from: "old D04-B"
     cost: { capacity: 2 }
     feasibility: "high"
@@ -33,6 +42,10 @@ options:
     angers: { safety: "a little" }
   C:
     label: "Light-touch, pro-innovation regime"
+    case: "Industry, start-ups and the Treasury: keep rules light so the UK attracts investment and grows."
+    upside: "Faster adoption and investment."
+    risk: "Safety falls behind capability; safety groups turn against you; it rules out binding international rules later."
+    stories: { works: "AI investment and adoption speed up under light rules.", half: "Some investment arrives, but less than hoped.", fails: "Investment does not follow, and public trust slips." }
     cost: { budget: 1 }
     feasibility: "high"
     works: { A: "up some", FC: "up a little", S: "down a little" }

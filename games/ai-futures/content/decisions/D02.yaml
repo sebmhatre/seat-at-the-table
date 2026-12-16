@@ -8,9 +8,14 @@ title: "Safety testing network"
 question: "Partners are forming a network to test frontier AI. What part does the UK play?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "The UK AI Security Institute tests frontier models with their developers, and an international network of such institutes began in 2024."
+stakes: "No one can govern what they cannot test. Partners are pooling efforts to test the most powerful systems. The UK's part decides how much it knows about frontier AI, and how far others trust it to lead."
 options:
   A:
     label: "Lead a shared testing network"
+    case: "The safety institute and partner governments: the UK has the expertise to lead, and shared testing is more credible than any one country's."
+    upside: "Better testing everywhere, a strong UK voice, and a commitment others can count on."
+    risk: "Hard to pull off without strong expertise at home; firms resist outside testing; a failure dents credibility."
+    stories: { works: "Partners agree common tests and share results, with the UK at the centre.", half: "The network forms, but some labs keep their best models out of it.", fails: "Partners cannot agree on access or security, and the network stalls." }
     collective: true
     tags: ["technical"]
     cost: { capacity: 3 }
@@ -24,6 +29,10 @@ options:
     backing: { any: [{ inPlace: "D01-B" }, { var: "X", atLeast: 3.5 }] }
   B:
     label: "Join a partner's testing arrangement"
+    case: "Officials who want a quick, low-cost way in."
+    upside: "Cheap, likely to work, and access to partners' results."
+    risk: "A junior role: less influence, and reliance on a partner's priorities."
+    stories: { works: "The UK joins and gains access to partners' test results.", half: "The UK joins, but on narrow terms.", fails: "In practice the partner offers little access." }
     collective: true
     tags: ["technical"]
     cost: { capacity: 1 }
@@ -36,6 +45,10 @@ options:
     backing: [{ var: "X", atLeast: 2.5 }]
   C:
     label: "Keep testing national"
+    case: "Those who want independence and control over sensitive results."
+    upside: "Full control, and a stronger national institute."
+    risk: "Partners see the UK going alone, and testing stays small."
+    stories: { works: "The national institute grows and tests more systems itself.", half: "Testing expands, but labs share only some of their models.", fails: "Labs decline to share their models, and testing stays thin." }
     national: true
     tags: ["technical"]
     cost: { budget: 2, capacity: 2 }
