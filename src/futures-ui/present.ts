@@ -70,3 +70,51 @@ export function recap(m: FuturesModel, g: Game, from: number) {
   const share = all >= 0.05 ? uk / all : null;
   return { pushes, ukPart: share === null ? null : share < 0.15 ? 'small' : share < 0.35 ? 'real' : 'large' };
 }
+
+// A scenario's name inside a sentence: "the expensive race", not "The expensive race".
+const inner = (m: FuturesModel, id: string) => scenName(m, id).replace(/^The /, 'the ');
+
+// The debrief as a story (owner's request, 16 December 2026): the start world, each stage's choices with what they
+// cost and how they turned out, the events and how the world was or was not ready, where the world moved, the
+// elections, and the end. Told only from the game's own record (state.played, occurred, places, elections), so it is
+// accurate; every word comes from content/ui.yaml screens.story and the decision files.
+export function story(m: FuturesModel, g: Game, e: { named: string; scenario: string; position: string; mandate: Record<string, { verdict: string }> }) {
+  const T = m.ui.screens.story, R = m.ui.screens.recap, st = g.st, world = m.starts.worlds[st.world!];
+  const told = (key: string, result: string) => (m.options[key]?.stories as any)?.[result] ?? '';
+  const paras: { head?: string; text: string[] }[] = [];
+  paras.push({ text: [fill(T.opening, { world: world.name, assumption: world.assumption, scenario: inner(m, st.places[0].scenario), description: m.scenarios[st.places[0].scenario].description })] });
+  const last = Math.min(st.stage, m.rules.stages.length);
+  for (let s = 1; s <= last; s++) {
+    const def = m.rules.stages[s - 1], text: string[] = [];
+    for (const p of st.played.filter((x) => x.stage === s)) {
+      const d = m.decisions[p.decision], o = m.options[p.option];
+      if (d.type === 'decision') {
+        const cost = p.extra ? fill(T.backed, { price: p.price, n: p.extra }) : p.price ? fill(T.price, { price: p.price }) : T.free;
+        text.push(fill(d.level === 'home' ? T.home : T.table, { label: o.label, cost }), told(p.option, p.result));
+      } else {
+        const occ = st.occurred.find((x) => x.id === p.decision && x.stage === s);
+        text.push(d.election ? T.election : fill(d.tipping ? T.tipping : T.event, { title: d.title }));
+        if (d.tipping && occ) text.push(fill(occ.ready ? T.ready : T.notReady, { x: occ.ready ? d.readyText : d.unreadyText }));
+        else if (d.text) text.push(d.text);
+        text.push(fill(T.response, { label: o.label }), told(p.option, p.result));
+      }
+    }
+    const a = st.places[s - 1], b = st.places[s];
+    if (a && b) text.push(a.scenario !== b.scenario ? fill(T.moved, { a: inner(m, a.scenario), b: inner(m, b.scenario) }) : fill(T.stayed, { a: inner(m, b.scenario) }));
+    const el = st.elections.find((x) => x.stage === s);   // a lost election has no event of its own to tell it
+    if (el?.result === 'lost') text.push(R.defeated);
+    if (st.removed && st.removedAt === s) text.push(T.removed);
+    paras.push({ head: fill(T.stage, { years: def.years, theme: def.theme }), text: text.filter(Boolean) });
+  }
+  const named = m.endings.named.find((x: any) => x.id === e.named)?.title ?? m.scenarios[e.scenario].name;
+  const pos = m.endings.positions.find((x: any) => x.id === e.position)?.title ?? '';
+  const spent = st.played.reduce((t, p) => t + p.price, 0), backedTotal = st.played.reduce((t, p) => t + p.extra, 0);
+  const list = Object.entries(e.mandate).map(([id, x]) => `${m.endings.mandate.aims[id].name.toLowerCase()}, ${x.verdict.toLowerCase()}`).join('; ');
+  paras.push({ text: [
+    fill(T.ending, { years: m.rules.stages[m.rules.stages.length - 1].years, named, description: m.scenarios[e.scenario].description }),
+    fill(T.position, { position: pos }),
+    fill(T.mandate, { list }),
+    backedTotal ? fill(T.spent, { n: spent, b: backedTotal }) : fill(T.noneBacked, { n: spent }),
+  ] });
+  return { title: T.title, paras };
+}

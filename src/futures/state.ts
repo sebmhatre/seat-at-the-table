@@ -34,6 +34,8 @@ export interface State {
   broken: string[];
   flags: string[];
   chosen: Record<string, { letter: string; result: Result }>;
+  // Every decision and surprise response in order, with what it cost and how much of that backed it (the debrief story).
+  played: { stage: number; decision: string; option: string; result: Result; price: number; extra: number }[];
   occurred: { id: string; stage: number; ready?: boolean }[];
   collectiveWorked: number;
   places: Place[];                       // where the world was: the start (stage 0), then after each stage

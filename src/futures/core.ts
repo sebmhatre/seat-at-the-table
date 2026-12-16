@@ -63,7 +63,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], starts, world, tBoost: 0,
     budget: m.rules.resources.merged?.start ?? m.rules.resources.budget.start, capacity: m.rules.resources.merged ? 0 : m.rules.resources.capacity.start,
     rel: Object.fromEntries(Object.keys(m.groups).map((g) => [g, m.rules.groups.start])), helpAt: {}, troubleAt: {},
-    recordShift: 0, programmes: [], commitments: {}, pending: [], ratified: [], failedRatification: [], election: null, elections: [], broken: [], flags: [], chosen: {}, occurred: [], collectiveWorked: 0,
+    recordShift: 0, programmes: [], commitments: {}, pending: [], ratified: [], failedRatification: [], election: null, elections: [], broken: [], flags: [], chosen: {}, played: [], occurred: [], collectiveWorked: 0,
     places: [], loopStrengths: {}, rose: {}, warning: 0, criticalRun: 0, supportLowRun: 0, removed: false, removedAt: null,
     next: emptyNext(), now: emptyNext(), ledger: [],
   };
@@ -167,7 +167,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   }
 
   // Resolves an option or response (G7 (2) and (3); G15 for when its extras apply).
-  function resolve(d: Decision, o: Option, v: OptionView, level: Level): { result: Result; roll: number | null } {
+  function resolve(d: Decision, o: Option, v: OptionView, level: Level, extra = 0): { result: Result; roll: number | null } {
     const src = o.key;
     st.budget = Math.max(0, st.budget - v.cost.budget);
     st.capacity = Math.max(0, st.capacity - v.cost.capacity);
@@ -224,6 +224,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     for (const fl of o.flags[result]) if (!st.flags.includes(fl)) st.flags.push(fl);
     if (o.next.budget) st.next.budget += o.next.budget;
     if (d.type === 'decision') st.chosen[d.id] = { letter: o.letter, result };
+    st.played.push({ stage: st.stage, decision: d.id, option: o.key, result, price: v.cost.budget + v.cost.capacity, extra });
     return { result, roll };
   }
 
@@ -463,7 +464,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     const v = extra ? view(d, o, level, extra) : v0;
     const strengths = () => Object.fromEntries(Object.keys(m.loops).map((id) => [id, loopStrength(m, st, id)]));
     const before = strengths();
-    const r = resolve(d, o, v, level);
+    const r = resolve(d, o, v, level, extra);
     const after = strengths();
     const loops = Object.fromEntries(Object.keys(after).map((id) => [id, after[id] - before[id]]).filter(([, x]) => Math.abs(x as number) >= 0.01));
     if (step.t === 'decision' && step.level === 'home') phase = 'table';

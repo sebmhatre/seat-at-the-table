@@ -12,7 +12,7 @@ import { derived, standing, strengthWord, support, weight, wordFor, WARNINGS } f
 import { Picture } from './art/Picture.tsx';
 import { images, themes } from './load.ts';
 import { ICONS } from './icons.tsx';
-import { changes, fill, levelWord, moveWord, recap, resultWhy, scenName, tableSqueeze, varName } from './present.ts';
+import { changes, fill, levelWord, moveWord, recap, resultWhy, scenName, story, tableSqueeze, varName } from './present.ts';
 
 const SAVE = 'ai-futures-save-v1';
 interface Saved { seed: number; world: string; choices: string[]; numbers: boolean; rolls: { option: string; chance: number; result: string }[] }
@@ -383,7 +383,7 @@ function OptionCard({ m, g, o: base, numbers, surprise, onChoose }: { m: Futures
       {base.available && base.boostMax > 0 && <div class="fx-back"><span>{T.back}</span>
         <div class="fx-toggle">{Array.from({ length: base.boostMax + 1 }, (_, n) => <button class={extra === n ? 'on' : ''} onClick={() => setExtra(n)}>+{n}</button>)}</div>
         <small class="fx-small">{T.backNote}</small></div>}
-      <button class="fx-btn" disabled={!o.available} onClick={() => onChoose(extra)}>{o.available ? (surprise ? T.respond : T.choose) : T.closed}</button>
+      <button class="fx-btn" disabled={!o.available} onClick={() => onChoose(extra)}>{o.available ? (surprise ? T.respond : T.choose) : o.closed === m.ui.closed?.cost ? T.short : T.closed}</button>
     </article>
   );
 }
@@ -452,6 +452,17 @@ function Review({ m, g, step, onGo }: { m: FuturesModel; g: Game; step: Extract<
   );
 }
 
+// The decade told as a story, stage by stage.
+function StoryBlock({ m, g, e }: { m: FuturesModel; g: Game; e: Parameters<typeof story>[2] }) {
+  const s = story(m, g, e);
+  return (
+    <div class="fx-story">
+      <h2>{s.title}</h2>
+      {s.paras.map((p) => <div class="fx-story-part">{p.head && <h3>{p.head}</h3>}{p.text.map((x) => <p>{x}</p>)}</div>)}
+    </div>
+  );
+}
+
 // ── Ending and debrief ───────────────────────────────────────────────────────────────────────────────────────────
 function Ending({ m, g, saved, onAgain }: { m: FuturesModel; g: Game; saved: Saved; onAgain: () => void }) {
   const T = m.ui.screens.ending, e = ending(m, g.st, saved.rolls);
@@ -479,6 +490,7 @@ function Ending({ m, g, saved, onAgain }: { m: FuturesModel; g: Game; saved: Sav
       <div class="fx-card"><h3>{T.mandate}</h3><ul class="fx-measures">{Object.entries(e.mandate).map(([id, x]) => <li><span>{m.endings.mandate.aims[id].name}</span><Bar x={x.score} /><b>{x.verdict}</b></li>)}</ul></div>
       <div class="fx-card"><h3>{T.contributions}</h3><ul class="fx-list">{e.contributions.map((c) => <li>{m.decisions[c.decision].title}: <b>{m.options[c.option].label}</b></li>)}</ul>
         {e.luck.length > 0 && <p class="fx-small">{T.luck}: {e.luck.map((l) => `${m.options[l.option].label} (${(m.ui.screens.outcome as any)[l.result]})`).join('; ')}</p>}</div>
+      <StoryBlock m={m} g={g} e={e} />
       <h2>{T.debrief}</h2>
       <div class="fx-card">
         {dm ? <p>{fill(T.decisive, { years: dm.years, a: scenName(m, dm.from), b: scenName(m, dm.to) })}{dm.event ? ` ${m.decisions[dm.event.id].title}.` : ''}</p> : <p>{fill(T.never, { a: scenName(m, e.route[0]) })}</p>}

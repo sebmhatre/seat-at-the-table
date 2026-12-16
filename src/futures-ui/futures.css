@@ -112,6 +112,12 @@
 .fx-back .fx-toggle button { min-height: 36px; padding: 6px 12px; }
 .fx-back small { flex-basis: 100%; font-weight: 400; }
 
+/* The decade as a story at the ending */
+.fx-story { margin: 8px 0 16px; }
+.fx-story-part { border-left: 3px solid var(--line); padding: 2px 0 2px 14px; margin: 0 0 14px; }
+.fx-story-part h3 { font-size: .95rem; color: var(--accent); margin-bottom: 4px; }
+.fx-story-part p { margin: 0 0 6px; }
+
 /* Outcome */
 .fx-result { display: inline-block; font: 700 1.05rem var(--f-display); padding: 4px 12px; border-radius: 999px; background: var(--surface2); }
 .fx-result.works { background: var(--good-bg); color: var(--good); } .fx-result.half { background: var(--warn-bg); color: var(--warn); } .fx-result.fails { background: var(--bad-bg); color: var(--bad); }

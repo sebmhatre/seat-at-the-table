@@ -5,7 +5,7 @@ subtitle: Steer the UK through a decade of AI, at home and at the table.
 closed:
   political: "Closed: power is too concentrated to confront. Reopens if our ability to steer AI and trust in public institutions recover."
   operational: "Closed: dependence on a few providers is too deep. Reopens if our ability to steer AI and trust in public institutions recover."
-  cost: "Not enough Resources this stage."
+  cost: "Insufficient resources this stage."
 # The error screen, shown instead of a blank page if something breaks.
 error:
   heading: Something went wrong
@@ -135,6 +135,7 @@ screens:
     backNote: "Each extra Resource raises the chance of working by 10 points."
     respond: Respond this way
     closed: Not open
+    short: Insufficient resources
     ready: "The world was ready."
     notReady: "The world was not ready."
     readiness: "Readiness for a crisis: {x}"
@@ -198,6 +199,31 @@ screens:
     working: Working out the debrief…
     questions: "Which of these worlds do you think we are in today? Which of your decisions would you make again, and why?"
     again: Play again
+  # The debrief as a story (owner's request): the start, each stage's choices, events and Resources, and the end,
+  # told from the game's own record. {x} marks a value the game fills in. Placeholder.
+  story:
+    title: Your decade
+    opening: "You began in {world}. {assumption} The world was in {scenario}: {description}"
+    stage: "{years}: {theme}."
+    home: "At home, you chose “{label}”, {cost}."
+    table: "At the table, you chose “{label}”, {cost}."
+    price: "for {price} Resources"
+    backed: "for {price} Resources, {n} of them to back it"
+    free: "at no cost"
+    event: "Then came a surprise: {title}."
+    election: "Then came the general election."
+    tipping: "Then came a tipping point: {title}."
+    ready: "The world was ready for it: {x}"
+    notReady: "The world was not ready for it: {x}"
+    response: "You responded with “{label}”."
+    moved: "By the end of the stage the world had moved from {a} to {b}."
+    stayed: "The world stayed in {a}."
+    removed: "You lost the post, and the world played on without you."
+    ending: "By {years}, the world had arrived at {named}. {description}"
+    position: "The UK's place in the world at the end: {position}."
+    mandate: "Against the aims ministers gave you: {list}."
+    spent: "In all, you spent {n} Resources, {b} of them backing choices you wanted to see through."
+    noneBacked: "In all, you spent {n} Resources, and never backed a choice with more."
   sheets:
     close: Close
     mapTitle: The map of futures
