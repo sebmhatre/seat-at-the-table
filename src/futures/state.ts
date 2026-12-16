@@ -28,7 +28,8 @@ export interface State {
   commitments: Record<string, string>;   // active commitment → the option that made it (international, and domestic pledges)
   pending: { commitment: string; option: string; effects: Record<string, { change: number; full: boolean }>; stage: number; gk: number }[]; // signed, awaiting ratification
   ratified: string[]; failedRatification: string[];
-  election: 'reelected' | 'newGovernment' | 'lost' | null;
+  election: 'reelected' | 'newGovernment' | 'lost' | null;   // the latest election's result
+  elections: { stage: number; result: 'reelected' | 'newGovernment' | 'lost'; mood: number }[];
   broken: string[];
   flags: string[];
   chosen: Record<string, { letter: string; result: Result }>;

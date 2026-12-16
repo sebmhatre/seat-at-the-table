@@ -345,6 +345,16 @@ describe('realism round (16 December 2026)', () => {
     expect(low.st.election).toBe('lost');
     expect(low.st.removed).toBe(true);
   });
+  it('holds a second election at the end of stage 5', () => {
+    for (let s = 1; s <= 50; s++) {
+      const p = playGame(m, s, PLAYERS.first(mulberry32(s)), { environment: 'tractable' });
+      const stages = p.game.st.elections.map((e) => e.stage);
+      if (p.game.st.elections[0]?.result === 'lost') { expect(stages).toEqual([2]); continue; }
+      expect(stages).toEqual([2, 5]);
+      return;
+    }
+    throw new Error('no game reached the second election');
+  });
   it('lets a new government lapse the UK\'s commitments, at a cost to standing and cooperation', () => {
     const g = makeGame(m, 2, tractable);
     stage1(g, 'C', 'C');

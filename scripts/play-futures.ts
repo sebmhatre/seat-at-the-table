@@ -158,7 +158,7 @@ function recapReport() {
     out(`  Who moved ${name(k).toLowerCase()}: the world's own dynamics ${signed(a.net.world)}, events ${signed(a.net.events)}, the UK ${signed(a.net.uk)} (the UK's part ${Math.round(100 * a.ukShare)}%)`);
   }
   if (s.ratified.length || s.failedRatification.length) out(`  Ratified so far: ${s.ratified.map((c) => m.commitments[c].name).join(', ') || 'none'}; failed: ${s.failedRatification.map((c) => m.commitments[c].name).join(', ') || 'none'}`);
-  if (s.election === 'lost' && s.removedAt === p.stage) out('\n  ✗ You lost the general election, and with it the post. The world plays on without you.');
+  if (s.elections.some((e) => e.stage === p.stage && e.result === 'lost')) out('\n  ✗ You lost the general election, and with it the post. The world plays on without you.');
   else if (s.removed && s.removedAt === p.stage) out('\n  ✗ You have lost the post. The world plays on without you.');
   if (g.current().t !== 'end') out(`  Groups for the next stage (after drift): ${Object.keys(m.groups).map((id) => `${gname(id)} ${f2(s.rel[id])}`).join('  ')}`);
 }

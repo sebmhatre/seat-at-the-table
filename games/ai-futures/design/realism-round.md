@@ -56,7 +56,7 @@ Deciding the election by public mood, which is voters and not lobbies, fixed thi
 
 ## What it suggests next
 
-1. **A second election at the end of stage 5 (2034–35),** on the five-year cycle. Governed futures arrive late, so only a late election can undo them. This is the realistic route to rise-and-fall stories, and it reuses the election as built.
+1. **Done (16 December 2026, untested beyond the unit tests):** a second election at the end of stage 5 (2034–35). It was suggested on the five-year cycle. Governed futures arrive late, so only a late election can undo them. This is the realistic route to rise-and-fall stories, and it reuses the election as built.
 2. **Election thresholds:** lower the bar for re-election and raise the bar for keeping the post, so that new governments are less common and losing the post is a real risk (roughly one game in ten). This is calibration.
 3. **Ratification:** make failure more likely when a new government arrives or cooperation falls. For now it is rarely seen.
 4. **Thin cooperation** may need a second assumption to keep two steerable endings (`start-worlds.md`, question 2).

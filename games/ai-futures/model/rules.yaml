@@ -102,14 +102,14 @@ diplomacy:
   firstShare: 0.5
   ratifyTolerance: 0.25
 
-# The general election (2.7, realism round 16 December 2026): at the end of stage 2 (2028–29), in place of that
-# stage's surprise. Voters decide, not lobbies: public mood is groupsWeight × how the public-facing groups feel, plus
+# General elections (2.7, realism round 16 December 2026): at the end of stages 2 (2028–29) and 5 (2034–35), on the
+# five-year cycle, each in place of that stage's surprise. Voters decide, not lobbies: public mood is groupsWeight × how the public-facing groups feel, plus
 # welfareWeight × public welfare (W) and trustWeight × trust in institutions (Leg). At or above reelectAt:
 # re-elected (EL01); below loseAt: the player loses the post; between: a new government (EL02), which resets the
 # groups and ends the most recent programme.
 election:
   on: true
-  stage: 2
+  stages: [2, 5]
   vote: { groups: [workers, safety, challengers], groupsWeight: 0.5, welfareWeight: 0.25, trustWeight: 0.25 }
   reelectAt: 2.9
   loseAt: 2.1

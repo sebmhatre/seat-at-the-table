@@ -49,7 +49,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], starts, tBoost: 0,
     budget: m.rules.resources.budget.start, capacity: m.rules.resources.capacity.start,
     rel: Object.fromEntries(Object.keys(m.groups).map((g) => [g, m.rules.groups.start])), helpAt: {}, troubleAt: {},
-    recordShift: 0, programmes: [], commitments: {}, pending: [], ratified: [], failedRatification: [], election: null, broken: [], flags: [], chosen: {}, occurred: [], collectiveWorked: 0,
+    recordShift: 0, programmes: [], commitments: {}, pending: [], ratified: [], failedRatification: [], election: null, elections: [], broken: [], flags: [], chosen: {}, occurred: [], collectiveWorked: 0,
     places: [], loopStrengths: {}, rose: {}, warning: 0, criticalRun: 0, supportLowRun: 0, removed: false, removedAt: null,
     next: emptyNext(), now: emptyNext(), ledger: [],
   };
@@ -365,15 +365,17 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   // The general election (2.7): at the end of its stage, in place of the surprise, decided by public mood.
   function drawElection(): string | null {
     const E = m.rules.election;
-    if (!E?.on || st.stage !== E.stage || st.election || st.removed) return null;
+    if (!E?.on || !E.stages.includes(st.stage) || st.elections.some((e) => e.stage === st.stage) || st.removed) return null;
     const s = publicMood(m, st);
-    if (s < E.loseAt) { st.election = 'lost'; st.removed = true; st.removedAt = st.stage; return null; }
-    st.election = s >= E.reelectAt ? 'reelected' : 'newGovernment';
-    return st.election === 'reelected' ? E.reelected.id : E.newGovernment.id;
+    const result = s < E.loseAt ? 'lost' : s >= E.reelectAt ? 'reelected' : 'newGovernment';
+    st.elections.push({ stage: st.stage, result, mood: s });
+    st.election = result;
+    if (result === 'lost') { st.removed = true; st.removedAt = st.stage; return null; }
+    return result === 'reelected' ? E.reelected.id : E.newGovernment.id;
   }
   function afterTable() {
     const elect = drawElection();
-    if (st.election === 'lost') { endOfStage(); return; }
+    if (st.election === 'lost' && st.removedAt === st.stage) { endOfStage(); return; }
     surprise = elect ?? drawTipping() ?? drawSurprise();
     if (surprise) { startSurprise(surprise); phase = 'surprise'; return; }
     endOfStage();

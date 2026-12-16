@@ -267,9 +267,9 @@ The groups make the framework's entrenchment felt at the minister's desk.
 
 No strategy keeps every group friendly (test T16). The player chooses whose trouble to accept.
 
-### 2.7 The general election (realism round, 16 December 2026)
+### 2.7 General elections (realism round, 16 December 2026)
 
-A general election is held at the end of stage 2 (2028–29), in place of that stage's surprise. **Voters decide, not lobbies.** It is decided by public mood: half how the public-facing groups (workers and public services, safety and rights groups, challengers) feel, a quarter public welfare, and a quarter trust in institutions.
+General elections are held at the end of stage 2 (2028–29) and stage 5 (2034–35), on the five-year cycle, each in place of that stage's surprise. The second gives a late-arriving governed future a realistic way to be undone, by a new government letting commitments lapse. **Voters decide, not lobbies.** It is decided by public mood: half how the public-facing groups (workers and public services, safety and rights groups, challengers) feel, a quarter public welfare, and a quarter trust in institutions.
 
 | Public mood | Result | What happens |
 |---|---|---|
