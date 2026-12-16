@@ -12,6 +12,8 @@
   --fa-safety: #CFE5E1; --fa-safety-ink: #2A6F70; --fa-markets: #F4E2BE; --fa-markets-ink: #A86C14;
   --fa-compute: #F5D3C8; --fa-compute-ink: #B84A33; --fa-alliances: #D3DEF2; --fa-alliances-ink: #34539E;
   --fa-services: #D8EBCF; --fa-services-ink: #457A33; --fa-institutions: #DCD7E8; --fa-institutions-ink: #574A80;
+  --fa-tipping: #F6E6A6; --fa-tipping-ink: #8A6A00; --fa-politics: #F1D5DC; --fa-politics-ink: #9A3552;
+  --fa-dawn: #F6DDB0; --fa-storm: #9AA6AF;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -24,6 +26,8 @@
     --fa-safety: #1D3B3A; --fa-safety-ink: #6FC2BC; --fa-markets: #3B3020; --fa-markets-ink: #E6B25A;
     --fa-compute: #3E2622; --fa-compute-ink: #EE8E77; --fa-alliances: #1F2B44; --fa-alliances-ink: #8FA9E6;
     --fa-services: #22341E; --fa-services-ink: #8CC777; --fa-institutions: #2A2540; --fa-institutions-ink: #AFA2DB;
+    --fa-tipping: #3A3214; --fa-tipping-ink: #E8C653; --fa-politics: #3A2229; --fa-politics-ink: #E88EA6;
+    --fa-dawn: #4A3B2A; --fa-storm: #2A333B;
   }
 }
 :root[data-theme="dark"] {
@@ -36,6 +40,8 @@
   --fa-safety: #1D3B3A; --fa-safety-ink: #6FC2BC; --fa-markets: #3B3020; --fa-markets-ink: #E6B25A;
   --fa-compute: #3E2622; --fa-compute-ink: #EE8E77; --fa-alliances: #1F2B44; --fa-alliances-ink: #8FA9E6;
   --fa-services: #22341E; --fa-services-ink: #8CC777; --fa-institutions: #2A2540; --fa-institutions-ink: #AFA2DB;
+  --fa-tipping: #3A3214; --fa-tipping-ink: #E8C653; --fa-politics: #3A2229; --fa-politics-ink: #E88EA6;
+  --fa-dawn: #4A3B2A; --fa-storm: #2A333B;
 }
 
 .fx-pic { position: relative; margin: 0 0 12px; border-radius: 14px; overflow: hidden; line-height: 0; background: var(--fa-bg); }

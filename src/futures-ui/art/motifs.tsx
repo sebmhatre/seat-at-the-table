@@ -8,6 +8,7 @@ export const C = {
   ground: 'var(--fa-ground)', ground2: 'var(--fa-ground2)', sea: 'var(--fa-sea)',
   card: 'var(--fa-card)', card2: 'var(--fa-card2)', mint: 'var(--fa-mint)', line: 'var(--fa-line)',
   ink: 'var(--fa-ink)', ink2: 'var(--fa-ink2)', ink3: 'var(--fa-ink3)',
+  dawn: 'var(--fa-dawn)', storm: 'var(--fa-storm)',
   amber: 'var(--fa-amber)', amber2: 'var(--fa-amber2)', coral: 'var(--fa-coral)', coral2: 'var(--fa-coral2)', light: 'var(--fa-light)',
 };
 
@@ -150,7 +151,7 @@ export const Path = ({ x1, y1, x2, y2, w1 = 12, w2 = 6, fill = C.card }: { x1: n
 );
 
 // ── Close-up metaphors (owner's request: one big metaphor per decision, on its theme's colour) ───────────────────
-export const THEMES = ['safety', 'markets', 'compute', 'alliances', 'services', 'institutions'] as const;
+export const THEMES = ['safety', 'markets', 'compute', 'alliances', 'services', 'institutions', 'tipping', 'politics'] as const;
 export type Theme = typeof THEMES[number];
 export const T = (theme: Theme) => ({ bg: `var(--fa-${theme})`, ink: `var(--fa-${theme}-ink)` });
 
@@ -163,13 +164,16 @@ export function Emblem({ theme }: { theme: Theme }) {
     compute: <g><rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" fill={c} /><path d="M-2 -7v2.5M2 -7v2.5M-2 4.5v2.5M2 4.5v2.5M-7 -2h2.5M-7 2h2.5M4.5 -2h2.5M4.5 2h2.5" stroke={c} stroke-width="1.4" /></g>,
     alliances: <g fill="none" stroke={c} stroke-width="1.8"><circle cx="-2.5" cy="0" r="4" /><circle cx="2.5" cy="0" r="4" /></g>,
     services: <path d="M-2 -6h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill={c} />,
+    tipping: <g fill={c}><path d="M-8 3 L8 -3" stroke={c} stroke-width="2.2" /><path d="M-2.5 6 L0 1 L2.5 6z" /></g>,
+    politics: <g fill={c}><rect x="-6" y="-1" width="12" height="8" rx="1" /><rect x="-3" y="-7" width="6" height="7" fill={ink} stroke={c} stroke-width="1.4" /></g>,
     institutions: <g fill={c}><path d="M-7 -3 L0 -7 L7 -3z" /><rect x="-5.5" y="-2" width="2" height="7" /><rect x="-1" y="-2" width="2" height="7" /><rect x="3.5" y="-2" width="2" height="7" /><rect x="-7" y="5" width="14" height="1.8" /></g>,
   };
   return <g transform="translate(17 17)"><circle r="11" fill={ink} />{icon[theme]}</g>;
 }
 
 // A close-up picture: the theme's colour, a soft light behind the subject, the cut-paper layer and the emblem.
-export function Closeup({ theme, children, glow = true }: { theme: Theme; children: ComponentChildren; glow?: boolean }) {
+// jolt: a surprise, marked by a lightning badge beside the theme's emblem.
+export function Closeup({ theme, children, glow = true, jolt = false }: { theme: Theme; children: ComponentChildren; glow?: boolean; jolt?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
     <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false">
@@ -181,6 +185,7 @@ export function Closeup({ theme, children, glow = true }: { theme: Theme; childr
       {glow && <rect width="240" height="150" fill={`url(#g${id})`} />}
       <g filter={`url(#f${id})`}>{children}</g>
       <Emblem theme={theme} />
+      {jolt && <g transform="translate(41 17)"><circle r="11" fill={C.amber} /><path d="M2 -7 L-4 1 h4 l-2 7 l6 -9 h-4z" fill={C.card} /></g>}
     </svg>
   );
 }

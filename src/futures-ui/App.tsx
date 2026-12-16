@@ -393,6 +393,7 @@ function Ending({ m, g, saved, onAgain }: { m: FuturesModel; g: Game; saved: Sav
     <section>
       <p class="fx-kicker">{T.title}</p>
       <h2>{named}</h2>
+      <Picture slot={`ending-${e.named}`} />
       <p class="fx-lead">{T.position}: <b>{pos}</b></p>
       <p>{T.where}: <b>{scenName(m, e.scenario)}</b>. {m.scenarios[e.scenario].description}</p>
       <p class="fx-small">{T.route}: {e.route.map((s) => scenName(m, s)).join(' → ')}</p>
