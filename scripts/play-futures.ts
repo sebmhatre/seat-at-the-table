@@ -104,8 +104,9 @@ function header() {
   const h = heading(m, s);
   if (h) out(`  If nothing changes, it is heading towards: ${scen(h.scenario)}`);
   if (full) out(`  Warning: ${WARNINGS[s.warning]}    Tractability: ${s.environment} (T ${f2(g.tractability())})`);
-  if (!full) { out(`  Budget ${s.budget}   Capacity ${s.capacity}   Support ${groupWord(support(m, s))}   Standing ${wordFor(m.rules.standing.words, standing(m, s))}`); return; }
-  out(`  Budget ${s.budget}   Capacity ${s.capacity}   Support ${f2(support(m, s))} (${groupWord(support(m, s))})   Standing ${f2(standing(m, s))} (${wordFor(m.rules.standing.words, standing(m, s))})   Share ${f2(g.share())}`);
+  const res = m.rules.resources.merged ? `Resources ${s.budget}` : `Budget ${s.budget}   Capacity ${s.capacity}`;
+  if (!full) { out(`  ${res}   Support ${groupWord(support(m, s))}   Standing ${wordFor(m.rules.standing.words, standing(m, s))}`); return; }
+  out(`  ${res}   Support ${f2(support(m, s))} (${groupWord(support(m, s))})   Standing ${f2(standing(m, s))} (${wordFor(m.rules.standing.words, standing(m, s))})   Share ${f2(g.share())}`);
 }
 
 function readinessLine(indent = '  ') {

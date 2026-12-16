@@ -249,6 +249,8 @@ export function costNow(m: FuturesModel, st: State, o: Option): { budget: number
   if (o.lockIn === 'operational') { const l = lockInAt(m, st, 'operational'); if (l.measure >= l.strained - 1e-9) budget += m.rules.lockIn.operational.strained.budget; }
   if (matching(m, st, o).length) capacity = Math.max(0, capacity + m.rules.commitments.match.capacity);
   for (const dsc of st.now.programmeDiscount) if (o.programme?.tags.includes(dsc.tag)) budget = Math.max(0, budget - dsc.budget);
+  // One pool of Resources (owner's decision, 16 December 2026): the price is the Budget and Capacity costs together.
+  if (m.rules.resources.merged) return { budget: budget + capacity, capacity: 0 };
   return { budget, capacity };
 }
 export const matching = (m: FuturesModel, st: State, o: Option) => Object.keys(st.commitments).filter((c) => m.commitments[c].matches.includes(o.key));

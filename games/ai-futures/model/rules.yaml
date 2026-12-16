@@ -23,6 +23,13 @@ scales:
 resources:
   budget:   { start: 8, refill: 4, scaleBy: E, pivot: 3 }     # each new stage: + refill × E / pivot, rounded
   capacity: { start: 5, base: 4, plusPerGN: 1, pivot: 3, min: 2 }  # each new stage: restores to base + (GN − pivot)
+  # One pool (owner's decision, 16 December 2026: "the added complexity isn't useful"). When merged is set, Budget and
+  # Capacity are one resource, Resources: an option's price is its Budget and Capacity costs together. Each new stage
+  # adds base + perE × (E − 3) + perGN × (GN − 3), rounded; what is not spent carries over, up to cap. Tighter than the
+  # two pools were (start 13, about 8 a stage), so that ambition at home limits the table. [CALIBRATE]
+  merged: { start: 10, gain: { base: 6, perE: 1, perGN: 1 }, cap: 12 }
+  # Backing a choice: each extra Resource spent on an option raises its chance of working by add points, up to max.
+  boost: { add: 10, max: 2 }
 
 # Feasibility (4.4): works, half works and fails, in percent, before modifiers.
 feasibility:
@@ -81,6 +88,8 @@ lockIn:
 
 # Programmes (4.6).
 programmes:
+  inBriefing: true   # kept or ended in the stage briefing, not on a screen of its own (owner's decision)
+  letDown: 0.25      # ending a programme disappoints the groups its option pleased
   underDevelopmentWhen: [{ asym: A1, atLeast: 4 }]
   upkeep: 1
   erodePerStage: 0.1

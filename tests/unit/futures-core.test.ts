@@ -149,7 +149,7 @@ describe('resolving a decision (2.6.3, G13, G15)', () => {
     const g = makeGame(m, seedWhere((u) => u < 0.4), tractable);   // D01-A works below 40
     const r = g.choose('A');
     expect(r.result).toBe('works');
-    expect(g.st.budget).toBe(5);                                     // 8 − 3
+    expect(g.st.budget).toBe(7);                                     // one pool of Resources: 10 − 3
     expect(g.st.v.A).toBeCloseTo(3.5, 9);
     expect(g.st.v.D).toBeCloseTo(3.25, 9);
     expect(g.st.v.E).toBeCloseTo(2.75, 9);
@@ -267,7 +267,7 @@ describe('the groups at the recap (2.6.5, 2.6.6)', () => {
   it('a hostile Treasury squeezes next stage\'s budget', () => {
     const g = makeGame(m, 1, tractable);
     g.st.rel.treasury = 1;
-    g.choose('C'); g.choose('C');                                     // 8 − 2 − 2 = 4 left
+    g.choose('C'); g.choose('C');                                     // 10 − 3 − 4 = 3 left (Budget and Capacity costs together)
     let before = g.st.budget;
     if (g.current().t === 'surprise') {
       const s = g.current();
@@ -277,8 +277,9 @@ describe('the groups at the recap (2.6.5, 2.6.6)', () => {
     }
     expect(g.st.troubleAt.treasury).toBe(1);
     expect(g.st.stage).toBe(2);
-    // Stage 2: what was left, plus round(4 × E / 3), minus 2 for the squeeze; no programmes to keep up.
-    expect(g.st.budget).toBe(before + Math.round(4 * g.st.v.E / 3) - 2);
+    // Stage 2: what was left, plus round(6 + (E − 3) + (GN − 3)), minus 2 for the squeeze, within 0 to 12.
+    const gain = Math.round(6 + (g.st.v.E - 3) + (g.st.v.GN - 3));
+    expect(g.st.budget).toBe(Math.min(12, Math.max(0, before + gain - 2)));
   });
   it('removes the player when two heavyweight groups are hostile, and the world plays on', () => {
     const g = makeGame(m, 1, tractable);
@@ -425,6 +426,37 @@ describe('batch test fixes (16 December 2026)', () => {
       return;
     }
     throw new Error('no game with a tipping point in an election stage');
+  });
+});
+
+describe('one pool of Resources, backing and programmes in the briefing (16 December 2026)', () => {
+  it('prices an option at its Budget and Capacity costs together', () => {
+    const g = makeGame(m, 4, tractable), s = g.current();
+    if (s.t !== 'decision') throw new Error('expected a decision');
+    expect(g.st.budget).toBe(10);
+    expect(s.options.find((o) => o.letter === 'B')!.cost).toEqual({ budget: 5, capacity: 0 });   // D01-B: B3 C2
+  });
+  it('lets extra Resources back a choice, raising its odds by 10 points each', () => {
+    const g = makeGame(m, 4, tractable), s = g.current();
+    if (s.t !== 'decision') throw new Error('expected a decision');
+    const a = s.options.find((o) => o.letter === 'A')!, p = g.preview('A', 2)!;
+    expect(a.boostMax).toBe(2);
+    expect(p.chance![0]).toBe(a.chance![0] + 20);
+    expect(p.cost.budget).toBe(a.cost.budget + 2);
+    g.choose('A+2');
+    expect(g.st.budget).toBe(10 - a.cost.budget - 2);
+    expect(() => makeGame(m, 4, tractable).choose('A+3')).toThrow();
+  });
+  it('ends a programme from the briefing, letting down the groups that backed it', () => {
+    const g = makeGame(m, seedWhere((u) => u < 0.4), tractable);
+    g.choose('A');                                                    // D01-A creates the frontier programme
+    for (let i = 0; i < 10 && g.st.stage === 1; i++) g.choose(g.autoChoice());
+    expect(g.current().t).toBe('decision');                         // no separate review screen
+    const firms = g.st.rel.firms;
+    g.choose('end:frontier_programme');
+    expect(g.st.programmes.length).toBe(0);
+    expect(g.st.rel.firms).toBeCloseTo(firms - 0.25, 9);
+    expect(g.current().t).toBe('decision');                         // still the home decision
   });
 });
 

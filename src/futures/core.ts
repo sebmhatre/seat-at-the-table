@@ -12,6 +12,7 @@ export interface OptionView {
   letter: string; key: string; label: string;
   available: boolean; closed: string | null;     // why it is closed (lock-in, contradiction or cost), or null
   chance: [number, number, number] | null;        // works, half, fails in percent; null when certain
+  boostMax: number;                               // how many extra Resources can back it (each raises the odds), 0 if none
   word: string | null;                            // the chance word (G1)
   modifiers: { why: string; add: number }[];      // what moved the chance, for the learning mode and tests
   cost: { budget: number; capacity: number };
@@ -60,7 +61,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   const st: State = {
     stage: 1, v, asym: Object.fromEntries(Object.entries(m.asymmetries).map(([k, a]) => [k, asymStarts[k] ?? a.start])),
     environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], starts, world, tBoost: 0,
-    budget: m.rules.resources.budget.start, capacity: m.rules.resources.capacity.start,
+    budget: m.rules.resources.merged?.start ?? m.rules.resources.budget.start, capacity: m.rules.resources.merged ? 0 : m.rules.resources.capacity.start,
     rel: Object.fromEntries(Object.keys(m.groups).map((g) => [g, m.rules.groups.start])), helpAt: {}, troubleAt: {},
     recordShift: 0, programmes: [], commitments: {}, pending: [], ratified: [], failedRatification: [], election: null, elections: [], broken: [], flags: [], chosen: {}, occurred: [], collectiveWorked: 0,
     places: [], loopStrengths: {}, rose: {}, warning: 0, criticalRun: 0, supportLowRun: 0, removed: false, removedAt: null,
@@ -98,10 +99,12 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   const asymBump = (a: string, d: number) => { st.asym[a] = clamp(st.asym[a] + d, 1, 5); };
 
   // Feasibility (4.4): the level, then every modifier, moved point by point within the floors.
-  function chance(o: Option, level: Level): { chance: [number, number, number] | null; mods: { why: string; add: number }[] } {
+  // extra: Resources spent to back the option, each worth rules.resources.boost.add points.
+  function chance(o: Option, level: Level, extra = 0): { chance: [number, number, number] | null; mods: { why: string; add: number }[] } {
     if (!o.feasibility) return { chance: null, mods: [] };
     const r = m.rules, mods: { why: string; add: number }[] = [];
     const add = (why: string, n: number) => mods.push({ why, add: n });
+    if (extra > 0) add('backing', extra * r.resources.boost.add);
     for (const x of o.modifiers) if (holds(m, st, x.when, level)) add(`option:${x.when[0]?.var ?? ''}`, x.add);
     if (o.tags.includes('technical') && holds(m, st, r.modifiers.technical.when, level)) add('expertise', r.modifiers.technical.add);
     if (o.tags.includes('approval') && holds(m, st, r.modifiers.approval.when, level)) add('support', r.modifiers.approval.add);
@@ -135,14 +138,15 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     return null;
   }
 
-  function view(d: Decision, o: Option, level: Level): OptionView {
-    const c = chance(o, level), cost = costNow(m, st, o);
+  function view(d: Decision, o: Option, level: Level, extra = 0): OptionView {
+    const c = chance(o, level, extra), base = costNow(m, st, o), cost = { budget: base.budget + extra, capacity: base.capacity };
     const closed = closedWhy(o);
     const afford = cost.budget <= st.budget && cost.capacity <= st.capacity;
     return {
       letter: o.letter, key: o.key, label: o.label,
       available: !closed && afford, closed: closed ?? (afford ? null : (m.ui?.closed?.cost ?? 'Not enough Budget or Capacity.')),
       chance: c.chance, word: c.chance ? wordFor(m.rules.feasibility.words, c.chance[0]) : null, modifiers: c.mods, cost,
+      boostMax: c.chance && m.rules.resources.boost ? Math.max(0, Math.min(m.rules.resources.boost.max, st.budget - cost.budget)) : 0,
       backed: o.collective && o.backing && d.type === 'decision' ? (holds(m, st, o.backing, level) ? 'backed' : 'unbacked') : null,
       matches: matching(m, st, o), breaches: breaching(m, st, o), pleases: o.pleases, angers: o.angers,
     };
@@ -356,8 +360,15 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     st.stage++;
     if (m.rules.diplomacy?.on) ratify(false);
     const res = m.rules.resources;
-    st.budget = Math.max(0, st.budget + Math.round(res.budget.refill * st.v[res.budget.scaleBy] / res.budget.pivot) + st.next.budget);
-    st.capacity = Math.max(res.capacity.min, Math.round(res.capacity.base + res.capacity.plusPerGN * (st.v.GN - res.capacity.pivot)));
+    if (res.merged) {
+      // One pool (owner's decision): topped up by the public finances and the UK's ability to steer; unspent carries over, to a cap.
+      const g = res.merged.gain;
+      st.budget = clamp(st.budget + Math.round(g.base + g.perE * (st.v.E - 3) + g.perGN * (st.v.GN - 3)) + st.next.budget, 0, res.merged.cap);
+      st.capacity = 0;
+    } else {
+      st.budget = Math.max(0, st.budget + Math.round(res.budget.refill * st.v[res.budget.scaleBy] / res.budget.pivot) + st.next.budget);
+      st.capacity = Math.max(res.capacity.min, Math.round(res.capacity.base + res.capacity.plusPerGN * (st.v.GN - res.capacity.pivot)));
+    }
     st.now = st.next; st.next = emptyNext();
     let pause = st.now.pauseProgramme;
     for (const p of st.programmes) {
@@ -409,9 +420,20 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     worldUpdate();
     recap();
     if (st.stage >= m.rules.stages.length) { st.stage++; phase = 'end'; return; }
-    if (st.programmes.length && !st.removed) { phase = 'review'; return; }
+    if (st.programmes.length && !st.removed && !m.rules.programmes.inBriefing) { phase = 'review'; return; }
     startStage();
     phase = 'home';
+  }
+
+  // Ends programmes: the exit cost when change is hard to undo (A3), and the groups that backed each are let down.
+  function endProgrammes(ids: string[]) {
+    for (const id of ids) {
+      const i = st.programmes.findIndex((p) => p.id === id);
+      if (i < 0) throw new Error(`No programme "${id}" to end.`);
+      if (holds(m, st, m.rules.programmes.exitCostWhen)) st.budget = Math.max(0, st.budget - m.rules.programmes.upkeep);
+      for (const g of m.options[st.programmes[i].option]?.pleases ?? []) relBump(g, -(m.rules.programmes.letDown ?? 0));
+      st.programmes.splice(i, 1);
+    }
   }
 
   function choose(choice: string): ChoiceResult {
@@ -419,23 +441,26 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     if (step.t === 'end') throw new Error('The game is over.');
     choices.push(choice);
     if (step.t === 'review') {
-      const ending = choice.startsWith('end:') ? choice.slice(4).split(',').filter(Boolean) : [];
-      for (const id of ending) {
-        const i = st.programmes.findIndex((p) => p.id === id);
-        if (i < 0) throw new Error(`No programme "${id}" to end.`);
-        if (holds(m, st, m.rules.programmes.exitCostWhen)) st.budget = Math.max(0, st.budget - m.rules.programmes.upkeep);
-        st.programmes.splice(i, 1);
-      }
+      endProgrammes(choice.startsWith('end:') ? choice.slice(4).split(',').filter(Boolean) : []);
       startStage();
       phase = 'home';
       return { step, choice, result: null, roll: null, loops: {} };
     }
+    // Programmes are kept or ended in the stage briefing (owner's decision): "end:id" before the home decision.
+    if (choice.startsWith('end:') && step.t === 'decision' && step.level === 'home' && m.rules.programmes.inBriefing) {
+      endProgrammes(choice.slice(4).split(',').filter(Boolean));
+      return { step, choice, result: null, roll: null, loops: {} };
+    }
     const d = m.decisions[step.id];
-    const v = step.options.find((x) => x.letter === choice);
-    if (!v) throw new Error(`${step.id} has no option "${choice}".`);
-    if (!v.available) throw new Error(`${v.key} is not available: ${v.closed}`);
-    const o = d.options.find((x) => x.letter === choice)!;
+    // A letter, with "+n" when n extra Resources back it ("A+2").
+    const mt = /^([A-Z])(?:\+(\d))?$/.exec(choice), letter = mt?.[1] ?? choice, extra = Number(mt?.[2] ?? 0);
+    const v0 = step.options.find((x) => x.letter === letter);
+    if (!v0) throw new Error(`${step.id} has no option "${choice}".`);
+    if (!v0.available) throw new Error(`${v0.key} is not available: ${v0.closed}`);
+    if (extra > v0.boostMax) throw new Error(`${v0.key} cannot be backed with ${extra} more.`);
+    const o = d.options.find((x) => x.letter === letter)!;
     const level: Level = step.t === 'decision' ? step.level : null;
+    const v = extra ? view(d, o, level, extra) : v0;
     const strengths = () => Object.fromEntries(Object.keys(m.loops).map((id) => [id, loopStrength(m, st, id)]));
     const before = strengths();
     const r = resolve(d, o, v, level);
@@ -467,6 +492,8 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     derived: () => derived(m, st.v), read: (id: string) => read(m, st, id), tractability: () => tractability(m, st),
     readiness: () => readiness(m, st), publicMood: () => publicMood(m, st),
     phase: () => phase,
+    // An option's odds and price if n extra Resources back it, for the screens.
+    preview: (letter: string, extra: number) => { const s = current(); if (s.t !== 'decision' && s.t !== 'surprise') return null; const d = m.decisions[s.id], o = d.options.find((x) => x.letter === letter)!; return view(d, o, s.t === 'decision' ? s.level : null, extra); },
   };
 }
 export type Game = ReturnType<typeof makeGame>;

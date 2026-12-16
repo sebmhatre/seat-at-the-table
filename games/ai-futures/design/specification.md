@@ -343,6 +343,8 @@ All world variables use one scale, **1 to 5**. Resources use units. Arrows show 
 | Budget, units | 8 | +4, × E/3, rounded |
 | Capacity, units | 5 | restores to 4 + (GN − 3), rounded, at least 2 |
 
+**One pool (owner's decision, 16 December 2026).** Budget and Capacity are merged into one resource, Resources, because the second pool added complexity without useful choices. An option's price is its Budget and Capacity costs below added together. Resources start at 10; each new stage adds 6 + (E − 3) + (GN − 3), rounded, and what is not spent carries over up to 12. A player may back an option with up to 2 extra Resources, each raising its chance of working by 10 points (`model/rules.yaml` `resources.merged` and `boost`) [CALIBRATE]. The catalogue keeps the two costs, so the split can return.
+
 Costs in Budget and Capacity are low 1, medium 2, high 3 units. Paying a cost takes effect at once. Support is not spent: options please and anger groups (2.6.3). Each option's groups are in the catalogue (4.7).
 
 **International cooperation** is one variable, GK, a component of G (Version 2.0's separate K is merged into it).
@@ -557,7 +559,7 @@ Options marked as programmes create an institution, contract or commitment.
 - **Under development:** for one stage when A1 ≥ 4, otherwise operational at once.
 - **Operational:** applies its ongoing effect each stage (listed in the catalogue).
 - **Upkeep:** 1 Budget per stage. Unpaid, it erodes: its ongoing effect stops and its stock falls by 0.1 per stage.
-- **Review:** at each recap the player may keep or end each programme. Ending one costs its upkeep once more when A3 ≥ 3.5 (exit costs).
+- **Review:** at each recap the player may keep or end each programme. Ending one costs its upkeep once more when A3 ≥ 3.5 (exit costs). Since 16 December 2026 (owner's decision) this happens in the stage briefing, not on a screen of its own: each programme shows what it adds each stage and its upkeep, and ending it disappoints the groups its option pleased (relationship −0.25).
 
 (Decided: programmes are in the first version, in this simplified form.)
 

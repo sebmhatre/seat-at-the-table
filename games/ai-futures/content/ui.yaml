@@ -5,7 +5,7 @@ subtitle: Steer the UK through a decade of AI, at home and at the table.
 closed:
   political: "Closed: power is too concentrated to confront. Reopens if our ability to steer AI and trust in public institutions recover."
   operational: "Closed: dependence on a few providers is too deep. Reopens if our ability to steer AI and trust in public institutions recover."
-  cost: "Not enough Budget or Capacity this stage."
+  cost: "Not enough Resources this stage."
 # The error screen, shown instead of a blank page if something breaks.
 error:
   heading: Something went wrong
@@ -31,6 +31,7 @@ chance:
     unbacked: { down: "The UK is asking others to do what it has not done at home." }
     world: { up: "Other countries are regulating too, so acting does not leave the UK exposed.", down: "Few other countries are regulating, so acting alone looks risky to investors and ministers." }
     commitment: { up: "It fits what the UK has already promised, so the machinery is in place." }
+    backing: { up: "You put extra Resources behind it." }
     lockIn: { down: "Power is so concentrated that the firms can resist almost anything." }
     group: { up: "Recent events have made people more willing to act.", down: "Recent events have made people less willing to act." }
     option:X: { up: "The UK has the expertise in government to do this well." }
@@ -48,7 +49,7 @@ learn:
   loops: "Feedback loops: once a trend starts, it feeds itself. These were the strongest last stage, and they keep pushing unless something breaks them."
   asymmetries: "Built-in imbalances tilt the world towards growth and concentration, and away from governance. Some of your choices narrow them."
   commitments: "What you promise becomes a commitment: choices that fit it come easier, and breaking it costs trust."
-  resources: "Budget is money; what you do not spend carries over, and each stage adds more, depending on how healthy the public finances are. Capacity is the time and expertise of officials; it resets each stage, and more when the UK governs well. A stage's home and table decisions share both, so a costly choice at home can put an option at the table out of reach. Programmes cost 1 Budget a stage to keep."
+  resources: "Resources are the money, time and expertise the government can put behind AI. Each choice has a price, and your home and table decisions share one pool each stage, so a costly choice at home can leave too little for the table. Anything left over can back a choice to make it more likely to work. What you do not spend carries over, and each stage adds more, depending on the public finances and how well the UK can steer AI."
 # The browser screens (build plan step 6, playtest version). {x} marks a value filled in by the game. Placeholder.
 screens:
   playtest: "Playtest version: placeholder words and uncalibrated numbers."
@@ -63,7 +64,7 @@ screens:
   header:
     stage: "Stage {n} of {total}"
     years: "{years}"
-    budget: Budget
+    budget: Resources
     capacity: Capacity
     support: Support
     standing: Standing
@@ -89,6 +90,12 @@ screens:
     stronger: strengthened
     weaker: weakened
     programmes: Programmes running
+    programmesNote: "Programmes keep giving each stage, for 1 Resource of upkeep. Stop paying for one to free Resources, but those who backed it will be disappointed."
+    gave: "Each stage it adds: {x}"
+    starting: "Starting up: it begins working next stage."
+    eroding: "Not paid for: it is wearing down."
+    upkeep: "Upkeep 1 a stage"
+    stop: Stop paying
     commitments: Commitments in force
     awaiting: signed, awaiting ratification
     election: "A general election comes at the end of this stage. Public mood decides it."
@@ -122,6 +129,10 @@ screens:
     agreement: "An agreement: half its effect when signed, the rest when ratified next stage."
     certain: Certain
     choose: Choose this
+    price: Price
+    leaves: "leaves {n}"
+    back: Back it
+    backNote: "Each extra Resource raises the chance of working by 10 points."
     respond: Respond this way
     closed: Not open
     ready: "The world was ready."
@@ -158,12 +169,12 @@ screens:
     defeated: "General election: the government is defeated."
     lostElection: "You lost the general election, and with it the post. The world plays on without you."
     removed: "You have lost the post. The world plays on without you."
-    next: "Next stage: Budget {b}, Capacity {c}."
+    next: "Resources left: {b}. Next stage adds more, depending on the public finances and how well the UK can steer AI."
     go: Continue
     causes: { pull: The pull of the wider world, consequence: Knock-on effects, ratification: Agreements coming into force, erosion: Programmes wearing down, help: Help from a group, trouble: Trouble from a group }
   review:
     title: Programme review
-    text: "Programmes cost 1 Budget a stage to keep. End any you no longer need."
+    text: "Programmes cost 1 Resource a stage to keep. End any you no longer need."
     upkeep: "Upkeep {n} a stage"
     exitCost: "Ending a programme now costs its upkeep once more, because it is easier to start than to undo."
     keep: Keep
@@ -221,6 +232,6 @@ measures:
   S: { short: Safety, text: "How well protections keep pace with what AI can do, so that it does not cause serious harm through accidents or misuse." }
   W: { short: Welfare, text: "Whether people's lives are getting better: jobs, services, and the gains from AI shared fairly." }
   R: { short: Resilience, text: "Whether hospitals, councils, banks and businesses keep running when an AI provider fails, because there are alternatives and expertise to fall back on." }
-  E: { short: Finances, text: "The state of the public finances. It decides how much Budget you get each stage." }
+  E: { short: Finances, text: "The state of the public finances. Healthier finances add more Resources each stage." }
   V: { short: Choice, text: "Whether the UK can still change direction: power is not too concentrated, the country is not locked into a few providers, and it can steer AI itself." }
 
