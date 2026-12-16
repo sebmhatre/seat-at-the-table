@@ -310,3 +310,24 @@ The full start values are in `review/ai-futures-r3-set-20.json`.
 4. **Which tipping points and candidate surprises to keep.** Together they do the work. Each one's individual contribution has not yet been measured, and that would be the next analysis.
 5. **Ungoverned expansion (S7).** Accept that it comes only by luck from today's world, or design a tipping point aimed at it. The candidate efficiency leap (EV11), recast as a tipping point, would be the natural one: the frontier race loses its returns, adoption carries on, and governance has nothing to do with it.
 6. **Approve, rename or reject the four worlds,** and whether a fifth should be found, ideally one that opens S7 (after decision 5).
+
+## T5. Tighter scientific constraints (the owner's question, 16 December 2026)
+
+None of the four worlds has tighter scientific barriers than today. They were in the search, at 2.75–4.25 around today's 3.5, but lost out in the selection.
+
+**How starts behave by scientific barriers** (stage 1, 1,500 starts). Share of starts from which a player can steer to each ending:
+
+| Scientific barriers | Starts with 3+ endings | S1 | S2 | S5 | S6 | S7 | S8 |
+|---|---|---|---|---|---|---|---|
+| 2.75–3.25 (looser) | 48% | 54% | 34% | 98% | 59% | 4% | 8% |
+| 3.25–3.75 (about today) | 36% | 31% | 21% | 100% | 69% | 7% | 12% |
+| 3.75–4.25 (tighter) | 27% | 13% | 7% | 100% | 75% | 11% | 17% |
+
+**Tight science traps the world in the expensive race.** The way out to acceleration closes, as the framework expects. The three other exits (directed competition, and ungoverned and governed expansion) all become more likely, but each stays at about 6–23% even from the best tight-science starts. Confirmed on fresh seeds: the expensive race 81–92%, directed competition 8–23%, ungoverned expansion 10–23%, governed expansion 6–16%. Most of these starts also assume a cooler strategic race (4.0–4.3).
+
+So the selection, which takes the start with the most endings first, preferred looser-science worlds that also keep acceleration in play. **A tight-science world ("scaling hits a wall") is the natural home of the expansion endings, including the missing S7, but its exits are spread too thinly to clear the bar.**
+
+Ways to include one, for the owner:
+- a tipping point aimed at expansion (the efficiency leap, decision 5), which would give a tight-science world a stronger exit;
+- requiring the set to include at least one world of each broad type (tight science, loose science, cooling race), even with fewer steerable endings;
+- accepting two steerable endings for this world, plus several possible ones.
