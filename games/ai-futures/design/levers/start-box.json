@@ -29,16 +29,37 @@
     "H": "Little harm so far"
   },
   "ranges": {
-    "CS": [2.75, 4.25],
-    "CM": [3.25, 4.5],
-    "FC": [3.75, 5],
-    "FO": [3.5, 4.5],
-    "Fin": [3, 4.75],
-    "Q": [2, 3.25],
-    "GT": [2, 3]
+    "CS": [
+      1.5,
+      5
+    ],
+    "CM": [
+      3.25,
+      4.5
+    ],
+    "FC": [
+      3.75,
+      5
+    ],
+    "FO": [
+      3.5,
+      4.5
+    ],
+    "Fin": [
+      3,
+      4.75
+    ],
+    "Q": [
+      2,
+      3.25
+    ],
+    "GT": [
+      2,
+      3
+    ]
   },
   "rangesWhy": {
-    "CS": "Whether current methods keep scaling is disputed",
+    "CS": "Expert views run from breakthroughs within a few years to current methods being exhausted (widened 16 December 2026)",
     "CM": "Energy, chips and grid build-out are hard to forecast",
     "FC": "Returns on frontier investment are unproven; some already expect a correction",
     "FO": "How far science and prestige drive the frontier, apart from money",

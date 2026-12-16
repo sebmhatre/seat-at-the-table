@@ -331,3 +331,49 @@ Ways to include one, for the owner:
 - a tipping point aimed at expansion (the efficiency leap, decision 5), which would give a tight-science world a stronger exit;
 - requiring the set to include at least one world of each broad type (tight science, loose science, cooling race), even with fewer steerable endings;
 - accepting two steerable endings for this world, plus several possible ones.
+
+---
+
+# Round 4: story worlds (16 December 2026)
+
+The owner asked for starting points that are interesting stories as well as meeting the criteria, with tight scientific constraints as a candidate, and noted that the earlier range for scientific barriers (2.75–4.25) understates how uncertain breakthroughs are. **The range is now 1.5 to 5**: from breakthroughs within a few years to current methods being exhausted (`content/world.yaml`, `design/levers/start-box.json`).
+
+Nine worlds were designed by hand for their story (`design/levers/narrative-worlds.json`). Each sets only today's unknowns; the UK is as in R1. Each was tested with 100 games per player and environment, with the tipping points, the candidate surprises and the trial tuning.
+
+## N1. A gap the story worlds exposed
+
+At first the tight-science worlds could not leave the expensive race. In "The wall", the bubble burst in more than half of all games, yet a player could reach ungoverned or governed expansion in only 5–8%. **Nothing in the model lowered strategic incentives in a world where progress stalls.** "Limits bite" weakened only commercial and scientific incentives. "Cooperation builds trust" never switched on, because slow progress raises no shared alarm.
+
+The framework says limits "weaken incentives", and its incentives include geopolitical motives. Letting **"Limits bite" also weaken strategic incentives** (by 0.35 a stage at full strength; `levers/wall-strategic-strong.json`) gives the framework's S5 → S7 route: frontier returns and incentives weaken while adoption continues. Two other fixes, scientific incentives falling faster and a race formula that weights the strongest incentive less, did almost nothing. **The structural advantage still holds** (T3: growth and entrenchment win in every game with no player action).
+
+## N2. The nine worlds
+
+Share of games in which a player aiming at each ending reaches it, with the change in N1:
+
+| World | Story | S1 | S2 | S5 | S6 | S7 | S8 | Steerable at 25% (20%) |
+|---|---|---|---|---|---|---|---|---|
+| **The sprint** | Breakthroughs are close and everyone can feel it; each lab fears being second | 65% | 27% | 36% | 14% | 2% | 2% | S1 S2 S5 |
+| **The quiet giant** | Systems are more capable than anyone can show; the first sign may be an incident | 24% | 9% | 76% | 28% | 8% | 11% | S5 S6 (S1) |
+| **The wall** | The labs know current methods are running out; the markets do not yet | 0 | 0 | 55% | 6% | 57% | 26% | S5 S7 S8 |
+| **The power crunch** | Grids, chips and water decide who can build | 0 | 0 | 74% | 5% | 44% | 28% | S5 S7 S8 |
+| **Deep pockets, deep doubts** | Barriers look stubborn, but strategic investors keep paying as insurance | 2% | 0 | 86% | 12% | 25% | 24% | S5 S7 (S8) |
+| **The cooling race** | The great powers are tired and quietly talking | 6% | 2% | 54% | 13% | 45% | 14% | S5 S7 |
+| **The measured world** | The tools to check AI systems exist; will anyone make them binding? | 6% | 2% | 71% | 8% | 46% | 17% | S5 S7 |
+| **The hollow boom** | Capability plateaus, but money has never been easier | 6% | 1% | 81% | 14% | 28% | 14% | S5 S7 |
+| **Cheap intelligence** | Small, cheap models catch the frontier; adoption outruns the rules | 87% | 39% | 10% | 6% | 0 | 1% | S1 S2 |
+
+**A candidate set of five:**
+- The sprint (S1 S2 S5)
+- The quiet giant (S5 S6, and S1 at 20%)
+- The wall (S5 S7 S8)
+- Deep pockets, deep doubts (S5 S7, and S8 at 20%)
+- Cheap intelligence (S1 S2)
+
+Between them they cover all six endings at 25%, with different combinations and different stories. The power crunch is an alternative to the wall, with the same endings. The cooling race, the measured world and the hollow boom are good stories but, as tested, only reach two endings each.
+
+## N3. Questions for the owner
+
+1. **Adopt "Limits bite" weakening strategic incentives** (faithful to the framework's "limits weaken incentives"; recommended)?
+2. **Which worlds have the best stories** for the game, and which should be tuned to reach a third ending? The measured world (S8 17%) and the cooling race (S8 14%) are close.
+3. Directed competition (S6) now relies on the quiet giant alone; the change in N1 weakened it in the tight-science worlds. Is one governed-competition world enough?
+4. Names and stories are placeholders, for the writing phase.

@@ -38,7 +38,7 @@ variables:
 # Uncertain starting values (specification 3.6a): each game draws these evenly within [low, high], from its seed
 # but apart from the dice. The variables' start values above are the central start.
 uncertain:
-  CS:  [2.75, 4.25]
+  CS:  [1.5, 5]       # widened 16 December 2026: experts disagree from breakthroughs within years to current methods exhausted
   CM:  [3.5, 4.5]
   FC:  [4.25, 5]
   FO:  [3.5, 4.5]

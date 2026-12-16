@@ -1,0 +1,110 @@
+{
+ "loops.L8.moves.FC": -0.5,
+ "loops.L8.moves.FO": -0.4,
+ "loops.L10.moves.FS": -0.3,
+ "loops.L10.when": [
+  {
+   "above": "GK",
+   "from": 1.5
+  },
+  {
+   "any": [
+    {
+     "high": "H"
+    },
+    {
+     "high": "Q"
+    }
+   ]
+  }
+ ],
+ "decisions.EV04.changes": {
+  "Fin": {
+   "change": -1,
+   "full": true
+  },
+  "E": {
+   "change": -0.5,
+   "full": true
+  },
+  "FC": {
+   "change": -1,
+   "full": true
+  }
+ },
+ "decisions.EV02.changes": {
+  "FC": {
+   "change": -1,
+   "full": true
+  },
+  "Fin": {
+   "change": -0.5,
+   "full": true
+  },
+  "FO": {
+   "change": -0.5,
+   "full": true
+  }
+ },
+ "rules.surprises.exclude": [],
+ "decisions.TP02.ready": {
+  "FC": {
+   "change": -1,
+   "full": true
+  },
+  "Fin": {
+   "change": -1,
+   "full": true
+  },
+  "FO": {
+   "change": -0.5,
+   "full": true
+  },
+  "FS": {
+   "change": -1,
+   "full": true
+  },
+  "GI": {
+   "change": 0.5,
+   "full": true
+  },
+  "GL": {
+   "change": 0.5,
+   "full": true
+  },
+  "E": {
+   "change": -0.5,
+   "full": true
+  }
+ },
+ "decisions.TP02.unready": {
+  "FC": {
+   "change": -1,
+   "full": true
+  },
+  "Fin": {
+   "change": -1,
+   "full": true
+  },
+  "FS": {
+   "change": -1,
+   "full": true
+  },
+  "E": {
+   "change": -0.5,
+   "full": true
+  },
+  "P": {
+   "change": 0.5,
+   "full": true
+  },
+  "D": {
+   "change": 0.25,
+   "full": true
+  },
+  "FO": {
+   "change": -0.5,
+   "full": true
+  }
+ }
+}
