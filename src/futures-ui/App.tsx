@@ -40,7 +40,8 @@ export function App({ m }: { m: FuturesModel }) {
   }
   function resume(s: Saved) {
     const g = makeGame(m, s.seed, { world: s.world });
-    for (const c of s.choices) g.choose(c);
+    // A save from an earlier version of the rules may not replay: start afresh rather than fail.
+    try { for (const c of s.choices) g.choose(c); } catch { store(null); setSaved(null); return; }
     const cur = g.current();
     setGame(g); setView({ k: cur.t === 'end' ? 'end' : cur.t === 'decision' && cur.level === 'home' ? 'brief' : 'step' });
   }
