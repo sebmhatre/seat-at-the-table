@@ -2,33 +2,47 @@
 // AI Futures in the terminal (build plan step 3): the real model core with the numbers shown, so the owner can
 // judge whether the choices are interesting and cause and effect can be followed, before any screens exist.
 // A developer tool, like the narrative explorer: its labels are tool wording, not game wording, and it is never part
-// of the published game. Player-facing names, questions and labels come from the game's files.
+// of the published game. Player-facing names, questions, labels, start worlds and quotations come from the game's files.
 //
-//   npm run play:futures                         a new game with a random seed and environment
+//   npm run play:futures                         a new game in a random start world, with the trial tuning
+//   npm run play:futures -- --world wall         start in a chosen world (sprint, wall, power-crunch,
+//                                                thin-cooperation, deeper-trust)
 //   npm run play:futures -- --seed 42 --env persistent
+//   npm run play:futures -- --rules files        the rules as they are in the files, without the trial tuning
 //   npm run play:futures -- --auto random        let a computer player choose (random, first, readsOdds)
 //   npm run play:futures -- --quiet              shorter briefings
-// At a prompt: a letter to choose, "?" to see the groups and programmes, "q" to stop.
+//   npm run play:futures -- --no-debrief         skip the replays at the ending (faster)
+// At a prompt: a letter to choose, "?" to see the groups and readiness, "q" to stop.
 import { createInterface } from 'node:readline/promises';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './lib/game.ts';
-import { loadFutureFiles } from './lib/futures.ts';
+import { applyPatch, loadFutureFiles } from './lib/futures.ts';
 import { buildModel } from '../src/futures/model.ts';
-import { makeGame, type Game, type OptionView, type Step } from '../src/futures/core.ts';
+import { makeGame, type Game, type GameOptions, type OptionView, type Step } from '../src/futures/core.ts';
 import { ending } from '../src/futures/ending.ts';
 import { PLAYERS } from '../src/futures/play.ts';
 import { mulberry32 } from '../src/engine/rng.ts';
 import { derived, standing, strengthWord, support, weight, wordFor, WARNINGS } from '../src/futures/state.ts';
-import { attribution, DRIVER_PARTS } from '../src/futures/explain.ts';
+import { attribution, DRIVER_PARTS, fogRange, heading, quoteFor, readinessParts, tilt } from '../src/futures/explain.ts';
+import { decisiveMoment, otherFutures, otherWorlds, whatIf } from '../src/futures/debrief.ts';
 
 const arg = (name: string) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const seed = Number(arg('seed') ?? Math.floor(Math.random() * 1e6));
 const env = arg('env');
 const auto = arg('auto');
 const quiet = process.argv.includes('--quiet');
+const debrief = !process.argv.includes('--no-debrief');
+const rules = arg('rules') ?? 'trial';
 
-const m = buildModel(loadFutureFiles(join(ROOT, 'games', 'ai-futures')));
-const g: Game = makeGame(m, seed, env ? { environment: env } : {});
+const GAME_DIR = join(ROOT, 'games', 'ai-futures');
+const m = buildModel(loadFutureFiles(GAME_DIR));
+// The trial tuning, with the candidate surprises and tipping points switched on (design/levers, start study).
+if (rules === 'trial') applyPatch(m, JSON.parse(readFileSync(join(GAME_DIR, 'design', 'levers', 'wall-strategic-strong.json'), 'utf8')));
+const worldIds = Object.keys(m.starts.worlds);
+const wantWorld = arg('world') ?? worldIds[Math.floor(mulberry32(seed + 3)() * worldIds.length)];
+const opts: GameOptions = { world: wantWorld, ...(env ? { environment: env } : {}) };
+const g: Game = makeGame(m, seed, opts);
 const autoPlayer = auto ? PLAYERS[auto]?.(mulberry32(seed + 1)) : null;
 if (auto && !autoPlayer) throw new Error(`No player "${auto}". Players: ${Object.keys(PLAYERS).join(', ')}.`);
 const rl = auto ? null : createInterface({ input: process.stdin, output: process.stdout, terminal: process.stdin.isTTY });
@@ -56,16 +70,43 @@ const scen = (id: string | null) => (id ? `${m.scenarios[id].name} (${id})` : ''
 const place = () => g.st.places[g.st.places.length - 1];
 const prevPlace = () => g.st.places[g.st.places.length - 2];
 const groupWord = (x: number) => wordFor(m.rules.groups.words, x);
+const asymName = (a: string) => `${m.asymmetries[a].name} (${a})`;
+const loopName = (id: string) => `${m.loops[id].name} (${id})`;
+const shownQuotes = new Set<string>();
 let ledgerSeen = 0;
 
+// A variable's value, or a range under fog (A5 Information).
+const valueOf = (k: string) => { const r = fogRange(m, g.st, k, seed); return r ? `between ${f2(r[0])} and ${f2(r[1])} (fog)` : f2(g.st.v[k]); };
+const barOf = (k: string) => (fogRange(m, g.st, k, seed) ? '░'.repeat(10) : bar(g.st.v[k]));
+
 // ── Screens ─────────────────────────────────────────────────────────────────────────────────────────────────────
+function opening() {
+  const w = m.starts.worlds[g.st.world!];
+  rule('AI Futures');
+  out(wrap(m.starts.common));
+  out('');
+  out(`  Your world: ${w.name}. ${w.assumption}`);
+  out(wrap(w.text));
+}
+
 function header() {
   const s = g.st, def = m.rules.stages[s.stage - 1];
   rule(`Stage ${s.stage} of ${m.rules.stages.length} · ${def.years} · ${def.theme}`);
   const p = place();
   out(`  Where the world is: ${scen(p.scenario)}${p.between ? `, between it and ${scen(p.between)}` : ''}`);
+  const h = heading(m, s);
+  if (h) out(`  If nothing changes, it is heading towards: ${scen(h.scenario)}`);
   out(`  Warning: ${WARNINGS[s.warning]}    Tractability: ${s.environment} (T ${f2(g.tractability())})`);
   out(`  Budget ${s.budget}   Capacity ${s.capacity}   Support ${f2(support(m, s))} (${groupWord(support(m, s))})   Standing ${f2(standing(m, s))} (${wordFor(m.rules.standing.words, standing(m, s))})   Share ${f2(g.share())}`);
+}
+
+function readinessLine(indent = '  ') {
+  const r = readinessParts(m, g.st);
+  const n = Math.round(Math.min(5, r.value) * 2), need = Math.round(r.readyAt * 2);
+  const gauge = Array.from({ length: 10 }, (_, i) => (i < n ? '█' : i === need - 1 ? '│' : '░')).join('');
+  const parts = r.parts.map((p: any) => `${p.part === 'commitments' ? `commitments in force (${r.commitments})` : p.part === 'standing' ? 'UK standing' : name(p.part)} ${f2(p.value)}`).join(', ');
+  out(`${indent}Readiness for a crisis: ${gauge} ${f2(r.value)} of ${f2(r.readyAt)} needed — ${r.ready ? 'READY' : 'not ready'}`);
+  out(wrap(`Built from: ${parts}.`, indent + '  '));
 }
 
 function briefing() {
@@ -78,28 +119,43 @@ function briefing() {
     out(`    ${pad(name(k), 34)} ${bar(d[k])} ${f2(d[k])} ${q ? signed(change) : ''}   ${contest?.name ?? ''}`);
   }
   out('\n  The UK');
-  for (const k of ['S', 'W', 'R', 'E']) out(`    ${pad(name(k), 34)} ${bar(s.v[k])} ${f2(s.v[k])}`);
+  for (const k of ['S', 'W', 'R', 'E']) out(`    ${pad(name(k), 34)} ${barOf(k)} ${valueOf(k)}`);
   out(`    ${pad(name('V'), 34)} ${bar(d.V)} ${f2(d.V)}`);
+  out('');
+  readinessLine();
   if (!quiet) {
     out('\n  Under the surface');
-    for (const k of ['Q', 'A', 'P', 'D', 'GN', 'X', 'Alt', 'Leg', 'H', 'GK']) out(`    ${pad(name(k), 34)} ${bar(s.v[k])} ${f2(s.v[k])}`);
-    out(`    Asymmetries: ${Object.entries(s.asym).map(([k, x]) => `${k} ${f2(x)}`).join('  ')}`);
+    for (const k of ['Q', 'A', 'P', 'D', 'GN', 'X', 'Alt', 'Leg', 'H', 'GK']) out(`    ${pad(name(k), 34)} ${barOf(k)} ${valueOf(k)}`);
+    out('    The asymmetries (higher tilts the world towards growth and entrenchment):');
+    for (const [a, x] of Object.entries(s.asym)) out(`      ${pad(asymName(a), 48)} ${f2(x)}`);
+    if (fogRange(m, s, 'Q', seed)) out(wrap(`Fog: ${asymName('A5')} is ${f2(s.asym.A5)}, so capability, safety and harm show only as ranges. Strong public expertise narrows them.`, '    '));
   }
   const loops = Object.entries(s.loopStrengths).filter(([, x]) => x >= m.rules.loops.strength.none).sort((a, b) => b[1] - a[1]).slice(0, 4);
   if (loops.length) {
     out('\n  Strongest loops last stage');
-    for (const [id, x] of loops) out(`    ${pad(`${m.loops[id].name} (${id} ${m.loops[id].framework})`, 62)} ${strengthWord(m, x)} ${f2(x)}`);
+    for (const [id, x] of loops) {
+      const t = tilt(m, s, id), pct = Math.round((t.factor - 1) * 100);
+      out(`    ${pad(`${m.loops[id].name} (${id} ${m.loops[id].framework})`, 62)} ${strengthWord(m, x)} ${f2(x)}`);
+      if (pct) out(`      ${pct > 0 ? 'strengthened' : 'weakened'} ${Math.abs(pct)}% by ${asymName(t.asym)}`);
+    }
   }
   if (s.programmes.length) out(`\n  Programmes: ${s.programmes.map((pr) => `${pr.name} (${pr.status}${pr.paused ? ', paused' : ''}${pr.eroded ? ', eroding' : ''})`).join('; ')}`);
   if (Object.keys(s.commitments).length) out(`  Commitments: ${Object.keys(s.commitments).map((c) => `${m.commitments[c].name}${s.pending.some((p) => p.commitment === c) ? ' (signed, awaiting ratification)' : ''}`).join(', ')}`);
+  if (m.rules.election?.on && m.rules.election.stages.includes(s.stage)) out('\n  ! A general election comes at the end of this stage. Public mood decides it.');
   if (s.supportLowRun === 1) out(`\n  ! The minister: support is thin. One more stage like this and you are out.`);
 }
 
-function groups() {
+function groups(withReadiness = false) {
   out('\n  Groups                          feeling        weight');
   for (const id of Object.keys(m.groups)) out(`    ${pad(m.groups[id].name, 30)} ${pad(`${groupWord(g.st.rel[id])} ${f2(g.st.rel[id])}`, 15)} ${f2(weight(m, g.st, id))}`);
+  out(`    Public mood (decides elections): ${f2(g.publicMood())}`);
+  if (withReadiness) readinessLine('    ');
 }
 
+const WHY: Record<string, string> = {
+  'collective action': `${m.asymmetries.A2.name} (A2)`, cooperation: 'world cooperation', standing: 'UK standing', backed: 'backed at home',
+  unbacked: 'not backed at home', world: 'world governance', commitment: 'matches a commitment', lockIn: 'lock-in', expertise: 'UK expertise', support: 'Support',
+};
 function showOption(o: OptionView) {
   const head = `  ${o.letter}  ${o.label}`;
   if (!o.available) { out(`${head}\n     ✗ ${o.closed}`); return; }
@@ -110,12 +166,30 @@ function showOption(o: OptionView) {
   const groupsLine = [...o.pleases.map((x) => `+ ${gname(x)}`), ...Object.entries(o.angers).map(([x, n]) => `− ${gname(x)} (${sizeWord(n)})`)].join('   ');
   if (groupsLine) out(`     Groups: ${groupsLine}`);
   if (o.backed) out(`     ${o.backed === 'backed' ? '✓ Backed at home' : '! Not backed at home: failure costs standing'}`);
-  if (o.matches.length) out(`     Matches the ${o.matches.map((c) => m.commitments[c].name).join(', ')} commitment`);
-  if (o.breaches.length) out(`     ! Breaks the ${o.breaches.map((c) => m.commitments[c].name).join(', ')} commitment`);
+  if (o.matches.length) out(`     Fits the ${o.matches.map((c) => m.commitments[c].name).join(', ')}`);
+  if (o.breaches.length) out(`     ! Breaks the ${o.breaches.map((c) => m.commitments[c].name).join(', ')}`);
   const opt = m.options[o.key];
   const eff = Object.entries(opt.works).map(([k, c]) => `${k} ${signed(c.change)}${m.variables[k].scope === 'global' && !c.full ? ' (shared)' : ''}`).join(', ');
   if (eff) out(`     If it works: ${eff}`);
-  if (o.modifiers.length) out(`     Chance moved by: ${o.modifiers.map((x) => `${x.why} ${x.add > 0 ? '+' : ''}${x.add}`).join(', ')}`);
+  for (const [a, x] of Object.entries(opt.asymmetries)) out(`     ${x < 0 ? 'Narrows' : 'Widens'}: ${asymName(a)} by ${Math.abs(x)}`);
+  if (opt.collective && opt.commitment && m.rules.diplomacy?.on) out('     An agreement: half its effect when signed, the rest when ratified next stage');
+  if (o.modifiers.length) out(`     Chance moved by: ${o.modifiers.map((x) => `${WHY[x.why] ?? x.why} ${x.add > 0 ? '+' : ''}${x.add}`).join(', ')}`);
+}
+
+function showQuote(id: string) {
+  const q = quoteFor(m, id, shownQuotes);
+  if (!q) return;
+  shownQuotes.add(q.id);
+  out(wrap(`“${q.text}”`, '    '));
+  out(wrap(`— ${q.source} (${q.type}${q.verified ? '' : ', quotation not yet verified'})`, '      '));
+}
+
+function loopEffect(loops: Record<string, number>) {
+  const up = Object.entries(loops).filter(([, x]) => x > 0).sort((a, b) => b[1] - a[1]);
+  const down = Object.entries(loops).filter(([, x]) => x < 0).sort((a, b) => a[1] - b[1]);
+  if (!up.length && !down.length) return;
+  const fmt = (xs: [string, number][]) => xs.map(([id, x]) => `${loopName(id)} ${signed(x)}`).join(', ');
+  out(wrap(`Effect on the loops: ${[up.length ? `strengthens ${fmt(up)}` : '', down.length ? `weakens ${fmt(down)}` : ''].filter(Boolean).join('; ')}.`));
 }
 
 function changesSince(title: string, filter: (cause: string) => boolean = () => true) {
@@ -133,11 +207,13 @@ function recapReport() {
   rule(`End of stage ${p.stage}`);
   if (q && p.scenario !== q.scenario) out(`  The world moved: ${scen(q.scenario)} → ${scen(p.scenario)}`);
   else out(`  The world stays in ${scen(p.scenario)}${p.between ? `, close to ${scen(p.between)}` : ''}`);
+  const h = heading(m, s);
+  if (h) out(`  If nothing changes, it is heading towards ${scen(h.scenario)}`);
   out(`  Warning: ${WARNINGS[p.warning]}`);
   const byCause: Record<string, Record<string, number>> = {};
   for (const e of s.ledger.slice(ledgerSeen)) {
     if (e.cause === 'decision' || e.cause === 'breach') continue;   // reported with the decision
-    const key = e.cause === 'loop' ? `${m.loops[e.source].name} (${e.source})` : e.cause === 'pull' ? 'The pull of the world' : e.cause === 'programme' ? `Programme: ${e.source}` : e.cause === 'consequence' ? 'Consequences' : e.cause;
+    const key = e.cause === 'loop' ? loopName(e.source) : e.cause === 'pull' ? 'The pull of the world' : e.cause === 'programme' ? `Programme: ${e.source}` : e.cause === 'consequence' ? 'Consequences' : e.cause;
     byCause[key] ??= {};
     byCause[key][e.v] = (byCause[key][e.v] ?? 0) + e.after - e.before;
   }
@@ -151,14 +227,15 @@ function recapReport() {
     if (s.helpAt[id] === p.stage) out(`  + ${m.groups[id].name}: ${m.groups[id].help.name}`);
     if (s.troubleAt[id] === p.stage) out(`  − ${m.groups[id].name}: ${m.groups[id].trouble.name}`);
   }
-  // Who moved the world (realism round): each driver's movement this stage, by mover.
   for (const [k, parts] of Object.entries(DRIVER_PARTS)) {
     const a = attribution(m, s, p.stage, parts);
     if (a.total < 0.05) continue;
     out(`  Who moved ${name(k).toLowerCase()}: the world's own dynamics ${signed(a.net.world)}, events ${signed(a.net.events)}, the UK ${signed(a.net.uk)} (the UK's part ${Math.round(100 * a.ukShare)}%)`);
   }
   if (s.ratified.length || s.failedRatification.length) out(`  Ratified so far: ${s.ratified.map((c) => m.commitments[c].name).join(', ') || 'none'}; failed: ${s.failedRatification.map((c) => m.commitments[c].name).join(', ') || 'none'}`);
-  if (s.elections.some((e) => e.stage === p.stage && e.result === 'lost')) out('\n  ✗ You lost the general election, and with it the post. The world plays on without you.');
+  const el = s.elections.find((e) => e.stage === p.stage);
+  if (el) out(`  General election: public mood ${f2(el.mood)} — ${el.result === 'reelected' ? 'the government is re-elected' : el.result === 'newGovernment' ? 'a new government takes office' : 'the government is defeated'}`);
+  if (el?.result === 'lost') out('\n  ✗ You lost the general election, and with it the post. The world plays on without you.');
   else if (s.removed && s.removedAt === p.stage) out('\n  ✗ You have lost the post. The world plays on without you.');
   if (g.current().t !== 'end') out(`  Groups for the next stage (after drift): ${Object.keys(m.groups).map((id) => `${gname(id)} ${f2(s.rel[id])}`).join('  ')}`);
 }
@@ -180,7 +257,27 @@ function endReport() {
   for (const c of e.contributions) out(`    ${c.option} ${m.options[c.option].label} (${f2(c.total)})`);
   if (e.luck.length) out(`  Luck: ${e.luck.map((l) => `${l.option} ${l.kind} (${l.chance}%, ${l.result})`).join('; ')}`);
   out(`\n  Standing ${f2(e.standing)} (${wordFor(m.rules.standing.words, e.standing)})${e.removed ? `   Removed after stage ${e.removedAt}` : ''}`);
-  out(`  Seed ${seed} · ${g.st.environment} · choices ${g.choices.join(' ')}`);
+
+  // The debrief (learning round): the decisive moment, other futures, what-ifs, other worlds.
+  rule('Debrief');
+  const dm = decisiveMoment(m, g.st);
+  if (!dm) out(wrap(`The world never left ${scen(e.route[0])}. The loops that held it there were strongest at the end: ${Object.entries(g.st.loopStrengths).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => loopName(id)).join(', ')}.`));
+  else {
+    const ev = dm.event ? (dm.event.tipping ? `${dm.event.title}, and the world was ${dm.event.ready ? 'ready' : 'not ready'}` : dm.event.title) : 'no surprise';
+    out(wrap(`The decisive moment: ${dm.years}, when the world moved from ${scen(dm.from)} to ${scen(dm.to)}. That stage brought ${ev}. Your choices then: ${dm.chosen.map((c) => `${m.options[c.option].label} (${c.result})`).join('; ')}.`));
+  }
+  if (!debrief) { out(`\n  Seed ${seed} · ${g.st.environment} · world ${g.st.world} · choices ${g.choices.join(' ')}`); return; }
+  const top = e.contributions[0]?.decision;
+  if (top) {
+    out(`\n  What if, at ${top} ${m.decisions[top].title}, you had chosen differently? (Everything else as you chose; the dice may fall differently.)`);
+    for (const w of whatIf(m, seed, opts, g.choices, top)) out(`    ${w.chosen ? '•' : ' '} ${w.letter} ${pad(w.label, 44)} → ${scen(w.scenario)}`);
+  }
+  out(`\n  The futures within reach of ${m.starts.worlds[g.st.world!].name} (how often a player aiming at each gets there):`);
+  for (const f of otherFutures(m, opts)) out(`    ${pad(scen(f.scenario), 46)} ${Math.round(100 * f.share)}%`);
+  out('\n  Your choices, as far as they fit, in the other start worlds:');
+  for (const w of otherWorlds(m, seed, opts, g.choices)) out(`    ${pad(w.name, 22)} → ${scen(w.scenario)}`);
+  out(wrap('Questions to think about: which of these worlds do you think we are in today? Which of your decisions would you make again, and why?', '\n  '));
+  out(`\n  Seed ${seed} · ${g.st.environment} · world ${g.st.world} · rules ${rules} · choices ${g.choices.join(' ')}`);
 }
 
 // ── The game loop ───────────────────────────────────────────────────────────────────────────────────────────────
@@ -194,15 +291,16 @@ async function ask(prompt: string, valid: (s: string) => boolean, step: Exclude<
     if (r.done) { out('\n(input ended)'); process.exit(0); }
     const a = String(r.value).trim();
     if (!process.stdin.isTTY) out(a);
-    if (a === 'q') { out(`Stopped. Seed ${seed}, choices so far: ${g.choices.join(' ')}`); process.exit(0); }
-    if (a === '?') { groups(); continue; }
+    if (a === 'q') { out(`Stopped. Seed ${seed}, world ${g.st.world}, choices so far: ${g.choices.join(' ')}`); process.exit(0); }
+    if (a === '?') { groups(true); continue; }
     if (valid(a)) return a;
-    out('  Not a choice here. Type a letter shown, "?" for the groups, or "q" to stop.');
+    out('  Not a choice here. Type a letter shown, "?" for the groups and readiness, or "q" to stop.');
   }
 }
 
-out(`AI Futures · text play · seed ${seed}${env ? ` · ${env}` : ''}`);
-out(wrap('A developer view of the real model with placeholder words and uncalibrated numbers. Type a letter to choose, "?" to see the groups, "q" to stop.', ''));
+out(`AI Futures · text play · seed ${seed}${env ? ` · ${env}` : ''} · rules: ${rules === 'trial' ? 'trial tuning, with candidate surprises and tipping points' : 'as in the files'}`);
+out(wrap('A developer view of the real model with placeholder words and uncalibrated numbers. Type a letter to choose, "?" to see the groups and readiness, "q" to stop.', ''));
+opening();
 let lastStage = 0;
 for (let guard = 0; guard < 200; guard++) {
   const s = g.current();
@@ -212,33 +310,49 @@ for (let guard = 0; guard < 200; guard++) {
     const d = m.decisions[s.id];
     rule(`${s.level === 'home' ? 'At home' : 'At the table'} · ${d.id} ${d.title}`);
     out(wrap(d.question));
+    if (d.today) out(wrap(`Today: ${d.today} (to be checked)`, '  '));
+    showQuote(s.id);
+    if (s.level === 'table') readinessLine();
     out('');
     for (const o of s.options) showOption(o);
     const pick = (await ask('\n  Your choice: ', (a) => s.options.some((o) => o.letter === a.toUpperCase() && o.available), s)).toUpperCase();
     const v = s.options.find((o) => o.letter === pick)!;
-    const placesBefore = g.st.places.length;
+    const placesBefore = g.st.places.length, progBefore = g.st.programmes.length;
     const r = g.choose(pick);
     if (v.chance) rolls.push({ option: v.key, chance: v.chance[0], result: r.result! });
     out(`\n  ${v.key} ${v.label}: ${r.result === 'works' ? 'it works' : r.result === 'half' ? 'it half works' : 'it fails'}${r.roll !== null ? ` (rolled ${Math.round(r.roll * 100)})` : ''}`);
-    // Only the decision's own changes here; the world update (if it ran) is reported in the recap.
     const own = g.st.ledger.slice(ledgerSeen).filter((e) => e.cause === 'decision' || e.cause === 'breach');
     if (own.length) { const net: Record<string, number> = {}; for (const e of own) net[e.v] = (net[e.v] ?? 0) + e.after - e.before; out(wrap(`Changes: ${Object.entries(net).map(([k, x]) => `${name(k)} ${signed(x)}`).join(', ')}`)); }
+    loopEffect(r.loops);
+    const opt = m.options[v.key];
+    if (r.result !== 'fails') for (const [a, x] of Object.entries(opt.asymmetries)) out(`  ${x < 0 ? 'Narrowed' : 'Widened'}: ${asymName(a)}, now ${f2(g.st.asym[a])}`);
+    if (g.st.programmes.length > progBefore && g.st.programmes[g.st.programmes.length - 1].status === 'developing') out(`  ${asymName('A1')}: the new programme takes a stage to start working.`);
+    if (opt.collective && opt.commitment && g.st.pending.some((p) => p.option === v.key)) out('  Signed. The rest of its effect comes when it is ratified next stage, if it holds.');
     if (g.st.places.length > placesBefore) recapReport();
     else { out(`  Groups now: ${Object.keys(m.groups).map((id) => `${gname(id)} ${f2(g.st.rel[id])}`).join('  ')}`); ledgerSeen = g.st.ledger.length; }
   } else if (s.t === 'surprise') {
     const d = m.decisions[s.id];
-    rule(`Surprise · ${d.id} ${d.title}`);
+    rule(`${d.tipping ? 'Tipping point' : d.election ? 'General election' : 'Surprise'} · ${d.id} ${d.title}`);
+    if (d.tipping) {
+      const occ = g.st.occurred.find((o) => o.id === s.id);
+      out(wrap(`The world was ${occ?.ready ? 'ready' : 'not ready'}: ${occ?.ready ? d.readyText : d.unreadyText}`));
+      readinessLine();
+    }
+    if (d.why) out(wrap(d.why));
     changesSince('It brings');
+    showQuote(s.id);
     for (const o of s.options) showOption(o);
     const pick = (await ask('\n  Your response: ', (a) => s.options.some((o) => o.letter === a.toUpperCase() && o.available), s)).toUpperCase();
     const v = s.options.find((o) => o.letter === pick)!;
     const r = g.choose(pick);
     if (v.chance) rolls.push({ option: v.key, chance: v.chance[0], result: r.result! });
     out(`\n  ${v.label}: ${r.result === 'works' ? 'done' : r.result === 'half' ? 'half done' : 'it fails'}`);
+    loopEffect(r.loops);
     recapReport();
   } else if (s.t === 'review') {
     rule('Programme review');
     s.programmes.forEach((p, i) => out(`  ${i + 1}  ${p.name} (${p.status}), upkeep ${m.rules.programmes.upkeep} a stage`));
+    if (g.st.asym.A3 >= 3.5) out(`  ${asymName('A3')} is ${f2(g.st.asym.A3)}: ending a programme costs its upkeep once more.`);
     out('  Type "keep", or the numbers of programmes to end, separated by spaces.');
     const a = await ask('  Review: ', (x) => x === 'keep' || x.split(/\s+/).every((n) => Number(n) >= 1 && Number(n) <= s.programmes.length), s);
     g.choose(a === 'keep' ? 'keep' : `end:${a.split(/\s+/).map((n) => s.programmes[Number(n) - 1].id).join(',')}`);

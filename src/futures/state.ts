@@ -17,6 +17,7 @@ export interface State {
   asym: Record<string, number>;
   environment: string;                   // tractable, persistent or uneven (3.6)
   starts: Record<string, number>;        // the uncertain starting values this game drew (3.6a)
+  world: string | null;                  // the start world, when the game began in one (content/starts.yaml)
   tBoost: number;                        // added to tractability by breakthroughs
   budget: number;
   capacity: number;
@@ -48,8 +49,8 @@ export interface State {
   ledger: LedgerEntry[];
 }
 
-export interface Next { budget: number; feasibility: { tag: string; add: number }[]; pauseProgramme: number; programmeDiscount: { tag: string; budget: number }[] }
-export const emptyNext = (): Next => ({ budget: 0, feasibility: [], pauseProgramme: 0, programmeDiscount: [] });
+export interface Next { budget: number; feasibility: { tag: string; add: number }[]; pauseProgramme: number; programmeDiscount: { tag: string; budget: number }[]; noFog: boolean }
+export const emptyNext = (): Next => ({ budget: 0, feasibility: [], pauseProgramme: 0, programmeDiscount: [], noFog: false });
 
 export const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 // Commitments in force, international ones only (domestic pledges do not count for standing or readiness).
@@ -182,6 +183,10 @@ export function holds(m: FuturesModel, st: State, t: Test | Test[] | null | unde
 // drivers that are not between, by distance on (C, F, G) to the anchors; and the second nearest when any is between.
 export function locate(m: FuturesModel, v: Record<string, number>): { scenario: string; between: string | null; C: number; F: number; G: number } {
   const d = derived(m, v);
+  return locateDrivers(m, { C: d.C, F: d.F, G: d.G });
+}
+// The same, from the drivers' values alone (also used to project where the world is heading).
+export function locateDrivers(m: FuturesModel, d: { C: number; F: number; G: number }): { scenario: string; between: string | null; C: number; F: number; G: number } {
   const state = (x: number) => (x <= m.bands.low + 1e-9 ? 'low' : x >= m.bands.high - 1e-9 ? 'high' : 'mid');
   const drivers = ['C', 'F', 'G'] as const;
   const states = drivers.map((k) => state(d[k]));

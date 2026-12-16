@@ -8,7 +8,8 @@ import { loadFutureFiles } from '../../scripts/lib/futures.ts';
 import { buildModel } from '../../src/futures/model.ts';
 import { makeGame, type Game } from '../../src/futures/core.ts';
 import { ending } from '../../src/futures/ending.ts';
-import { attribution, moverOf } from '../../src/futures/explain.ts';
+import { attribution, fogRange, heading, moverOf, quoteFor, readinessParts } from '../../src/futures/explain.ts';
+import { decisiveMoment, whatIf } from '../../src/futures/debrief.ts';
 import { playGame, replay, PLAYERS } from '../../src/futures/play.ts';
 import { mulberry32 } from '../../src/engine/rng.ts';
 import {
@@ -406,6 +407,41 @@ describe('realism round (16 December 2026)', () => {
       return;
     }
     throw new Error('no game where a ready tipping point found a pending agreement');
+  });
+});
+
+describe('learning layer (16 December 2026)', () => {
+  it('starts in a start world with the UK as it is today', () => {
+    const g = makeGame(m, 4, { world: 'wall', environment: 'tractable' });
+    expect(g.st.world).toBe('wall');
+    expect(g.st.v.CS).toBe(4.75);
+    expect(g.st.v.D).toBe(4);   // the UK today (content/starts.yaml)
+    expect(g.st.places[0].scenario).toBe('S5');
+  });
+  it('reports each choice\'s effect on the loops, readiness by part, fog and the heading', () => {
+    const g = makeGame(m, 4, { world: 'sprint', environment: 'tractable' });
+    const r = readinessParts(m, g.st);
+    expect(r.value).toBeCloseTo(r.parts.reduce((s: number, p: any) => s + p.weighted, 0), 9);
+    const f = fogRange(m, g.st, 'Q', 4)!;                       // A5 starts at 4: fog
+    expect(f[0]).toBeLessThanOrEqual(g.st.v.Q); expect(f[1]).toBeGreaterThanOrEqual(g.st.v.Q);
+    expect(fogRange(m, g.st, 'W', 4)).toBeNull();               // welfare is never fogged
+    const res = g.choose('A');
+    expect(typeof res.loops).toBe('object');
+    g.choose('C');
+    while (g.current().t === 'surprise') g.choose((g.current() as any).options.find((o: any) => o.available).letter);
+    const h = heading(m, g.st);
+    expect(h === null || Object.keys(m.scenarios).includes(h.scenario)).toBe(true);
+    expect(quoteFor(m, 'D01', new Set())?.at).toContain('D01');
+  });
+  it('debriefs: the decisive moment, and what a different choice would have done', () => {
+    const p = playGame(m, 6, PLAYERS.random(mulberry32(6)), { world: 'deeper-trust', environment: 'tractable' });
+    const dm = decisiveMoment(m, p.game.st);
+    if (dm) expect(dm.to).toBe(p.ending.scenario);
+    const w = whatIf(m, 6, { world: 'deeper-trust', environment: 'tractable' }, p.game.choices, 'D04');
+    expect(w).toHaveLength(3);
+    expect(w.filter((x) => x.chosen)).toHaveLength(1);
+    // The option actually chosen, replayed, ends where the game ended.
+    expect(w.find((x) => x.chosen)!.scenario).toBe(p.ending.scenario);
   });
 });
 

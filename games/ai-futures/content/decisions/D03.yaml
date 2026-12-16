@@ -6,6 +6,8 @@ stage: 2
 level: "home"
 title: "Frontier safeguards"
 question: "How should the UK govern the most powerful AI systems?"
+# today: where the issue stands in the real world. [CHECK every claim against a source before release]
+today: "In the UK, frontier developers' safety commitments are voluntary; legislation for the most powerful models has been promised but not passed."
 options:
   A:
     label: "Enforceable safeguards"

@@ -24,13 +24,16 @@ export type Step =
   | { t: 'surprise'; stage: number; id: string; options: OptionView[] }
   | { t: 'review'; stage: number; programmes: { id: string; name: string; status: string }[] }
   | { t: 'end' };
-export interface ChoiceResult { step: Step; choice: string; result: Result | null; roll: number | null }
+// loops: how the choice itself changed each loop's strength (after, minus before), for showing its effect at once.
+export interface ChoiceResult { step: Step; choice: string; result: Result | null; roll: number | null; loops: Record<string, number> }
 
 type Phase = 'home' | 'table' | 'surprise' | 'review' | 'end';
 
 // environment: fix the scientific environment. starts: fix uncertain starting values (the rest are drawn);
 // central: start every uncertain value at its central value (the worked examples in the tests use this).
-export interface GameOptions { environment?: string; starts?: Record<string, number>; central?: boolean }
+// world: begin in a start world from content/starts.yaml (its id, or 'random'): the UK as it is today and the world's
+// assumption, with every other unknown at its central value.
+export interface GameOptions { environment?: string; starts?: Record<string, number>; central?: boolean; world?: string }
 
 export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) {
   const rng: Rng = mulberry32(seed);
@@ -41,12 +44,22 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   const starts: Record<string, number> = {};
   for (const [k, [lo, hi]] of Object.entries(m.uncertain).sort(([a], [b]) => a.localeCompare(b))) {
     const u = startRng();
-    starts[k] = opts.starts?.[k] ?? (opts.central ? m.variables[k].start : lo + u * (hi - lo));
+    starts[k] = opts.starts?.[k] ?? (opts.central || opts.world ? m.variables[k].start : lo + u * (hi - lo));
     v[k] = starts[k];
   }
+  // A start world (3.6a): the UK as it is today, then the world's own assumption.
+  const worldIds = Object.keys(m.starts.worlds ?? {});
+  const world = opts.world === 'random' ? worldIds[Math.floor(startRng() * worldIds.length)] : opts.world ?? null;
+  const asymStarts: Record<string, number> = {};
+  if (world) {
+    if (!m.starts.worlds[world]) throw new Error(`No start world "${world}". Worlds: ${worldIds.join(', ')}.`);
+    for (const [k, x] of Object.entries<number>({ ...(m.starts.uk ?? {}), ...m.starts.worlds[world].values })) {
+      if (k in m.asymmetries) asymStarts[k] = x; else { v[k] = x; starts[k] = x; }
+    }
+  }
   const st: State = {
-    stage: 1, v, asym: Object.fromEntries(Object.entries(m.asymmetries).map(([k, a]) => [k, a.start])),
-    environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], starts, tBoost: 0,
+    stage: 1, v, asym: Object.fromEntries(Object.entries(m.asymmetries).map(([k, a]) => [k, asymStarts[k] ?? a.start])),
+    environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], starts, world, tBoost: 0,
     budget: m.rules.resources.budget.start, capacity: m.rules.resources.capacity.start,
     rel: Object.fromEntries(Object.keys(m.groups).map((g) => [g, m.rules.groups.start])), helpAt: {}, troubleAt: {},
     recordShift: 0, programmes: [], commitments: {}, pending: [], ratified: [], failedRatification: [], election: null, elections: [], broken: [], flags: [], chosen: {}, occurred: [], collectiveWorked: 0,
@@ -326,6 +339,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
       if (n.feasibility) st.next.feasibility.push(n.feasibility);
       if (n.pauseProgramme) st.next.pauseProgramme += n.pauseProgramme;
       if (n.programmeDiscount) st.next.programmeDiscount.push(n.programmeDiscount);
+      if (n.noFog) st.next.noFog = true;
     }
     const s = support(m, st), rm = R.removal;
     st.supportLowRun = s < rm.warnBelow ? st.supportLowRun + 1 : 0;
@@ -403,7 +417,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
       }
       startStage();
       phase = 'home';
-      return { step, choice, result: null, roll: null };
+      return { step, choice, result: null, roll: null, loops: {} };
     }
     const d = m.decisions[step.id];
     const v = step.options.find((x) => x.letter === choice);
@@ -411,11 +425,15 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     if (!v.available) throw new Error(`${v.key} is not available: ${v.closed}`);
     const o = d.options.find((x) => x.letter === choice)!;
     const level: Level = step.t === 'decision' ? step.level : null;
+    const strengths = () => Object.fromEntries(Object.keys(m.loops).map((id) => [id, loopStrength(m, st, id)]));
+    const before = strengths();
     const r = resolve(d, o, v, level);
+    const after = strengths();
+    const loops = Object.fromEntries(Object.keys(after).map((id) => [id, after[id] - before[id]]).filter(([, x]) => Math.abs(x as number) >= 0.01));
     if (step.t === 'decision' && step.level === 'home') phase = 'table';
     else if (step.t === 'decision') afterTable();
     else endOfStage();
-    return { step, choice, result: r.result, roll: r.roll };
+    return { step, choice, result: r.result, roll: r.roll, loops };
   }
 
   // After removal the world plays on (2.5, G4): the cheapest open option, response A, programmes kept.

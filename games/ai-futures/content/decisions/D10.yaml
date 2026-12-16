@@ -6,6 +6,8 @@ stage: 5
 level: "table"
 title: "Cross-border resilience and provider accountability"
 question: "Partners want common rules for AI in public services. What does the UK offer?"
+# today: where the issue stands in the real world. [CHECK every claim against a source before release]
+today: "UK financial regulators can now oversee critical third parties, such as the technology providers that banks and insurers depend on."
 options:
   A:
     label: "Provider accountability compact"

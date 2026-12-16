@@ -1,0 +1,473 @@
+# Quotations (specification 6.4), from design/quotes.md, the owner's register. Every quotation is unverified until
+# checked word for word against its source; a public build refuses unverified ones. at: the decisions and surprises
+# where it may appear; moments: the register's own list (briefings, endings and others are not yet wired in).
+
+quotes:
+  - id: Q001
+    text: "general-purpose AI capabilities have continued to improve, driven by new techniques that enhance performance after initial training."
+    source: "International AI Safety Report 2026, executive summary"
+    url: ""
+    type: "Research"
+    at: ["D03", "EV01"]
+    moments: ["EV01", "briefing (acceleration v limits)", "D03"]
+    rating: 5
+    verified: false
+  - id: Q002
+    text: "On a key coding benchmark—SWE-bench Verified—performance rose from 60% to near 100% in a single year."
+    source: "Stanford HAI, AI Index 2026, report webpage"
+    url: ""
+    type: "Research"
+    at: ["EV01"]
+    moments: ["EV01", "briefing (A1 speed high)"]
+    rating: 4
+    verified: false
+  - id: Q003
+    text: "Governments are making consequential decisions about AI under great uncertainty with rapidly changing, often conflicting sources of evidence and perspectives"
+    source: "UN Independent International Scientific Panel on AI, preliminary report launch, 1 July 2026"
+    url: ""
+    type: "International body"
+    at: ["D01"]
+    moments: ["D01", "fog (A5 ≥ 4)"]
+    rating: 5
+    verified: false
+  - id: Q004
+    text: "the immediate impact of AI adoption is to complement rather than displace workers—with early signs of job disruption concentrated in knowledge-intensive services."
+    source: "World Bank, World Development Report 2026, publication overview"
+    url: ""
+    type: "International body"
+    at: ["EV09"]
+    moments: ["EV09", "S7, S8 arrival"]
+    rating: 5
+    verified: false
+  - id: Q005
+    text: "Open data and open-source models can unlock knowledge and resources, fuelling inclusive AI innovation."
+    source: "UNCTAD, Technology and Innovation Report 2025, publication overview"
+    url: ""
+    type: "International body"
+    at: ["D07", "D08"]
+    moments: ["D08", "D07"]
+    rating: 5
+    verified: false
+  - id: Q006
+    text: "Whether market concentration ends up posing competition issues is a question that warrants further analysis"
+    source: "OECD, Artificial Intelligence Markets, 2026, full report"
+    url: ""
+    type: "International body"
+    at: ["D05"]
+    moments: ["D05"]
+    rating: 5
+    verified: false
+  - id: Q007
+    text: "there is a global governance deficit with respect to AI."
+    source: "UN High-Level Advisory Body, Governing AI for Humanity, 2024, final report"
+    url: ""
+    type: "International body"
+    at: ["D02"]
+    moments: ["D02", "briefing (G low)"]
+    rating: 5
+    verified: false
+  - id: Q008
+    text: "Affordable, reliable and sustainable electricity supply will be a crucial determinant of AI development"
+    source: "IEA, Energy and AI, 2025, executive summary"
+    url: "https://www.iea.org/reports/energy-and-ai/executive-summary"
+    type: "International body"
+    at: ["D07", "EV03"]
+    moments: ["D07", "EV03"]
+    rating: 5
+    verified: false
+  - id: Q009
+    text: "Policy makers are increasingly sensitive to growing concerns, particularly among local communities, about data centre impacts on electricity prices, emissions and water."
+    source: "IEA, Powering Artificial Intelligence, 2026, executive summary"
+    url: "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary"
+    type: "International body"
+    at: ["D07", "EV03"]
+    moments: ["EV03", "D07"]
+    rating: 5
+    verified: false
+  - id: Q010
+    text: "GDP and aggregate productivity gains can be estimated by what fraction of tasks are impacted and average task-level cost savings."
+    source: "Daron Acemoglu, The Simple Macroeconomics of AI, 2024 working paper, abstract"
+    url: ""
+    type: "Research"
+    at: ["EV02"]
+    moments: ["EV02", "briefing (competition v returns)"]
+    rating: 5
+    verified: false
+  - id: Q011
+    text: "Labor income inequality may increase if the complementarity between AI and high-income workers is strong."
+    source: "IMF, Gen-AI: Artificial Intelligence and the Future of Work, 2024, publication summary"
+    url: "https://www.imf.org/en/publications/staff-discussion-notes/issues/2024/01/14/gen-ai-artificial-intelligence-and-the-future-of-work-542379"
+    type: "International body"
+    at: ["EV09"]
+    moments: ["EV09", "ending (Unequal transformation)"]
+    rating: 5
+    verified: false
+  - id: Q012
+    text: "these are not exogenous effects of technology; rather, they reflect the choices that innovators and companies have made"
+    source: "Daron Acemoglu, Institutions, Technology, and Prosperity, 2025, p. 1740"
+    url: ""
+    type: "Research"
+    at: ["D11"]
+    moments: ["D11", "ending (your contribution)"]
+    rating: 5
+    verified: false
+  - id: Q013
+    text: "AI Actors should commit to transparency and responsible disclosure regarding AI systems."
+    source: "OECD AI Principles, updated 2024, transparency and explainability principle"
+    url: "https://www.oecd.org/en/topics/ai-principles.html"
+    type: "International body"
+    at: ["D02", "D03"]
+    moments: ["D03", "D02"]
+    rating: 4
+    verified: false
+  - id: Q014
+    text: "human dignity, well-being and the prevention of harm as a compass"
+    source: "UNESCO, Recommendation on the Ethics of Artificial Intelligence, 2021"
+    url: "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence"
+    type: "International body"
+    at: ["D12"]
+    moments: ["D12", "opening (the mandate)"]
+    rating: 4
+    verified: false
+  - id: Q015
+    text: "advance international governance of artificial intelligence in ways that complement international, regional, national and multi-stakeholder efforts."
+    source: "UN, Global Digital Compact, 2024"
+    url: "https://www.un.org/pact-for-the-future/en/annex-i-global-digital-compact"
+    type: "International body"
+    at: ["D06", "D12"]
+    moments: ["D06", "D12"]
+    rating: 4
+    verified: false
+  - id: Q016
+    text: "a high level of protection of health, safety, fundamental rights enshrined in the Charter, including democracy, the rule of law and environmental protection"
+    source: "EU Artificial Intelligence Act, 2024, Article 1"
+    url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-1"
+    type: "Law or standard"
+    at: ["D03", "D04"]
+    moments: ["D04", "D03"]
+    rating: 4
+    verified: false
+  - id: Q017
+    text: "Circular financing arrangements further connect equity investment, debt financing, and future revenue commitments across firms."
+    source: "IMF, The AI Ecosystem: Structure, Financing, and Financial Stability Considerations, October 2026"
+    url: ""
+    type: "International body"
+    at: ["EV04"]
+    moments: ["briefing (L2 strong)", "EV04"]
+    rating: 5
+    verified: false
+  - id: Q018
+    text: "the supply chain exhibits high barriers to entry at many levels due to the capital intensity, technical complexity and economies of scale involved."
+    source: "OECD, Competition in Artificial Intelligence Infrastructure, 2025, conclusion"
+    url: ""
+    type: "International body"
+    at: ["D07", "D08"]
+    moments: ["D07", "D08", "briefing (L6 strong)"]
+    rating: 5
+    verified: false
+  - id: Q019
+    text: "Overall, these constraints still permit AI labs to scale at 4x/year through this decade"
+    source: "Epoch AI, Can AI Scaling Continue Through 2030?, 2024"
+    url: "https://epoch.ai/publications/can-ai-scaling-continue-through-2030"
+    type: "Research"
+    at: []
+    moments: ["briefing (acceleration v limits)", "S5 arrival"]
+    rating: 5
+    verified: false
+  - id: Q020
+    text: "Reorienting research priorities and developing a smart policy agenda can help society move toward a future of both sustained and inclusive economic growth."
+    source: "Erik Brynjolfsson and Gabriel Unger, The Macroeconomics of Artificial Intelligence, IMF Finance & Development, December 2023"
+    url: "https://www.elibrary.imf.org/view/journals/022/0060/004/article-A006-en.xml"
+    type: "Research"
+    at: ["EV02"]
+    moments: ["EV02", "route S7 → S8"]
+    rating: 4
+    verified: false
+  - id: Q021
+    text: "Governments’ failure to leverage AI also represents risk, resulting in missed opportunities to yield benefits and widening the gap between public and private sector capacities."
+    source: "OECD, Governing with Artificial Intelligence, 2025, executive summary"
+    url: "https://www.oecd.org/en/publications/governing-with-artificial-intelligence_795de142-en/full-report/executive-summary_d73d7ed7.html"
+    type: "International body"
+    at: ["D01", "D09"]
+    moments: ["D09", "D01"]
+    rating: 5
+    verified: false
+  - id: Q022
+    text: "the lack of a unified approach to AI policy and governance is a major obstacle."
+    source: "ITU, The Annual AI Governance Report 2025: Steering the Future of AI"
+    url: "https://www.itu.int/epublications/en/publication/the-annual-ai-governance-report-2025-steering-the-future-of-ai/"
+    type: "International body"
+    at: ["D04"]
+    moments: ["D04", "briefing (A2 high)"]
+    rating: 4
+    verified: false
+  - id: Q023
+    text: "balance public safety risks and innovation benefits from advances at the frontier of AI development."
+    source: "Anderljung et al., Frontier AI Regulation: Managing Emerging Risks to Public Safety, 2023"
+    url: ""
+    type: "Research"
+    at: ["D03"]
+    moments: ["D03"]
+    rating: 4
+    verified: false
+  - id: Q024
+    text: "a framework to better manage risks to individuals, organizations, and society associated with artificial intelligence"
+    source: "NIST, AI Risk Management Framework, 2023, official overview"
+    url: "https://www.nist.gov/itl/ai-risk-management-framework"
+    type: "Law or standard"
+    at: ["D03", "D10"]
+    moments: ["D03", "D10"]
+    rating: 4
+    verified: false
+  - id: Q025
+    text: "The Framework Convention adopts a risk-based approach considering the severity and likelihood of a negative impact on human rights, democracy and the rule of law"
+    source: "Council of Europe, Framework Convention on AI, 2024, official explanation"
+    url: "https://www.coe.int/en/web/civil-society/artificial-intelligence1"
+    type: "Law or standard"
+    at: ["D04", "D11"]
+    moments: ["D04", "D11"]
+    rating: 4
+    verified: false
+  - id: Q026
+    text: "To win the AI race, the U.S. must lead in innovation, infrastructure, and global partnerships."
+    source: "White House, announcement of America's AI Action Plan, 23 July 2025"
+    url: "https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/"
+    type: "Government aim"
+    at: ["D06", "D08", "EV05"]
+    moments: ["EV05", "D06", "D08"]
+    rating: 5
+    verified: false
+  - id: Q027
+    text: "government should leverage local trusted intermediaries and trade bodies to support business leaders"
+    source: "UK Government, AI Opportunities Action Plan, January 2025"
+    url: "https://www.gov.uk/government/publications/ai-opportunities-action-plan/ai-opportunities-action-plan"
+    type: "Government aim"
+    at: ["D01"]
+    moments: ["D01"]
+    rating: 4
+    verified: false
+  - id: Q028
+    text: "strengthen regional and global cooperation and position Africa as a leader in inclusive and responsible AI development."
+    source: "African Union, Continental AI Strategy, 2024, publication overview"
+    url: "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy"
+    type: "Government aim"
+    at: ["D06", "D12"]
+    moments: ["D06", "D12"]
+    rating: 4
+    verified: false
+  - id: Q029
+    text: "third-party dependencies and service provider concentration; (ii) market correlations; (iii) cyber risks; and (iv) model risk, data quality and governance."
+    source: "Financial Stability Board, The Financial Stability Implications of Artificial Intelligence, November 2024, summary of systemic vulnerabilities"
+    url: "https://www.fsb.org/2024/11/the-financial-stability-implications-of-artificial-intelligence/"
+    type: "International body"
+    at: ["D09", "D10", "EV07"]
+    moments: ["EV07", "D09", "D10"]
+    rating: 5
+    verified: false
+  - id: Q030
+    text: "financial institutions consider business objectives, operational and technical needs, as well as the materiality and risks of AI use cases."
+    source: "FSB, Sound Practices for Responsible Adoption of Artificial Intelligence, October 2026, Practice 6"
+    url: "https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/"
+    type: "International body"
+    at: ["D09", "D10"]
+    moments: ["D10", "D09"]
+    rating: 4
+    verified: false
+  - id: Q031
+    text: "AI capability improvements enable new possibilities in three domains critical to security and innovation: chemistry & biology, cyber, and persuasion."
+    source: "UK AI Security Institute, Frontier AI Trends Report, 2025"
+    url: "https://www.aisi.gov.uk/frontier-ai-trends-report"
+    type: "Research"
+    at: ["D02"]
+    moments: ["D02", "warning (serious)"]
+    rating: 5
+    verified: false
+  - id: Q032
+    text: "interventions on capabilities are warranted in some circumstances when other interventions are insufficient, the potential harm from misuse is high"
+    source: "Anderljung, Hazell and von Knebel, Protecting Society from AI Misuse, 2024"
+    url: "https://link.springer.com/article/10.1007/s00146-024-02130-8"
+    type: "Research"
+    at: ["EV06"]
+    moments: ["EV06", "warning (critical)"]
+    rating: 5
+    verified: false
+  - id: Q033
+    text: "stalling progress due to technical limitations could coincide with high investment and broad societal acceptance."
+    source: "OECD, Exploring Possible AI Trajectories Through 2030, February 2026"
+    url: "https://www.oecd.org/en/publications/exploring-possible-ai-trajectories-through-2030_cb41117a-en.html"
+    type: "International body"
+    at: []
+    moments: ["S5 arrival", "briefing (competition v returns)"]
+    rating: 5
+    verified: false
+  - id: Q034
+    text: "These scenarios are tools for exploring uncertainty, stress-testing and developing policy."
+    source: "UK Government Office for Science, AI Scenarios 2030, 2026 edition, introduction"
+    url: "https://www.gov.uk/government/publications/ai-scenarios-2030-helping-policymakers-plan-for-the-future-of-ai"
+    type: "Government aim"
+    at: []
+    moments: ["opening", "ending (closing note)"]
+    rating: 4
+    verified: false
+  - id: Q035
+    text: "An AI investment bust could tip economies into recession."
+    source: "Partnership on AI and Windfall Trust, AI Economic Scenarios for 2030, November 2026"
+    url: "https://partnershiponai.org/resource/ai-economic-scenarios-for-2030/"
+    type: "Scenario"
+    at: ["EV04"]
+    moments: ["EV04", "ending (Reckoning)"]
+    rating: 5
+    verified: false
+  - id: Q036
+    text: "An important consequence of the normal technology view is that progress is not automatic—there are many roadblocks to AI diffusion."
+    source: "Arvind Narayanan and Sayash Kapoor, AI as Normal Technology, 2025"
+    url: "https://knightcolumbia.org/content/ai-as-normal-technology"
+    type: "Viewpoint"
+    at: ["EV02"]
+    moments: ["S7, S8 arrival", "EV02"]
+    rating: 5
+    verified: false
+  - id: Q037
+    text: "In AI 2027 China steals the U.S.’s top AI model in early 2027, which worsens competitive pressures"
+    source: "AI Futures Project, AI 2027, April 2025, scenario summary"
+    url: "https://ai-2027.com/summary"
+    type: "Scenario"
+    at: ["EV05"]
+    moments: ["EV05 (only if kept: see checks)"]
+    rating: 4
+    verified: false
+  - id: Q038
+    text: "As most occupations consist of tasks that require human input, transformation of jobs is the most likely impact of GenAI."
+    source: "ILO and NASK, Generative AI and Jobs: A Refined Global Index of Occupational Exposure, May 2025"
+    url: "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure"
+    type: "International body"
+    at: ["EV09"]
+    moments: ["EV09"]
+    rating: 5
+    verified: false
+  - id: Q039
+    text: "Our results suggest that access to generative AI can increase productivity, with large heterogeneity in effects across workers."
+    source: "Erik Brynjolfsson, Danielle Li and Lindsey Raymond, Generative AI at Work, 2023 working paper, abstract"
+    url: "https://www.nber.org/papers/w31161"
+    type: "Research"
+    at: ["D01", "EV09"]
+    moments: ["D01", "EV09"]
+    rating: 5
+    verified: false
+  - id: Q040
+    text: "people tend to believe AI will lead to fewer jobs rather than more jobs and that it will increase rather than decrease inequality"
+    source: "Pew Research Center, Globally, More People Expect AI to Cause Job Loss Than Growth, September 2026"
+    url: "https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/"
+    type: "Research"
+    at: ["D11"]
+    moments: ["briefing (L9 or L11 strong)", "D11"]
+    rating: 4
+    verified: false
+  - id: Q041
+    text: "creating more national capacity (including data, research, investment, talent and regulation); accelerating adoption in key sectors; and advancing understanding of the national security risks."
+    source: "UK Government, National Security Strategy 2025, AI and frontier technology priorities"
+    url: "https://www.gov.uk/government/publications/national-security-strategy-2025-security-for-the-british-people-in-a-dangerous-world/national-security-strategy-2025-security-for-the-british-people-in-a-dangerous-world-html"
+    type: "Government aim"
+    at: ["D01"]
+    moments: ["D01"]
+    rating: 5
+    verified: false
+  - id: Q042
+    text: "The U.S.-China competition is complicated by the complex web of supply chains, research partnerships, and business relationships that link the world’s two AI leaders."
+    source: "US National Security Commission on Artificial Intelligence, Final Report, 2021, chapter 14"
+    url: ""
+    type: "Government aim"
+    at: ["D06", "D08"]
+    moments: ["D08", "D06"]
+    rating: 5
+    verified: false
+  - id: Q043
+    text: "The AI Continent Action Plan outlines a set of bold actions to make the EU a global leader in Artificial Intelligence."
+    source: "European Commission, AI Continent Action Plan, April 2025, official Q&A"
+    url: "https://digital-strategy.ec.europa.eu/en/faqs/ai-continent-action-plan-qa"
+    type: "Government aim"
+    at: ["D06", "D08"]
+    moments: ["D06", "D08"]
+    rating: 4
+    verified: false
+  - id: Q044
+    text: "global and regional platforms for exchange and collaboration, to ensure that AI researchers, developers, and governance departments from across the world maintain communication"
+    source: "China, Global AI Governance Action Plan, July 2025"
+    url: "https://www.mfa.gov.cn/eng/zy/gb/202507/t20250729_11679232.html"
+    type: "Government aim"
+    at: ["D02", "D06"]
+    moments: ["D02", "D06"]
+    rating: 4
+    verified: false
+  - id: Q045
+    text: "the push to integrate AI products everywhere grants AI companies – and the tech oligarchs that run them – power that goes far beyond their deep pockets."
+    source: "AI Now Institute, Artificial Power: 2025 Landscape Report, June 2025, report overview"
+    url: "https://ainowinstitute.org/publications/research/ai-now-2025-landscape-report"
+    type: "Viewpoint"
+    at: []
+    moments: ["briefing (L6 strong)", "ending (Platform society)"]
+    rating: 5
+    verified: false
+  - id: Q046
+    text: "the concentration of economic and political power in the hands of the tech industry—Big Tech in particular."
+    source: "Amba Kak and Sarah Myers West, AI Now 2023 Landscape: Confronting Tech Power, April 2023, executive summary"
+    url: "https://ainowinstitute.org/publications/2023-landscape-executive-summary"
+    type: "Viewpoint"
+    at: ["D05"]
+    moments: ["D05", "political lock-in (an option closes)"]
+    rating: 5
+    verified: false
+  - id: Q047
+    text: "The trade-offs call for what we describe as ‘managed interdependence,’ reconciling state autonomy with necessary and beneficial international cooperation and coordination."
+    source: "Brookings Institution, Is AI Sovereignty Possible? Balancing Autonomy and Interdependence, February 2026"
+    url: "https://www.brookings.edu/articles/is-ai-sovereignty-possible-balancing-autonomy-and-interdependence/"
+    type: "Research"
+    at: ["D06", "D08", "D10"]
+    moments: ["D08", "D10", "D06"]
+    rating: 5
+    verified: false
+  - id: Q048
+    text: "the response to an AI crisis could lead to rapid, binding and international governance change if those involved are well prepared."
+    source: "Chatham House, Breaking the Deadlock on AI Governance, March 2026, summary"
+    url: "https://www.chathamhouse.org/2026/03/breaking-deadlock-ai-governance/summary"
+    type: "Research"
+    at: ["EV06", "EV08"]
+    moments: ["EV06", "briefing (L9 strong)", "EV08"]
+    rating: 5
+    verified: false
+  - id: Q049
+    text: "the extent to which cooperation on AI safety poses such risks, as well as provides benefits, depends on the specific area of cooperation."
+    source: "Carnegie Endowment, In Which Areas of Technical AI Safety Could Geopolitical Rivals Cooperate?, April 2025"
+    url: "https://carnegieendowment.org/research/2025/04/in-which-areas-of-technical-ai-safety-could-geopolitical-rivals-cooperate"
+    type: "Research"
+    at: ["D04", "D12"]
+    moments: ["D12", "D04"]
+    rating: 5
+    verified: false
+  - id: Q050
+    text: "standards can provide the technical and management architecture for implementing outcomes expressed in principles and policies"
+    source: "Brookings Institution, Network Architecture for Global AI Policy, 2025"
+    url: "https://www.brookings.edu/articles/network-architecture-for-global-ai-policy/"
+    type: "Research"
+    at: ["D04"]
+    moments: ["D04"]
+    rating: 4
+    verified: false
+  - id: Q051
+    text: "Current debates about international cooperation in AI governance remain both simplistic and muddled, pitting global forms of collaboration against selective alliances among ‘like-minded countries’."
+    source: "Global, Selective, or Both? The Case for Differentiated Cooperation in AI Governance, Policy Sciences, 2026"
+    url: "https://link.springer.com/article/10.1007/s11077-026-09606-y"
+    type: "Research"
+    at: ["D06"]
+    moments: ["D06"]
+    rating: 5
+    verified: false
+  - id: Q052
+    text: "what research is needed to empirically validate their theoretical benefits and risks."
+    source: "Kapoor et al., On the Societal Impact of Open Foundation Models, 2024, abstract"
+    url: "https://reglab.stanford.edu/publications/on-the-societal-impact-of-open-foundation-models/"
+    type: "Research"
+    at: ["D08"]
+    moments: ["D08 (only if replaced: see checks)"]
+    rating: 4
+    verified: false

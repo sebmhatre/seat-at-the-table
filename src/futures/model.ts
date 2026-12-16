@@ -5,7 +5,7 @@
 
 // The parsed files, by name: content files by file name, model/rules.yaml as 'rules', decisions by id.
 export interface FutureFiles {
-  world: any; loops: any; scenarios: any; groups: any; endings: any; commitments: any; rules: any; ui?: any;
+  world: any; loops: any; scenarios: any; groups: any; endings: any; commitments: any; rules: any; ui?: any; starts?: any; quotes?: any;
   decisions: Record<string, any>;
 }
 
@@ -46,11 +46,12 @@ export interface Option {
 
 export interface Decision {
   id: string; type: 'decision' | 'surprise'; stage: number | null; level: 'home' | 'table' | null;
-  title: string; question: string; options: Option[];
+  title: string; question: string; today: string; options: Option[];
   changes: Effects; tractability: number; likelihood: any; forced: boolean;
   tipping: boolean;                             // a tipping point: its changes depend on readiness (4.8)
   election: boolean;                            // a general-election result (2.7)
   ready: Effects; unready: Effects;
+  readyText: string; unreadyText: string; why: string;   // what a tipping point does each way, and why a surprise matters
 }
 
 export interface Variable { id: string; name: string; scope: 'global' | 'national'; start: number; good: string; hidden: boolean; driver?: string; neverFalls: boolean }
@@ -72,6 +73,8 @@ export interface FuturesModel {
   endings: any;
   rules: any;
   ui: any;                   // content/ui.yaml: words the model needs, such as why an option is closed
+  starts: any;               // content/starts.yaml: the common opening, the UK today and the start worlds (3.6a)
+  quotes: any[];             // content/quotes.yaml: quotations for decisions and other moments (6.4)
   decisions: Record<string, Decision>;
   options: Record<string, Option>;
 }
@@ -137,10 +140,11 @@ export function buildModel(f: FutureFiles): FuturesModel {
     const opts = Object.entries(list).map(([letter, o]) => option(raw, letter, o, rules));
     for (const o of opts) options[o.key] = o;
     decisions[id] = {
-      id, type: raw.type, stage: raw.stage ?? null, level: raw.level ?? null, title: raw.title, question: raw.question ?? '',
+      id, type: raw.type, stage: raw.stage ?? null, level: raw.level ?? null, title: raw.title, question: raw.question ?? '', today: raw.today ?? '',
       options: opts, changes: effects(raw.changes, rules.scales.sizes, true),
       tractability: raw.changes?.tractability ?? 0, likelihood: raw.likelihood ?? null, forced: !!raw.forced,
       tipping: !!raw.tipping, election: !!raw.election, ready: effects(raw.ready?.changes, rules.scales.sizes, true), unready: effects(raw.unready?.changes, rules.scales.sizes, true),
+      readyText: raw.ready?.text ?? '', unreadyText: raw.unready?.text ?? '', why: raw.why ?? '',
     };
   }
   const variables: Record<string, Variable> = {};
@@ -150,6 +154,6 @@ export function buildModel(f: FutureFiles): FuturesModel {
     variables, derived: f.world.derived, uncertain: f.world.uncertain ?? {}, asymmetries: f.world.asymmetries, tractability: f.world.tractability,
     loops: f.loops.loops, contests: f.loops.contests,
     scenarios: f.scenarios.scenarios, bands: f.scenarios.bands, anchors: f.scenarios.anchors, trajectories: f.scenarios.trajectories,
-    groups: f.groups.groups, commitments: f.commitments.commitments, endings: f.endings, rules, ui: f.ui ?? {}, decisions, options,
+    groups: f.groups.groups, commitments: f.commitments.commitments, endings: f.endings, rules, ui: f.ui ?? {}, starts: f.starts ?? { worlds: {} }, quotes: f.quotes?.quotes ?? [], decisions, options,
   };
 }

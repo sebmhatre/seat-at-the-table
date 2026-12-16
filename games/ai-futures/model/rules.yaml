@@ -196,6 +196,16 @@ readiness:
   commitments: { base: 1, perCommitment: 1.5, max: 5 }   # active commitments on the 1-5 scale
   readyAt: 3
 
+# Fog (6.1, A5 Information): while the information gap is wide, capability, safety and harm are shown as ranges, not
+# values. The range narrows when the UK's independent expertise is strong; trusted scrutiny from the safety groups lifts
+# it for a stage. A display rule: the model always uses the true values.
+fog:
+  at: 4
+  vars: [Q, S, H]
+  halfWidth: 0.5
+  expertiseAt: 3.5
+  expertiseNarrows: 0.25
+
 # Autopilot after removal (2.5, G4).
 autopilot: { anger: { a little: 1, some: 2, a lot: 3 }, surpriseResponse: A }
 

@@ -6,6 +6,8 @@ stage: 3
 level: "home"
 title: "Market structure"
 question: "How should the UK shape the market for AI?"
+# today: where the issue stands in the real world. [CHECK every claim against a source before release]
+today: "The Digital Markets, Competition and Consumers Act 2024 lets the Competition and Markets Authority set rules for firms with strategic market status."
 options:
   A:
     label: "Strategic champions"

@@ -1,0 +1,57 @@
+# Start worlds (specification 3.6a; candidates in design/start-worlds.md). Every game opens with the common opening,
+# then one variant: a single assumption about the world that differs. All text is placeholder until the writing phase.
+# uk: the UK's conditions today, the same in every world [CHECK each against evidence; reasons in
+# design/levers/start-box.json]. values: what the variant changes from the central start (content/world.yaml).
+
+common: >-
+  It is 2027. A handful of companies, most of them American, are spending more on artificial intelligence than any
+  industry has spent on anything. Governments in Washington and Beijing call it a race they cannot afford to lose.
+  Every few months the systems get better, and no one can say for sure how far that will go. The UK has world-class
+  researchers and one of the best AI safety institutes anywhere. But its public services and businesses run on other
+  countries' technology, its public finances are tight, and trust in government is fragile. You are a senior adviser
+  on AI. Ministers want three things from you: keep people safe from the worst risks, make sure ordinary people gain,
+  and keep the country free to choose its own path.
+
+uk: { A: 3, P: 3.5, D: 4, GN: 3, X: 3, Alt: 2, Leg: 2.5, S: 3, W: 3, R: 2.5, E: 2.5, H: 1 }
+
+worlds:
+  sprint:
+    name: The sprint
+    assumption: Scientific barriers are low; big leaps are a few years away.
+    text: >-
+      In this world, the experts who expect rapid breakthroughs are right. The systems are already more capable than
+      most people realise, and the next leap is close. Every lab fears coming second, and evaluation is struggling
+      to keep up.
+    values: { CS: 1.75, Q: 3.25, FC: 5, Fin: 4.75, GT: 2 }
+  wall:
+    name: The wall
+    assumption: Scientific barriers are high; current methods are running out.
+    text: >-
+      In this world, the sceptics are right. Current methods are close to their limit, and bigger systems bring
+      smaller gains. The labs see it first. The money keeps flowing for now, but a race that cannot be won is a costly
+      one to keep running.
+    values: { CS: 4.75, CM: 4.25, FC: 4.5, Fin: 4.5, Q: 2.5, FS: 4.75 }
+  power-crunch:
+    name: The power crunch
+    assumption: Energy, chips and data-centre capacity are scarcer than expected.
+    text: >-
+      In this world, the limits are physical. Power grids, chip factories and water supplies cannot keep up with
+      demand. The science may still advance, but every step costs more and takes longer, and those who control the
+      supply hold the power.
+    values: { CM: 4.75, CS: 3.25, Fin: 3.5, FC: 4.5, Q: 2.75 }
+  thin-cooperation:
+    name: Thin cooperation
+    assumption: International cooperation is weaker than the summits suggest.
+    text: >-
+      In this world, the summits and declarations are mostly for show. Behind the handshakes, each power trusts only
+      itself. Agreements are easy to announce and hard to keep, and when a crisis comes, countries are likely to look
+      after themselves.
+    values: { GK: 1.5 }
+  deeper-trust:
+    name: Deeper trust
+    assumption: International cooperation is stronger than the headlines suggest, and AI is a little more capable.
+    text: >-
+      In this world, there is more trust between the powers than the headlines show. Officials and scientists have
+      kept talking through every crisis. The rivalry is real, and the systems are more capable than they look; if the
+      moment came, an agreement might be closer than anyone admits.
+    values: { GK: 2.75, Q: 3 }

@@ -6,6 +6,8 @@ stage: 3
 level: "table"
 title: "Alliances and coalitions"
 question: "Who should the UK stand with as the race sharpens?"
+# today: where the issue stands in the real world. [CHECK every claim against a source before release]
+today: "The UK signed a technology partnership with the US in 2025 and also works on AI with the EU and other partners."
 options:
   A:
     label: "Strategic alliance with a leading power"

@@ -113,6 +113,13 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
   for (const [id, a] of Object.entries<any>(f.world.asymmetries ?? {}))
     if (typeof a.start !== 'number' || a.start < min || a.start > max) err(`content/world.yaml: asymmetry ${id} starts outside ${min} to ${max}.`);
 
+  // Start worlds (content/starts.yaml)
+  for (const [id, w] of Object.entries<any>(f.starts?.worlds ?? {})) {
+    if (!w.name || !w.text) err(`content/starts.yaml ${id}: needs a name and a text.`);
+    for (const [k, x] of Object.entries<any>({ ...(f.starts?.uk ?? {}), ...(w.values ?? {}) }))
+      if ((!vars.has(k) && !asyms.has(k)) || typeof x !== 'number' || x < min || x > max) err(`content/starts.yaml ${id}: "${k}" must be a variable or asymmetry with a value from ${min} to ${max}.`);
+  }
+
   // Loops
   for (const [id, l] of Object.entries<any>(f.loops.loops ?? {})) {
     const where = `content/loops.yaml ${id}`;

@@ -6,6 +6,8 @@ stage: 2
 level: "table"
 title: "International safety standards"
 question: "Partners propose common safety standards for frontier AI. What does the UK back?"
+# today: where the issue stands in the real world. [CHECK every claim against a source before release]
+today: "The EU AI Act sets binding rules in Europe, while summit declarations elsewhere are voluntary; the UK and US did not sign the 2025 Paris declaration."
 options:
   A:
     label: "Binding reciprocal standards"

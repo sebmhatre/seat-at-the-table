@@ -6,6 +6,8 @@ stage: 4
 level: "table"
 title: "Chips, compute and access"
 question: "Who should the UK share chips and computing power with?"
+# today: where the issue stands in the real world. [CHECK every claim against a source before release]
+today: "The US restricts exports of advanced AI chips, and almost all leading AI chips are made by one company in Taiwan."
 options:
   A:
     label: "Join an allied chip and compute bloc"

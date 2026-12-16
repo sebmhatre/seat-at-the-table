@@ -6,6 +6,8 @@ stage: 1
 level: "table"
 title: "Safety testing network"
 question: "Partners are forming a network to test frontier AI. What part does the UK play?"
+# today: where the issue stands in the real world. [CHECK every claim against a source before release]
+today: "The UK AI Security Institute tests frontier models with their developers, and an international network of such institutes began in 2024."
 options:
   A:
     label: "Lead a shared testing network"

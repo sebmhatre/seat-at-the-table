@@ -6,6 +6,8 @@ stage: 1
 level: "home"
 title: "National strategy"
 question: "What should the UK's national AI strategy put first?"
+# today: where the issue stands in the real world. [CHECK every claim against a source before release]
+today: "The UK's AI Opportunities Action Plan (January 2025) puts growth and adoption first, and the UK has no general AI law."
 options:
   A:
     label: "Frontier leadership"

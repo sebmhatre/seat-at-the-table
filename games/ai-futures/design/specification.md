@@ -866,6 +866,22 @@ Not on outcome or recap screens, which are about the result of the player's own 
 - **Verified before release.** A quotation is marked verified only after it has been compared word for word with its source (section 8). A public build refuses any unverified quotation.
 - The facilitator view lists the quotations each player saw.
 
+### 6.5 The learning layer (16 December 2026)
+
+The game's first aim is that players think about AI, the future and the present by making decisions; its second, that they learn the framework's drivers, loops, asymmetries, scenarios and trajectories. These features serve both. All are built in the model and shown in the terminal version; the screens follow in step 6.
+
+| Feature | What the player sees | Where it comes from |
+|---|---|---|
+| **A start world** | The common opening, then the world's one assumption (3.6a) | `content/starts.yaml` |
+| **Effect on the loops** | After each choice: which loops it strengthened or weakened, by name | Loop strengths before and after the choice (`ChoiceResult.loops`) |
+| **Who moved the world** | Each recap: the world's own dynamics, events and the UK, with the UK's part | The record of changes (`src/futures/explain.ts`) |
+| **Where it is heading** | "If nothing changes, it is heading towards…" | The drivers moved on by their last change |
+| **Readiness** | A gauge with its parts, in briefings and at the table | `readinessParts` |
+| **Asymmetries named when they act** | How much each strengthens or weakens the strongest loops; an option narrowing or widening one; a programme taking a stage to start (A1); the cost of ending one (A3) | The tilt and the option files |
+| **Fog** | While the information gap is wide (A5 4 or more), capability, safety and harm appear as ranges, narrower when the UK's expertise is strong | `model/rules.yaml` `fog` |
+| **The present** | A "Today" line on each decision (each claim [CHECK]) and a quotation (unverified) | Decision files; `content/quotes.yaml` |
+| **Debrief** | The decisive moment; what a different choice at the decision that mattered most would have done; the futures within reach of this world; the same choices in the other worlds; two questions to think about | `src/futures/debrief.ts`, by replaying the game |
+
 ---
 
 ## 7. Player language

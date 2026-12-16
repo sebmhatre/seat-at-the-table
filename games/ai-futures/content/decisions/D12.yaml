@@ -6,6 +6,8 @@ stage: 6
 level: "table"
 title: "Strategic settlement"
 question: "What settlement should the UK seek for the decade ahead?"
+# today: where the issue stands in the real world. [CHECK every claim against a source before release]
+today: "There is no international agreement on limits to frontier AI, and the US and China have held only occasional talks on AI risks."
 options:
   A:
     label: "Renew leadership strategy"
