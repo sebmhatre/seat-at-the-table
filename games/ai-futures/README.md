@@ -9,6 +9,7 @@ A policy game about how AI futures emerge, built from the AI Futures Framework. 
 | `design/framework.md` | The AI Futures Framework: the source the game must stay faithful to. Not edited to suit the game. |
 | `design/specification.md` | The game specification (Version 3.7, draft): how the framework becomes a game, what needs building, and the decisions for the owner. |
 | `design/build-plan.md` | The plan for the first playable version: approach, what is in and what waits, steps, computer players, gaps to settle, risks. |
+| `design/pathways-analysis.md` | Summary of 12,000 narrative pathways from the common start to the endings, and what they suggest; the full report is the AI Futures Pathways page. |
 | `design/start-worlds.md` | Candidate starting points for review: the common opening and five variants, each a different assumption about the world, with where it can lead. |
 | `design/start-study.md` | The start-point and lever study: which starting points let a player steer to three or more endings, two candidate sets, and decisions for the owner. |
 | `design/quotes.md` | The quotation register: 52 quotations, where each can appear in the game, and the checks needed before release. |
