@@ -30,8 +30,8 @@ slots:
   D12: { draw: D12, theme: alliances, alt: "A pen signs a settlement with two seals under a rising sun." }
 
   # Surprises (a lightning badge beside the theme's emblem), tipping points and elections.
-  EV01: { draw: EV01, theme: compute, alt: "The AI brain smashes through a brick wall, bricks flying." }
-  EV02: { draw: EV02, theme: compute, alt: "A rising progress arrow hits a brick wall and crumples." }
+  EV01: { draw: EV01, theme: compute, alt: "AI grows step by step, then makes one sudden giant leap that bursts out of the picture, far past a person for scale." }
+  EV02: { draw: EV02, theme: compute, alt: "Diminishing returns: each new AI costs ever taller stacks of coins, but the AI brain on top hardly grows, and an investor scratches their head." }
   EV03: { draw: EV03, theme: compute, alt: "Chips trickle through the narrow neck of an hourglass." }
   EV04: { draw: EV04, theme: markets, alt: "A market line crashes off a cliff, with coins tumbling after it." }
   EV05: { draw: EV05, theme: alliances, alt: "A rival's rocket shoots far ahead of the allies' smaller rocket." }
@@ -59,7 +59,7 @@ slots:
   EL02: { draw: EL02, theme: politics, alt: "At the door of government, one leader leaves with a box of belongings as another arrives with a suitcase." }
 
   # Endings: one clear metaphor each on a mood colour, shown only on the ending (content/endings.yaml named endings).
-  ending-irreversible: { draw: ending-irreversible, alt: "The world lies shattered in two under a dark sky." }
+  ending-irreversible: { draw: ending-irreversible, alt: "A desk globe splits in two and falls from its stand under a dark sky." }
   ending-unrestrained: { draw: ending-unrestrained, alt: "A giant robot, its chains broken, towers over a tiny town." }
   ending-governance_gap: { draw: ending-governance_gap, alt: "A robot sprints towards the finish while a snail carrying the rulebook crawls far behind." }
   ending-governed_frontier: { draw: ending-governed_frontier, alt: "A powerful robot walks on a lead held by a group of people, past a lit town." }

@@ -18,13 +18,22 @@ const King = ({ x, fill }: { x: number; fill: string }) => (
 );
 
 export const ENDINGS: Record<string, () => JSX.Element> = {
-  // Irreversible outcome: the world, shattered, its pieces falling apart under a dark sky.
+  // Irreversible outcome: a desk globe, unmistakably the world, split in two and falling from its stand.
   'ending-irreversible': () => (
     <End bg={C.night}>
-      <path d="M118 26 a48 48 0 0 0 -6 96 l10 -22 l-12 -16 l14 -18 l-8 -18 l10 -22z" fill={C.sea} />
-      <path d="M128 26 a48 48 0 0 1 6 96 l-6 -24 l12 -14 l-14 -20 l10 -16 l-8 -22z" fill={C.sea} transform="translate(10 4) rotate(6 128 74)" />
-      <path d="M86 52 q14 -8 26 2 l-6 20 q-14 4 -22 -6z M150 80 q16 2 18 18 q-12 10 -22 2z" fill={C.ground2} />
-      <g fill={C.sea}><path d="M96 132 l8 -6 l4 8z" /><path d="M150 136 l6 -8 l6 6z" /><path d="M124 140 l4 -6 l5 5z" /></g>
+      <path d="M86 140 h68" stroke={C.amber} stroke-width="6" stroke-linecap="round" /><path d="M120 140 v-14" stroke={C.amber} stroke-width="6" />
+      <path d="M62 78 a58 58 0 0 0 58 58" fill="none" stroke={C.amber} stroke-width="5" stroke-linecap="round" />
+      <g transform="rotate(-14 100 76)">
+        <path d="M114 22 a52 52 0 0 0 0 104 l8 -14 l-10 -12 l12 -16 l-10 -14 l12 -14 l-8 -14 l8 -10z" fill={C.sea} />
+        <path d="M80 40 q14 -6 24 4 q-2 12 -14 14 q-10 -6 -10 -18z M70 80 q12 -4 20 6 q-2 14 -14 16 q-8 -8 -6 -22z" fill={C.ground} />
+        <g fill="none" stroke={C.card} stroke-width="1.4" opacity=".7"><path d="M66 74 h52 M72 50 h44 M72 98 h44" /><path d="M114 22 c-22 16 -22 88 0 104 M114 22 c-40 18 -40 86 0 104" /></g>
+      </g>
+      <g transform="translate(18 8) rotate(16 140 76)">
+        <path d="M124 22 a52 52 0 0 1 0 104 l-6 -14 l10 -12 l-12 -16 l10 -14 l-12 -14 l8 -14 l-6 -10z" fill={C.sea} />
+        <path d="M140 52 q16 -4 22 10 q-6 12 -18 8z M134 92 q14 2 18 14 q-10 8 -20 -2z" fill={C.ground} />
+        <g fill="none" stroke={C.card} stroke-width="1.4" opacity=".7"><path d="M128 74 h46 M126 50 h40 M126 98 h40" /><path d="M124 22 c22 16 22 88 0 104 M124 22 c40 18 40 86 0 104" /></g>
+      </g>
+      <g fill={C.sea}><path d="M112 132 l6 -6 l4 7z" /><path d="M128 136 l5 -7 l5 6z" /></g>
     </End>
   ),
   // Unrestrained future: a giant robot towers over a tiny town, the chains that held it broken.

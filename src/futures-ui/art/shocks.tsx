@@ -1,30 +1,37 @@
 // Redrawn surprise, tipping-point and election pictures (owner's review, 16 December 2026: the first versions were
 // not clear enough metaphors). Each uses an image most people already read at a glance.
 import type { JSX } from 'preact';
-import { AIBrain, Box, Coin, Robot, Tape, Wall, Warning } from './metaphors.tsx';
+import { AIBrain, Box, Coin, Robot, Tape, Warning } from './metaphors.tsx';
 import { C, Chip, Closeup, Flag, Hand, Person, T } from './motifs.tsx';
 
 const S = T('safety'), A = T('alliances'), TP = T('tipping'), PO = T('politics');
 
 export const SHOCKS: Record<string, () => JSX.Element> = {
-  // EV01 Frontier breakthrough: the AI brain smashes through a brick wall, bricks flying.
+  // EV01 Frontier breakthrough: AI's steady growth, step by step, then one sudden giant leap that bursts out of the
+  // frame, far past a person for scale.
   EV01: () => (
     <Closeup theme="compute" jolt>
-      <Wall x={60} y={18} w={22} h={120} /><Wall x={150} y={18} w={22} h={120} />
-      <Wall x={82} y={18} w={68} h={22} /><Wall x={82} y={112} w={68} h={26} />
-      <g fill={C.coral}><rect x="178" y="40" width="18" height="9" transform="rotate(20 187 44)" /><rect x="196" y="70" width="18" height="9" transform="rotate(-15 205 74)" /><rect x="186" y="98" width="18" height="9" transform="rotate(35 195 102)" /></g>
-      <AIBrain x={128} y={76} s={1.15} />
-      <path d="M40 60 h14 M34 76 h20 M40 92 h14" stroke={C.card} stroke-width="3" stroke-linecap="round" />
+      <path d="M14 132 H226" stroke={C.ink} stroke-width="3" />
+      {[[34, 116, 0.32], [64, 108, 0.42], [94, 98, 0.52]].map(([x, top, s]) => <g><rect x={x - 10} y={top} width="20" height={132 - top} fill={C.ink2} /><AIBrain x={x} y={top - 12} s={s} /></g>)}
+      <rect x="140" y="64" width="34" height="68" fill={C.ink} />
+      <path d="M157 26 l6 -14 l4 12 l12 -8 l-4 14 l14 2 l-12 8 l10 10 l-14 0 l2 14 l-10 -8 l-8 12 l-2 -14 l-14 4 l8 -12 l-12 -6 l14 -4 l-6 -12z" fill={C.light} />
+      <AIBrain x={157} y={40} s={1.05} />
+      <path d="M112 92 C120 70 128 60 136 54" fill="none" stroke={C.coral} stroke-width="4" stroke-linecap="round" /><path d="M128 50 l9 3 l-4 9" fill="none" stroke={C.coral} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <Person x={210} y={132} fill={C.ink3} s={0.9} />
     </Closeup>
   ),
-  // EV02 Scientific disappointment: the progress arrow hits a brick wall and crumples.
+  // EV02 Scientific disappointment: diminishing returns. Each new model costs far more, shown by ever taller stacks of
+  // coins, but the AI brain on top hardly grows; an investor scratches their head.
   EV02: () => (
     <Closeup theme="compute" jolt>
-      <Wall x={170} y={14} w={50} h={124} />
-      <path d="M24 120 L70 96 L110 80 L150 72 L164 70" fill="none" stroke={C.ink} stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
-      <path d="M164 70 l-6 -8 l6 4 l-2 -10 l6 10 l2 -8 l2 12" fill="none" stroke={C.ink} stroke-width="4" stroke-linejoin="round" />
-      <AIBrain x={60} y={46} s={0.55} />
-      <path d="M150 52 l6 -6 M162 48 v-8 M172 52 l-4 -6" stroke={C.amber} stroke-width="3" stroke-linecap="round" />
+      <path d="M14 132 H226" stroke={C.ink} stroke-width="3" />
+      {[[44, 2], [94, 5], [144, 9]].map(([x, n]) => <g>
+        {Array.from({ length: n }, (_, i) => <rect x={x - 14} y={128 - i * 8} width="28" height="7" rx="3" fill={i % 2 ? C.amber2 : C.amber} />)}
+        <AIBrain x={x} y={128 - n * 8 - 12} s={0.42} />
+      </g>)}
+      <path d="M30 98 Q90 54 170 50" fill="none" stroke={C.ink3} stroke-width="2.5" stroke-dasharray="5 4" />
+      <Person x={204} y={132} fill={C.ink2} s={1.1} />
+      <path d="M196 72 a7 7 0 1 1 9 7 v5" fill="none" stroke={C.ink} stroke-width="3.5" stroke-linecap="round" /><circle cx="205" cy="92" r="2.4" fill={C.ink} />
     </Closeup>
   ),
   // EV06 Safety or misuse incident: the AI brain behind caution tape, with a warning sign.
