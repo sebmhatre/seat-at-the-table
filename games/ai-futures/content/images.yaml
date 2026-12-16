@@ -60,9 +60,9 @@ slots:
 
   # Endings: one clear metaphor each on a mood colour, shown only on the ending (content/endings.yaml named endings).
   ending-irreversible: { draw: ending-irreversible, alt: "A desk globe splits in two and falls from its stand under a dark sky." }
-  ending-unrestrained: { draw: ending-unrestrained, alt: "A giant robot, its chains broken, towers over a tiny town." }
+  ending-unrestrained: { draw: ending-unrestrained, alt: "An empty post with a snapped lead and an open collar, while a giant robot strides away over a tiny town." }
   ending-governance_gap: { draw: ending-governance_gap, alt: "A robot sprints towards the finish while a snail carrying the rulebook crawls far behind." }
-  ending-governed_frontier: { draw: ending-governed_frontier, alt: "A powerful robot walks on a lead held by a group of people, past a lit town." }
+  ending-governed_frontier: { draw: ending-governed_frontier, alt: "A high-speed AI train races ahead on rails the public has laid, past a green signal and people waving." }
   ending-reckoning: { draw: ending-reckoning, alt: "A piggy bank with a chip on its side lies broken, coins spilled across the ground." }
   ending-costly_pursuit: { draw: ending-costly_pursuit, alt: "A robot runs in a hamster wheel fed with coins, going nowhere." }
   ending-managed_rivalry: { draw: ending-managed_rivalry, alt: "Two rival kings face each other across a chessboard." }
@@ -75,11 +75,11 @@ slots:
   ending-pause_without_plan: { draw: ending-pause_without_plan, alt: "A giant pause button surrounded by question marks." }
   ending-deliberate_pause: { draw: ending-deliberate_pause, alt: "A pause button, and people around a table drawing up a plan." }
 
-  # The UK's position at the ending (content/endings.yaml positions); the UK is the figure carrying its flag.
-  position-rule_maker: { draw: position-rule_maker, alt: "The UK stands at the head of the table holding up the rulebook, while the others take copies." }
-  position-bridge_builder: { draw: position-bridge_builder, alt: "The UK lays the last plank of a bridge between two cliffs, each flying a rival power's flag." }
-  position-shelter: { draw: position-shelter, alt: "The UK holds a great umbrella over its people while a storm rages around them." }
-  position-client_state: { draw: position-client_state, alt: "The UK's little boat is towed on a rope behind a great provider's ship." }
-  position-bystander: { draw: position-bystander, alt: "The UK watches from behind a rope as the race goes past without it." }
-  position-rule_taker: { draw: position-rule_taker, alt: "The rules are written at a high table the UK is not at, and a rulebook is handed down to it." }
-  position-carried_along: { draw: position-carried_along, alt: "The UK's little boat is swept along by a great current it does not steer." }
+  # The UK's position at the ending (content/endings.yaml positions); the UK is the figure carrying the Union Jack.
+  position-rule_maker: { draw: position-rule_maker, alt: "The UK, at the lectern with the Union Jack, holds up its rulebook, and every country around it holds a copy of the same book." }
+  position-bridge_builder: { draw: position-bridge_builder, alt: "The UK, carrying the Union Jack, lays the last plank of a bridge between two cliffs, each flying a rival power's flag." }
+  position-shelter: { draw: position-shelter, alt: "The UK, carrying the Union Jack, holds a great umbrella over its people while a storm rages around them." }
+  position-client_state: { draw: position-client_state, alt: "The UK, carrying the Union Jack, hangs like a puppet from strings worked by a giant provider's hand." }
+  position-bystander: { draw: position-bystander, alt: "The UK sits on the bench with the Union Jack drooping, while rival robots play the game on the pitch." }
+  position-rule_taker: { draw: position-rule_taker, alt: "Other countries write the rulebook; the UK, carrying the Union Jack, receives its copy and ticks the box." }
+  position-carried_along: { draw: position-carried_along, alt: "The UK, carrying the Union Jack, rides a conveyor belt towards an AI machine at its end." }

@@ -10,7 +10,6 @@ const End = ({ bg, children }: { bg: string; children: ComponentChildren }) => <
 const Town = ({ x, n = 3, gap = 26, lit = true }: { x: number; n?: number; gap?: number; lit?: boolean }) => (
   <g>{Array.from({ length: n }, (_, i) => <House x={x + i * gap} y={138} w={20} h={16} lit={lit} roof={[C.coral, C.amber, C.ground2][i % 3]} />)}</g>
 );
-const Link = ({ x, y, rot = 0 }: { x: number; y: number; rot?: number }) => <rect x={x} y={y} width="18" height="10" rx="5" fill="none" stroke={C.ink3} stroke-width="3.5" transform={`rotate(${rot} ${x + 9} ${y + 5})`} />;
 // A chess king, for the managed rivalry.
 const King = ({ x, fill }: { x: number; fill: string }) => (
   <g><path d={`M${x - 12} 76 h24 l-4 -6 h-16z`} fill={fill} /><path d={`M${x - 8} 70 l4 -30 h8 l4 30z`} fill={fill} /><circle cx={x} cy="36" r="7" fill={fill} />
@@ -36,12 +35,17 @@ export const ENDINGS: Record<string, () => JSX.Element> = {
       <g fill={C.sea}><path d="M112 132 l6 -6 l4 7z" /><path d="M128 136 l5 -7 l5 6z" /></g>
     </End>
   ),
-  // Unrestrained future: a giant robot towers over a tiny town, the chains that held it broken.
+  // Unrestrained future: the post it was tied to stands empty, its lead snapped and its collar lying open, while a
+  // giant robot strides away over the tiny town.
   'ending-unrestrained': () => (
     <End bg={C.dawn}>
-      <Robot x={120} y={138} s={1.55} fill={C.ink} eye={C.coral} />
-      <Link x={70} y={100} rot={-20} /><Link x={52} y={108} rot={10} /><Link x={154} y={100} rot={20} /><Link x={172} y={110} rot={-8} />
-      <Town x={14} n={2} gap={22} /><Town x={186} n={2} gap={22} />
+      <rect x="22" y="70" width="10" height="68" rx="2" fill={C.ink2} /><rect x="18" y="66" width="18" height="6" rx="2" fill={C.ink2} />
+      <path d="M32 84 C48 92 52 108 60 112" fill="none" stroke={C.coral} stroke-width="4" stroke-linecap="round" />
+      <path d="M60 112 l6 -4 M60 112 l7 2 M60 112 l4 6" stroke={C.coral} stroke-width="2" stroke-linecap="round" />
+      <path d="M70 136 a12 6 0 1 1 24 0" fill="none" stroke={C.coral} stroke-width="5" /><circle cx="82" cy="130" r="3" fill={C.amber} />
+      <g transform="rotate(10 168 138)"><Robot x={168} y={138} s={1.45} fill={C.ink} eye={C.coral} /></g>
+      <path d="M118 124 h-14 M120 108 h-20 M118 92 h-12" stroke={C.ink3} stroke-width="3" stroke-linecap="round" />
+      <House x={204} y={140} w={14} h={10} /><House x={222} y={140} w={14} h={10} roof={C.amber} />
     </End>
   ),
   // Governance gap: a race in which a robot sprints far ahead while a snail carrying the rulebook crawls behind.
@@ -55,14 +59,24 @@ export const ENDINGS: Record<string, () => JSX.Element> = {
       <rect x="30" y="94" width="28" height="18" rx="2" fill={C.card} /><path d="M44 94 v18" stroke={C.card2} stroke-width="2" /><path d="M34 100 h6 M48 100 h6 M34 105 h6 M48 105 h6" stroke={C.card2} stroke-width="1.5" />
     </End>
   ),
-  // Governed frontier: a powerful robot walks on a lead held by the people, past a lit town.
+  // Governed frontier: a high-speed AI train races ahead, but on rails the public has laid, with a green signal and
+  // people waving it through.
   'ending-governed_frontier': () => (
     <End bg={C.sky2}>
-      <circle cx="200" cy="30" r="14" fill={C.amber2} />
-      <Robot x={162} y={138} s={1.3} fill={C.ink} />
-      <path d="M134 86 Q100 70 74 100" fill="none" stroke={C.ground2} stroke-width="3.5" />
-      <Person x={56} y={140} fill={C.coral} s={1.1} /><Person x={74} y={140} fill={C.ground2} s={1.1} /><Person x={92} y={140} fill={A.ink} s={1.1} />
-      <Town x={4} n={2} gap={22} />
+      <circle cx="210" cy="26" r="12" fill={C.amber2} />
+      <path d="M0 122 Q120 96 240 106" fill="none" stroke={C.ink2} stroke-width="3" /><path d="M0 134 Q120 108 240 118" fill="none" stroke={C.ink2} stroke-width="3" />
+      {Array.from({ length: 12 }, (_, i) => { const x = 8 + i * 20, y = 128 - Math.sin((x / 240) * Math.PI) * 24 + (x / 240) * 6; return <rect x={x} y={y - 9} width="5" height="16" fill={C.card2} />; })}
+      <g transform="rotate(-8 110 104)">
+        <path d="M24 78 h116 c30 0 48 14 54 30 H24z" fill={C.card} />
+        <rect x="24" y="98" width="166" height="7" fill={C.ground2} />
+        {[34, 56, 78, 100, 122].map((x) => <rect x={x} y="84" width="16" height="10" rx="2" fill={C.ink2} />)}
+        <path d="M150 84 c14 2 24 8 30 16 h-30z" fill={C.ink2} />
+        <circle cx="44" cy="108" r="5" fill={C.ink} /><circle cx="150" cy="108" r="5" fill={C.ink} />
+      </g>
+      <AIBrain x={96} y={74} s={0.3} fill={C.coral} />
+      <rect x="214" y="58" width="6" height="52" fill={C.ink} /><rect x="208" y="40" width="18" height="22" rx="4" fill={C.ink} /><circle cx="217" cy="51" r="5" fill="#3BB273" />
+      <Person x={180} y={142} fill={C.coral} s={0.8} /><Person x={194} y={142} fill={A.ink} s={0.8} />
+      <path d="M176 112 l-4 -6 M198 112 l4 -6" stroke={C.ink3} stroke-width="2.4" stroke-linecap="round" />
     </End>
   ),
   // Reckoning: the piggy bank that paid for the race lies broken, coins spilled across the ground.

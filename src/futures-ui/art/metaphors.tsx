@@ -1,6 +1,7 @@
 // Shared pieces for the AI Futures metaphor pictures (owner's review, 16 December 2026: each picture must be a clear
 // metaphor for its topic). Familiar images first: the AI brain, a robot, a brick wall, caution tape, a pause button.
 import type { JSX } from 'preact';
+import { useId } from 'preact/hooks';
 import { C } from './motifs.tsx';
 
 // The AI brain: the everyday symbol for AI, a brain with circuit traces. Centred on x, y; about 64 wide at s = 1.
@@ -69,3 +70,20 @@ export const Box = ({ x, y, w = 34, h = 24, full = false }: { x: number; y: numb
 export const Coin = ({ x, y, r = 8 }: { x: number; y: number; r?: number }) => (
   <g><circle cx={x} cy={y} r={r} fill={C.amber} /><circle cx={x} cy={y} r={r * 0.62} fill="none" stroke={C.amber2} stroke-width="1.6" /></g>
 );
+
+// The Union Jack, w wide, top-left at x, y (2:1). Blue field, white and red saltires, white and red crosses.
+export function UnionJack({ x, y, w = 20 }: { x: number; y: number; w?: number }) {
+  const h = w / 2, id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  return (
+    <g>
+      <defs><clipPath id={`uj${id}`}><rect x={x} y={y} width={w} height={h} /></clipPath></defs>
+      <g clip-path={`url(#uj${id})`}>
+        <rect x={x} y={y} width={w} height={h} fill="#1D3A8A" />
+        <path d={`M${x} ${y} L${x + w} ${y + h} M${x + w} ${y} L${x} ${y + h}`} stroke="#FFFFFF" stroke-width={h * 0.3} />
+        <path d={`M${x} ${y} L${x + w} ${y + h} M${x + w} ${y} L${x} ${y + h}`} stroke="#C8102E" stroke-width={h * 0.1} />
+        <path d={`M${x + w / 2} ${y} V${y + h} M${x} ${y + h / 2} H${x + w}`} stroke="#FFFFFF" stroke-width={h * 0.34} />
+        <path d={`M${x + w / 2} ${y} V${y + h} M${x} ${y + h / 2} H${x + w}`} stroke="#C8102E" stroke-width={h * 0.2} />
+      </g>
+    </g>
+  );
+}
