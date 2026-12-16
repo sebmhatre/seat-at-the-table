@@ -395,6 +395,7 @@ function Ending({ m, g, saved, onAgain }: { m: FuturesModel; g: Game; saved: Sav
       <h2>{named}</h2>
       <Picture slot={`ending-${e.named}`} />
       <p class="fx-lead">{T.position}: <b>{pos}</b></p>
+      <Picture slot={`position-${e.position}`} />
       <p>{T.where}: <b>{scenName(m, e.scenario)}</b>. {m.scenarios[e.scenario].description}</p>
       <p class="fx-small">{T.route}: {e.route.map((s) => scenName(m, s)).join(' → ')}</p>
       {e.removed && <p class="fx-alert">{fill(T.removed, { n: e.removedAt ?? '' })}</p>}

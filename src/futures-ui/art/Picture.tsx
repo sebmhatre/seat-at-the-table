@@ -4,9 +4,10 @@ import { images } from '../load.ts';
 import { ENDINGS } from './endings.tsx';
 import { EVENTS } from './events.tsx';
 import { PICTURES } from './pictures.tsx';
+import { POSITIONS } from './positions.tsx';
 import { SHOCKS } from './shocks.tsx';
 
-const ALL = { ...PICTURES, ...EVENTS, ...SHOCKS, ...ENDINGS };
+const ALL = { ...PICTURES, ...EVENTS, ...SHOCKS, ...ENDINGS, ...POSITIONS };
 
 export function Picture({ slot, result = null }: { slot: string; result?: 'works' | 'half' | 'fails' | null }) {
   const s = images[slot], draw = s && ALL[s.draw];

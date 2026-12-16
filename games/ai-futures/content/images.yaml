@@ -74,3 +74,12 @@ slots:
   ending-shared_progress: { draw: ending-shared_progress, alt: "People gather around a pie cut into equal slices, with the AI brain at its centre." }
   ending-pause_without_plan: { draw: ending-pause_without_plan, alt: "A giant pause button surrounded by question marks." }
   ending-deliberate_pause: { draw: ending-deliberate_pause, alt: "A pause button, and people around a table drawing up a plan." }
+
+  # The UK's position at the ending (content/endings.yaml positions); the UK is the figure carrying its flag.
+  position-rule_maker: { draw: position-rule_maker, alt: "The UK stands at the head of the table holding up the rulebook, while the others take copies." }
+  position-bridge_builder: { draw: position-bridge_builder, alt: "The UK lays the last plank of a bridge between two cliffs, each flying a rival power's flag." }
+  position-shelter: { draw: position-shelter, alt: "The UK holds a great umbrella over its people while a storm rages around them." }
+  position-client_state: { draw: position-client_state, alt: "The UK's little boat is towed on a rope behind a great provider's ship." }
+  position-bystander: { draw: position-bystander, alt: "The UK watches from behind a rope as the race goes past without it." }
+  position-rule_taker: { draw: position-rule_taker, alt: "The rules are written at a high table the UK is not at, and a rulebook is handed down to it." }
+  position-carried_along: { draw: position-carried_along, alt: "The UK's little boat is swept along by a great current it does not steer." }
