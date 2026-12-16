@@ -173,7 +173,8 @@ export function Emblem({ theme }: { theme: Theme }) {
 
 // A close-up picture: the theme's colour, a soft light behind the subject, the cut-paper layer and the emblem.
 // jolt: a surprise, marked by a lightning badge beside the theme's emblem.
-export function Closeup({ theme, children, glow = true, jolt = false }: { theme: Theme; children: ComponentChildren; glow?: boolean; jolt?: boolean }) {
+// bg: a mood colour in place of the theme's (the endings); emblem: false leaves the corner badge off.
+export function Closeup({ theme, children, glow = true, jolt = false, bg, emblem = true }: { theme: Theme; children: ComponentChildren; glow?: boolean; jolt?: boolean; bg?: string; emblem?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
     <svg viewBox="0 0 240 150" aria-hidden="true" focusable="false">
@@ -181,10 +182,10 @@ export function Closeup({ theme, children, glow = true, jolt = false }: { theme:
         <filter id={`f${id}`} x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="var(--fa-shadow)" flood-opacity="1" /></filter>
         <radialGradient id={`g${id}`} cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="var(--fa-card)" stop-opacity=".55" /><stop offset="1" stop-color="var(--fa-card)" stop-opacity="0" /></radialGradient>
       </defs>
-      <rect width="240" height="150" fill={T(theme).bg} />
+      <rect width="240" height="150" fill={bg ?? T(theme).bg} />
       {glow && <rect width="240" height="150" fill={`url(#g${id})`} />}
       <g filter={`url(#f${id})`}>{children}</g>
-      <Emblem theme={theme} />
+      {emblem && <Emblem theme={theme} />}
       {jolt && <g transform="translate(41 17)"><circle r="11" fill={C.amber} /><path d="M2 -7 L-4 1 h4 l-2 7 l6 -9 h-4z" fill={C.card} /></g>}
     </svg>
   );

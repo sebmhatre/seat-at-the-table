@@ -1,153 +1,178 @@
-// The AI Futures ending pictures: wide scenes, like the opening, so the ending feels like a world rather than a
-// dilemma. Each named ending (content/endings.yaml) has one; the sky sets its mood. Slots and alt text are in
+// The AI Futures ending pictures (owner's review, 16 December 2026): each named ending (content/endings.yaml) as one
+// clear metaphor, on a colour that sets its mood, without a theme emblem. Slots and alt text are in
 // content/images.yaml, under ending-<id>; ending pictures are only ever shown on the ending.
-import type { JSX } from 'preact';
-import { C, Cable, Chip, Cloud, Coins, DataCentre, Frame, House, Person, Rack, Shield, Tower } from './motifs.tsx';
+import type { ComponentChildren, JSX } from 'preact';
+import { AIBrain, Coin, Pause, Robot } from './metaphors.tsx';
+import { C, Chip, Closeup, Flag, House, Person, T } from './motifs.tsx';
 
-// A row of houses, lit or dark.
-const Town = ({ x, lit = true, n = 4, gap = 26 }: { x: number; lit?: boolean | boolean[]; n?: number; gap?: number }) => (
-  <g>{Array.from({ length: n }, (_, i) => <House x={x + i * gap} lit={Array.isArray(lit) ? lit[i] : lit} roof={[C.coral, C.amber, C.ground2, C.coral2][i % 4]} />)}</g>
+const A = T('alliances'), S = T('safety');
+const End = ({ bg, children }: { bg: string; children: ComponentChildren }) => <Closeup theme="safety" bg={bg} emblem={false}>{children}</Closeup>;
+const Town = ({ x, n = 3, gap = 26, lit = true }: { x: number; n?: number; gap?: number; lit?: boolean }) => (
+  <g>{Array.from({ length: n }, (_, i) => <House x={x + i * gap} y={138} w={20} h={16} lit={lit} roof={[C.coral, C.amber, C.ground2][i % 3]} />)}</g>
 );
-// A fence of rules: posts and rails.
-const Fence = ({ x, w, h = 22 }: { x: number; w: number; h?: number }) => (
-  <g><g fill={C.card}>{Array.from({ length: Math.floor(w / 10) + 1 }, (_, i) => <rect x={x + i * 10} y={120 - h} width="5" height={h} rx="2" />)}</g>
-    <rect x={x - 2} y={120 - h * 0.7} width={w + 8} height="3" fill={C.card2} /><rect x={x - 2} y={120 - h * 0.3} width={w + 8} height="3" fill={C.card2} /></g>
+const Link = ({ x, y, rot = 0 }: { x: number; y: number; rot?: number }) => <rect x={x} y={y} width="18" height="10" rx="5" fill="none" stroke={C.ink3} stroke-width="3.5" transform={`rotate(${rot} ${x + 9} ${y + 5})`} />;
+// A chess king, for the managed rivalry.
+const King = ({ x, fill }: { x: number; fill: string }) => (
+  <g><path d={`M${x - 12} 76 h24 l-4 -6 h-16z`} fill={fill} /><path d={`M${x - 8} 70 l4 -30 h8 l4 30z`} fill={fill} /><circle cx={x} cy="36" r="7" fill={fill} />
+    <path d={`M${x} 20 v10 M${x - 4} 24 h8`} stroke={fill} stroke-width="3" /></g>
 );
-const Sun = ({ x = 196, y = 34, r = 16, fill = C.amber2 }: { x?: number; y?: number; r?: number; fill?: string }) => <circle cx={x} cy={y} r={r} fill={fill} />;
 
 export const ENDINGS: Record<string, () => JSX.Element> = {
-  // Irreversible outcome: under a dark sky, one glowing tower stands over cracked ground and dark homes.
+  // Irreversible outcome: the world, shattered, its pieces falling apart under a dark sky.
   'ending-irreversible': () => (
-    <Frame bg={C.night}>
-      <Tower x={110} w={22} h={96} fill={C.ink2} flag={C.coral} />
-      <circle cx="121" cy="40" r="9" fill={C.coral} />
-      <Town x={20} lit={false} n={3} /><Town x={160} lit={false} n={3} />
-      <path d="M60 128 l12 -6 l6 8 l14 -4 M150 130 l10 -8 l8 6" fill="none" stroke={C.night} stroke-width="2.5" />
-    </Frame>
+    <End bg={C.night}>
+      <path d="M118 26 a48 48 0 0 0 -6 96 l10 -22 l-12 -16 l14 -18 l-8 -18 l10 -22z" fill={C.sea} />
+      <path d="M128 26 a48 48 0 0 1 6 96 l-6 -24 l12 -14 l-14 -20 l10 -16 l-8 -22z" fill={C.sea} transform="translate(10 4) rotate(6 128 74)" />
+      <path d="M86 52 q14 -8 26 2 l-6 20 q-14 4 -22 -6z M150 80 q16 2 18 18 q-12 10 -22 2z" fill={C.ground2} />
+      <g fill={C.sea}><path d="M96 132 l8 -6 l4 8z" /><path d="M150 136 l6 -8 l6 6z" /><path d="M124 140 l4 -6 l5 5z" /></g>
+    </End>
   ),
-  // Unrestrained future: towers race up past the frame, and the town is tiny beneath them.
+  // Unrestrained future: a giant robot towers over a tiny town, the chains that held it broken.
   'ending-unrestrained': () => (
-    <Frame bg={C.dawn}>
-      <Sun x={40} y={30} fill={C.coral2} />
-      <Tower x={96} w={24} h={112} fill={C.ink} flag={C.coral} /><Tower x={126} w={24} h={100} fill={C.ink2} flag={C.amber} /><Tower x={156} w={24} h={118} fill={C.ink} flag={C.coral2} />
-      <Town x={16} n={3} gap={24} /><House x={196} lit={false} roof={C.amber} />
-    </Frame>
+    <End bg={C.dawn}>
+      <Robot x={120} y={138} s={1.55} fill={C.ink} eye={C.coral} />
+      <Link x={70} y={100} rot={-20} /><Link x={52} y={108} rot={10} /><Link x={154} y={100} rot={20} /><Link x={172} y={110} rot={-8} />
+      <Town x={14} n={2} gap={22} /><Town x={186} n={2} gap={22} />
+    </End>
   ),
-  // Governance gap: the towers race ahead, while a short fence of rules lags far behind them.
+  // Governance gap: a race in which a robot sprints far ahead while a snail carrying the rulebook crawls behind.
   'ending-governance_gap': () => (
-    <Frame bg={C.sky}>
-      <Tower x={140} w={22} h={96} fill={C.ink} flag={C.coral} /><Tower x={170} w={22} h={84} fill={C.ink2} flag={C.amber} />
-      <Fence x={22} w={60} h={18} />
-      <Person x={98} fill={C.ground2} />
-      <path d="M110 92 h22" stroke={C.ink3} stroke-width="2" stroke-dasharray="3 3" />
-    </Frame>
+    <End bg={C.sky}>
+      <path d="M0 138 H240" stroke={C.card} stroke-width="3" /><path d="M222 138 V90" stroke={C.ink} stroke-width="2" /><path d="M222 90 h12 v6 h-12z M228 96 h6 v6 h-6z" fill={C.ink} />
+      <g transform="rotate(-12 178 120)"><Robot x={178} y={138} s={0.95} fill={C.ink} /></g>
+      <path d="M140 92 h-24 M144 106 h-30 M140 120 h-22" stroke={C.ink3} stroke-width="3" stroke-linecap="round" />
+      <path d="M22 138 h44 c4 0 6 -4 4 -8 l-4 -2" fill={C.ground} /><circle cx="44" cy="122" r="16" fill={C.amber} /><path d="M44 122 m-9 0 a9 9 0 1 1 9 9" fill="none" stroke={C.amber2} stroke-width="3" />
+      <path d="M66 128 l4 -14 M70 128 l8 -12" stroke={C.ground} stroke-width="2.4" stroke-linecap="round" />
+      <rect x="30" y="94" width="28" height="18" rx="2" fill={C.card} /><path d="M44 94 v18" stroke={C.card2} stroke-width="2" /><path d="M34 100 h6 M48 100 h6 M34 105 h6 M48 105 h6" stroke={C.card2} stroke-width="1.5" />
+    </End>
   ),
-  // Governed frontier: the frontier tower stands inside a strong fence, and the town is lit.
+  // Governed frontier: a powerful robot walks on a lead held by the people, past a lit town.
   'ending-governed_frontier': () => (
-    <Frame bg={C.sky2}>
-      <Sun />
-      <Tower x={100} w={26} h={92} fill={C.ink} flag={C.ground2} />
-      <Fence x={80} w={66} h={30} />
-      <Town x={16} n={2} /><Town x={170} n={2} />
-      <Shield x={113} y={36} s={0.7} fill={C.ground2} />
-    </Frame>
+    <End bg={C.sky2}>
+      <circle cx="200" cy="30" r="14" fill={C.amber2} />
+      <Robot x={162} y={138} s={1.3} fill={C.ink} />
+      <path d="M134 86 Q100 70 74 100" fill="none" stroke={C.ground2} stroke-width="3.5" />
+      <Person x={56} y={140} fill={C.coral} s={1.1} /><Person x={74} y={140} fill={C.ground2} s={1.1} /><Person x={92} y={140} fill={A.ink} s={1.1} />
+      <Town x={4} n={2} gap={22} />
+    </End>
   ),
-  // Reckoning: idle data centres, a stopped crane and coins spilled on the ground under a grey sky.
+  // Reckoning: the piggy bank that paid for the race lies broken, coins spilled across the ground.
   'ending-reckoning': () => (
-    <Frame bg={C.storm}>
-      <path d="M170 118 V30 M170 34 H226 M170 34 L152 46" fill="none" stroke={C.ink3} stroke-width="3.5" />
-      <DataCentre x={24} y={90} w={60} h={28} lit={false} /><DataCentre x={92} y={96} w={46} h={22} lit={false} />
-      <g transform="rotate(14 200 112)"><Coins x={196} n={3} /></g>
-      <circle cx="150" cy="118" r="5" fill={C.amber} /><circle cx="214" cy="120" r="5" fill={C.amber} />
-    </Frame>
+    <End bg={C.storm}>
+      <path d="M60 96 a46 32 0 0 1 64 -36 l-4 12 l10 8 l-8 14 l6 12 l-8 14 h-44 a46 32 0 0 1 -16 -24z" fill={C.coral2} />
+      <path d="M144 70 l6 10 l-8 14 l6 12 l-4 14 h20 a46 32 0 0 0 -2 -54z" fill={C.coral2} transform="translate(14 6) rotate(12 150 90)" />
+      <rect x="70" y="118" width="10" height="16" fill={C.coral2} /><rect x="100" y="118" width="10" height="16" fill={C.coral2} />
+      <circle cx="74" cy="84" r="4" fill={C.ink} /><path d="M48 92 h-12" stroke={C.coral2} stroke-width="7" stroke-linecap="round" />
+      <Chip x={88} y={72} s={14} fill={C.ink2} core={C.ink3} />
+      <Coin x={150} y={134} r={7} /><Coin x={170} y={130} r={7} /><Coin x={194} y={136} r={7} /><Coin x={130} y={138} r={6} />
+    </End>
   ),
-  // Costly pursuit: the race goes on, and coins pour into the data centres faster than they can be earned.
+  // Costly pursuit: a robot runs in a hamster wheel, fed with coins, going nowhere.
   'ending-costly_pursuit': () => (
-    <Frame bg={C.dawn}>
-      <DataCentre x={110} y={80} w={100} h={38} />
-      {[[60, 20], [78, 40], [96, 60], [70, 64]].map(([x, y]) => <g><circle cx={x} cy={y} r="7" fill={C.amber} /><circle cx={x} cy={y} r="4" fill="none" stroke={C.amber2} stroke-width="1.4" /></g>)}
-      <path d="M100 78 q8 -4 10 4" fill="none" stroke={C.ink3} stroke-width="2" />
-      <Town x={18} lit={[true, false]} n={2} />
-    </Frame>
+    <End bg={C.dawn}>
+      <circle cx="112" cy="76" r="54" fill="none" stroke={C.ink} stroke-width="6" />
+      <g stroke={C.ink2} stroke-width="2">{Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return <path d={`M${112 + Math.cos(a) * 54} ${76 + Math.sin(a) * 54} L${112 + Math.cos(a) * 46} ${76 + Math.sin(a) * 46}`} />; })}</g>
+      <path d="M112 76 L82 140 M112 76 L142 140" stroke={C.ink} stroke-width="5" /><circle cx="112" cy="76" r="6" fill={C.ink} />
+      <g transform="rotate(-14 112 124)"><Robot x={112} y={128} s={0.72} fill={C.coral} /></g>
+      <path d="M200 16 v40 l-14 16 h28 l-14 -16" fill={C.ink2} />
+      <Coin x={200} y={10} r={7} /><Coin x={200} y={90} r={6} /><Coin x={196} y={110} r={6} />
+    </End>
   ),
-  // Managed rivalry: two rival towers, joined by a bridge, under a calm sky.
+  // Managed rivalry: two rival kings face each other across a chessboard, the game played by its rules.
   'ending-managed_rivalry': () => (
-    <Frame bg={C.sky}>
-      <Tower x={40} w={26} h={84} fill={C.ink} flag={C.coral} /><Tower x={174} w={26} h={84} fill={C.ink2} flag={C.amber} />
-      <path d="M66 60 Q120 44 174 60" fill="none" stroke={C.card} stroke-width="5" />
-      <path d="M80 56 v6 M96 52 v8 M112 50 v8 M128 50 v8 M144 52 v8 M160 56 v6" stroke={C.card} stroke-width="2" />
-      <Town x={82} n={3} gap={28} />
-    </Frame>
+    <End bg={C.sky}>
+      <path d="M40 112 L84 72 H156 L200 112Z" fill={C.card} />
+      {Array.from({ length: 4 }, (_, r) => Array.from({ length: 8 }, (_, c) => {
+        if ((r + c) % 2) return null;
+        const y0 = 72 + r * 10, l0 = 84 - r * 11, l1 = 84 - (r + 1) * 11, w0 = (72 + r * 22) / 8, w1 = (72 + (r + 1) * 22) / 8;
+        return <path d={`M${l0 + c * w0} ${y0} h${w0} L${l1 + (c + 1) * w1} ${y0 + 10} h${-w1}z`} fill={C.ink2} />;
+      }))}
+      <King x={84} fill={C.coral} /><King x={156} fill={A.ink} />
+    </End>
   ),
-  // Inherited empire: one giant tower holds the town by cables from every home.
+  // Inherited empire: one firm's tower wears a crown, and the town below sits in its shadow.
   'ending-inherited_empire': () => (
-    <Frame bg={C.bg}>
-      <Tower x={100} w={40} h={104} fill={C.ink} flag={C.coral} />
-      {[30, 60, 180, 210].map((x) => <Cable x1={x + 11} y1={100} x2={x < 120 ? 100 : 140} y2={40} sag={-8} />)}
-      <House x={20} /><House x={50} roof={C.amber} /><House x={170} roof={C.ground2} /><House x={200} roof={C.coral2} />
-    </Frame>
+    <End bg={C.bg}>
+      <rect x="96" y="50" width="48" height="88" fill={C.ink} /><path d="M104 62 h32 M104 74 h32 M104 86 h32 M104 98 h32 M104 110 h32" stroke={C.ink3} stroke-width="3" />
+      <path d="M90 48 L92 18 L106 32 L120 10 L134 32 L148 18 L150 48Z" fill={C.amber} /><circle cx="120" cy="34" r="4" fill={C.coral} /><circle cx="104" cy="40" r="3" fill={C.coral} /><circle cx="136" cy="40" r="3" fill={C.coral} />
+      <path d="M144 138 L232 138 L232 128Z" fill={C.ink} opacity=".25" /><path d="M96 138 L8 138 L8 128Z" fill={C.ink} opacity=".25" />
+      <Town x={14} n={3} gap={24} /><Town x={160} n={3} gap={24} />
+    </End>
   ),
-  // Platform society: every home is plugged into one cloud above the town.
+  // Platform society: the whole town lives inside one giant phone screen.
   'ending-platform_society': () => (
-    <Frame bg={C.sky}>
-      <Cloud x={84} y={10} s={1.5} fill={C.ink2} />
-      {[24, 62, 100, 138, 176, 206].map((x) => <path d={`M${x + 10} 100 L${120 + (x - 120) * 0.25} 46`} stroke={C.ink3} stroke-width="1.6" />)}
-      <Town x={14} n={4} gap={38} /><House x={170} roof={C.ground2} /><House x={202} roof={C.amber} />
-    </Frame>
+    <End bg={C.sky}>
+      <rect x="62" y="8" width="116" height="138" rx="14" fill={C.ink} /><rect x="70" y="20" width="100" height="112" rx="4" fill={C.sky2} />
+      <rect x="108" y="12" width="24" height="4" rx="2" fill={C.ink2} /><circle cx="120" cy="139" r="3.5" fill={C.ink2} />
+      <path d="M70 110 Q120 98 170 110 V132 H70z" fill={C.ground} />
+      <House x={78} y={116} w={18} h={14} /><House x={104} y={112} w={18} h={14} roof={C.amber} /><House x={130} y={114} w={18} h={14} roof={C.ground2} />
+      <circle cx="146" cy="40" r="8" fill={C.amber2} />
+      <Person x={34} y={140} fill={C.coral} /><Person x={206} y={140} fill={A.ink} />
+      <path d="M44 112 L64 100 M196 112 L176 100" stroke={C.ink3} stroke-width="2" stroke-dasharray="3 3" />
+    </End>
   ),
-  // Unequal transformation: half the town gleams with new technology, the other half is dark.
+  // Unequal transformation: a few ride an escalator up to a gleaming city; the rest are left at the bottom.
   'ending-unequal_transformation': () => (
-    <Frame bg={C.sky}>
-      <Town x={12} lit={false} n={4} />
-      <rect x="0" y="0" width="120" height="150" fill={C.night} opacity=".45" />
-      <DataCentre x={128} y={92} w={40} h={26} /><House x={176} /><House x={204} roof={C.amber} />
-      <Sun x={196} y={30} r={14} />
-      <path d="M120 0 V150" stroke={C.ink3} stroke-width="1.4" stroke-dasharray="4 4" />
-    </Frame>
+    <End bg={C.sky}>
+      <rect x="150" y="20" width="18" height="44" fill={C.ink2} /><rect x="172" y="10" width="20" height="54" fill={C.ink} /><rect x="196" y="26" width="18" height="38" fill={C.ink2} />
+      <circle cx="160" cy="30" r="2" fill={C.light} /><circle cx="182" cy="22" r="2" fill={C.light} /><circle cx="182" cy="40" r="2" fill={C.light} /><circle cx="205" cy="38" r="2" fill={C.light} />
+      <rect x="140" y="64" width="90" height="6" fill={C.ground2} />
+      <path d="M60 138 L150 64 L162 64 L72 138Z" fill={C.card2} /><path d="M60 138 L150 64" stroke={C.ink} stroke-width="3" />
+      <Person x={104} y={104} fill={C.amber} s={0.85} /><Person x={130} y={82} fill={C.coral} s={0.85} />
+      <rect x="0" y="118" width="62" height="32" fill={C.night} opacity=".3" />
+      <Person x={14} y={140} fill={C.ink3} /><Person x={28} y={140} fill={C.ink3} /><Person x={42} y={140} fill={C.ink3} /><Person x={56} y={140} fill={C.ink3} />
+    </End>
   ),
-  // Recovered future: at sunrise, a sapling grows beside rebuilt homes and a small data centre.
+  // Recovered future: a green shoot grows from a cracked chip as the sun rises.
   'ending-recovered_future': () => (
-    <Frame bg={C.dawn}>
-      <Sun x={120} y={70} r={26} fill={C.amber2} />
-      <path d="M44 118 v-20" stroke={C.ground2} stroke-width="3" /><circle cx="44" cy="92" r="9" fill={C.ground} /><circle cx="52" cy="98" r="6" fill={C.ground} />
-      <Town x={70} n={3} gap={28} /><DataCentre x={166} y={98} w={44} h={20} />
-    </Frame>
+    <End bg={C.dawn}>
+      <circle cx="120" cy="96" r="58" fill={C.amber2} opacity=".7" />
+      <Chip x={84} y={92} s={72} fill={C.ink2} core={C.ink3} />
+      <path d="M120 92 l-6 14 l8 10 l-6 14 l4 12" fill="none" stroke={C.night} stroke-width="3" />
+      <path d="M120 92 C120 70 118 58 120 40" stroke={C.ground2} stroke-width="5" fill="none" stroke-linecap="round" />
+      <path d="M120 60 C104 56 96 44 100 34 C114 36 120 48 120 60z" fill={C.ground} /><path d="M120 50 C134 44 142 32 140 22 C126 24 120 36 120 50z" fill={C.ground} />
+    </End>
   ),
-  // Governed but fragile: a lit town under a protective shield, with cracks starting to show.
+  // Governed but fragile: the rules stand, but as a house of cards.
   'ending-governed_but_fragile': () => (
-    <Frame bg={C.sky}>
-      <path d="M30 118 C30 40 210 40 210 118" fill={C.mint} opacity=".55" />
-      <path d="M30 118 C30 40 210 40 210 118" fill="none" stroke={C.ground2} stroke-width="3" />
-      <path d="M150 52 l-6 12 l8 6 l-6 10 M76 60 l6 10 l-6 8" fill="none" stroke={C.coral} stroke-width="2" />
-      <Town x={60} n={4} gap={30} />
-    </Frame>
+    <End bg={C.sky}>
+      {[[0, 3], [1, 2], [2, 1]].map(([row, n]) => Array.from({ length: n }, (_, i) => {
+        const w = 32, x = 120 - (n * w) / 2 + i * w, y = 138 - row * 40;
+        return <g><path d={`M${x + 2} ${y} L${x + w / 2} ${y - 38} L${x + w / 2 + 3} ${y - 38} L${x + 5} ${y}z`} fill={C.card} /><path d={`M${x + w - 2} ${y} L${x + w / 2} ${y - 38} L${x + w / 2 - 3} ${y - 38} L${x + w - 5} ${y}z`} fill={C.card} />
+          {row < 2 && i < n - 1 && <rect x={x + w / 2} y={y - 41} width={w} height="3" fill={C.card} />}</g>;
+      }))}
+      <Flag x={120} y={56} fill={C.ground2} />
+      <path d="M176 40 q10 4 8 14 M184 30 q14 6 12 22" fill="none" stroke={C.ink3} stroke-width="2.5" stroke-linecap="round" />
+    </End>
   ),
-  // Shared progress: a lit town of many small data centres and homes, people together in the sun.
+  // Shared progress: everyone takes an equal slice of the pie that AI has made.
   'ending-shared_progress': () => (
-    <Frame bg={C.sky2}>
-      <Sun x={120} y={30} r={18} />
-      <DataCentre x={18} y={98} w={30} h={20} /><House x={56} /><House x={84} roof={C.amber} /><DataCentre x={114} y={98} w={30} h={20} /><House x={152} roof={C.ground2} /><House x={180} roof={C.coral2} /><Rack x={210} y={92} h={26} />
-      <Person x={70} y={134} fill={C.coral} s={0.7} /><Person x={86} y={134} fill={C.ground2} s={0.7} /><Person x={150} y={134} fill={C.amber} s={0.7} /><Person x={166} y={134} fill={C.ink2} s={0.7} />
-    </Frame>
+    <End bg={C.sky2}>
+      <circle cx="120" cy="78" r="44" fill={C.amber} /><circle cx="120" cy="78" r="36" fill={C.amber2} />
+      <path d="M120 78 V34 M120 78 L158 100 M120 78 L82 100" stroke={C.card} stroke-width="3.5" />
+      <AIBrain x={120} y={72} s={0.36} fill={C.coral} />
+      <Person x={40} y={140} fill={C.coral} /><Person x={70} y={140} fill={A.ink} /><Person x={170} y={140} fill={C.ground2} /><Person x={200} y={140} fill={C.ink2} />
+      <path d="M48 100 l18 -10 M192 100 l-18 -10" stroke={C.ink3} stroke-width="2" stroke-dasharray="3 3" />
+    </End>
   ),
-  // Pause without a plan: frozen cranes and idle data centres in a cold, still scene.
+  // Pause without a plan: everything stops, and no one knows what comes next.
   'ending-pause_without_plan': () => (
-    <Frame bg={C.storm}>
-      <path d="M60 118 V36 M60 40 H110 M60 40 L44 52 M176 118 V30 M176 34 H226" fill="none" stroke={C.card2} stroke-width="3" />
-      <DataCentre x={84} y={92} w={70} h={26} lit={false} />
-      <Town x={18} lit={[false, true]} n={2} /><House x={196} lit={false} roof={C.ink3} />
-      {[[30, 20], [90, 30], [150, 16], [210, 40], [120, 60]].map(([x, y]) => <circle cx={x} cy={y} r="1.8" fill={C.card} />)}
-    </Frame>
+    <End bg={C.storm}>
+      <Pause x={120} y={72} r={40} fill={C.ink} bar={C.card} />
+      {[[52, 50, 1], [190, 44, 1.2], [70, 120, 0.9], [176, 116, 1]].map(([x, y, s]) => (
+        <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-7 -6 a7 7 0 1 1 9 7 v5" fill="none" stroke={C.card} stroke-width="4" stroke-linecap="round" /><circle cx="2" cy="14" r="2.6" fill={C.card} /></g>
+      ))}
+    </End>
   ),
-  // Deliberate pause: by a calm lake, people plan together at a table; the data centres rest.
+  // Deliberate pause: a planned stop. The pause button, and people around a table drawing up the plan.
   'ending-deliberate_pause': () => (
-    <Frame bg={C.sky2}>
-      <path d="M0 108 Q120 98 240 108 V120 H0Z" fill={C.sea} />
-      <DataCentre x={168} y={80} w={56} h={24} lit={false} />
-      <rect x="70" y="104" width="70" height="7" rx="3" fill={C.ink} />
-      <Person x={66} y={124} fill={C.coral} /><Person x={144} y={124} fill={C.ground2} /><Person x={105} y={100} fill={C.amber} s={0.8} />
-      <Chip x={98} y={92} s={12} />
-      <Sun x={40} y={30} r={14} />
-    </Frame>
+    <End bg={C.sky2}>
+      <Pause x={64} y={56} r={32} fill={S.ink} bar={C.card} />
+      <rect x="112" y="92" width="110" height="8" rx="3" fill={C.ink} /><path d="M122 100 v38 M212 100 v38" stroke={C.ink} stroke-width="5" />
+      <rect x="132" y="70" width="70" height="24" rx="2" fill={C.card} transform="rotate(-4 167 82)" />
+      <path d="M142 86 l12 -8 l12 6 l14 -10 l12 4" fill="none" stroke={C.coral} stroke-width="2.4" />
+      <Person x={124} y={140} fill={C.coral} /><Person x={212} y={140} fill={A.ink} />
+      <path d="M40 112 l6 6 l12 -14" fill="none" stroke={S.ink} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </End>
   ),
 };
