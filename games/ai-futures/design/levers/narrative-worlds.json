@@ -4,47 +4,126 @@
     "the-wall": {
       "name": "The wall",
       "story": "The labs know current methods are running out; the markets do not yet. Billions keep flowing into a race that may already be over.",
-      "start": { "CS": 4.75, "CM": 4.25, "FC": 4.5, "Fin": 4.5, "Q": 2.5, "FS": 4.75 }
+      "start": {
+        "CS": 4.75,
+        "CM": 4.25,
+        "FC": 4.5,
+        "Fin": 4.5,
+        "Q": 2.5,
+        "FS": 4.75
+      }
     },
     "the-sprint": {
       "name": "The sprint",
       "story": "Breakthroughs are close and everyone can feel it. Each lab fears being second; governments wonder whether there is time to set rules at all.",
-      "start": { "CS": 1.75, "Q": 3.25, "FC": 5, "Fin": 4.75, "GT": 2 }
+      "start": {
+        "CS": 1.75,
+        "Q": 3.25,
+        "FC": 5,
+        "Fin": 4.75,
+        "GT": 2
+      }
     },
     "hollow-boom": {
       "name": "The hollow boom",
       "story": "Capability is plateauing, but money has never been easier. When the returns fail to arrive, someone will be left holding the bill.",
-      "start": { "CS": 4, "FC": 5, "Fin": 4.75, "FO": 3.5, "Q": 2.75 }
+      "start": {
+        "CS": 4,
+        "FC": 5,
+        "Fin": 4.75,
+        "FO": 3.5,
+        "Q": 2.75
+      }
     },
     "quiet-giant": {
       "name": "The quiet giant",
       "story": "Systems are far more capable than anyone can show. Evaluation lags, warnings are hard to prove, and the first sign may be an incident.",
-      "start": { "CS": 3, "Q": 3.25, "GT": 2, "FC": 4.75, "Fin": 4.25 }
+      "start": {
+        "CS": 3,
+        "Q": 3.25,
+        "GT": 2,
+        "FC": 4.75,
+        "Fin": 4.25
+      }
     },
     "measured-world": {
       "name": "The measured world",
       "story": "For once the tools to check AI systems exist and work. The question is whether anyone will make their use binding.",
-      "start": { "CS": 3.5, "Q": 2.75, "GT": 3, "FC": 4.5, "FS": 4.5 }
+      "start": {
+        "CS": 3.5,
+        "Q": 2.75,
+        "GT": 3,
+        "FC": 4.5,
+        "FS": 4.5
+      }
     },
     "cold-race": {
       "name": "The cooling race",
       "story": "The great powers are tired and quietly talking. Strategic rivalry is easing, but commercial pressure is not.",
-      "start": { "CS": 3.5, "FS": 4.25, "FC": 4.75, "Q": 3, "Fin": 4 }
+      "start": {
+        "CS": 3.5,
+        "FS": 4.25,
+        "FC": 4.75,
+        "Q": 3,
+        "Fin": 4
+      }
     },
     "power-crunch": {
       "name": "The power crunch",
       "story": "Grids, chips and water decide who can build. Ambition outruns the physical world, and scarcity reshapes the race.",
-      "start": { "CS": 3.25, "CM": 4.75, "FC": 4.5, "Fin": 3.5, "Q": 2.75 }
+      "start": {
+        "CS": 3.25,
+        "CM": 4.75,
+        "FC": 4.5,
+        "Fin": 3.5,
+        "Q": 2.75
+      }
     },
     "cheap-intelligence": {
       "name": "Cheap intelligence",
       "story": "Small, cheap models are catching up with the frontier. The giants' moats are shrinking, and adoption is racing ahead of everyone's rules.",
-      "start": { "CS": 2.5, "CM": 3, "FC": 4, "FO": 4.5, "Q": 3, "FS": 4.75 }
+      "start": {
+        "CS": 2.5,
+        "CM": 3,
+        "FC": 4,
+        "FO": 4.5,
+        "Q": 3,
+        "FS": 4.75
+      }
     },
     "patient-capital": {
       "name": "Deep pockets, deep doubts",
       "story": "Scientific barriers look stubborn, yet strategic investors keep paying for the frontier as insurance. A long, costly stalemate beckons.",
-      "start": { "CS": 4.5, "FC": 4, "Fin": 4.75, "FS": 5, "Q": 2.5, "GT": 2.5 }
+      "start": {
+        "CS": 4.5,
+        "FC": 4,
+        "Fin": 4.75,
+        "FS": 5,
+        "Q": 2.5,
+        "GT": 2.5
+      }
+    },
+    "thin-cooperation": {
+      "name": "Thin cooperation",
+      "story": "The summits and declarations are mostly for show; each power trusts only itself.",
+      "start": {
+        "GK": 1.5
+      }
+    },
+    "deeper-trust": {
+      "name": "Deeper trust",
+      "story": "There is more trust between the powers than the headlines show.",
+      "start": {
+        "GK": 2.75
+      }
+    },
+    "deeper-trust-worried": {
+      "name": "Deeper trust, worried world",
+      "story": "More trust than it looks, and more reason to use it.",
+      "start": {
+        "GK": 2.75,
+        "Q": 3
+      }
     }
   }
 }
