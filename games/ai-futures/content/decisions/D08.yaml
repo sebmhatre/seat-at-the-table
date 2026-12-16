@@ -8,7 +8,7 @@ level: "table"
 title: "Open models from China"
 question: "Chinese labs are releasing powerful AI models that anyone can download and run for free. Allies want them kept out. What does the UK do?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "Chinese labs such as DeepSeek and Alibaba (Qwen) publish open-weight models that compete with the best American ones. In 2025 several governments, including Italy, Australia, South Korea and Taiwan, restricted DeepSeek's app over data or security concerns; the UK has not banned these models."
+today: "Chinese labs such as DeepSeek and Alibaba (Qwen) publish open-weight models that compete with the best American ones. In 2025 Australia, Taiwan and South Korea restricted DeepSeek on government devices, and Italy's data regulator had its app removed from app stores. The UK calls using it a personal choice, though at least one department bars it on its devices."
 stakes: "These models are cheap and capable, and because they can run on the UK's own computers they offer something rare: an alternative to depending on a few American firms. But they were built under another government's rules, may carry hidden behaviours or censorship, and the UK's closest allies see them as a security risk. Whatever the UK chooses signals which side of a widening divide it stands on."
 options:
   A:

@@ -1,6 +1,8 @@
 # Quotations (specification 6.4), from design/quotes.md, the owner's register. Every quotation is unverified until
 # checked word for word against its source; a public build refuses unverified ones. at: the decisions and surprises
 # where it may appear; moments: the register's own list (briefings, endings and others are not yet wired in).
+# Fact-checked 16 December 2026 (design/fact-check.md): wording and sources corrected where the check found slips;
+# Q035 removed (its report could not be found). Every quotation stays unverified until checked against its source.
 
 quotes:
   - id: Q001
@@ -31,8 +33,8 @@ quotes:
     rating: 5
     verified: false
   - id: Q004
-    text: "the immediate impact of AI adoption is to complement rather than displace workers—with early signs of job disruption concentrated in knowledge-intensive services."
-    source: "World Bank, World Development Report 2026, publication overview"
+    text: "AI's greatest promise for developing countries lies in amplifying workers rather than replacing them"
+    source: "World Bank, World Development Report 2026, press release, 4 August 2026"
     url: ""
     type: "International body"
     at: ["EV09"]
@@ -40,7 +42,7 @@ quotes:
     rating: 5
     verified: false
   - id: Q005
-    text: "Open data and open-source models can unlock knowledge and resources, fuelling inclusive AI innovation."
+    text: "open innovation models, such as open data and open source, can democratize knowledge and resources to foster inclusive AI innovation."
     source: "UNCTAD, Technology and Innovation Report 2025, publication overview"
     url: ""
     type: "International body"
@@ -58,7 +60,7 @@ quotes:
     rating: 5
     verified: false
   - id: Q007
-    text: "there is a global governance deficit with respect to AI."
+    text: "There is, today, a global governance deficit with respect to AI."
     source: "UN High-Level Advisory Body, Governing AI for Humanity, 2024, final report"
     url: ""
     type: "International body"
@@ -85,7 +87,7 @@ quotes:
     rating: 5
     verified: false
   - id: Q010
-    text: "GDP and aggregate productivity gains can be estimated by what fraction of tasks are impacted and average task-level cost savings."
+    text: "Gross Domestic Product (GDP) and aggregate productivity gains can be estimated by what fraction of tasks are impacted and average task-level cost savings."
     source: "Daron Acemoglu, The Simple Macroeconomics of AI, 2024 working paper, abstract"
     url: ""
     type: "Research"
@@ -158,7 +160,7 @@ quotes:
     verified: false
   - id: Q018
     text: "the supply chain exhibits high barriers to entry at many levels due to the capital intensity, technical complexity and economies of scale involved."
-    source: "OECD, Competition in Artificial Intelligence Infrastructure, 2025, conclusion"
+    source: "OECD, Competition in Artificial Intelligence Infrastructure, 2025, section 3.2"
     url: ""
     type: "International body"
     at: ["D07", "D08"]
@@ -284,7 +286,7 @@ quotes:
     verified: false
   - id: Q032
     text: "interventions on capabilities are warranted in some circumstances when other interventions are insufficient, the potential harm from misuse is high"
-    source: "Anderljung, Hazell and von Knebel, Protecting Society from AI Misuse, 2024"
+    source: "Anderljung, Hazell and von Knebel, Protecting Society from AI Misuse, AI & Society (published version)"
     url: "https://link.springer.com/article/10.1007/s00146-024-02130-8"
     type: "Research"
     at: ["EV06"]
@@ -308,15 +310,6 @@ quotes:
     at: []
     moments: ["opening", "ending (closing note)"]
     rating: 4
-    verified: false
-  - id: Q035
-    text: "An AI investment bust could tip economies into recession."
-    source: "Partnership on AI and Windfall Trust, AI Economic Scenarios for 2030, November 2026"
-    url: "https://partnershiponai.org/resource/ai-economic-scenarios-for-2030/"
-    type: "Scenario"
-    at: ["EV04"]
-    moments: ["EV04", "ending (Reckoning)"]
-    rating: 5
     verified: false
   - id: Q036
     text: "An important consequence of the normal technology view is that progress is not automatic—there are many roadblocks to AI diffusion."
@@ -374,7 +367,7 @@ quotes:
     verified: false
   - id: Q042
     text: "The U.S.-China competition is complicated by the complex web of supply chains, research partnerships, and business relationships that link the world’s two AI leaders."
-    source: "US National Security Commission on Artificial Intelligence, Final Report, 2021, chapter 14"
+    source: "US National Security Commission on Artificial Intelligence, Final Report, 2021, chapter 9"
     url: ""
     type: "Government aim"
     at: ["D06", "D08"]
@@ -428,7 +421,7 @@ quotes:
     verified: false
   - id: Q048
     text: "the response to an AI crisis could lead to rapid, binding and international governance change if those involved are well prepared."
-    source: "Chatham House, Breaking the Deadlock on AI Governance, March 2026, summary"
+    source: "Chatham House, Breaking the Deadlock on AI Governance, March 2026, introduction"
     url: "https://www.chathamhouse.org/2026/03/breaking-deadlock-ai-governance/summary"
     type: "Research"
     at: ["EV06", "EV08"]

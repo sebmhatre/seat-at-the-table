@@ -7,7 +7,7 @@ level: "table"
 title: "Cross-border resilience and provider accountability"
 question: "Partners want common rules for AI in public services. What does the UK offer?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "UK financial regulators can now oversee critical third parties, such as the technology providers that banks and insurers depend on."
+today: "UK financial regulators now oversee critical third parties: in 2026 the government designated the first ones, including Microsoft, Google Cloud, Amazon Web Services and Oracle, because banks and insurers depend on them."
 stakes: "When a few providers run critical services across many countries, one failure can hit them all. Common rules could make providers answerable, if countries act together."
 options:
   A:

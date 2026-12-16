@@ -19,8 +19,8 @@ Quotations the game can show at decisions and other moments (specification 6.4).
 
 | ID | Quotation | Source | Type | Words | Shown at | Framework relevance (owner) | Rating |
 |---|---|---|---|---|---|---|---|
-| Q004 | “the immediate impact of AI adoption is to complement rather than displace workers—with early signs of job disruption concentrated in knowledge-intensive services.” | World Bank, World Development Report 2026, publication overview (link needed) | International body | 23 | EV09; S7, S8 arrival | L3 adoption; S7/S8; economic disruption. Illustrates how impacts depend on existing economic structures. | 5/5 |
-| Q005 | “Open data and open-source models can unlock knowledge and resources, fuelling inclusive AI innovation.” | UNCTAD, Technology and Innovation Report 2025, publication overview (link needed) | International body | 14 | D08; D07 | L3; counterforces to L6/L7; S8C open and competitive ecosystems. | 5/5 |
+| Q004 | “AI's greatest promise for developing countries lies in amplifying workers rather than replacing them” *(replaced in the fact check: the original wording could not be found; this is from the press release, still to check word for word)* | World Bank, World Development Report 2026, press release, 4 August 2026 (link needed) | International body | 23 | EV09; S7, S8 arrival | L3 adoption; S7/S8; economic disruption. Illustrates how impacts depend on existing economic structures. | 5/5 |
+| Q005 | “open innovation models, such as open data and open source, can democratize knowledge and resources to foster inclusive AI innovation.” *(corrected in the fact check)* | UNCTAD, Technology and Innovation Report 2025, publication overview (link needed) | International body | 14 | D08; D07 | L3; counterforces to L6/L7; S8C open and competitive ecosystems. | 5/5 |
 
 ## 3. Market power and international governance
 
@@ -97,7 +97,7 @@ These quotations are evidence of stated government objectives. They are not inde
 |---|---|---|---|---|---|---|---|
 | Q033 | “stalling progress due to technical limitations could coincide with high investment and broad societal acceptance.” | [OECD, Exploring Possible AI Trajectories Through 2030, February 2026](https://www.oecd.org/en/publications/exploring-possible-ai-trajectories-through-2030_cb41117a-en.html) | International body | 15 | S5 arrival; briefing (competition v returns) | D1 and D2; S5. Directly supports our distinction between technological feasibility and incentives to continue investing. | 5/5 |
 | Q034 | “These scenarios are tools for exploring uncertainty, stress-testing and developing policy.” | [UK Government Office for Science, AI Scenarios 2030, 2026 edition, introduction](https://www.gov.uk/government/publications/ai-scenarios-2030-helping-policymakers-plan-for-the-future-of-ai) | Government aim | 11 | opening; ending (closing note) | Scenario methodology; policy game. Supports using scenarios as exploratory tools rather than predictions. | 4/5 |
-| Q035 | “An AI investment bust could tip economies into recession.” | [Partnership on AI and Windfall Trust, AI Economic Scenarios for 2030, November 2026](https://partnershiponai.org/resource/ai-economic-scenarios-for-2030/) | Scenario | 9 | EV04; ending (Reckoning) | L2 operating in reverse; L8; S5C; S5→S7. Identifies a possible consequence of financial expectations being disappointed. | 5/5 |
+| Q035 | *(Removed 16 December 2026: the report could not be found in the fact check, design/fact-check.md.)* | | | | | | |
 | Q036 | “An important consequence of the normal technology view is that progress is not automatic—there are many roadblocks to AI diffusion.” | [Arvind Narayanan and Sayash Kapoor, AI as Normal Technology, 2025](https://knightcolumbia.org/content/ai-as-normal-technology) | Viewpoint | 21 | S7, S8 arrival; EV02 | L3 adoption; L8 functional and economic limits; S7/S8. Challenges the assumption that capability improvements translate automatically into economic transformation. | 5/5 |
 | Q037 | “In AI 2027 China steals the U.S.’s top AI model in early 2027, which worsens competitive pressures” | [AI Futures Project, AI 2027, April 2025, scenario summary](https://ai-2027.com/summary) | Scenario | 17 | EV05 (only if kept: see checks) | L4 competitive escalation; A2 collective action; S1. Illustrates a hypothetical escalation mechanism, not an observed event or established forecast. | 4/5 |
 
@@ -114,7 +114,7 @@ These quotations are evidence of stated government objectives. They are not inde
 | ID | Quotation | Source | Type | Words | Shown at | Framework relevance (owner) | Rating |
 |---|---|---|---|---|---|---|---|
 | Q041 | “creating more national capacity (including data, research, investment, talent and regulation); accelerating adoption in key sectors; and advancing understanding of the national security risks.” | [UK Government, National Security Strategy 2025, AI and frontier technology priorities](https://www.gov.uk/government/publications/national-security-strategy-2025-security-for-the-british-people-in-a-dangerous-world/national-security-strategy-2025-security-for-the-british-people-in-a-dangerous-world-html) | Government aim | 24 | D01 | D1–D3; L4; L11. Shows how national security strategy combines technological capacity, adoption and risk management. | 5/5 |
-| Q042 | “The U.S.-China competition is complicated by the complex web of supply chains, research partnerships, and business relationships that link the world’s two AI leaders.” | US National Security Commission on Artificial Intelligence, Final Report, 2021, chapter 14 (link needed) | Government aim | 24 | D08; D06 | D1; D2; L4; A2 collective action. Competitive relationships coexist with significant technological and economic interdependence. | 5/5 |
+| Q042 | “The U.S.-China competition is complicated by the complex web of supply chains, research partnerships, and business relationships that link the world’s two AI leaders.” | US National Security Commission on Artificial Intelligence, Final Report, 2021, chapter 9 (link needed) | Government aim | 24 | D08; D06 | D1; D2; L4; A2 collective action. Competitive relationships coexist with significant technological and economic interdependence. | 5/5 |
 | Q043 | “The AI Continent Action Plan outlines a set of bold actions to make the EU a global leader in Artificial Intelligence.” | [European Commission, AI Continent Action Plan, April 2025, official Q&A](https://digital-strategy.ec.europa.eu/en/faqs/ai-continent-action-plan-qa) | Government aim | 21 | D06; D08 | D2 strategic incentives; L4; S6. Illustrates the coexistence of a regulatory agenda and ambitions for technological leadership. | 4/5 |
 | Q044 | “global and regional platforms for exchange and collaboration, to ensure that AI researchers, developers, and governance departments from across the world maintain communication” | [China, Global AI Governance Action Plan, July 2025](https://www.mfa.gov.cn/eng/zy/gb/202507/t20250729_11679232.html) | Government aim | 23 | D02; D06 | L10 cooperative governance; A2; A5. Evidence of a stated policy commitment to international knowledge exchange. | 4/5 |
 
@@ -155,7 +155,7 @@ These quotations are evidence of stated government objectives. They are not inde
 | EV01 | Q001, Q002 |
 | EV02 | Q010, Q020, Q036 |
 | EV03 | Q008, Q009 |
-| EV04 | Q017, Q035 |
+| EV04 | Q017 |
 | EV05 | Q026, Q037 |
 | EV06 | Q032, Q048 |
 | EV07 | Q029 |
@@ -173,7 +173,7 @@ These quotations are evidence of stated government objectives. They are not inde
 | briefing (acceleration v limits) | Q001, Q019 |
 | briefing (competition v returns) | Q010, Q033 |
 | ending (Platform society) | Q045 |
-| ending (Reckoning) | Q035 |
+| ending (Reckoning) | none (Q035 removed) |
 | ending (Unequal transformation) | Q011 |
 | ending (closing note) | Q034 |
 | ending (your contribution) | Q012 |

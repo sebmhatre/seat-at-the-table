@@ -7,7 +7,7 @@ level: "table"
 title: "Strategic settlement"
 question: "What settlement should the UK seek for the decade ahead?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "There is no international agreement on limits to frontier AI, and the US and China have held only occasional talks on AI risks."
+today: "There is no international agreement on limits to frontier AI. In 2026 the US and China agreed to start a dialogue on advanced AI and a channel for serious AI incidents, but nothing binding."
 stakes: "This is the last big choice of the decade. What the UK commits to now shapes the next one."
 options:
   A:

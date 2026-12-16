@@ -7,7 +7,7 @@ level: "home"
 title: "Frontier safeguards"
 question: "How should the UK govern the most powerful AI systems?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "In the UK, frontier developers' safety commitments are voluntary; legislation for the most powerful models has been promised but not passed."
+today: "In the UK, frontier developers' safety commitments are voluntary. Legislation for the most powerful models was promised in 2024 but has not been introduced."
 stakes: "The most powerful systems could cause serious harm, but strict rules could push investment elsewhere. What the UK does at home also decides what it can credibly ask of other countries."
 options:
   A:
