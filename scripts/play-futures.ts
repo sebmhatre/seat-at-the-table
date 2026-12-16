@@ -19,6 +19,7 @@ import { ending } from '../src/futures/ending.ts';
 import { PLAYERS } from '../src/futures/play.ts';
 import { mulberry32 } from '../src/engine/rng.ts';
 import { derived, standing, strengthWord, support, weight, wordFor, WARNINGS } from '../src/futures/state.ts';
+import { attribution, DRIVER_PARTS } from '../src/futures/explain.ts';
 
 const arg = (name: string) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const seed = Number(arg('seed') ?? Math.floor(Math.random() * 1e6));
@@ -90,7 +91,7 @@ function briefing() {
     for (const [id, x] of loops) out(`    ${pad(`${m.loops[id].name} (${id} ${m.loops[id].framework})`, 62)} ${strengthWord(m, x)} ${f2(x)}`);
   }
   if (s.programmes.length) out(`\n  Programmes: ${s.programmes.map((pr) => `${pr.name} (${pr.status}${pr.paused ? ', paused' : ''}${pr.eroded ? ', eroding' : ''})`).join('; ')}`);
-  if (Object.keys(s.commitments).length) out(`  Commitments: ${Object.keys(s.commitments).map((c) => m.commitments[c].name).join(', ')}`);
+  if (Object.keys(s.commitments).length) out(`  Commitments: ${Object.keys(s.commitments).map((c) => `${m.commitments[c].name}${s.pending.some((p) => p.commitment === c) ? ' (signed, awaiting ratification)' : ''}`).join(', ')}`);
   if (s.supportLowRun === 1) out(`\n  ! The minister: support is thin. One more stage like this and you are out.`);
 }
 
@@ -150,7 +151,15 @@ function recapReport() {
     if (s.helpAt[id] === p.stage) out(`  + ${m.groups[id].name}: ${m.groups[id].help.name}`);
     if (s.troubleAt[id] === p.stage) out(`  − ${m.groups[id].name}: ${m.groups[id].trouble.name}`);
   }
-  if (s.removed && s.removedAt === p.stage) out('\n  ✗ You have lost the post. The world plays on without you.');
+  // Who moved the world (realism round): each driver's movement this stage, by mover.
+  for (const [k, parts] of Object.entries(DRIVER_PARTS)) {
+    const a = attribution(m, s, p.stage, parts);
+    if (a.total < 0.05) continue;
+    out(`  Who moved ${name(k).toLowerCase()}: the world's own dynamics ${signed(a.net.world)}, events ${signed(a.net.events)}, the UK ${signed(a.net.uk)} (the UK's part ${Math.round(100 * a.ukShare)}%)`);
+  }
+  if (s.ratified.length || s.failedRatification.length) out(`  Ratified so far: ${s.ratified.map((c) => m.commitments[c].name).join(', ') || 'none'}; failed: ${s.failedRatification.map((c) => m.commitments[c].name).join(', ') || 'none'}`);
+  if (s.election === 'lost' && s.removedAt === p.stage) out('\n  ✗ You lost the general election, and with it the post. The world plays on without you.');
+  else if (s.removed && s.removedAt === p.stage) out('\n  ✗ You have lost the post. The world plays on without you.');
   if (g.current().t !== 'end') out(`  Groups for the next stage (after drift): ${Object.keys(m.groups).map((id) => `${gname(id)} ${f2(s.rel[id])}`).join('  ')}`);
 }
 

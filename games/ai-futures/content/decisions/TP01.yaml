@@ -11,7 +11,7 @@ likelihood:
   requires: [{ any: [{ var: "Q", atLeast: 3.25 }, { warning: "serious" }] }]
   strong: [{ warning: "serious" }, { var: "H", atLeast: 2 }]
 ready: { text: "Prepared networks turn shock into binding rules.", changes: { GP: "up a lot", GL: "up a lot", GK: "up some", FS: "down some", H: "up a little" } }
-unready: { text: "Governments scramble to secure their own capabilities.", changes: { GP: "up some", FS: "up some", GK: "down a little", H: "up a little" } }
+unready: { text: "Governments scramble to secure their own capabilities.", changes: { GP: "up some", FS: "up some", GK: "down a little", H: "up a little", W: "down a little", E: "down a little" } }
 responses:
   A:
     label: "Lead an international response"

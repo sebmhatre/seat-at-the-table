@@ -5,7 +5,7 @@ id: "EV12"
 type: "surprise"
 title: "Chip supply shock"
 why: "A fab disaster or blockade makes compute scarce: material limits bind (S1 to S5, or towards S7) and the strategic scramble intensifies."
-changes: { CM: "up a lot", FS: "up a little", Fin: "down a little" }
+changes: { CM: "up a lot", FS: "up a little", Fin: "down a little", E: "down a little" }
 likelihood:
   requires: []
   strong: [{ var: "GK", atMost: 2.5 }, { var: "FS", atLeast: 3.5 }]

@@ -25,7 +25,10 @@ export interface State {
   troubleAt: Record<string, number>;
   recordShift: number;                   // breaches, hollow proposals and the allies' word; fades each recap (2.4.2)
   programmes: Programme[];
-  commitments: Record<string, string>;   // active commitment → the option that made it
+  commitments: Record<string, string>;   // active commitment → the option that made it (international, and domestic pledges)
+  pending: { commitment: string; option: string; effects: Record<string, { change: number; full: boolean }>; stage: number; gk: number }[]; // signed, awaiting ratification
+  ratified: string[]; failedRatification: string[];
+  election: 'reelected' | 'newGovernment' | 'lost' | null;
   broken: string[];
   flags: string[];
   chosen: Record<string, { letter: string; result: Result }>;
@@ -48,6 +51,8 @@ export interface Next { budget: number; feasibility: { tag: string; add: number 
 export const emptyNext = (): Next => ({ budget: 0, feasibility: [], pauseProgramme: 0, programmeDiscount: [] });
 
 export const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
+// Commitments in force, international ones only (domestic pledges do not count for standing or readiness).
+export const international = (m: { commitments: Record<string, any> }, st: State) => Object.keys(st.commitments).filter((c) => !m.commitments[c]?.pledge);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
 // Tractability this stage (3.6): the environment's value, raised by breakthroughs, up to the maximum.
@@ -83,7 +88,7 @@ export function share(m: FuturesModel, st: State): number {
 export function standing(m: FuturesModel, st: State): number {
   const r = m.rules.standing;
   const base = r.terms.reduce((s: number, t: any) => s + t.w * (t.inv ? 6 - st.v[t.inv] : st.v[t.var]), 0);
-  const kept = Math.min(r.record.keptMax, r.record.kept * Object.keys(st.commitments).length);
+  const kept = Math.min(r.record.keptMax, r.record.kept * international(m, st).length);
   return clamp(base + kept + st.recordShift, 1, 5);
 }
 
@@ -114,15 +119,24 @@ export function support(m: FuturesModel, st: State, level: Level = null): number
 // in force, on the 1-5 scale.
 export function readiness(m: FuturesModel, st: State): number {
   const r = m.rules.readiness;
-  const n = Object.keys(st.commitments).length;
+  const n = international(m, st).length;
   const c = Math.min(r.commitments.max, r.commitments.base + r.commitments.perCommitment * n);
   return r.terms.reduce((s: number, t: any) => s + t.w * (t.commitments ? c : read(m, st, t.var)), 0);
+}
+
+// Public mood for the general election (2.7): voters, not lobbies. How the public-facing groups feel, with public
+// welfare and trust in institutions, on the 1-5 scale.
+export function publicMood(m: FuturesModel, st: State): number {
+  const v = m.rules.election.vote;
+  const g = v.groups.reduce((s: number, id: string) => s + st.rel[id], 0) / v.groups.length;
+  return v.groupsWeight * g + v.welfareWeight * st.v.W + v.trustWeight * st.v.Leg;
 }
 
 // Reads a value for a test: a variable, a derived value, standing, Support or readiness.
 export function read(m: FuturesModel, st: State, id: string, level: Level = null): number {
   if (id === 'standing') return standing(m, st);
   if (id === 'readiness') return readiness(m, st);
+  if (id === 'publicMood') return publicMood(m, st);
   if (id === 'Support') return support(m, st, level);
   if (id in st.v) return st.v[id];
   return derived(m, st.v)[id];

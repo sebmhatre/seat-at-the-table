@@ -9,6 +9,7 @@ question: "What should the UK's national AI strategy put first?"
 options:
   A:
     label: "Frontier leadership"
+    commitment: "pledge_growth"
     from: "old D01-A"
     tags: ["approval"]
     cost: { budget: 3 }
@@ -21,6 +22,7 @@ options:
     programme: { id: "frontier_programme", name: "National frontier programme", ongoing: { A: 0.1 } }
   B:
     label: "Governance first, with a public AI institute"
+    commitment: "pledge_governance"
     from: "old D01-C and D02-A"
     tags: ["approval", "technical", "safeguards"]
     cost: { budget: 3, capacity: 2 }
@@ -34,6 +36,7 @@ options:
     programme: { id: "public_institute", name: "Public AI institute", ongoing: { X: 0.1 } }
   C:
     label: "Applications with industry partners"
+    commitment: "pledge_applications"
     from: "old D01-B and D02-B"
     cost: { budget: 2, capacity: 1 }
     feasibility: "moderate-high"

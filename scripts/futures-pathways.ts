@@ -33,7 +33,7 @@ export interface Stage {
   scenario: string; between: string | null; warning: number; G: number; F: number; C: number;
   trouble: string[]; help: string[]; removed: boolean;
 }
-export interface Pathway { start: string; env: string; player: string; seed: number; stages: Stage[]; ending: ReturnType<typeof ending> }
+export interface Pathway { start: string; env: string; player: string; seed: number; stages: Stage[]; ending: ReturnType<typeof ending>; election: string | null; ratified: string[]; failedRatification: string[]; broken: string[] }
 
 export function playPathway(m: any, startKey: string, env: string, playerName: string, seed: number): Pathway {
   const mm = apply(m, STARTS[startKey].start);
@@ -64,7 +64,7 @@ export function playPathway(m: any, startKey: string, env: string, playerName: s
       cur = {};
     }
   }
-  return { start: startKey, env, player: playerName, seed, stages, ending: ending(mm, g.st) };
+  return { start: startKey, env, player: playerName, seed, stages, ending: ending(mm, g.st), election: g.st.election, ratified: g.st.ratified, failedRatification: g.st.failedRatification, broken: g.st.broken };
 }
 
 if (import.meta.main) {

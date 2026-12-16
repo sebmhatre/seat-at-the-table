@@ -4,8 +4,8 @@
 import { mulberry32, type Rng } from '../engine/rng.ts';
 import type { Decision, Effects, FuturesModel, Option } from './model.ts';
 import {
-  breaching, clamp, consequenceTargets, costNow, derived, emptyNext, holds, locate, lockInAt, loopStrength, matching, read, scenarioNow,
-  readiness, score, share, standing, support, surpriseWeights, tippingWeights, tractability, warningLevel, weight, wordFor, type Level, type Place, type Result, type State,
+  breaching, clamp, consequenceTargets, international, costNow, derived, emptyNext, holds, locate, lockInAt, loopStrength, matching, read, scenarioNow,
+  publicMood, readiness, score, share, standing, support, surpriseWeights, tippingWeights, tractability, warningLevel, weight, wordFor, type Level, type Place, type Result, type State,
 } from './state.ts';
 
 export interface OptionView {
@@ -49,7 +49,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], starts, tBoost: 0,
     budget: m.rules.resources.budget.start, capacity: m.rules.resources.capacity.start,
     rel: Object.fromEntries(Object.keys(m.groups).map((g) => [g, m.rules.groups.start])), helpAt: {}, troubleAt: {},
-    recordShift: 0, programmes: [], commitments: {}, broken: [], flags: [], chosen: {}, occurred: [], collectiveWorked: 0,
+    recordShift: 0, programmes: [], commitments: {}, pending: [], ratified: [], failedRatification: [], election: null, broken: [], flags: [], chosen: {}, occurred: [], collectiveWorked: 0,
     places: [], loopStrengths: {}, rose: {}, warning: 0, criticalRun: 0, supportLowRun: 0, removed: false, removedAt: null,
     next: emptyNext(), now: emptyNext(), ledger: [],
   };
@@ -155,8 +155,14 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     st.capacity = Math.max(0, st.capacity - v.cost.capacity);
     for (const [g, s] of Object.entries(o.angers)) relBump(g, -s);
     for (const c of breaching(m, st, o)) {
-      st.recordShift += m.rules.commitments.breach.standingRecord;
-      bump('GK', m.rules.commitments.breach.GK, 'breach', `${src}:${c}`);
+      if (m.commitments[c].pledge) {
+        // A U-turn on the national pledge (2.4.4): a smaller cost abroad, and its supporters at home are let down.
+        st.recordShift += m.rules.commitments.pledgeBreach.standingRecord;
+        for (const g of m.options[st.commitments[c]]?.pleases ?? []) relBump(g, -m.rules.commitments.pledgeBreach.letDown);
+      } else {
+        st.recordShift += m.rules.commitments.breach.standingRecord;
+        bump('GK', m.rules.commitments.breach.GK, 'breach', `${src}:${c}`);
+      }
       delete st.commitments[c];
       st.broken.push(c);
     }
@@ -167,19 +173,35 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
       result = roll * 100 < w ? 'works' : roll * 100 < w + h ? 'half' : 'fails';
     }
     const worksIfFails = o.worksIf && !holds(m, st, o.worksIf, level);
-    if (!worksIfFails) apply(result === 'works' ? o.works : result === 'half' ? o.half : o.fails, d.type, src);
+    const outcome = result === 'works' ? o.works : result === 'half' ? o.half : o.fails;
+    const D = m.rules.diplomacy;
+    const signing = D?.on && result !== 'fails' && !worksIfFails && o.collective && o.commitment && !m.commitments[o.commitment]?.pledge && d.type === 'decision';
+    if (signing) {
+      // Slower diplomacy (2.4.4): part of a new agreement's effect lands at signing, the rest at ratification.
+      const part = (k: number) => Object.fromEntries(Object.entries(outcome).map(([v, c]) => [v, { ...c, change: c.change * k }]));
+      apply(part(D.firstShare), d.type, src);
+      st.pending.push({ commitment: o.commitment!, option: src, effects: part(1 - D.firstShare), stage: st.stage, gk: st.v.GK });
+    } else if (!worksIfFails) apply(outcome, d.type, src);
     if (result !== 'fails' && !worksIfFails) {
       for (const g of o.pleases) relBump(g, m.rules.groups.pleasedGain);
       const k = result === 'half' ? m.rules.scales.halfWorks : 1;
       for (const [a, x] of Object.entries(o.asymmetries)) asymBump(a, x * k);
       if (o.programme && !st.programmes.some((p) => p.id === o.programme!.id))
         st.programmes.push({ ...o.programme, option: src, status: holds(m, st, m.rules.programmes.underDevelopmentWhen) ? 'developing' : 'operational', paused: false, eroded: false });
-      if (o.commitment && o.collective) st.commitments[o.commitment] = src;
+      if (o.commitment && (o.collective || m.commitments[o.commitment]?.pledge)) st.commitments[o.commitment] = src;
       if (o.collective && result === 'works') st.collectiveWorked++;
     }
     if (result === 'fails') {
       for (const g of o.pleases) relBump(g, -m.rules.groups.letDown * o.letDownScale);
       if (v.backed === 'unbacked') st.recordShift += m.rules.modifiers.table.unbackedFailStanding;
+    }
+    if (o.lapse) {
+      // A new government lets the UK's commitments lapse (2.7): once a cost to standing, and cooperation falls for each.
+      const ints = international(m, st);
+      if (ints.length) st.recordShift += m.rules.election.lapse.standingRecord;
+      for (const c of ints) { bump('GK', m.rules.election.lapse.GK, 'breach', `${src}:${c}`); st.broken.push(c); }
+      for (const c of Object.keys(st.commitments)) delete st.commitments[c];
+      st.pending = [];
     }
     for (const fl of o.flags[result]) if (!st.flags.includes(fl)) st.flags.push(fl);
     if (o.next.budget) st.next.budget += o.next.budget;
@@ -208,12 +230,40 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     for (const [id, w] of pool) { if ((u -= w) < 0) return id; }
     return pool[pool.length - 1][0];
   }
+  // Ratification (2.4.4): pending agreements land in full if still in force and cooperation has held; else they fail.
+  function ratify(all: boolean) {
+    const D = m.rules.diplomacy;
+    const due = st.pending.filter((p) => all || p.stage < st.stage);
+    st.pending = st.pending.filter((p) => !due.includes(p));
+    for (const p of due) {
+      if (p.commitment in st.commitments && (all || st.v.GK >= p.gk - D.ratifyTolerance - 1e-9)) {
+        apply(p.effects, 'ratification', p.option);
+        st.ratified.push(p.commitment);
+      } else {
+        if (p.commitment in st.commitments) delete st.commitments[p.commitment];
+        st.failedRatification.push(p.commitment);
+      }
+    }
+  }
   function startSurprise(id: string) {
     const d = m.decisions[id], L = d.likelihood ?? {};
     if (d.tipping) {
       const ready = readiness(m, st) >= m.rules.readiness.readyAt - 1e-9;
       apply(ready ? d.ready : d.unready, 'tipping', id);
       st.occurred.push({ id, stage: st.stage, ready });
+      // A crisis met by a ready world speeds agreement: every pending ratification completes now.
+      if (ready && st.pending.length) ratify(true);
+      return;
+    }
+    if (d.election) {
+      const E = m.rules.election;
+      if (id === E.reelected.id) for (const g of Object.keys(st.rel)) relBump(g, E.reelected.relationships);
+      if (id === E.newGovernment.id) {
+        for (const g of Object.keys(st.rel)) st.rel[g] = E.newGovernment.relationships;
+        for (let i = 0; i < E.newGovernment.endsProgramme && st.programmes.length; i++) st.programmes.pop();
+      }
+      apply(d.changes, 'election', id);
+      st.occurred.push({ id, stage: st.stage });
       return;
     }
     const scale: Record<string, number> = {};
@@ -289,6 +339,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   // The start of a new stage (G7 (1)): refill, upkeep, programmes come into operation, relationships drift.
   function startStage() {
     st.stage++;
+    if (m.rules.diplomacy?.on) ratify(false);
     const res = m.rules.resources;
     st.budget = Math.max(0, st.budget + Math.round(res.budget.refill * st.v[res.budget.scaleBy] / res.budget.pivot) + st.next.budget);
     st.capacity = Math.max(res.capacity.min, Math.round(res.capacity.base + res.capacity.plusPerGN * (st.v.GN - res.capacity.pivot)));
@@ -311,8 +362,19 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   }
 
   // After the table decision: the surprise (if any), then the world update and the recap.
+  // The general election (2.7): at the end of its stage, in place of the surprise, decided by public mood.
+  function drawElection(): string | null {
+    const E = m.rules.election;
+    if (!E?.on || st.stage !== E.stage || st.election || st.removed) return null;
+    const s = publicMood(m, st);
+    if (s < E.loseAt) { st.election = 'lost'; st.removed = true; st.removedAt = st.stage; return null; }
+    st.election = s >= E.reelectAt ? 'reelected' : 'newGovernment';
+    return st.election === 'reelected' ? E.reelected.id : E.newGovernment.id;
+  }
   function afterTable() {
-    surprise = drawTipping() ?? drawSurprise();
+    const elect = drawElection();
+    if (st.election === 'lost') { endOfStage(); return; }
+    surprise = elect ?? drawTipping() ?? drawSurprise();
     if (surprise) { startSurprise(surprise); phase = 'surprise'; return; }
     endOfStage();
   }
@@ -371,7 +433,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     st, model: m, choices, current, choose, autoChoice, autoFinish,
     standing: () => standing(m, st), support: (level: Level = null) => support(m, st, level), share: () => share(m, st),
     derived: () => derived(m, st.v), read: (id: string) => read(m, st, id), tractability: () => tractability(m, st),
-    readiness: () => readiness(m, st),
+    readiness: () => readiness(m, st), publicMood: () => publicMood(m, st),
     phase: () => phase,
   };
 }

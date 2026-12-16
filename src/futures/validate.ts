@@ -4,7 +4,7 @@ import { effectNumber, type FutureFiles } from './model.ts';
 
 const DECISION_FIELDS = new Set(['label', 'from', 'collective', 'national', 'tags', 'lockIn', 'cost', 'feasibility', 'modifiers',
   'works', 'half', 'fails', 'supporters', 'pleases', 'angers', 'asymmetries', 'programme', 'commitment', 'flags', 'backing',
-  'closedWhen', 'worksIf', 'breaks', 'next']);
+  'closedWhen', 'worksIf', 'breaks', 'next', 'lapse']);
 const WRITTEN_TAGS = new Set(['technical', 'approval', 'safeguards']);
 const CONDITION_KEYS = ['high', 'low', 'above', 'warning', 'qRoseBelow', 'any', 'all'];
 const WARNING_LEVELS = ['limited', 'serious', 'critical', 'emergency'];
@@ -26,7 +26,7 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
   const groups = new Set(Object.keys(f.groups.groups ?? {}));
   const commitments = new Set(Object.keys(f.commitments.commitments ?? {}));
   const levels = new Set(Object.keys(rules.feasibility?.levels ?? {}));
-  const readable = new Set([...vars, ...derived, 'standing', 'Support', 'readiness']);
+  const readable = new Set([...vars, ...derived, 'standing', 'Support', 'readiness', 'publicMood']);
   const { min, max } = f.world.scale ?? { min: 1, max: 5 };
 
   // Options by key, and where each decision sits in the campaign, for references in conditions.
@@ -226,7 +226,7 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
         for (const v of Object.keys(o.programme.ongoing ?? {})) if (!vars.has(v)) err(`${where}: programme moves unknown variable "${v}".`);
       }
       if (o.commitment !== undefined && !commitments.has(o.commitment)) err(`${where}: unknown commitment "${o.commitment}".`);
-      if (o.commitment && !o.collective) err(`${where}: only a collective option can create a commitment.`);
+      if (o.commitment && !o.collective && !f.commitments.commitments?.[o.commitment]?.pledge) err(`${where}: only a collective option, or a pledge, can create a commitment.`);
       if (o.collective && isDecision && d.level === 'home') err(`${where}: collective options belong at the table.`);
       if (o.collective && isDecision && !o.backing) warn(`${where}: a collective option with no backing is always unbacked.`);
       if (o.backing) tests(o.backing, `${where} backing`, key);

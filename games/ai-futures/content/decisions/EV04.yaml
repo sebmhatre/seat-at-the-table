@@ -3,7 +3,7 @@
 id: "EV04"
 type: "surprise"
 title: "Investment correction"
-changes: { Fin: "down a lot", E: "down some" }
+changes: { Fin: "down a lot", E: "down some", W: "down a little" }
 likelihood:
   requires: []
   strong: [{ var: "E", atMost: 2.5 }, { var: "FC", atLeast: 3.5 }]

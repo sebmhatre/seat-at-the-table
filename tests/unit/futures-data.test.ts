@@ -29,7 +29,7 @@ describe('AI Futures data', () => {
 
   it('builds the model with words turned into numbers and tags worked out', () => {
     const m = buildModel(fresh());
-    expect(Object.keys(m.decisions)).toHaveLength(37);   // 12 decisions, 10 surprises, 10 candidate surprises, 5 tipping points
+    expect(Object.keys(m.decisions)).toHaveLength(39);   // 12 decisions, 10 surprises, 10 candidate surprises, 5 tipping points, 2 election results
     const d09a = m.options['D09-A'];
     expect(d09a.works.A).toEqual({ change: 0.5, full: false });
     expect(d09a.half.A.change).toBe(0.25);

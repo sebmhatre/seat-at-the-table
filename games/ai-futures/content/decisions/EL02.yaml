@@ -1,0 +1,23 @@
+# EL02 The general election: a new government (specification 2.7, realism round 16 December 2026). Forced at the end
+# of stage 2 when Support is middling (model/rules.yaml election). The groups start afresh and the most recent
+# programme ends. Text is placeholder.
+
+id: "EL02"
+type: "surprise"
+election: true
+forced: true
+title: "The general election: a new government"
+why: "A new government reviews everything. Keeping the UK's word abroad costs effort; letting commitments lapse buys goodwill at home but costs credibility and cooperation."
+changes: {}
+responses:
+  A:
+    label: "Defend the UK's commitments"
+    works: {}
+    pleases: ["allies", "safety"]
+    angers: { treasury: "some", firms: "a little" }
+  B:
+    label: "Let them lapse for a fresh start"
+    lapse: true
+    works: {}
+    pleases: ["treasury", "firms", "workers"]
+    angers: { allies: "some" }

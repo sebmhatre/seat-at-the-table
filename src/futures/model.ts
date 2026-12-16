@@ -41,6 +41,7 @@ export interface Option {
   closedWhen: { when: Test[]; reason: string } | null;
   worksIf: Test[] | null;
   next: Record<string, any>;
+  lapse: boolean;            // an election response that lets the UK's commitments lapse
 }
 
 export interface Decision {
@@ -48,6 +49,7 @@ export interface Decision {
   title: string; question: string; options: Option[];
   changes: Effects; tractability: number; likelihood: any; forced: boolean;
   tipping: boolean;                             // a tipping point: its changes depend on readiness (4.8)
+  election: boolean;                            // a general-election result (2.7)
   ready: Effects; unready: Effects;
 }
 
@@ -122,6 +124,7 @@ function option(decision: any, letter: string, raw: any, rules: any): Option {
     closedWhen: raw.closedWhen ? { when: raw.closedWhen.when, reason: raw.closedWhen.reason } : null,
     worksIf: listOf(raw.worksIf),
     next: raw.next ?? {},
+    lapse: !!raw.lapse,
   };
 }
 
@@ -137,7 +140,7 @@ export function buildModel(f: FutureFiles): FuturesModel {
       id, type: raw.type, stage: raw.stage ?? null, level: raw.level ?? null, title: raw.title, question: raw.question ?? '',
       options: opts, changes: effects(raw.changes, rules.scales.sizes, true),
       tractability: raw.changes?.tractability ?? 0, likelihood: raw.likelihood ?? null, forced: !!raw.forced,
-      tipping: !!raw.tipping, ready: effects(raw.ready?.changes, rules.scales.sizes, true), unready: effects(raw.unready?.changes, rules.scales.sizes, true),
+      tipping: !!raw.tipping, election: !!raw.election, ready: effects(raw.ready?.changes, rules.scales.sizes, true), unready: effects(raw.unready?.changes, rules.scales.sizes, true),
     };
   }
   const variables: Record<string, Variable> = {};

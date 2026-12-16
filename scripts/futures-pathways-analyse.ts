@@ -139,7 +139,15 @@ S.examples = Object.fromEntries(END.map((e) => {
   return [e, picks.map((p) => ({ start: p.start, env: p.env, route: routeOf(p).join(' → '), named: p.ending.named, position: p.ending.position, story: tell(p) }))];
 }));
 
+// H. The realism round: the election, ratification and pledges
+S.realism = {
+  election: Object.fromEntries(END.map((e) => [e, count(byEnd(P)[e], (p) => p.election ?? 'none')])),
+  electionAll: count(P, (p) => p.election ?? 'none'),
+  removed: pct(P.filter((p) => p.ending.removed).length, P.length),
+  ratified: pct(P.reduce((s, p) => s + (p.ratified?.length ?? 0), 0), Math.max(1, P.reduce((s, p) => s + (p.ratified?.length ?? 0) + (p.failedRatification?.length ?? 0), 0))),
+  pledgeBroken: pct(P.filter((p) => (p.broken ?? []).some((c) => c.startsWith('pledge_'))).length, P.length),
+};
 writeFileSync(OUT, JSON.stringify(S, null, 1));
 const show = (k: string, v: unknown) => console.log(`\n== ${k}\n${JSON.stringify(v, null, 0)}`);
-for (const k of ['endings', 'routes', 'shapes', 'turning', 'luck', 'warnings']) show(k, S[k]);
+for (const k of ['endings', 'routes', 'shapes', 'turning', 'luck', 'warnings', 'realism']) show(k, S[k]);
 for (const s of ['A', 'B']) show(`hinges, start ${s}`, S.hinges[s].map((h: any) => `${h.decision} ${h.title} (${h.level}) ${h.spread}: ${Object.entries(h.leans).map(([o, l]) => `${o} ${l}`).join(' | ')}`));

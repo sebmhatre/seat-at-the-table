@@ -90,6 +90,32 @@ programmes:
 commitments:
   match: { feasibility: 10, capacity: -1 }
   breach: { standingRecord: -0.5, GK: -0.25 }
+  # Breaking the national pledge (a U-turn at home): a smaller cost to standing, and the groups that welcomed it are let down.
+  pledgeBreach: { standingRecord: -0.25, letDown: 0.25 }
+
+# Slower diplomacy (2.4.4, realism round 16 December 2026): a new international agreement lands firstShare of its
+# effect when signed and the rest at ratification at the start of the next stage, if it is still in force and
+# cooperation (GK) has not fallen by more than ratifyTolerance since. A tipping point met by a ready world ratifies
+# every pending agreement at once.
+diplomacy:
+  on: true
+  firstShare: 0.5
+  ratifyTolerance: 0.25
+
+# The general election (2.7, realism round 16 December 2026): at the end of stage 2 (2028–29), in place of that
+# stage's surprise. Voters decide, not lobbies: public mood is groupsWeight × how the public-facing groups feel, plus
+# welfareWeight × public welfare (W) and trustWeight × trust in institutions (Leg). At or above reelectAt:
+# re-elected (EL01); below loseAt: the player loses the post; between: a new government (EL02), which resets the
+# groups and ends the most recent programme.
+election:
+  on: true
+  stage: 2
+  vote: { groups: [workers, safety, challengers], groupsWeight: 0.5, welfareWeight: 0.25, trustWeight: 0.25 }
+  reelectAt: 2.9
+  loseAt: 2.1
+  reelected: { id: EL01, relationships: 0.25 }
+  newGovernment: { id: EL02, relationships: 3, endsProgramme: 1 }
+  lapse: { standingRecord: -0.5, GK: -0.25 }
 
 # The national share (2.3, 2.4.3, G13): effects on global variables from options that are not collective.
 nationalShare: { base: 0.25, perStanding: 0.05, pivot: 3, min: 0.15, max: 0.35 }

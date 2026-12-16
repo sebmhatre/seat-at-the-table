@@ -1,6 +1,6 @@
 # AI Futures: game specification
 
-**Version 3.7, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1), how home and the table interact (2.4), the home-and-table campaign (4.1, 4.7), quotations (6.4) and the groups lobbying the player (2.6), with each option's groups in the catalogue (4.7). Nothing is built yet.
+**Version 3.8, draft (December 2026).** The owner settled the design decisions on 15 December 2026 (section 11), including the on-screen layout (6.1), how home and the table interact (2.4), the home-and-table campaign (4.1, 4.7), quotations (6.4) and the groups lobbying the player (2.6), with each option's groups in the catalogue (4.7). Nothing is built yet.
 
 - **The source:** `framework.md`, the AI Futures Framework. This specification must stay faithful to it. Where it adds to or departs from the framework, it says so.
 - **The previous design:** `archive/game-design-v2.md`. Much of it is adopted here; section 12 lists what changed and why.
@@ -140,6 +140,10 @@ A collective option that works or half works creates a **commitment**. A commitm
 - **Matching home options** (those that implement it) get +10 feasibility and cost 1 less Capacity, because the fear of acting alone has gone.
 - **Contradictory home options** stay open, but choosing one is a **breach**: Standing −0.5 (in the record), GK −a little, and the commitment ends. The option card warns of it beforehand.
 
+**Slower diplomacy, sped up by crises** (realism round, 16 December 2026). A new international agreement lands half its effect when signed and the rest at ratification, at the start of the next stage. Ratification fails if the commitment has since been broken or lapsed, or if world cooperation has fallen by more than 0.25 since signing. A tipping point met by a ready world ratifies every pending agreement at once. The player sees a signed agreement as "awaiting ratification" (`model/rules.yaml`, `diplomacy`).
+
+**Domestic pledges** (realism round). The national strategy (D01) is a pledge: growth, governance or applications. Later options that fit it get the matching bonus. Options that contradict it are a U-turn: standing falls by 0.25 and the groups the pledge pleased are let down. Pledges do not count towards standing or readiness, which are about international credibility (`content/commitments.yaml`).
+
 #### 2.4.5 How the world sets home
 
 The UK's conditions mostly follow the world's. Five channels carry this:
@@ -262,6 +266,18 @@ The groups make the framework's entrenchment felt at the minister's desk.
 - Safety and rights groups gain weight only once harm or warnings rise. Ignoring them early is cheap, which is why L9 tends to act late.
 
 No strategy keeps every group friendly (test T16). The player chooses whose trouble to accept.
+
+### 2.7 The general election (realism round, 16 December 2026)
+
+A general election is held at the end of stage 2 (2028–29), in place of that stage's surprise. **Voters decide, not lobbies.** It is decided by public mood: half how the public-facing groups (workers and public services, safety and rights groups, challengers) feel, a quarter public welfare, and a quarter trust in institutions.
+
+| Public mood | Result | What happens |
+|---|---|---|
+| 2.9 or more | Re-elected (EL01) | Every group warms a little. The player chooses to spend the mandate on bold reform or to govern cautiously. |
+| 2.1 to 2.9 | A new government (EL02) | The groups start afresh and the most recent programme ends. The player chooses to defend the UK's commitments (costing goodwill with the Treasury and the firms) or to let them lapse for a fresh start (a cost to standing, and cooperation falls for each lapsed commitment). |
+| Below 2.1 | The post is lost | The world plays on without the player (2.5). |
+
+[CALIBRATE the thresholds]
 
 ---
 
@@ -565,6 +581,9 @@ Decisions are numbered in campaign order: each stage's home decision is odd and 
 | Coalition | D06-B | D07-B, D09-B, D11-B | D07-A, D08-A |
 | Compute pact | D08-B | D09-B | D09-A |
 | Accountability compact | D10-A | D11-B | EV07 response A |
+| Growth pledge | D01-A | D03-C, D05-A, D07-A, D12-A | D03-A, D05-B, D11-B |
+| Governance pledge | D01-B | D03-A, D05-B, D09-C, D11-B | D03-C, D05-A, D09-A |
+| Applications pledge | D01-C | D03-B, D07-A, D09-A | D03-A, D12-A |
 | Settlement | D12-B | (the game ends) | none |
 
 A breach is never closed in advance: the option card warns "This breaks the UK's commitment to …" and the player may go ahead.
@@ -575,9 +594,9 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
-| A Frontier leadership (old D01-A) | B3 | Moderate | A +some; D +a little; FS (n) +a little; E −a little | E −some; supporters −some | Firms; Allies | Safety (some) | Programme: national frontier programme (ongoing: A +0.1) | Backs D06-A |
-| B Governance first, with a public AI institute (old D01-C and D02-A) | B3 C2 | Moderate | GN +some; X +some; Leg +a little; GT (n) +a little | supporters −some | Safety | Firms (some) | Reduces A1 by 0.5 and A5 by 0.5. Programme: public AI institute (ongoing: X +0.1) | Backs D02-A and D04-B |
-| C Applications with industry partners (old D01-B and D02-B) | B2 C1 | Moderate–high | A +some; W +a little; X +a little | none | Firms; Workers; Treasury | Safety (a little) | Half works: D +a little instead of X | none |
+| A Frontier leadership (old D01-A) | B3 | Moderate | A +some; D +a little; FS (n) +a little; E −a little | E −some; supporters −some | Firms; Allies | Safety (some) | Programme: national frontier programme (ongoing: A +0.1). Commitment: growth pledge | Backs D06-A |
+| B Governance first, with a public AI institute (old D01-C and D02-A) | B3 C2 | Moderate | GN +some; X +some; Leg +a little; GT (n) +a little | supporters −some | Safety | Firms (some) | Reduces A1 by 0.5 and A5 by 0.5. Programme: public AI institute (ongoing: X +0.1). Commitment: governance pledge | Backs D02-A and D04-B |
+| C Applications with industry partners (old D01-B and D02-B) | B2 C1 | Moderate–high | A +some; W +a little; X +a little | none | Firms; Workers; Treasury | Safety (a little) | Half works: D +a little instead of X. Commitment: applications pledge | none |
 
 **D02 Safety testing network** (table; new, grown from old D02-C)
 
@@ -791,6 +810,8 @@ Decided: the layout below, as mocked up on 15 December 2026 (the "AI Futures Scr
 
 - **Phones:** the map is not always on screen. A compact header is: stage and progress, the location chip, the warning, the three resources and a slim strip of the four outcomes. The full map appears in the stage briefing (where the world is and which way the loops push), in the recap (this stage's move, routes made harder) and as a sheet whenever the player taps the location chip. The sheet has a legend and names the framework's scenarios and drivers.
 - **Laptops and wider:** the map stays in a side column, with the resources and the four outcomes (each with a word such as "Strained"). The briefing, decision, outcome or recap fills the main column.
+
+**Who moved the world** (realism round). The recap splits each driver's movement this stage between the world's own dynamics, events and the UK, and says the UK's part of all the movement, up and down. It is worked out from the record of every change and its cause (`src/futures/explain.ts`), so the narration never has to guess what caused what.
 
 **The groups** (2.6). The Support chip in the header opens a groups sheet: each group's relationship word, its weight, and what last moved it. The briefing shows who is lobbying and offers a meeting. Option cards show who each option pleases and angers as small group marks ("+ Treasury", "− Firms ●●"); on phones these replace the backers line, which stays on wider screens. The recap reports relationship changes and any help or trouble.
 

@@ -11,7 +11,7 @@ likelihood:
   requires: [{ var: "A", atLeast: 3.25 }, { var: "W", atMost: 3 }]
   strong: [{ var: "A", atLeast: 3.75 }, { var: "W", atMost: 2.5 }]
 ready: { text: "Public anger becomes a mandate for reform.", changes: { GP: "up a lot", GL: "up some", FC: "down some", Leg: "up some" } }
-unready: { text: "Anger without direction: trust falls.", changes: { Leg: "down some", FC: "down some", A: "down a little" } }
+unready: { text: "Anger without direction: trust falls.", changes: { Leg: "down some", FC: "down some", A: "down a little", W: "down a little" } }
 responses:
   A:
     label: "Turn it into a mandate for reform"

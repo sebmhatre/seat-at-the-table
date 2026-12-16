@@ -8,6 +8,7 @@ import { loadFutureFiles } from '../../scripts/lib/futures.ts';
 import { buildModel } from '../../src/futures/model.ts';
 import { makeGame, type Game } from '../../src/futures/core.ts';
 import { ending } from '../../src/futures/ending.ts';
+import { attribution, moverOf } from '../../src/futures/explain.ts';
 import { playGame, replay, PLAYERS } from '../../src/futures/play.ts';
 import { mulberry32 } from '../../src/engine/rng.ts';
 import {
@@ -19,12 +20,12 @@ const m = buildModel(loadFutureFiles(join(ROOT, 'games', 'ai-futures')));
 const tractable = { environment: 'tractable', central: true };
 // A seed whose first random number is below (or at least) a value: the first roll when the environment is given.
 const seedWhere = (ok: (u: number) => boolean) => { for (let s = 1; ; s++) if (ok(mulberry32(s)())) return s; };
-// Plays until the given decision is current, taking the planned letters, response A and "keep".
+// Plays until the given decision is current, taking the planned letters, the first open response and "keep".
 function playTo(g: Game, plan: Record<string, string>, until: string) {
   for (let guard = 0; guard < 60; guard++) {
     const s = g.current();
     if (s.t === 'end' || (s.t === 'decision' && s.id === until)) return s;
-    g.choose(s.t === 'review' ? 'keep' : s.t === 'surprise' ? 'A' : (plan[s.id] ?? s.options.find((o) => o.available)!.letter));
+    g.choose(s.t === 'review' ? 'keep' : (plan[s.id] ?? s.options.find((o) => o.available)!.letter));
   }
   throw new Error('did not reach ' + until);
 }
@@ -289,6 +290,112 @@ describe('the groups at the recap (2.6.5, 2.6.6)', () => {
     g.autoFinish();
     expect(g.current().t).toBe('end');
     expect(Object.keys(g.st.chosen)).toHaveLength(12);
+  });
+});
+
+describe('realism round (16 December 2026)', () => {
+  // Plays the first stage with the given letters, answering any surprise with its first open response.
+  const stage1 = (g: Game, home: string, table: string) => {
+    g.choose(home); g.choose(table);
+    while (g.current().t === 'surprise') g.choose((g.current() as any).options.find((o: any) => o.available).letter);
+  };
+  it('splits a stage\'s movement between the UK, events and the world (who moved the world)', () => {
+    const g = makeGame(m, 1, tractable);
+    stage1(g, 'B', 'A');
+    const a = attribution(m, g.st, 1, ['GP', 'GI', 'GK', 'GT', 'GL']);
+    const sum = g.st.ledger.filter((e) => e.stage === 1 && ['GP', 'GI', 'GK', 'GT', 'GL'].includes(e.v)).reduce((s, e) => s + e.after - e.before, 0);
+    expect(a.net.uk + a.net.events + a.net.world).toBeCloseTo(sum, 9);
+    expect(a.ukShare).toBeGreaterThanOrEqual(0);
+    expect(a.ukShare).toBeLessThanOrEqual(1);
+    expect(moverOf({ stage: 1, cause: 'surprise', source: 'EV01', v: 'Q', before: 2, after: 2.5 })).toBe('events');
+    expect(moverOf({ stage: 1, cause: 'surprise', source: 'EV01-A', v: 'FS', before: 4, after: 4.1 })).toBe('uk');
+  });
+  it('makes the national strategy a pledge: fitting options are easier, a U-turn costs standing and supporters', () => {
+    const g = makeGame(m, seedWhere((u) => u < 0.4), tractable);   // D01-A works
+    stage1(g, 'A', 'C');
+    while (g.current().t === 'review') g.choose('keep');
+    expect(g.st.commitments).toHaveProperty('pledge_growth');
+    const s = g.current();
+    if (s.t !== 'decision') throw new Error(s.t);
+    expect(s.options.find((o) => o.letter === 'C')!.matches).toContain('pledge_growth');   // D03-C light touch fits
+    expect(s.options.find((o) => o.letter === 'A')!.breaches).toContain('pledge_growth');  // D03-A safeguards is a U-turn
+    const before = { shift: g.st.recordShift, firms: g.st.rel.firms };
+    g.choose('A');
+    expect(g.st.recordShift).toBeCloseTo(before.shift - 0.25, 9);
+    expect(g.st.rel.firms).toBeLessThan(before.firms);                                    // let down, and angered by D03-A
+    expect(g.st.commitments).not.toHaveProperty('pledge_growth');
+  });
+  it('holds the election at the end of stage 2, decided by public mood: re-elected, a new government, or the post lost', () => {
+    const at = (rel: number) => {
+      const g = makeGame(m, 2, tractable);
+      stage1(g, 'C', 'C');
+      while (g.current().t === 'review') g.choose('keep');
+      for (const k of Object.keys(g.st.rel)) g.st.rel[k] = rel;
+      g.choose((g.current() as any).options.find((o: any) => o.available).letter);
+      g.choose((g.current() as any).options.find((o: any) => o.available).letter);
+      return g;
+    };
+    // Public mood = 0.5 × the public-facing groups + 0.25 × welfare + 0.25 × trust (welfare and trust near 3 here).
+    const high = at(4), mid = at(2.25), low = at(1);
+    expect(high.st.election).toBe('reelected');
+    expect((high.current() as any).id).toBe('EL01');
+    expect(mid.st.election).toBe('newGovernment');
+    expect((mid.current() as any).id).toBe('EL02');
+    expect(Object.values(mid.st.rel).every((x) => x === 3)).toBe(true);                   // the groups start afresh
+    expect(low.st.election).toBe('lost');
+    expect(low.st.removed).toBe(true);
+  });
+  it('lets a new government lapse the UK\'s commitments, at a cost to standing and cooperation', () => {
+    const g = makeGame(m, 2, tractable);
+    stage1(g, 'C', 'C');
+    while (g.current().t === 'review') g.choose('keep');
+    g.choose((g.current() as any).options.find((o: any) => o.available).letter);   // D03
+    g.st.commitments = { coalition: 'D06-B', pledge_governance: 'D01-B' };
+    for (const k of Object.keys(g.st.rel)) g.st.rel[k] = 2.4;   // D04-C then leaves Support between the thresholds
+    g.choose('C');                                                                 // D04: stay outside
+    expect((g.current() as any).id).toBe('EL02');
+    const shift = g.st.recordShift;
+    g.choose('B');                                            // the response ends the stage, so the recap follows
+    expect(g.st.commitments).toEqual({});
+    expect(g.st.recordShift).toBeCloseTo(shift - 0.5 + 0.25, 9);   // −0.5 for lapsing, then the recap fades it by 0.25
+    const lapse = g.st.ledger.find((e) => e.cause === 'breach' && e.source === 'EL02-B:coalition')!;
+    expect(lapse.after - lapse.before).toBeCloseTo(-0.25, 9);       // cooperation falls for the lapsed commitment
+    expect(g.st.broken).toContain('coalition');
+  });
+  it('signs an agreement with half its effect, ratifies the rest next stage, and fails if cooperation falls', () => {
+    for (let s = 1; s < 400; s++) {
+      const g = makeGame(m, s, tractable);
+      g.choose('B');
+      const gtBefore = g.st.v.GT, sheet = (g.current() as any).options.find((o: any) => o.letter === 'B');
+      if (!sheet.available) continue;
+      const r = g.choose('B');                                  // D02-B: join a partner's testing arrangement
+      if (r.result !== 'works') continue;
+      if (g.current().t === 'surprise') continue;               // keep the stage plain
+      const signed = g.st.ledger.find((e) => e.cause === 'decision' && e.source === 'D02-B' && e.v === 'GT')!;
+      expect(signed.after - signed.before).toBeCloseTo(0.25 * 0.5, 9);   // half of "up a little" at signing
+      while (g.current().t === 'review') g.choose('keep');
+      const rat = g.st.ledger.find((e) => e.cause === 'ratification' && e.source === 'D02-B' && e.v === 'GT');
+      if (g.st.ratified.includes('testing_network')) expect(rat!.after - rat!.before).toBeCloseTo(0.25 * 0.5, 9);
+      else expect(g.st.failedRatification).toContain('testing_network');
+      void gtBefore;
+      return;
+    }
+    throw new Error('no seed where the agreement worked in a plain stage');
+  });
+  it('ratifies every pending agreement at once when a tipping point meets a ready world', () => {
+    const on = structuredClone(m); on.rules.surprises.exclude = [];
+    for (let s = 1; s <= 600; s++) {
+      const p = playGame(on, s, PLAYERS.random(mulberry32(s)), { environment: 'tractable' });
+      const tip = p.game.st.occurred.find((o) => on.decisions[o.id].tipping && o.ready);
+      if (!tip) continue;
+      const rats = p.game.st.ledger.filter((e) => e.cause === 'ratification' && e.stage === tip.stage);
+      if (!rats.length) continue;
+      const tipAt = p.game.st.ledger.findIndex((e) => e.cause === 'tipping' && e.source === tip.id);
+      const ratAt = p.game.st.ledger.findIndex((e) => e.cause === 'ratification' && e.stage === tip.stage);
+      expect(ratAt).toBeGreaterThan(tipAt);                     // ratified in the crisis, not at the next stage's start
+      return;
+    }
+    throw new Error('no game where a ready tipping point found a pending agreement');
   });
 });
 

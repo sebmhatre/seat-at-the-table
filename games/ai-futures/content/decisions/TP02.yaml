@@ -10,8 +10,8 @@ changes: {}
 likelihood:
   requires: [{ var: "FC", atLeast: 4 }, { var: "Fin", atLeast: 3.5 }]
   strong: [{ var: "C", atLeast: 3.5 }, { var: "E", atMost: 2.5 }]
-ready: { text: "Investment is redirected to useful, governed applications.", changes: { FC: "down a lot", Fin: "down a lot", FO: "down some", FS: "down some", GI: "up some", GL: "up some", E: "down some" } }
-unready: { text: "The survivors buy up the wreckage.", changes: { FC: "down a lot", Fin: "down a lot", FS: "down some", E: "down some", P: "up some", D: "up a little" } }
+ready: { text: "Investment is redirected to useful, governed applications.", changes: { FC: "down a lot", Fin: "down a lot", FO: "down some", FS: "down some", GI: "up some", GL: "up some", E: "down a little" } }
+unready: { text: "The survivors buy up the wreckage, and jobs and pensions take the hit.", changes: { FC: "down a lot", Fin: "down a lot", FS: "down some", E: "down some", W: "down some", P: "up some", D: "up a little" } }
 responses:
   A:
     label: "Redirect investment to public-interest uses"

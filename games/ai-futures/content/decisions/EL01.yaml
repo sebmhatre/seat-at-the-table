@@ -1,0 +1,21 @@
+# EL01 The general election: re-elected (specification 2.7, realism round 16 December 2026). Forced at the end of
+# stage 2 when Support is high enough (model/rules.yaml election). Text is placeholder.
+
+id: "EL01"
+type: "surprise"
+election: true
+forced: true
+title: "The general election: a renewed mandate"
+why: "A government re-elected on its record can spend its mandate on harder reforms, or govern carefully to keep its coalition."
+changes: {}
+responses:
+  A:
+    label: "Spend the mandate on bold reform"
+    works: { GN: "up some" }
+    pleases: ["safety", "challengers"]
+    angers: { firms: "some" }
+  B:
+    label: "Govern cautiously"
+    works: { Leg: "up a little" }
+    pleases: ["treasury", "firms"]
+    angers: { safety: "a little" }
