@@ -21,3 +21,6 @@ export function loadModel(rules = new URLSearchParams(location.search).get('rule
   if (rules === 'trial') applyPatch(m, trial as Record<string, unknown>);
   return m;
 }
+
+// The picture slots (content/images.yaml): each slot's drawing and its alt text.
+export const images: Record<string, { draw: string; alt: string }> = file('content/images.yaml')?.slots ?? {};

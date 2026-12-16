@@ -1,0 +1,40 @@
+/* AI Futures pictures: paper-cut style A, retuned (owner's choice, 16 December 2026; the "AI Futures Picture Styles"
+   canvas). Seat at the Table's paper craft with its own palette, slate, teal, mist, amber and coral, so the two games
+   never look alike. Pictures use these through var(), so light and dark themes switch without redrawing. */
+:root {
+  --fa-bg: #E9E4DA; --fa-sky: #CFE0E6; --fa-sky2: #E8EFEF; --fa-night: #2F3E4A; --fa-night2: #3A4B58;
+  --fa-ground: #3C8C8A; --fa-ground2: #2A6F70; --fa-sea: #8DB8C9;
+  --fa-card: #F7F3EC; --fa-card2: #DCD4C6; --fa-mint: #DCE9E6; --fa-line: #B9C6CE;
+  --fa-ink: #2F3E4A; --fa-ink2: #4A5C6A; --fa-ink3: #5B6B77;
+  --fa-amber: #E3A23B; --fa-amber2: #F2C46B; --fa-coral: #D4644A; --fa-coral2: #F0A08A; --fa-light: #FFD36B;
+  --fa-shadow: rgba(20, 24, 30, .28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fa-bg: #1E2833; --fa-sky: #22374A; --fa-sky2: #2A3F52; --fa-night: #121B25; --fa-night2: #1B2733;
+    --fa-ground: #2B6463; --fa-ground2: #1F4C4D; --fa-sea: #3D6478;
+    --fa-card: #D9D3C8; --fa-card2: #ABA497; --fa-mint: #A9C3BD; --fa-line: #8A99A3;
+    --fa-ink: #3B4C5A; --fa-ink2: #566878; --fa-ink3: #8193A1;
+    --fa-amber: #E3A847; --fa-amber2: #F0C677; --fa-coral: #D86C53; --fa-coral2: #E9977F; --fa-light: #FFCB55;
+    --fa-shadow: rgba(0, 0, 0, .45);
+  }
+}
+:root[data-theme="dark"] {
+  --fa-bg: #1E2833; --fa-sky: #22374A; --fa-sky2: #2A3F52; --fa-night: #121B25; --fa-night2: #1B2733;
+  --fa-ground: #2B6463; --fa-ground2: #1F4C4D; --fa-sea: #3D6478;
+  --fa-card: #D9D3C8; --fa-card2: #ABA497; --fa-mint: #A9C3BD; --fa-line: #8A99A3;
+  --fa-ink: #3B4C5A; --fa-ink2: #566878; --fa-ink3: #8193A1;
+  --fa-amber: #E3A847; --fa-amber2: #F0C677; --fa-coral: #D86C53; --fa-coral2: #E9977F; --fa-light: #FFCB55;
+  --fa-shadow: rgba(0, 0, 0, .45);
+}
+
+.fx-pic { position: relative; margin: 0 0 12px; border-radius: 14px; overflow: hidden; line-height: 0; background: var(--fa-bg); }
+.fx-pic svg { width: 100%; height: auto; display: block; }
+/* The result changes the light, as in Seat at the Table: warm when it works, drained when it half works, dark when it fails. */
+.fx-pic { transition: filter .9s ease; }
+.fx-pic.works { filter: saturate(1.12) brightness(1.04); }
+.fx-pic.works::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 72% 18%, rgba(255, 205, 120, .32), transparent 62%); pointer-events: none; }
+.fx-pic.half { filter: saturate(.5); }
+.fx-pic.fails { filter: grayscale(.85) brightness(.82) contrast(1.05); }
+.fx-pic.fails::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, transparent 45%, rgba(10, 20, 40, .55)); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .fx-pic { transition: none; } }

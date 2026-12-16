@@ -1,0 +1,17 @@
+# Pictures (paper-cut style A, chosen by the owner on 16 December 2026; the "AI Futures Picture Styles" canvas).
+# Each slot names a built-in drawing (src/futures-ui/art/pictures.tsx) and its alt text, which screen readers read.
+# Placeholder alt text. Surprises, tipping points, elections and endings come next.
+slots:
+  opening: { draw: opening, alt: "A chip rises like a sun over data centres, while two rival towers fly their flags." }
+  D01: { draw: D01, alt: "Three paper paths lead out from Westminster: to a frontier lab, an oversight institute and a hospital." }
+  D02: { draw: D02, alt: "The safety institute examines a chip through a magnifying glass, with threads to partners' flags." }
+  D03: { draw: D03, alt: "A powerful chip stands behind a fence of rules with a padlock; a sealed rulebook lies nearby." }
+  D04: { draw: D04, alt: "Flags of several countries stand around a round table with a sealed agreement at its centre." }
+  D05: { draw: D05, alt: "One giant firm's tower casts its shadow over small shops; a young firm grows in the light." }
+  D06: { draw: D06, alt: "Two great towers stand at either side; between them, a ring of middle powers' flags and the UK choosing." }
+  D07: { draw: D07, alt: "A crane builds a data hall, fed by power pylons and paid for with stacks of coins." }
+  D08: { draw: D08, alt: "A boat carries a crate of chips across the sea between two shores, past a raised barrier." }
+  D09: { draw: D09, alt: "A hospital and a town hall are plugged into one cloud, with a dashed backup line between them." }
+  D10: { draw: D10, alt: "Homes in several countries are wired to one provider's cloud; a shield of shared rules sits between them, and one line sparks." }
+  D11: { draw: D11, alt: "A public institution stands under scaffolding beside Westminster, with people at its foot." }
+  D12: { draw: D12, alt: "Dawn rises over a signed settlement on a table; and the rival towers are lowered." }

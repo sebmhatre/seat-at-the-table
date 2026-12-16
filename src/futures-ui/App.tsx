@@ -9,6 +9,7 @@ import { ending } from '../futures/ending.ts';
 import { chanceReasons, fogRange, heading, quoteFor, readinessParts, tilt } from '../futures/explain.ts';
 import type { FuturesModel } from '../futures/model.ts';
 import { derived, standing, strengthWord, support, weight, wordFor, WARNINGS } from '../futures/state.ts';
+import { Picture } from './art/Picture.tsx';
 import { FuturesMap } from './Map.tsx';
 import { changes, fill, levelWord, recap, resultWhy, scenName, tableSqueeze, varName } from './present.ts';
 
@@ -97,6 +98,7 @@ function Start({ m, saved, onBegin, onResume }: { m: FuturesModel; saved: Saved 
   return (
     <div class="fx fx-start">
       <header class="fx-hero"><h1>{m.ui.title}</h1><p>{m.ui.subtitle}</p></header>
+      <Picture slot="opening" />
       {saved && saved.choices.length > 0 && <button class="fx-btn" onClick={() => onResume(saved)}>{T.resume}</button>}
       <section class="fx-card fx-beats">{(m.starts.beats ?? [m.starts.common]).map((b: string) => <p>{b}</p>)}
         <p class="fx-note">{fill(m.ui.learn.play, { stages: m.rules.stages.length })}</p></section>
@@ -261,6 +263,7 @@ function DecisionScreen({ m, g, step, numbers, onChoose }: { m: FuturesModel; g:
     <section>
       <p class="fx-kicker">{kind}</p>
       <h2>{d.title}</h2>
+      <Picture slot={step.id} />
       {step.t === 'decision' ? <p class="fx-lead">{d.question}</p> : d.text && <p class="fx-lead">{d.text}</p>}
       {d.tipping && occ && <p class={`fx-alert ${occ.ready ? 'good' : ''}`}>{occ.ready ? T.ready : T.notReady} {occ.ready ? d.readyText : d.unreadyText}</p>}
       {brings.length > 0 && <p class="fx-small"><b>{T.brings}:</b> {brings.map((c) => `${c.name} ${c.word}`).join(', ')}</p>}
@@ -316,10 +319,11 @@ function Outcome({ m, g, view, onGo }: { m: FuturesModel; g: Game; view: Extract
     <section>
       <p class="fx-kicker">{m.decisions[view.id].title}</p>
       <h2>{v.label}</h2>
+      <Picture slot={view.id} result={v.chance ? res : 'works'} />
       <p class={`fx-result ${res}`}>{title}</p>
       {w.story && <p class="fx-lead">{w.story}</p>}
       {w.why && <div class="fx-card"><h3>{w.why.title}</h3><p>{w.why.text}</p></div>}
-      {own.length > 0 && <div class="fx-card"><h3>{T.changes}</h3><ul class="fx-list">{own.map((c) => <li class={c.good ? (c.up === (c.good === 'up') ? 'good' : 'bad') : ''}>{c.name} {c.word}</li>)}</ul></div>}
+      {own.length > 0 && <div class="fx-card"><h3>{T.changes}</h3><ul class="fx-list">{own.map((c) => <li class={c.good === 'up' || c.good === 'down' ? (c.up === (c.good === 'up') ? 'good' : 'bad') : ''}>{c.name} {c.word}</li>)}</ul></div>}
       {g.st.programmes.length > view.progBefore && g.st.programmes[g.st.programmes.length - 1].status === 'developing' && <p class="fx-note">{T.programme}</p>}
       {opt.collective && opt.commitment && g.st.pending.some((p) => p.option === v.key) && <p class="fx-note">{T.signed}</p>}
       <button class="fx-btn" onClick={onGo}>{T.next}</button>

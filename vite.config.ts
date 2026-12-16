@@ -57,6 +57,7 @@ export default defineConfig({
         art: resolve(import.meta.dirname, 'dev/art/index.html'),
         outcomes: resolve(import.meta.dirname, 'dev/outcomes/index.html'),
         ending: resolve(import.meta.dirname, 'dev/ending/index.html'),
+        futuresArt: resolve(import.meta.dirname, 'dev/futures-art/index.html'),
       },
     },
   },

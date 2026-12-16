@@ -96,17 +96,18 @@
 .fx-toggle button { font: 600 .9rem var(--f-display); border: 0; background: var(--surface); color: var(--ink); padding: 10px 14px; min-height: 44px; cursor: pointer; }
 .fx-toggle button.on { background: var(--accent); color: var(--accent-ink); }
 
-/* Map */
+/* Map: paper tiles in the picture palette (art/art.css) */
 .fx-map { width: 100%; height: auto; display: block; margin: 0 0 8px; }
-.fx-map-cell { fill: var(--surface2); stroke: var(--line); }
-.fx-map-cell.gov { fill: var(--good-bg); }
-.fx-map-cell.near { stroke: var(--accent); stroke-dasharray: 4 3; }
-.fx-map-cell.on { stroke: var(--accent); stroke-width: 2.5; }
-.fx-map-label { font: 10px var(--f-display); fill: var(--ink2); }
+.fx-map-bg { fill: var(--fa-bg); }
+.fx-map-cell { fill: var(--fa-card); }
+.fx-map-cell.gov { fill: var(--fa-mint); }
+.fx-map-cell.near { stroke: var(--fa-ground2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.fx-map-cell.on { stroke: var(--fa-coral); stroke-width: 2.5; }
+.fx-map-label { font: 10px var(--f-display); fill: var(--fa-ink3); }
 .fx-map-axis { font: 11px var(--f-display); fill: var(--ink2); }
-.fx-map-trail { fill: none; stroke: var(--ink2); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .7; }
-.fx-map-arrow { stroke: var(--accent); stroke-width: 2; } .fx-map-arrowhead { fill: var(--accent); }
-.fx-map-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; } .fx-map-dot.gov { fill: var(--good); }
+.fx-map-trail { fill: none; stroke: var(--fa-ink3); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .8; }
+.fx-map-arrow { stroke: var(--fa-ground2); stroke-width: 2.5; stroke-dasharray: 5 4; } .fx-map-arrowhead { fill: var(--fa-ground2); }
+.fx-map-dot { fill: var(--fa-coral); stroke: var(--fa-card); stroke-width: 2.5; } .fx-map-dot.gov { fill: var(--fa-ground2); }
 
 /* Sheets */
 .fx-sheet-bg { position: fixed; inset: 0; background: rgba(13, 21, 32, .45); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
