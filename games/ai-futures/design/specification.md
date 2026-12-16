@@ -497,7 +497,7 @@ Six stages over about ten years. Each stage has a decision at home and then one 
 
 | Stage | Years | Theme | At home | At the table |
 |---|---|---|---|---|
-| 1 | 2027 | Choosing the UK's stance | D01 National strategy | D02 Safety testing network |
+| 1 | 2027 | Choosing the UK's stance | D01 National strategy | D02 The G20 presidency |
 | 2 | 2028–29 | Frontier safeguards | D03 Frontier safeguards | D04 International safety standards |
 | 3 | 2030–31 | Competition and alliances | D05 Market structure | D06 Alliances and coalitions |
 | 4 | 2032–33 | Compute and investment | D07 Compute and investment | D08 Chips, compute and access |
@@ -598,13 +598,13 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 | B Governance first: oversight with legal powers (old D01-C and D02-A) | B3 C2 | Moderate | GN +some; X +some; Leg +a little; GT (n) +a little | supporters −some | Safety | Firms (some) | Reduces A1 by 0.5 and A5 by 0.5. Programme: statutory AI oversight (ongoing: X +0.1). Commitment: governance pledge | Backs D02-A and D04-B |
 | C Applications with industry partners (old D01-B and D02-B) | B2 C1 | Moderate–high | A +some; W +a little; X +a little | none | Firms; Workers; Treasury | Safety (a little) | Half works: D +a little instead of X. Commitment: applications pledge | none |
 
-**D02 Safety testing network** (table; new, grown from old D02-C)
+**D02 The G20 presidency** (table; new, grown from old D02-C; recast around the UK's 2027 G20 presidency at the owner's request, 16 December 2026, with the mechanics unchanged)
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
-| A Lead a shared testing network | C3 | Low–moderate | GT +some; GK +a little; X +a little | GK −a little | Allies; Safety | Firms (some) | Collective. Reduces A5 by 0.5. Commitment: testing network | Backed by D01-B in place, or X ≥ 3.5 |
-| B Join a partner's testing arrangement | C1 | Moderate–high | GT +a little; X +a little; D +a little | none | Allies | Safety (a little) | Collective. Commitment: testing network | Backed by X ≥ 2.5 |
-| C Keep testing national | B2 C2 | Moderate | X +some | (costs lost) | Safety | Allies (a little) | National. Reduces A5 by 0.5 | none needed |
+| A Use the presidency to launch a G20 testing network | C3 | Low–moderate | GT +some; GK +a little; X +a little | GK −a little | Allies; Safety | Firms (some) | Collective. Reduces A5 by 0.5. Commitment: testing network | Backed by D01-B in place, or X ≥ 3.5 |
+| B Endorse a partner's testing programme | C1 | Moderate–high | GT +a little; X +a little; D +a little | none | Allies | Safety (a little) | Collective. Commitment: testing network | Backed by X ≥ 2.5 |
+| C Keep AI off the presidency's agenda | B2 C2 | Moderate | X +some | (costs lost) | Safety | Allies (a little) | National. Reduces A5 by 0.5 | none needed |
 
 #### Stage 2 (2028–29): frontier safeguards
 

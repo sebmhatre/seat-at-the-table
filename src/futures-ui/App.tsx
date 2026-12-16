@@ -122,6 +122,8 @@ function Start({ m, saved, onBegin, onResume }: { m: FuturesModel; saved: Saved 
 
 // ── Header and side column ───────────────────────────────────────────────────────────────────────────────────────
 const UK = ['S', 'W', 'R', 'E'];
+// The UK's measures in the order of the minister's aims (content/ui.yaml aims), falling back to the plain list.
+const UK_ALL = (m: FuturesModel): string[] => (m.ui.aims ? m.ui.aims.flatMap((a: any) => a.measures) : [...UK, 'V']);
 function Header({ m, g, onSheet }: { m: FuturesModel; g: Game; onSheet: (s: 'map' | 'groups') => void }) {
   const T = m.ui.screens.header, st = g.st, stage = Math.min(st.stage, m.rules.stages.length), def = m.rules.stages[stage - 1];
   const p = st.places[st.places.length - 1], sup = support(m, st);
@@ -139,7 +141,7 @@ function Header({ m, g, onSheet }: { m: FuturesModel; g: Game; onSheet: (s: 'map
         <span>{T.budget} <b>{st.budget}</b></span><span>{T.capacity} <b>{st.capacity}</b></span>
         <button class="fx-chip small" onClick={() => onSheet('groups')}>{T.support} <b>{wordFor(m.rules.groups.words, sup)}</b></button>
       </div>
-      <div class="fx-strip">{UK.map((k) => <span><small>{varName(m, k)}</small> {levelWord(m, k, st.v[k])}</span>)}</div>
+      <div class="fx-strip">{UK_ALL(m).map((k) => <span><small>{m.ui.measures?.[k]?.short ?? varName(m, k)}</small> {levelWord(m, k, k in m.variables ? st.v[k] : g.derived()[k])}</span>)}</div>
     </header>
   );
 }
@@ -150,7 +152,7 @@ function SidePanel({ m, g, seed }: { m: FuturesModel; g: Game; seed: number }) {
     <div class="fx-side-in">
       <MapBlock m={m} g={g} />
       <h3>{T.brief.uk}</h3>
-      <Measures m={m} g={g} seed={seed} ids={[...UK, 'V']} />
+      <AimMeasures m={m} g={g} seed={seed} />
       <p class="fx-small">{T.header.standing}: <b>{wordFor(m.rules.standing.words, standing(m, st))}</b></p>
       <h3>{T.sheets.groupsTitle}</h3>
       <Groups m={m} g={g} seed={seed} />
@@ -175,6 +177,14 @@ function Measures({ m, g, seed, ids }: { m: FuturesModel; g: Game; seed: number;
       })}
     </ul>
   );
+}
+// The UK's measures grouped under the minister's three aims; with define, each with its plain-words meaning.
+function AimMeasures({ m, g, seed, define = false }: { m: FuturesModel; g: Game; seed: number; define?: boolean }) {
+  if (!m.ui.aims) return <Measures m={m} g={g} seed={seed} ids={[...UK, 'V']} />;
+  return (<div class="fx-aims">{m.ui.aims.map((a: any) => (
+    <div class="fx-aim"><p class="fx-aim-name">{a.name}</p><Measures m={m} g={g} seed={seed} ids={a.measures} />
+      {define && <ul class="fx-defs">{a.measures.map((k: string) => <li><b>{varName(m, k)}:</b> {m.ui.measures?.[k]?.text}</li>)}</ul>}</div>
+  ))}</div>);
 }
 const Bar = ({ x }: { x: number | null }) => <span class={`fx-bar${x === null ? ' fog' : ''}`} aria-hidden="true"><i style={{ width: x === null ? '100%' : `${((x - 1) / 4) * 100}%` }} /></span>;
 
@@ -229,11 +239,14 @@ function Briefing({ m, g, seed, onGo }: { m: FuturesModel; g: Game; seed: number
       <p class="fx-lead">{T.where}: <b>{scenName(m, p.scenario)}</b>{p.between ? ` (${fill(T.between, { a: scenName(m, p.scenario), b: scenName(m, p.between) })})` : ''}. {m.scenarios[p.scenario].description}</p>
       <div class="fx-card">
         <h3>{T.drivers}</h3>{st.stage === 1 && <p class="fx-note">{L.drivers}</p>}
-        <ul class="fx-measures">{(['C', 'F', 'G'] as const).map((k) => <li><span>{varName(m, k)}</span><Bar x={d[k]} /><b>{levelWord(m, k, d[k])}</b></li>)}</ul>
+        <ul class="fx-measures fx-forces">{(['C', 'F', 'G'] as const).map((k) => <li><span>{varName(m, k)}</span><Bar x={d[k]} /><b>{levelWord(m, k, d[k])}</b>
+          {m.ui.forces?.[k] && <small class="fx-def">{m.ui.forces[k]}</small>}</li>)}</ul>
       </div>
       <div class="fx-card">
         <h3>{T.uk}</h3>{st.stage === 1 && <p class="fx-note">{L.uk}</p>}
-        <Measures m={m} g={g} seed={seed} ids={[...UK, 'V']} />
+        {st.stage === 1 ? <AimMeasures m={m} g={g} seed={seed} define /> : <>
+          <AimMeasures m={m} g={g} seed={seed} />
+          <details class="fx-more"><summary>{T.whatMeasures}</summary><AimMeasures m={m} g={g} seed={seed} define /></details></>}
         {fogRange(m, st, 'S', seed) && <p class="fx-note">{T.fogNote}</p>}
       </div>
       {loops.length > 0 && <div class="fx-card"><h3>{T.loops}</h3>{st.stage === 2 && <p class="fx-note">{L.loops}</p>}

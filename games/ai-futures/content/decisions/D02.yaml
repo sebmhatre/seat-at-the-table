@@ -1,23 +1,23 @@
-# D02 Safety testing network (specification 4.7). Text is placeholder until the writing phase.
+# D02 The G20 presidency (specification 4.7; owner's playtest note, 16 December 2026: the UK's G20 presidency). Text is placeholder until the writing phase.
 
 id: "D02"
 type: "decision"
 stage: 1
 level: "table"
-title: "Safety testing network"
-question: "Partners are forming a network to test frontier AI. What part does the UK play?"
+title: "The G20 presidency"
+question: "The UK holds the G20 presidency in 2027. What should it do with it on AI?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "The UK AI Security Institute tests frontier models with their developers, and an international network of such institutes began in 2024."
-stakes: "No one can govern what they cannot test. Partners are pooling efforts to test the most powerful systems. The UK's part decides how much it knows about frontier AI, and how far others trust it to lead."
+today: "The UK takes on the presidency of the G20 in 2027. The AI Security Institute tests frontier models with their developers, and an international network of such institutes began in 2024."
+stakes: "For a year the UK sets the agenda for the world's largest economies, the US and China among them. It is the UK's best chance this decade to shape how frontier AI is tested and governed. But no one can govern what they cannot test, and the leading powers want different things from the presidency."
 options:
   A:
-    label: "Lead a shared testing network"
-    what: "Offer the UK's institute as the hub of a shared network: common tests, shared results, and joint access to the newest models before release."
-    hard: "Partners must agree to share results and access, and the labs must let several governments test their best models before release."
-    case: "The safety institute and partner governments: the UK has the expertise to lead, and shared testing is more credible than any one country's."
+    label: "Use the presidency to launch a G20 testing network"
+    what: "Make AI safety the presidency's flagship: a G20 network that agrees common tests for frontier AI, shares the results and gets access to new models before release, with the UK's institute at its hub."
+    hard: "Twenty economies with different interests must agree, the US and China must at least not block it, and the labs must open their best models to several governments."
+    case: "The safety institute and partner governments: a presidency is the moment to lead, and shared testing is more credible than any one country's."
     upside: "Better testing everywhere, a strong UK voice, and a commitment others can count on."
-    risk: "Hard to pull off without strong expertise at home; firms resist outside testing; a failure dents credibility."
-    stories: { works: "Partners agree common tests and share results, with the UK at the centre.", half: "The network forms, but some labs keep their best models out of it.", fails: "Partners cannot agree on access or security, and the network stalls." }
+    risk: "Hard to pull off without strong expertise at home; firms resist outside testing; a failed flagship dents the UK's credibility."
+    stories: { works: "The G20 agrees a testing network, with the UK's institute at its centre.", half: "The summit agrees common principles, but the leading labs keep their best models out.", fails: "Rival powers block a deal, and the presidency ends with a vague statement." }
     collective: true
     tags: ["technical"]
     cost: { capacity: 3 }
@@ -30,13 +30,13 @@ options:
     commitment: "testing_network"
     backing: { any: [{ inPlace: "D01-B" }, { var: "X", atLeast: 3.5 }] }
   B:
-    label: "Join a partner's testing arrangement"
-    what: "Join another country's testing programme, usually the US one, as a junior partner."
-    hard: "The partner already wants allies on board, so the door is open."
-    case: "Officials who want a quick, low-cost way in."
-    upside: "Cheap, likely to work, and access to partners' results."
-    risk: "A junior role: less influence, and reliance on a partner's priorities."
-    stories: { works: "The UK joins and gains access to partners' test results.", half: "The UK joins, but on narrow terms.", fails: "In practice the partner offers little access." }
+    label: "Endorse a partner's testing programme"
+    what: "Use the presidency to endorse another country's testing programme, usually the US one, and join it, rather than launching something new."
+    hard: "The partner welcomes the endorsement, so agreement is easy."
+    case: "Officials who want a safe, low-cost presidency."
+    upside: "Cheap, likely to work, and access to the partner's results."
+    risk: "A junior role, reliance on a partner's priorities, and a presidency remembered for little on AI."
+    stories: { works: "The G20 endorses the partner's programme, and the UK gains access to its results.", half: "The endorsement is narrow, and the UK's access limited.", fails: "The partner offers little in return." }
     collective: true
     tags: ["technical"]
     cost: { capacity: 1 }
@@ -48,13 +48,13 @@ options:
     commitment: "testing_network"
     backing: [{ var: "X", atLeast: 2.5 }]
   C:
-    label: "Keep testing national"
-    what: "Test frontier models through the UK's own institute only, with no formal network."
-    hard: "The UK controls it, but the labs decide which models to share, and a single country has little leverage over them."
+    label: "Keep AI off the presidency's agenda"
+    what: "Give the presidency other priorities, and build testing through the UK's own institute alone, with no international network."
+    hard: "Easy at the G20, but the labs decide which models to share, and one country has little leverage over them."
     case: "Those who want independence and control over sensitive results."
     upside: "Full control, and a stronger national institute."
-    risk: "Partners see the UK going alone, and testing stays small."
-    stories: { works: "The national institute grows and tests more systems itself.", half: "Testing expands, but labs share only some of their models.", fails: "Labs decline to share their models, and testing stays thin." }
+    risk: "Partners see the UK pass up its moment, and testing stays small."
+    stories: { works: "The national institute grows and tests more systems itself.", half: "Testing expands, but the labs share only some of their models.", fails: "The labs decline to share their models, and testing stays thin." }
     national: true
     tags: ["technical"]
     cost: { budget: 2, capacity: 2 }

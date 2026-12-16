@@ -41,8 +41,8 @@ chance:
 # One-line introductions, each shown the first time the idea matters in a game (playtest round). Placeholder.
 learn:
   play: "A decade in {stages} stages. In each, you face decisions at home and at the international table, and the world may surprise you. The UK cannot steer the world alone, but it can set an example and bring others together."
-  drivers: "Three forces decide where the world goes: what AI can do, who controls it, and how well it is governed. The UK can nudge them, not set them."
-  uk: "At home you are judged on four things: safety, people's wellbeing, the country's resilience, and economic gain."
+  drivers: "Three forces decide where the world goes. The UK can nudge them, not set them."
+  uk: "Ministers gave you three aims. At home, five measures show how you are doing on them."
   groups: "Every choice pleases some groups and angers others. Angry, influential groups make your next choices harder, and public mood decides elections."
   readiness: "At the table, what counts is whether the world is ready to act together when a crisis comes. Readiness grows with cooperation, governance, the agreements in force and the UK's standing."
   loops: "Feedback loops: once a trend starts, it feeds itself. These were the strongest last stage, and they keep pushing unless something breaks them."
@@ -81,6 +81,7 @@ screens:
     heading: "If nothing changes, it is heading towards {x}."
     drivers: The forces shaping the world
     uk: The UK
+    whatMeasures: What these measure
     fog: Unclear
     fogNote: "Fog: no one can yet measure how safe these systems are, so safety shows as unclear. Public expertise narrows the fog."
     loops: Feedback loops pushing hardest
@@ -199,3 +200,26 @@ screens:
     weight: Influence
     mood: "Public mood (decides elections): {x}"
     more: Under the surface
+
+# The three forces in plain words (owner's playtest note: make them intuitive). Shown under each force in briefings.
+forces:
+  C: "How hard it is to make AI more powerful. High means progress is slowing: the science is hitting barriers, or chips, power and data centres are running short."
+  F: "How hard companies and countries are pushing to build ever more powerful AI, for profit, for power, or for fear of falling behind. High means a fierce race."
+  G: "How well the world's governments, together, can set rules for AI and make them stick: political will, capable institutions, cooperation, ways to test AI, and leverage over the firms. High means AI is well governed."
+
+# The UK's five measures, under the minister's three aims (the framework's purpose, specification 2.2), each in plain
+# words. short: the name in the narrow strip at the top of the screen.
+aims:
+  - name: "Protect humanity's future"
+    measures: [S]
+  - name: Promote public welfare
+    measures: [W, R, E]
+  - name: Preserve society's ability to choose
+    measures: [V]
+measures:
+  S: { short: Safety, text: "How well protections keep pace with what AI can do, so that it does not cause serious harm through accidents or misuse." }
+  W: { short: Welfare, text: "Whether people's lives are getting better: jobs, services, and the gains from AI shared fairly." }
+  R: { short: Resilience, text: "Whether hospitals, councils, banks and businesses keep running when an AI provider fails, because there are alternatives and expertise to fall back on." }
+  E: { short: Finances, text: "The state of the public finances. It decides how much Budget you get each stage." }
+  V: { short: Choice, text: "Whether the UK can still change direction: power is not too concentrated, the country is not locked into a few providers, and it can steer AI itself." }
+

@@ -35,7 +35,8 @@ export const PICTURES: Record<string, () => JSX.Element> = {
     </Closeup>
   ),
 
-  // D02 Safety testing network: a giant magnifying glass over a chip, threads running out to partners' flags.
+  // D02 The G20 presidency: a giant magnifying glass over a chip, threads running out to partners' flags (a shared
+  // testing network, the presidency's central choice).
   D02: () => (
     <Closeup theme="safety">
       <path d="M120 72 L30 40 M120 72 L210 36 M120 72 L36 120 M120 72 L212 118" stroke={S.ink} stroke-width="1.6" stroke-dasharray="4 4" />
