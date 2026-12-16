@@ -1,0 +1,27 @@
+# TP01 A major AI incident with global reach: a tipping point (specification 4.8, decided 16 December 2026). Chance opens the window;
+# readiness (model/rules.yaml) decides which way the world tips. Candidate for the owner; text is placeholder.
+
+id: "TP01"
+type: "surprise"
+tipping: true
+title: "A major AI incident with global reach"
+why: "A crisis can lead to rapid, binding international governance change if those involved are well prepared (L9 to L10, L11): S5 to S6, S1 to S2."
+changes: {}
+likelihood:
+  requires: [{ any: [{ var: "Q", atLeast: 3.25 }, { warning: "serious" }] }]
+  strong: [{ warning: "serious" }, { var: "H", atLeast: 2 }]
+ready: { text: "Prepared networks turn shock into binding rules.", changes: { GP: "up a lot", GL: "up a lot", GK: "up some", FS: "down some", H: "up a little" } }
+unready: { text: "Governments scramble to secure their own capabilities.", changes: { GP: "up some", FS: "up some", GK: "down a little", H: "up a little" } }
+responses:
+  A:
+    label: "Lead an international response"
+    collective: true
+    cost: { capacity: 2 }
+    works: { GK: "up some", GT: "up a little" }
+    pleases: ["allies", "safety"]
+    angers: { firms: "some" }
+  B:
+    label: "Follow partners' lead"
+    works: { GK: "up a little" }
+    pleases: ["treasury"]
+    angers: { safety: "a little" }

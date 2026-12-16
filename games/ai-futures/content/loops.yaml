@@ -96,10 +96,12 @@ loops:
     family: correction
     tilt: A5
     contests: [steer]
+    # World conditions, not the UK's (owner, 16 December 2026): harm or a serious warning, where there is the
+    # political will to respond. It also restores regulatory leverage ("political and institutional responses").
     when:
       - any: [{ high: H }, { warning: serious }]
-      - { high: Leg }
-    moves: { GP: 0.25, GT: 0.15, GN: 0.15, S: 0.1 }
+      - { above: GP, from: 2 }
+    moves: { GP: 0.25, GT: 0.15, GL: 0.2, GN: 0.15, S: 0.1 }
   L10:
     name: Cooperation builds trust
     framework: Cooperative governance
@@ -116,8 +118,10 @@ loops:
     family: renewal
     tilt: A1
     contests: [steer]
-    when: [{ high: GN }, { high: W }, { high: Leg }]
-    moves: { GI: 0.2, GN: 0.15, Leg: 0.15, X: 0.1 }
+    # World conditions, not the UK's (owner, 16 December 2026): the world's institutions and political will feed
+    # each other. It also restores regulatory leverage ("legitimacy, resources and capabilities").
+    when: [{ above: GI, from: 2 }, { above: GP, from: 2 }]
+    moves: { GI: 0.2, GL: 0.2, GN: 0.15, Leg: 0.15, X: 0.1 }
 
 # The three contests, for briefings (3.5). Which driver each moves, and its question.
 contests:

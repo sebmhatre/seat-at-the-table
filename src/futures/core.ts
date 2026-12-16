@@ -5,7 +5,7 @@ import { mulberry32, type Rng } from '../engine/rng.ts';
 import type { Decision, Effects, FuturesModel, Option } from './model.ts';
 import {
   breaching, clamp, consequenceTargets, costNow, derived, emptyNext, holds, locate, lockInAt, loopStrength, matching, read, scenarioNow,
-  score, share, standing, support, surpriseWeights, tractability, warningLevel, weight, wordFor, type Level, type Place, type Result, type State,
+  readiness, score, share, standing, support, surpriseWeights, tippingWeights, tractability, warningLevel, weight, wordFor, type Level, type Place, type Result, type State,
 } from './state.ts';
 
 export interface OptionView {
@@ -199,8 +199,23 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     for (const [id, w] of pool) { if ((u -= w) < 0) return id; }
     return pool[pool.length - 1][0];
   }
+  // A tipping point may open instead of the ordinary surprise (4.8): only when one could, then by chance.
+  function drawTipping(): string | null {
+    const pool = tippingWeights(m, st);
+    if (!pool.length || rng() >= m.rules.tipping.chance) return null;
+    const total = pool.reduce((s, [, w]) => s + w, 0);
+    let u = rng() * total;
+    for (const [id, w] of pool) { if ((u -= w) < 0) return id; }
+    return pool[pool.length - 1][0];
+  }
   function startSurprise(id: string) {
     const d = m.decisions[id], L = d.likelihood ?? {};
+    if (d.tipping) {
+      const ready = readiness(m, st) >= m.rules.readiness.readyAt - 1e-9;
+      apply(ready ? d.ready : d.unready, 'tipping', id);
+      st.occurred.push({ id, stage: st.stage, ready });
+      return;
+    }
     const scale: Record<string, number> = {};
     if ((L.protection ?? []).length && holds(m, st, L.protection)) Object.assign(scale, L.protectionScales ?? {});
     for (const s of L.scalesWhen ?? []) if (holds(m, st, s.when)) for (const [k, x] of Object.entries<number>(s.scale)) scale[k] = (scale[k] ?? 1) * x;
@@ -297,7 +312,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
 
   // After the table decision: the surprise (if any), then the world update and the recap.
   function afterTable() {
-    surprise = drawSurprise();
+    surprise = drawTipping() ?? drawSurprise();
     if (surprise) { startSurprise(surprise); phase = 'surprise'; return; }
     endOfStage();
   }
@@ -356,6 +371,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     st, model: m, choices, current, choose, autoChoice, autoFinish,
     standing: () => standing(m, st), support: (level: Level = null) => support(m, st, level), share: () => share(m, st),
     derived: () => derived(m, st.v), read: (id: string) => read(m, st, id), tractability: () => tractability(m, st),
+    readiness: () => readiness(m, st),
     phase: () => phase,
   };
 }

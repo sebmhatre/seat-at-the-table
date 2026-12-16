@@ -1,0 +1,26 @@
+# TP04 A breakthrough in evaluating AI: a tipping point (specification 4.8, decided 16 December 2026). Chance opens the window;
+# readiness (model/rules.yaml) decides which way the world tips. Candidate for the owner; text is placeholder.
+
+id: "TP04"
+type: "surprise"
+tipping: true
+title: "A breakthrough in evaluating AI"
+why: "New methods let outsiders check frontier systems; the information gap narrows (A5): S6 to S8, S1 to S2."
+changes: {}
+likelihood:
+  requires: [{ any: [{ var: "GT", atLeast: 3 }, { var: "X", atLeast: 3 }] }]
+  strong: [{ var: "GT", atLeast: 3 }, { commitment: "testing_network" }]
+ready: { text: "Independent testing becomes the norm across partners.", changes: { GT: "up a lot", GL: "up some" } }
+unready: { text: "The tools exist, but no one is bound to use them.", changes: { GT: "up some" } }
+responses:
+  A:
+    label: "Make independent testing a condition of market access"
+    works: { GN: "up some", S: "up a little" }
+    pleases: ["safety"]
+    angers: { firms: "some" }
+    asymmetries: { A5: -0.5 }
+  B:
+    label: "Keep testing voluntary"
+    works: { S: "up a little" }
+    pleases: ["firms"]
+    angers: { safety: "a little" }

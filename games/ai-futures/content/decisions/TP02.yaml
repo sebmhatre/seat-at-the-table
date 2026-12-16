@@ -1,0 +1,27 @@
+# TP02 The AI investment bubble bursts: a tipping point (specification 4.8, decided 16 December 2026). Chance opens the window;
+# readiness (model/rules.yaml) decides which way the world tips. Candidate for the owner; text is placeholder.
+
+id: "TP02"
+type: "surprise"
+tipping: true
+title: "The AI investment bubble bursts"
+why: "Frontier returns and incentives weaken (L2 in reverse, L8): S5 to S7, or S5 to S8 if investment is redirected under rules."
+changes: {}
+likelihood:
+  requires: [{ var: "FC", atLeast: 4 }, { var: "Fin", atLeast: 3.5 }]
+  strong: [{ var: "C", atLeast: 3.5 }, { var: "E", atMost: 2.5 }]
+ready: { text: "Investment is redirected to useful, governed applications.", changes: { FC: "down a lot", Fin: "down a lot", FO: "down some", FS: "down some", GI: "up some", GL: "up some", E: "down some" } }
+unready: { text: "The survivors buy up the wreckage.", changes: { FC: "down a lot", Fin: "down a lot", FS: "down some", E: "down some", P: "up some", D: "up a little" } }
+responses:
+  A:
+    label: "Redirect investment to public-interest uses"
+    cost: { budget: 2 }
+    works: { W: "up a little", Alt: "up some" }
+    pleases: ["challengers", "workers"]
+    angers: { firms: "some" }
+  B:
+    label: "Rescue the national champions"
+    cost: { budget: 3 }
+    works: { E: "up some", P: "up a little" }
+    pleases: ["firms"]
+    angers: { treasury: "some" }

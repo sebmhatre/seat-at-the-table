@@ -29,7 +29,7 @@ export interface State {
   broken: string[];
   flags: string[];
   chosen: Record<string, { letter: string; result: Result }>;
-  occurred: { id: string; stage: number }[];
+  occurred: { id: string; stage: number; ready?: boolean }[];
   collectiveWorked: number;
   places: Place[];                       // where the world was: the start (stage 0), then after each stage
   loopStrengths: Record<string, number>; // after tilt, from the latest world update
@@ -110,9 +110,19 @@ export function support(m: FuturesModel, st: State, level: Level = null): number
   return s / sw;
 }
 
-// Reads a value for a test: a variable, a derived value, standing or Support.
+// Readiness for a tipping point (4.8): the UK's standing, world cooperation and governability, and the commitments
+// in force, on the 1-5 scale.
+export function readiness(m: FuturesModel, st: State): number {
+  const r = m.rules.readiness;
+  const n = Object.keys(st.commitments).length;
+  const c = Math.min(r.commitments.max, r.commitments.base + r.commitments.perCommitment * n);
+  return r.terms.reduce((s: number, t: any) => s + t.w * (t.commitments ? c : read(m, st, t.var)), 0);
+}
+
+// Reads a value for a test: a variable, a derived value, standing, Support or readiness.
 export function read(m: FuturesModel, st: State, id: string, level: Level = null): number {
   if (id === 'standing') return standing(m, st);
+  if (id === 'readiness') return readiness(m, st);
   if (id === 'Support') return support(m, st, level);
   if (id in st.v) return st.v[id];
   return derived(m, st.v)[id];
@@ -235,11 +245,25 @@ export function consequenceTargets(m: FuturesModel, v: Record<string, number>) {
   };
 }
 
-// Each drawn surprise's weight now (4.8, G2); the forced ones are not drawn.
+// Each tipping point that could open now, with its weight (4.8): prerequisites hold, not yet happened, not left out.
+export function tippingWeights(m: FuturesModel, st: State): [string, number][] {
+  const S = m.rules.surprises, pool: [string, number][] = [];
+  if (st.occurred.filter((o) => m.decisions[o.id]?.tipping).length >= m.rules.tipping.max) return pool;
+  for (const d of Object.values(m.decisions)) {
+    if (!d.tipping || S.exclude?.includes(d.id) || st.occurred.some((o) => o.id === d.id)) continue;
+    const L = d.likelihood ?? {};
+    if (!holds(m, st, L.requires ?? [])) continue;
+    const strong = (L.strong ?? []).filter((t: any) => holds(m, st, t)).length;
+    pool.push([d.id, strong === 0 ? S.weights.none : strong === 1 ? S.weights.one : S.weights.several]);
+  }
+  return pool;
+}
+
+// Each drawn surprise's weight now (4.8, G2); the forced ones and the tipping points are not drawn here.
 export function surpriseWeights(m: FuturesModel, st: State): [string, number][] {
   const S = m.rules.surprises, pool: [string, number][] = [];
   for (const d of Object.values(m.decisions)) {
-    if (d.type !== 'surprise' || d.forced || !d.likelihood || S.exclude?.includes(d.id)) continue;
+    if (d.type !== 'surprise' || d.forced || d.tipping || !d.likelihood || S.exclude?.includes(d.id)) continue;
     const L = d.likelihood;
     if (!holds(m, st, L.requires ?? [])) continue;
     const strong = (L.strong ?? []).filter((t: any) => holds(m, st, t)).length;

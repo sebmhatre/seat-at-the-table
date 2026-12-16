@@ -1,0 +1,25 @@
+# TP05 A public turning point: a tipping point (specification 4.8, decided 16 December 2026). Chance opens the window;
+# readiness (model/rules.yaml) decides which way the world tips. Candidate for the owner; text is placeholder.
+
+id: "TP05"
+type: "surprise"
+tipping: true
+title: "A public turning point"
+why: "Mass backlash over jobs, bills and power gives governments a mandate, or erodes trust (L9 political face): towards S8 or S7."
+changes: {}
+likelihood:
+  requires: [{ var: "A", atLeast: 3.25 }, { var: "W", atMost: 3 }]
+  strong: [{ var: "A", atLeast: 3.75 }, { var: "W", atMost: 2.5 }]
+ready: { text: "Public anger becomes a mandate for reform.", changes: { GP: "up a lot", GL: "up some", FC: "down some", Leg: "up some" } }
+unready: { text: "Anger without direction: trust falls.", changes: { Leg: "down some", FC: "down some", A: "down a little" } }
+responses:
+  A:
+    label: "Turn it into a mandate for reform"
+    works: { GN: "up some", Leg: "up a little" }
+    pleases: ["workers", "safety"]
+    angers: { firms: "some" }
+  B:
+    label: "Wait for it to pass"
+    works: { A: "up a little" }
+    pleases: ["firms"]
+    angers: { workers: "some" }

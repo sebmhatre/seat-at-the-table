@@ -28,6 +28,7 @@ function playTo(g: Game, plan: Record<string, string>, until: string) {
   }
   throw new Error('did not reach ' + until);
 }
+const standingOf = (g: Game) => g.standing();
 const opt = (g: Game, letter: string) => { const s = g.current(); if (s.t !== 'decision' && s.t !== 'surprise') throw new Error(s.t); return s.options.find((o) => o.letter === letter)!; };
 
 describe('the starting world (3.2, 3.7)', () => {
@@ -92,8 +93,8 @@ describe('loops (3.4)', () => {
     expect(strengthWord(m, 0.89375)).toBe('strong');
     // L10 (renewal): GK 2 scores 0 above 2, so it is off.
     expect(loopStrength(m, g.st, 'L10')).toBe(0);
-    // L9 (correction) is weakened by A5 = 4: × 0.9.
-    g.st.v.H = 4.5; g.st.v.Leg = 4.5;
+    // L9 (correction) is weakened by A5 = 4: × 0.9. It needs harm and world political will (GP above 2).
+    g.st.v.H = 4.5; g.st.v.GP = 4.5;
     expect(loopStrength(m, g.st, 'L9')).toBeCloseTo(1 * 0.9, 9);
   });
   it('moves capability by 0.4 × T × strength in the world update', () => {
@@ -176,6 +177,36 @@ describe('surprises (4.8, G2)', () => {
       EV02: 2,   // C high
       EV03: 1, EV04: 2, EV05: 4, EV06: 1, EV07: 1, EV09: 1,
     });           // EV08 needs GK ≥ 2.5; EV10 is never drawn
+  });
+});
+
+describe('tipping points (4.8)', () => {
+  const on = structuredClone(m); on.rules.surprises.exclude = [];
+  it('works out readiness from standing, cooperation, governability and commitments', () => {
+    const g = makeGame(on, 1, tractable);
+    // 0.3 × standing 2.55 + 0.25 × GK 2 + 0.25 × GT 2.5 + 0.2 × (commitments: none, so 1)
+    expect(g.readiness()).toBeCloseTo(0.3 * 2.55 + 0.25 * 2 + 0.25 * 2.5 + 0.2 * 1, 9);
+    g.st.commitments = { coalition: 'D06-B', testing_network: 'D02-A' };
+    expect(g.readiness()).toBeCloseTo(0.3 * standingOf(g) + 0.25 * 2 + 0.25 * 2.5 + 0.2 * 4, 9);
+  });
+  it('tips the ready way or the unready way, once, and at most twice a game', () => {
+    let readySeen = false, unreadySeen = false;
+    for (let s = 1; s <= 400 && !(readySeen && unreadySeen); s++) {
+      const p = playGame(on, s, PLAYERS.random(mulberry32(s)), { environment: 'tractable' });
+      const tips = p.game.st.occurred.filter((o) => on.decisions[o.id].tipping);
+      expect(tips.length).toBeLessThanOrEqual(2);
+      expect(new Set(tips.map((o) => o.id)).size).toBe(tips.length);
+      for (const o of tips) {
+        const e = p.game.st.ledger.filter((x) => x.cause === 'tipping' && x.source === o.id).map((x) => x.v);
+        const want = Object.keys(o.ready ? on.decisions[o.id].ready : on.decisions[o.id].unready);
+        expect(want).toEqual(expect.arrayContaining(e));
+        if (o.ready) readySeen = true; else unreadySeen = true;
+      }
+    }
+    expect(unreadySeen).toBe(true);
+  });
+  it('stays out of the draw while left out (rules.yaml)', () => {
+    for (let s = 1; s <= 100; s++) expect(playGame(m, s, PLAYERS.random(mulberry32(s))).game.st.occurred.some((o) => m.decisions[o.id].tipping)).toBe(false);
   });
 });
 

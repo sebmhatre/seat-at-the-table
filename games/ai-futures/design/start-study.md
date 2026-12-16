@@ -232,3 +232,81 @@ Tracing a game where a player chases directed competition shows three causes:
 - **Good governance endings must be reachable from some start worlds despite the advantage of growth and entrenchment,** through additional planned chance events that create tipping points, rather than by generally strengthening renewal (decision 3 answered this way).
 
 Recorded in specification 3.6a and 4.8.
+
+---
+
+# Round 3: tipping points (16 December 2026)
+
+Following R5, five **tipping points** were built, and the two renewal loops were changed. **Result: four realistic start worlds, confirmed on fresh seeds, that each reach three or four endings and together reach five of the six,** if "a decent chance" means 20%. At 25%, realistic worlds reach only two or three endings, and not enough of them to make a set. Ungoverned expansion (S7) is still out of reach in either case.
+
+## T1. What was built (in the files)
+
+**The renewal loops now depend on the world and restore regulatory leverage** (decisions 1 and 2):
+- "Harm prompts action" needs harm or a serious warning, plus world political will;
+- "Good government earns support" needs world institutional capacity and political will;
+- both now raise regulatory leverage.
+
+**Readiness:** 0.3 × the UK's standing + 0.25 × world cooperation + 0.25 × technical governability + 0.2 × commitments in force, on the 1–5 scale. A world counts as ready at 3 or more.
+
+**The five tipping points** (`content/decisions/TP01`–`TP05`). Each can open in a stage when its prerequisites hold, with a 35% chance, in place of that stage's ordinary surprise. Each happens at most once, and at most two in a game. Its effect depends on readiness at that moment, and the player then chooses how the UK responds (lead or follow):
+
+| | Tipping point | Opens when | Ready | Not ready |
+|---|---|---|---|---|
+| TP01 | A major AI incident with global reach | Capability 3.25+ or a serious warning | Political will and regulatory leverage up a lot, cooperation up, the race cools | A scramble: political will up but the race heats up |
+| TP02 | The AI investment bubble bursts | Commercial incentives 4+ and financing high | Incentives collapse and investment is redirected under rules | Incentives collapse; the survivors gain power |
+| TP03 | Rival powers open talks on frontier limits | Cooperation 1.75+ and shared concern | The strategic race cools a lot; cooperation up | A brief thaw |
+| TP04 | A breakthrough in evaluating AI | Governability or UK expertise 3+ | Governability up a lot, leverage up | Governability up some |
+| TP05 | A public turning point | Adoption 3.25+ and welfare 3 or less | A mandate: political will up a lot, the commercial pull falls | Trust falls, the commercial pull falls |
+
+Like the ten candidate surprises, they are left out of the game's draw until the owner chooses (`rules.yaml`, `surprises.exclude`).
+
+**Tests:** 194 pass, including readiness, both directions of tipping, at most one of each and two in a game, and staying out of the draw while left out.
+
+## T2. What it found
+
+Realistic box, faithful tuning, 25% bar, the six principal futures; 1,500 starts each:
+
+| Configuration | S2 | S6 | S7 | S8 | Starts with 3+ endings |
+|---|---|---|---|---|---|
+| No tipping points | 0 | 0 | 0 | 0 (best 5%) | 0 |
+| Tipping points | 1 | **39** | 0 | 0 (best 11%) | 17 |
+| Tipping points and the ten candidate surprises | 9 | **98** | 0 (best 4%) | 0 (best 24%) | 81 |
+| … with strategic incentives unknown (4–5) | 10 | 114 | 0 (best 9%) | 0 (best 23%) | 82 |
+| … with the bubble also cooling the strategic race a lot | 8 | 124 | 0 (best 9%) | 1 | 85 |
+| … with both | 11 | 108 | 2 (best 32%) | 2 | 83 |
+
+Each figure is the number of the best 200 starts from which a player can steer to that ending.
+
+**Tipping points are what open the governed endings,** as the owner intended: none without them, dozens with them. **The framework's structural advantage holds:** with no player action, growth and entrenchment beat correction and renewal in every game, under every configuration (T3).
+
+**Confirmation is harsh.** Many starts sit close to the 25% line. Replayed with fresh seeds and four times the games, only 2 of 63 candidates kept three endings at 25%. A player who prepares on purpose, building commitments early and then leading at the tipping point, did no better than the seekers. So the player model is not what limits this.
+
+## T3. Four realistic start worlds (at a 20% bar)
+
+Confirmed on fresh seeds: 100 games per player and environment. Names and descriptions are placeholders. Each world differs from today's estimates only in unknown values, by at most 0.9. The UK is as in R1.
+
+| | Start world (placeholder name) | How it differs from today | Endings in play (share for a player aiming at each) |
+|---|---|---|---|
+| W1 | **Capable and well funded:** systems are more capable than they look, and investors are patient | Capability +0.7, financing +0.7 | Expensive race 73%, unrestrained acceleration 37%, directed competition 21% |
+| W2 | **Limits loosening:** materials are less scarce and the commercial pull a little weaker | Capability +0.7, material constraints −0.6, commercial incentives −0.6 | Unrestrained acceleration 59%, expensive race 55%, acceleration under governance 26%, directed competition 20% |
+| W3 | **The race loses heat:** materials are tight and both commercial and strategic pull are cooler | Commercial incentives −0.8, strategic incentives −0.7, capability +0.7 | Expensive race 88%, directed competition 28%, governed expansion 24% (ungoverned expansion 13%) |
+| W4 | **Breakthrough-prone:** low scientific barriers and cheaper materials | Commercial incentives −0.9, capability +0.7, material constraints −0.6, barriers lower | Unrestrained acceleration 65%, expensive race 51%, acceleration under governance 26% |
+
+**Against the owner's requirements:**
+- Every start constrains the destination: three or four endings each, never all six.
+- Each has a different combination.
+- Each is realistic.
+- Between them they reach five endings: S1, S2, S5, S6, S8. S7 is the gap.
+- W3 comes closest to it, at 13%.
+- Four worlds, one short of the five asked for.
+
+The full start values are in `review/ai-futures-r3-set-20.json`.
+
+## T4. Decisions for the owner
+
+1. **"A decent chance": 20% or 25%?** At 20%, the four worlds above. At 25%, two worlds and four endings: realistic worlds sit just under the line.
+2. **Are strategic incentives unknown?** These worlds assume somewhere between 4.3 and 4.8, rather than certainly 5. It matters most for W3.
+3. **Adopt the faithful tuning** (R1) and the bubble cooling the strategic race (TP02) into the files. They are still trial changes (`design/levers/tipping-bubble-race.json`).
+4. **Which tipping points and candidate surprises to keep.** Together they do the work. Each one's individual contribution has not yet been measured, and that would be the next analysis.
+5. **Ungoverned expansion (S7).** Accept that it comes only by luck from today's world, or design a tipping point aimed at it. The candidate efficiency leap (EV11), recast as a tipping point, would be the natural one: the frontier race loses its returns, adoption carries on, and governance has nothing to do with it.
+6. **Approve, rename or reject the four worlds,** and whether a fifth should be found, ideally one that opens S7 (after decision 5).

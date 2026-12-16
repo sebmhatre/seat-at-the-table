@@ -26,7 +26,7 @@ const OUT = arg('out', join(ROOT, 'review', 'ai-futures-starts.json'));
 // wide search of the first study. --steer: the share of its games a seeker must reach its ending in (default 0.1).
 // --principal: only the six principal futures count as endings (3.6a), and only their seekers play.
 const BOX = process.argv.includes('--box') ? JSON.parse(readFileSync(arg('box', ''), 'utf8')) : null;
-const STEER = Number(arg('steer', '0.1'));
+export const STEER = Number(arg('steer', '0.1'));
 const PRINCIPAL = process.argv.includes('--principal');
 
 export let SEARCH: Record<string, [number, number]> = {

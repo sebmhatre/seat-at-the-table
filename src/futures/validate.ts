@@ -26,7 +26,7 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
   const groups = new Set(Object.keys(f.groups.groups ?? {}));
   const commitments = new Set(Object.keys(f.commitments.commitments ?? {}));
   const levels = new Set(Object.keys(rules.feasibility?.levels ?? {}));
-  const readable = new Set([...vars, ...derived, 'standing', 'Support']);
+  const readable = new Set([...vars, ...derived, 'standing', 'Support', 'readiness']);
   const { min, max } = f.world.scale ?? { min: 1, max: 5 };
 
   // Options by key, and where each decision sits in the campaign, for references in conditions.
@@ -175,6 +175,13 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
     const isDecision = d.type === 'decision';
     if (!isDecision && d.type !== 'surprise') { err(`${file}: type must be decision or surprise.`); continue; }
     if (isDecision && !scheduled.has(id)) err(`${file}: not in the campaign schedule (model/rules.yaml stages).`);
+    if (!isDecision && d.tipping) {
+      for (const part of ['ready', 'unready']) {
+        if (!d[part]?.changes) err(`${file}: a tipping point needs ${part} changes.`);
+        else effectMap(d[part].changes, `${file} ${part}`);
+      }
+      if (Object.keys(d.changes ?? {}).length) err(`${file}: a tipping point's changes belong under ready and unready.`);
+    }
     if (!isDecision) {
       effectMap(d.changes, file, ['tractability']);
       if (!d.forced) {

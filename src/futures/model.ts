@@ -47,6 +47,8 @@ export interface Decision {
   id: string; type: 'decision' | 'surprise'; stage: number | null; level: 'home' | 'table' | null;
   title: string; question: string; options: Option[];
   changes: Effects; tractability: number; likelihood: any; forced: boolean;
+  tipping: boolean;                             // a tipping point: its changes depend on readiness (4.8)
+  ready: Effects; unready: Effects;
 }
 
 export interface Variable { id: string; name: string; scope: 'global' | 'national'; start: number; good: string; hidden: boolean; driver?: string; neverFalls: boolean }
@@ -135,6 +137,7 @@ export function buildModel(f: FutureFiles): FuturesModel {
       id, type: raw.type, stage: raw.stage ?? null, level: raw.level ?? null, title: raw.title, question: raw.question ?? '',
       options: opts, changes: effects(raw.changes, rules.scales.sizes, true),
       tractability: raw.changes?.tractability ?? 0, likelihood: raw.likelihood ?? null, forced: !!raw.forced,
+      tipping: !!raw.tipping, ready: effects(raw.ready?.changes, rules.scales.sizes, true), unready: effects(raw.unready?.changes, rules.scales.sizes, true),
     };
   }
   const variables: Record<string, Variable> = {};

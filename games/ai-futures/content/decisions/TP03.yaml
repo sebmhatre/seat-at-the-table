@@ -1,0 +1,27 @@
+# TP03 Rival powers open talks on frontier limits: a tipping point (specification 4.8, decided 16 December 2026). Chance opens the window;
+# readiness (model/rules.yaml) decides which way the world tips. Candidate for the owner; text is placeholder.
+
+id: "TP03"
+type: "surprise"
+tipping: true
+title: "Rival powers open talks on frontier limits"
+why: "Credible cooperation reduces destructive competition (L10): S5 to S6 to S8."
+changes: {}
+likelihood:
+  requires: [{ var: "GK", atLeast: 1.75 }, { any: [{ warning: "serious" }, { var: "H", atLeast: 2 }, { occurred: "TP01" }] }]
+  strong: [{ commitment: "coalition" }, { commitment: "safety_standards" }]
+ready: { text: "Talks become an agreement with verification.", changes: { FS: "down a lot", GK: "up some", GL: "up a little" } }
+unready: { text: "Talks stall after a brief thaw.", changes: { FS: "down a little", GK: "up a little" } }
+responses:
+  A:
+    label: "Broker and host the talks"
+    collective: true
+    cost: { capacity: 2 }
+    works: { GK: "up some" }
+    pleases: ["allies", "safety"]
+    angers: { firms: "a little" }
+  B:
+    label: "Observe from the side"
+    works: {}
+    pleases: ["treasury"]
+    angers: { allies: "a little" }
