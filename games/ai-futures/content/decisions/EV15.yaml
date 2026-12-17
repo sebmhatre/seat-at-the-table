@@ -1,10 +1,12 @@
-# EV15 AI-enabled financial attack: a strange but plausible surprise (specification 4.8, 3.6a). Candidate for the
-# owner to choose; text is placeholder. why: what it opens, in the framework's terms.
+# EV15 AI-enabled financial attack: a strange but plausible surprise (specification 4.8, 3.6a). why: what it opens,
+# in the framework's terms. Text rewritten for context at the owner's playtest note, 17 December 2026.
 
 id: "EV15"
 type: "surprise"
 title: "AI-enabled financial attack"
-text: "An AI-enabled attack or flash crash shakes the financial system."
+text: "Markets lurch. AI trading systems, reacting to each other in thousandths of a second, set off a sudden crash, or an attacker uses AI to break into a payments provider that much of the City relies on. Billions are wiped off share prices in minutes, some payments stop, and firms that depend on the same cloud provider go down together. No one is yet sure whether it was a fault or an attack. Investors pull back from AI, and politicians who shrugged at AI risks now demand action."
+# [CHECK before release] The 2010 'flash crash' and the Bank of England's warnings about AI in finance are the real-world
+# anchors for this event; the response texts name no figures.
 why: "An AI-enabled attack or flash crash hits the financial system: financing dries up and political will to govern jumps (L9; S5 to S6)."
 changes: { Fin: "down some", E: "down some", H: "up a little", GP: "up some" }
 likelihood:
@@ -14,21 +16,21 @@ likelihood:
 responses:
   A:
     label: "Emergency resilience rules"
-    what: "Emergency rules to make financial systems resilient to AI failures."
-    case: "Regulators."
-    upside: "Protects the system."
-    risk: "The City dislikes new rules."
-    stories: { works: "The rules make the system safer.", half: "The rules make the system safer, but only in part.", fails: "The rules come too late." }
+    what: "Use emergency powers to make the financial system withstand AI failures: circuit breakers that pause trading when AI-driven swings run out of control, stress tests for the AI systems that banks and markets rely on, and backup arrangements so that payments keep running if a key provider fails."
+    case: "The Bank of England and the financial regulators: a system that depends on a few AI and cloud providers needs brakes and spare tyres."
+    upside: "A more resilient financial system, and a clear signal that the UK takes AI risks to its markets seriously."
+    risk: "The City warns that rushed rules will push trading elsewhere, and some protections take years to put fully in place."
+    stories: { works: "Circuit breakers and backup systems are in place before the next shock.", half: "Some protections arrive quickly, but others stall in consultation.", fails: "The rules come too late and too thin, and the City works around them." }
     works: { R: "up some", GN: "up a little" }
     pleases: ["safety", "workers"]
     angers: { firms: "a little" }
   B:
     label: "Coordinate with partners"
-    what: "Coordinate a response with partners."
-    case: "Diplomats and regulators."
-    upside: "Shared protection."
-    risk: "Slow."
-    stories: { works: "Partners act together.", half: "Partners act together, but only in part.", fails: "Partners cannot agree." }
+    what: "Work with the other big financial centres, through the Financial Stability Board, to trace what happened, share warnings and agree common protections, since markets and attackers cross borders."
+    case: "Central banks, regulators and diplomats: no single country can protect a global market on its own."
+    upside: "Shared protection, and an early-warning channel between financial centres."
+    risk: "Slow, and the protections may end up as weak as the least willing partner allows."
+    stories: { works: "Financial centres agree common protections and share warnings.", half: "Partners share warnings, but agree few protections.", fails: "Partners cannot agree, and each protects itself." }
     collective: true
     works: { GK: "up a little", GT: "up a little" }
     pleases: ["allies"]
