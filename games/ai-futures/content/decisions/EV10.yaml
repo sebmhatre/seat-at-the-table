@@ -36,7 +36,9 @@ responses:
     ideas: ["verification"]
     collective: true
     feasibility: "low-moderate"
-    works: { FS: "down a lot", FO: "down some", GK: "up some", GT: "up some", S: "up some" }
+    # Cuts all three incentives to race, the scientific one included: tighter restrictions, less funding for frontier
+    # research (owner's choice, 17 December 2026).
+    works: { FS: "down a lot", FC: "down some", FO: "down a lot", GK: "up some", GT: "up some", S: "up some" }
     fails: { GK: "down a little" }
     pleases: ["safety"]
     angers: { firms: "a lot" }

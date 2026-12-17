@@ -80,7 +80,9 @@ options:
     tags: ["approval", "technical"]
     cost: { capacity: 3 }
     feasibility: "low"
-    works: { FS: "down some", FC: "down some", FO: "down a little", GT: "up some", GK: "up some" }
+    # Cuts all three incentives to race, the scientific one included: tighter restrictions, less funding for frontier
+    # research (owner's choice, 17 December 2026).
+    works: { FS: "down a lot", FC: "down some", FO: "down some", GT: "up some", GK: "up some" }
     fails: { GK: "down some", FS: "up a little" }
     pleases: ["safety", "workers"]
     angers: { firms: "a lot", allies: "some" }
