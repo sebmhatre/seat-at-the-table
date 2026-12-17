@@ -29,7 +29,7 @@ options:
     angers: { firms: "a lot" }
     asymmetries: { A3: -0.5, A6: -0.5 }
     commitment: "accountability_compact"
-    backing: { any: [{ inPlace: "D09-B" }, { inPlace: "D09-C" }] }
+    backing: [{ inPlace: "D09-B" }]   # the right to leave backs a compact on exit rights (D09-C no longer does, 17 December 2026)
     closedWhen: { when: [{ chosen: "D09-A", result: "works" }], reason: "The UK cannot demand exit rights it has just signed away." }
   B:
     label: "Shared contingency arrangements"

@@ -254,3 +254,24 @@ Once finances recovered, backing was too cheap: a player who reads the odds held
 - **Chosen: 2 Resources for 15 points, up to two steps.** Backing becomes a real choice (about two in three for a careful player), the toggle still offers a range (+0, +2, +4), cost closes options about as often as before (random 11%), and governed expansion stays within reach at 25% in both the wall and the power crunch.
 - A cap of 1 alone changes nothing: the price, not the number of steps, was the problem.
 - The browser test now starts from a fixed random sequence, so a run is repeatable (one run had lost the post early and played too few screens to pass).
+
+### D01-B made Even (17 December 2026)
+
+At the owner's request, D01-B "Set the terms" is now Even (40% works) rather than Unlikely: its level is moderate-high, and the world penalty for acting alone still applies. It causes no problems: with D01 forced, seekers reach governed expansion 32% of the time after B (31% before), the endings of random play move by a point at most, B's UK signature strengthens slightly (our ability to steer 4.36, standing 3.38), and the election results are unchanged. The seekers still prefer C for the governed endings (the one-step-ahead limit noted above). Separately, the backing price change had made the second election slightly easier to lose (random play 4.3%), so its bar moved from 2.57 to 2.55 (random 3.4%, careful play 0.6%).
+
+## The new G20 presidency and procurement options (17 December 2026)
+
+D02 was recast around three priorities (the Manchester Compact, an AI productivity agenda, the right to switch) and D09 around three ways to keep a hand on suppliers (one platform, the right to leave, backing British suppliers). Outputs in `review/batch/` (`*-g20*`, `force-d02*`, `trace`).
+
+**Governed expansion fell in two shipped worlds** for players aiming at it (with backing): the wall 32% → 16%, the power crunch 25% → 12%. Two causes:
+
+1. **D09:** none of the new options moved the world, so the seekers fell back on "One platform" every time. Giving "the right to leave" a small leverage effect (GL +a little: suppliers that can be replaced give better terms) fixed this; they now take it 78% of the time.
+2. **D02 (the larger cause):** the old D02 had an easy option that also created the testing-network commitment, the start of the safety chain (D03-A easier, then D04-A backed, then the safety-standards commitment backing D12-B). Now only the Compact creates it, and it is Unlikely. The seekers also prefer "The right to switch", whose leverage moves the world's ability to steer more on expected odds.
+
+Tried, with little effect: expertise from the Compact (X +a little), the Compact without the approval tag or without political will, open standards backing D04-B, and the Compact backed at expertise 3 rather than 3.5. Kept, as each is sensible on its own: the leverage on D09-B, expertise from the Compact, open standards backing D04-B, and the lower expertise bar.
+
+**Where it stands** (with these kept): governed expansion with backing, the wall 22%, the power crunch 17%; with the Compact chosen at D02, 30% and 20%. The study worlds still reach S8 at 25% in the wall and the power crunch, the endings of the 12,000 pathways move by about a point, T3 holds, and the elections are as before. **An open design choice for the owner:** accept that governance now depends on landing the Compact, or give the safety chain a second, easier start.
+
+### A second way into the safety chain (17 December 2026)
+
+At the owner's choice, the open-standards commitment (from D02-C "The right to switch") now also makes D03-A "Enforceable safeguards" easier: a UK that has agreed common standards abroad finds it easier to pass enforceable rules at home. Governed expansion with backing in the shipped worlds: the wall 22% → 34%, the power crunch 17% → 32%, thin cooperation 6% → 14%, deeper trust 45% → 57% (all above where they were before the new D02). The study worlds keep the same steerable endings, with S8 at 38% in the wall and 36% in the power crunch.

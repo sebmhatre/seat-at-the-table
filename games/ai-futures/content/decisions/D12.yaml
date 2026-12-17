@@ -44,7 +44,7 @@ options:
     angers: { allies: "some", firms: "a little" }
     asymmetries: { A2: -1 }
     commitment: "settlement"
-    backing: { any: [{ inPlace: "D11-B" }, { inPlace: "D11-C" }, { inPlace: "D09-B" }, { commitment: "safety_standards" }, { commitment: "coalition" }] }
+    backing: { any: [{ inPlace: "D11-B" }, { inPlace: "D11-C" }, { commitment: "safety_standards" }, { commitment: "coalition" }, { commitment: "open_standards" }] }
   C:
     label: "Public-value settlement"
     what: "Focus on the UK's own public goals for the next decade: services, jobs, resilience and the freedom to choose, whatever the rest of the world does."

@@ -289,7 +289,7 @@ Voters count for more than lobbies (owner's request, 17 December 2026): with the
 | Election | Re-elected (EL01) | A new government (EL02) | Replaced by the new government | Losing, measured |
 |---|---|---|---|---|
 | First (end of stage 2) | 2.88 or more | 2.57 to 2.88 | below 2.57 | about 1 game in 200 with random play; almost none played with care |
-| Second (end of stage 5) | 2.86 or more | 2.57 to 2.86 | below 2.57 | about 1 game in 33 with random play; 1 in 100 or fewer played with care |
+| Second (end of stage 5) | 2.86 or more | 2.55 to 2.86 | below 2.55 | about 1 game in 33 with random play; 1 in 100 or fewer played with care |
 
 Re-elected: every group warms a little, and the player chooses to spend the mandate on bold reform or to govern cautiously. A new government: the groups start afresh and the most recent programme ends; the player chooses to defend the UK's commitments (costing goodwill with the Treasury and the firms) or to let them lapse for a fresh start (a cost to standing, and cooperation falls for each lapsed commitment). Replaced by the new government: the player is the government's adviser, not a politician, so this is told as the incoming ministers blaming the old AI policy and bringing in their own adviser (owner's choice, 17 December 2026); the world plays on without the player (2.5).
 
@@ -592,10 +592,11 @@ Decisions are numbered in campaign order: each stage's home decision is odd and 
 
 | Commitment | Created by | Matching options (+10, 1 less Capacity) | Breaches (Standing −0.5, GK −a little, commitment ends) |
 |---|---|---|---|
-| Testing network | D02-A, D02-B | D03-A | D03-C |
+| Testing network | D02-A | D03-A | D03-C |
 | Safety standards | D04-A | D11-B | EV01 response A, EV05 response A |
 | Alliance | D06-A | D07-A, D08-C | D08-A |
 | Coalition | D06-B | D07-B, D09-B, D11-B | D07-A |
+| Open standards | D02-C | D03-A, D05-C, D06-B, D09-B | D09-A |
 | Accountability compact | D10-A | D11-B | EV07 response A |
 | Partnership pledge | D01-A | D03-C, D05-A, D07-A, D09-A, D12-A | D03-A, D05-B |
 | Oversight pledge | D01-B | D03-A, D05-B, D07-C, D09-B, D11-B | D03-C, D05-A |
@@ -611,16 +612,16 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
 | A Work with the big firms (old D01-A and D01-C) | B1 C1 | Moderate–high | A +some; W +a little; E +a little; D +a little | D +a little; E −a little; supporters −some | Firms; Treasury; Allies | Safety (some) | No programme. Commitment: partnership pledge | Backs D06-A |
-| B Set the terms (old D01-B, recast around the Commons committee's AI Safety and Security Bill) | B1 C2 | Moderate | GN +some; S +a little; Leg +a little; GT (n) +a little | A −a little; supporters −some | Safety; Workers | Firms (a lot) | Reduces A1 by 0.5 and A5 by 0.5. Programme: AI oversight in law (ongoing: GN +0.1). Commitment: oversight pledge | Backs D02-A and D04-B |
-| C Build British capability (new) | B3 C1 | Moderate | Alt +some; X +a little; D −a little; E −a little; GL (n) +a little | E −some | Challengers | Treasury (some); Firms (a little) | GL is bargaining power: a country that can walk away sets terms that carry weight. Programme: British AI capability (ongoing: Alt +0.1). Commitment: capability pledge | none |
+| B Set the terms (old D01-B, recast around the Commons committee's AI Safety and Security Bill) | B1 C2 | Moderate–high | GN +some; S +a little; Leg +a little; GT (n) +a little | A −a little; supporters −some | Safety; Workers | Firms (a lot) | Reduces A1 by 0.5 and A5 by 0.5. Programme: AI oversight in law (ongoing: GN +0.1). Commitment: oversight pledge | Backs D02-A and D04-B |
+| C Build British capability (new) | B3 C1 | Moderate | Alt +some; X +a little; D −a little; E −a little; GL (n) +a little | E −some | Challengers | Treasury (some); Firms (a little) | GL is bargaining power: a country that can walk away sets terms that carry weight. Programme: British AI capability (ongoing: Alt +0.1). Commitment: capability pledge | Backs D02-C |
 
-**D02 The G20 presidency** (table; new, grown from old D02-C; recast around the UK's 2027 G20 presidency at the owner's request, 16 December 2026, with the mechanics unchanged)
+**D02 The G20 presidency** (table; recast 17 December 2026 at the owner's review, `design/d02-d09-redraft.md`: what a presidency really agrees, signals and mandates, with three priorities that each move the needle: safety, growth, and sovereignty and openness. Money, the hardest ask at any G20, appears through backing)
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
-| A Use the presidency to launch a G20 testing network | C3 | Low–moderate | GT +some; GK +a little; X +a little | GK −a little | Allies; Safety | Firms (some) | Collective. Reduces A5 by 0.5. Commitment: testing network | Backed by D01-B in place, or X ≥ 3.5 |
-| B Endorse a partner's testing programme | C1 | Moderate–high | GT +a little; X +a little; D +a little | none | Allies | Safety (a little) | Collective. Commitment: testing network | Backed by X ≥ 2.5 |
-| C Keep AI off the presidency's agenda | B2 C2 | Moderate | X +some | (costs lost) | Safety | Allies (a little) | National. Reduces A5 by 0.5 | none needed |
+| A The Manchester Compact (safety) | C3 | Low–moderate | GT +some; GK +a little; GP +a little; X +a little | GK −a little | Safety; Allies | Firms (some) | Collective. Reduces A5 by 0.5. Commitment: testing network | Backed by D01-B in place, or X ≥ 3 |
+| B An AI productivity agenda (growth) | B1 C1 | High | A +some; E +a little; FC (n) +a little | none | Firms; Treasury; Allies | Safety (some) | National: the UK champions it and asks no one to commit | none needed |
+| C The right to switch (sovereignty and openness) | C2 | Moderate | GL +some; GK +a little; Alt +a little; D −a little | GK −a little | Challengers; Allies | Firms (some) | Collective. Reduces A6 by 0.5. Commitment: open standards | Backed by D01-C in place, or Alt ≥ 2.5 |
 
 #### Stage 2 (2028–29): frontier safeguards
 
@@ -637,7 +638,7 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
 | A Binding reciprocal standards | C2 | Low–moderate | GP +some; GK +some; GT +a little; FS −a little | GK −a little; supporters −some | Allies; Safety | Firms (some); Challengers (a little) | Collective. Reduces A2 by 1. Commitment: safety standards | Backed by D03-A in place. **Closed** after D03-B or D03-C: "The UK cannot ask others to accept binding rules it has not adopted at home." |
-| B Common evaluation methods | C2 | Moderate | GT +some; GK +a little | none | Safety; Allies | Firms (a little) | Collective. Reduces A5 by 0.5 | Backed by the testing network commitment, or D01-B in place |
+| B Common evaluation methods | C2 | Moderate | GT +some; GK +a little | none | Safety; Allies | Firms (a little) | Collective. Reduces A5 by 0.5 | Backed by the testing network or open standards commitment, or D01-B in place |
 | C Stay outside and keep flexibility | none | High | FC (n) +a little; A +a little | none | Firms; Treasury | Allies (some); Safety (a little) | National. Raises A2 by 0.5 | none needed |
 
 #### Stage 3 (2030–31): competition and alliances
@@ -655,7 +656,7 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
 | A Strategic alliance with a leading power (old D05-A) | none | Moderate–high | GK +a little; A +a little; D +a little; FS +a little | none | Allies; Firms | Safety (some) | Collective. Commitment: alliance | Backed by D01-A or D05-A in place, or A ≥ 3.5 |
-| B A middle-power coalition for open AI (old D05-B, recast 17 December 2026) | C3 | Low–moderate | GK +some; GL +some; Alt +a little | GK −a little; supporters −some | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1 and A6 by 0.5. Commitment: coalition | Backed by D05-B or D05-C in place, or GN ≥ 3.5. **Closed** after D05-A: "The UK cannot argue against concentration while building its own champions." |
+| B A middle-power coalition for open AI (old D05-B, recast 17 December 2026) | C3 | Low–moderate | GK +some; GL +some; Alt +a little | GK −a little; supporters −some | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1 and A6 by 0.5. Commitment: coalition | Backed by D05-B or D05-C in place, the open standards commitment, or GN ≥ 3.5. **Closed** after D05-A: "The UK cannot argue against concentration while building its own champions." |
 | C Go it alone: national capability (old D05-C) | B3 | Moderate | Alt +some; D −some | E −a little | Challengers | Allies (some); Treasury (a little) | National. Reduces A3 by 0.5. Programme: national capability (ongoing: Alt +0.1) | none needed |
 
 #### Stage 4 (2032–33): compute and investment
@@ -680,19 +681,19 @@ The old D08 (an allied chip bloc, pooled public-interest compute, national acces
 
 #### Stage 5 (2034–35): dependency and resilience
 
-**D09 Procurement and resilience** (home; old D09, taking in old D10-B)
+**D09 Procurement and resilience** (home; recast 17 December 2026 at the owner's review: three ways to keep a hand on suppliers, matching D01's strategies)
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
-| A Integrated platform (old D09-A) | B2 | High | A +some; W +a little; D +some | D +some; R −some | Firms; Treasury | Challengers (some) | Raises A3 by 0.5. Programme: platform contract (ongoing: D +0.1) | Contradicts D10-A |
-| B Buy open, buy together (old D09-B and D10-B, recast 17 December 2026) | C3 B2 | Moderate | D −some; Alt +a little; R +some; GL (n) +a little | W −a little | Challengers | Firms (some); Treasury (a little) | Reduces A3 by 0.5. Operational lock-in applies. Programme: fallbacks (ongoing: R +0.1) | Backs D10-A and D12-B |
-| C Retained public capability (old D09-C) | B3 | Moderate | X +some; R +a little | E −a little | Workers; Safety | Treasury (some) | Reduces A5 by 0.5. Programme: in-house expertise (ongoing: X +0.1) | Backs D10-A |
+| A One platform (old D09-A, renamed) | B2 | High | A +some; W +a little; D +some | D +some; R −some | Firms; Treasury | Challengers (some) | Raises A3 by 0.5. Programme: platform contract (ongoing: D +0.1) | Contradicts D10-A |
+| B Buy with the right to leave (portability: open standards, data that moves, a tested switching plan in every contract) | C3 B2 | Moderate | D −some; Alt +a little; R +some; GL (n) +a little | W −a little | Challengers | Firms (some); Treasury (a little) | Reduces A3 by 0.5. Operational lock-in applies. Programme: fallbacks (ongoing: R +0.1). GL: suppliers that can be replaced give better terms | Backs D10-A |
+| C Back British suppliers (the government as first customer; new, replacing Retained public capability) | B3 | Moderate | Alt +some; D −a little; E +a little | W −a little; E −a little | Challengers; Workers | Firms (some); Allies (a little) | Programme: British suppliers (ongoing: Alt +0.1) | none |
 
 **D10 Cross-border resilience and provider accountability** (table; new, grown from old D10)
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
-| A Provider accountability compact (shared audit, exit and continuity rules) | C2 | Low–moderate | GL +some; GK +a little; D −a little; R +a little | GK −a little | Allies; Safety | Firms (a lot) | Collective. Reduces A3 by 0.5 and A6 by 0.5. Political lock-in applies. Commitment: accountability compact | Backed by D09-B or D09-C in place. **Closed** after D09-A works: "The UK cannot demand exit rights it has just signed away." |
+| A Provider accountability compact (shared audit, exit and continuity rules) | C2 | Low–moderate | GL +some; GK +a little; D −a little; R +a little | GK −a little | Allies; Safety | Firms (a lot) | Collective. Reduces A3 by 0.5 and A6 by 0.5. Political lock-in applies. Commitment: accountability compact | Backed by D09-B in place. **Closed** after D09-A works: "The UK cannot demand exit rights it has just signed away." |
 | B Shared contingency arrangements (old D10-C) | C2 | Moderate | R +some; GK +a little | GK −a little | Allies | Treasury (a little) | Collective | Backed by Alt ≥ 3 |
 | C Rely on provider assurances (old D10-A) | B1 | High | R +a little | (hidden: sets "weak assurances", which doubles the harm of a service disruption) | Firms; Treasury | Safety (a little); Allies (a little) | National. Half works: no change | none needed |
 
@@ -711,7 +712,7 @@ The old D08 (an allied chip bloc, pooled public-interest compute, national acces
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
 | A Renew leadership strategy | B3 | Moderate | FS (n) +a little; Q (n) +a little; A +a little | E −some | Firms; Allies | Safety (some) | National | none needed |
-| B Limits backed by market access (old D12-B, recast 17 December 2026) | none | Low–moderate | GK +some; FS −some; GP +a little; GL +a little | GK −a little | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1. Commitment: settlement | Backed by D11-B, D11-C or D09-B in place, or the safety standards or coalition commitment |
+| B Limits backed by market access (old D12-B, recast 17 December 2026) | none | Low–moderate | GK +some; FS −some; GP +a little; GL +a little | GK −a little | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1. Commitment: settlement | Backed by D11-B or D11-C in place, or the safety standards, coalition or open standards commitment |
 | C Public-value settlement | B2 | Moderate | W +a little; Alt +a little; Leg +a little | none | Workers | Firms (some) | National | none needed |
 
 **What happened to Version 3.1's other options.** Old D07-A (maintain frontier commitments) and D07-C (redirect investment) are the responses to EV02. Old D08 (economic adjustment) becomes the new surprise EV09 (4.8). Old D08-C (participatory deployment) is dropped; its effect on legitimacy is covered by D11-C.

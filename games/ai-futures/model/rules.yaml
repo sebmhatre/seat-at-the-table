@@ -132,7 +132,7 @@ election:
     groups: { workers: 0.35, safety: 0.2, challengers: 0.15, allies: 0.1, firms: 0.1, treasury: 0.1 }
   byStage:
     2: { reelectAt: 2.88, loseAt: 2.57 }   # loses about 1 game in 200 with random play, almost none played with care
-    5: { reelectAt: 2.86, loseAt: 2.57 }   # about 1 in 33 with random play, 1 in 100 or fewer played with care
+    5: { reelectAt: 2.86, loseAt: 2.55 }   # about 1 in 30 with random play, 1 in 100 or fewer played with care
   reelected: { id: EL01, relationships: 0.25 }
   newGovernment: { id: EL02, relationships: 3, endsProgramme: 1 }
   lapse: { standingRecord: -0.5, GK: -0.25 }

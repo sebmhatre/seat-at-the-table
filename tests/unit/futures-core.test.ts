@@ -136,7 +136,7 @@ describe('feasibility (4.4, G1)', () => {
     const a = opt(g, 'A'), b = opt(g, 'B'), c = opt(g, 'C');
     expect([a.chance, a.word]).toEqual([[50, 35, 15], 'Likely']);
     // B is a home safeguards option: G 2.24 ≤ 2.5 takes 10 points (fear of acting alone, 2.4.5).
-    expect([b.chance, b.word, b.modifiers]).toEqual([[30, 40, 30], 'Unlikely', [{ why: 'world', add: -10 }]]);
+    expect([b.chance, b.word, b.modifiers]).toEqual([[40, 35, 25], 'Even', [{ why: 'world', add: -10 }]]);
     expect([c.chance, c.word]).toEqual([[40, 40, 20], 'Even']);
   });
   it('moves points from fails to works, then from half works, within the floors', () => {
@@ -162,7 +162,7 @@ describe('resolving a decision (2.6.3, G13, G15)', () => {
     expect(g.st.programmes).toEqual([]);                             // D01-A runs no programme
   });
   it('lets a national option reach a global variable only through the share', () => {
-    const g = makeGame(m, seedWhere((u) => u < 0.3), tractable);   // D01-B works below 30
+    const g = makeGame(m, seedWhere((u) => u < 0.4), tractable);   // D01-B works below 40
     expect(g.choose('B').result).toBe('works');
     expect(g.st.v.GT).toBeCloseTo(2.5 + 0.25 * 0.2275, 9);          // share taken before the decision's own effects
     expect(g.st.asym).toMatchObject({ A1: 3.5, A5: 3.5 });
@@ -228,12 +228,13 @@ describe('home and the table (2.4)', () => {
     const a = opt(g, 'A');
     expect(a.backed).toBe('unbacked');                                // D01-B not in place, X below 3.5
     expect(a.modifiers).toContainEqual({ why: 'unbacked', add: -10 });
-    expect(opt(g, 'C').backed).toBeNull();                            // national
+    expect(opt(g, 'B').backed).toBeNull();                            // national
+    expect(opt(g, 'C').backed).toBe('backed');                        // D01-C in place backs the right to switch
   });
   it('makes a commitment, and a later choice breaks it', () => {
     for (let s = 1; s < 300; s++) {
       const g = makeGame(m, s, tractable);
-      playTo(g, { D01: 'C', D02: 'B' }, 'D03');
+      playTo(g, { D01: 'A', D02: 'A' }, 'D03');                       // D01-A's pledge welcomes D03-C, so only the commitment breaks
       if (!('testing_network' in g.st.commitments)) continue;
       const before = g.st.recordShift, gk = g.st.v.GK;
       expect(opt(g, 'C').breaches).toEqual(['testing_network']);
@@ -292,7 +293,7 @@ describe('the groups at the recap (2.6.5, 2.6.6)', () => {
     g.st.rel.firms = 1; g.st.rel.treasury = 1;
     g.st.v.P = 5; g.st.v.E = 1;                                       // both weigh 1.5 or more
     expect(weight(m, g.st, 'firms')).toBeGreaterThanOrEqual(1.5);
-    g.choose('C'); g.choose('C');
+    g.choose('C'); g.choose('A');                                     // D02-A leaves the firms' weight alone
     while (g.current().t === 'surprise') g.choose('A');
     expect(g.st.removed).toBe(true);
     g.autoFinish();
@@ -385,16 +386,16 @@ describe('realism round (16 December 2026)', () => {
     for (let s = 1; s < 400; s++) {
       const g = makeGame(m, s, tractable);
       g.choose('B');
-      const gtBefore = g.st.v.GT, sheet = (g.current() as any).options.find((o: any) => o.letter === 'B');
+      const gtBefore = g.st.v.GT, sheet = (g.current() as any).options.find((o: any) => o.letter === 'A');
       if (!sheet.available) continue;
-      const r = g.choose('B');                                  // D02-B: join a partner's testing arrangement
+      const r = g.choose('A');                                  // D02-A: the Manchester Compact
       if (r.result !== 'works') continue;
       if (g.current().t === 'surprise') continue;               // keep the stage plain
-      const signed = g.st.ledger.find((e) => e.cause === 'decision' && e.source === 'D02-B' && e.v === 'GT')!;
-      expect(signed.after - signed.before).toBeCloseTo(0.25 * 0.5, 9);   // half of "up a little" at signing
+      const signed = g.st.ledger.find((e) => e.cause === 'decision' && e.source === 'D02-A' && e.v === 'GT')!;
+      expect(signed.after - signed.before).toBeCloseTo(0.5 * 0.5, 9);    // half of "up some" at signing
       while (g.current().t === 'review') g.choose('keep');
-      const rat = g.st.ledger.find((e) => e.cause === 'ratification' && e.source === 'D02-B' && e.v === 'GT');
-      if (g.st.ratified.includes('testing_network')) expect(rat!.after - rat!.before).toBeCloseTo(0.25 * 0.5, 9);
+      const rat = g.st.ledger.find((e) => e.cause === 'ratification' && e.source === 'D02-A' && e.v === 'GT');
+      if (g.st.ratified.includes('testing_network')) expect(rat!.after - rat!.before).toBeCloseTo(0.5 * 0.5, 9);
       else expect(g.st.failedRatification).toContain('testing_network');
       void gtBefore;
       return;
@@ -546,7 +547,7 @@ describe('what backs a table option, in words (17 December 2026)', () => {
     };
     const g = makeGame(m, 1, tractable);
     playTo(g, { D09: 'A' }, 'D10');                                         // the integrated platform backs nothing
-    expect(backingLine(m, g, opt(g, 'A'))).toEqual({ backed: false, text: 'Would help: “Buy open, buy together” or “Retained public capability” at home. Without backing, failure costs standing.' });
+    expect(backingLine(m, g, opt(g, 'A'))).toEqual({ backed: false, text: 'Would help: “Buy with the right to leave” at home. Without backing, failure costs standing.' });
     const backed = reach('C');
     expect(backingLine(m, backed, opt(backed, 'B'))).toEqual({ backed: true, text: 'Easier because of “Open and interoperable market” at home.' });
     expect(backingLine(m, backed, opt(backed, 'C'))).toBeNull();                   // national: no backing

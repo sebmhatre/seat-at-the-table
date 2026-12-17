@@ -48,7 +48,7 @@ options:
     angers: { allies: "some", firms: "a little" }
     asymmetries: { A2: -1, A6: -0.5 }
     commitment: "coalition"
-    backing: { any: [{ inPlace: "D05-B" }, { inPlace: "D05-C" }, { var: "GN", atLeast: 3.5 }] }
+    backing: { any: [{ inPlace: "D05-B" }, { inPlace: "D05-C" }, { commitment: "open_standards" }, { var: "GN", atLeast: 3.5 }] }
     closedWhen: { when: [{ chosen: "D05-A" }], reason: "The UK cannot argue against concentration while building its own champions." }
   C:
     label: "Go it alone: national capability"

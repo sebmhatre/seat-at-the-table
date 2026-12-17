@@ -42,7 +42,7 @@ options:
     from: "old D01-B (whole-of-government governance), recast around the Commons committee's AI Safety and Security Bill"
     tags: ["approval", "technical", "safeguards"]
     cost: { budget: 1, capacity: 2 }
-    feasibility: "moderate"
+    feasibility: "moderate-high"   # Even once the world penalty applies (owner's playtest note, 17 December 2026; was Unlikely)
     works: { GN: "up some", S: "up a little", Leg: "up a little", GT: "up a little" }
     fails: { A: "down a little" }
     supporters: "some"

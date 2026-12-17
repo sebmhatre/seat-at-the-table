@@ -1,66 +1,74 @@
-# D02 The G20 presidency (specification 4.7; owner's playtest note, 16 December 2026: the UK's G20 presidency). Text is placeholder until the writing phase.
+# D02 The G20 presidency (specification 4.7). Recast 17 December 2026 (owner's review, design/d02-d09-redraft.md):
+# built around what a G20 presidency really agrees, signals and mandates, with three priorities that each move the
+# needle in a different direction: safety, growth, and sovereignty and openness.
 
 id: "D02"
 type: "decision"
 stage: 1
 level: "table"
 title: "The G20 presidency"
-question: "The UK holds the G20 presidency in 2027. What should it do with it on AI?"
+question: "The UK holds the G20 presidency in 2027, and AI is on the agenda. What should the presidency put first?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "The UK takes on the presidency of the G20 in 2027, with the leaders' summit in Manchester. The AI Security Institute tests frontier models with their developers, and coordinates an international network of such institutes that began in 2024 and was renamed in 2025 to focus on measuring and evaluating AI."
-stakes: "For a year the UK sets the agenda for the world's largest economies, the US and China among them. It is the UK's best chance this decade to shape how frontier AI is tested and governed. But no one can govern what they cannot test, and the leading powers want different things from the presidency."
+today: "The UK holds the G20 presidency in 2027, with the leaders' summit in Manchester. The Prime Minister has proposed a \"Manchester Compact\" on keeping advanced AI under human control. The G20 agreed shared AI principles in 2019, but they bind no one, and the AI Security Institute coordinates an international network of institutes that test and evaluate AI."
+stakes: "A presidency sets the agenda for the world's largest economies, the US and China among them. What it produces is mostly signals and mandates: easy to announce, hard to make count, and hardest of all when they ask countries to commit money or accept checks. Which priority the UK chooses says what it thinks AI should serve, and who it expects to stand with."
 options:
   A:
-    label: "Use the presidency to launch a G20 testing network"
-    what: "Make AI safety the presidency's flagship: a G20 network that agrees common tests for frontier AI, shares the results and gets access to new models before release, with the UK's institute at its hub."
-    hard: "Twenty economies with different interests must agree, the US and China must at least not block it, and the labs must open their best models to several governments."
-    case: "The safety institute and partner governments: a presidency is the moment to lead, and shared testing is more credible than any one country's."
-    upside: "Better testing everywhere, a strong UK voice, and a commitment others can count on."
-    risk: "Hard to pull off without strong expertise at home; firms resist outside testing; a failed flagship dents the UK's credibility."
-    stories: { works: "The G20 agrees a testing network, with the UK's institute at its centre.", half: "The summit agrees common principles, but the leading labs keep their best models out.", fails: "Rival powers block a deal, and the presidency ends with a vague statement." }
+    label: "The Manchester Compact"
+    what: "Make safety the presidency's flagship: G20 leaders sign the Manchester Compact, committing to keep advanced AI under human control, to have the most powerful models tested independently before release through the existing network of institutes, and to share what the tests find."
+    hard: "The US is wary of new rules and China of outside testing, and either can block it. The labs must open their best models to several governments. Pushing hard spends goodwill the UK may need later."
+    case: "The AI Security Institute, the EU, safety groups and several middle powers: a presidency is the moment to lead, and testing shared by many countries is more credible than any one country's."
+    upside: "A world better able to test and steer frontier AI, and the UK at the centre of it."
+    risk: "A public failure if the great powers balk; the leading firms resist outside testing; a compact without checks may be ignored."
+    stories: { works: "The G20 signs the Manchester Compact, and the network of institutes starts testing new models before release.", half: "Leaders sign the principles, but the testing is left for later and the leading labs keep their best models out.", fails: "The great powers block it, and the summit ends with a vague statement and a bruised UK." }
+    from: "old D02-A, recast as the Manchester Compact"
     collective: true
-    tags: ["technical"]
+    tags: ["technical", "approval"]
     cost: { capacity: 3 }
     feasibility: "low-moderate"
-    works: { GT: "up some", GK: "up a little", X: "up a little" }
+    # X: the UK's institute at the hub of the network builds expertise at home.
+    works: { GT: "up some", GK: "up a little", GP: "up a little", X: "up a little" }
     fails: { GK: "down a little" }
-    pleases: ["allies", "safety"]
+    pleases: ["safety", "allies"]
     angers: { firms: "some" }
     asymmetries: { A5: -0.5 }
     commitment: "testing_network"
-    backing: { any: [{ inPlace: "D01-B" }, { var: "X", atLeast: 3.5 }] }
+    # X 3: the UK's institute is world-leading, so a UK that keeps its expertise can lead (was 3.5; 17 December 2026).
+    backing: { any: [{ inPlace: "D01-B" }, { var: "X", atLeast: 3 }] }
   B:
-    label: "Endorse a partner's testing programme"
-    what: "Use the presidency to endorse another country's testing programme, usually the US one, and join it, rather than launching something new."
-    hard: "The partner welcomes the endorsement, so agreement is easy."
-    case: "Officials who want a safe, low-cost presidency."
-    upside: "Cheap, likely to work, and access to the partner's results."
-    risk: "A junior role, reliance on a partner's priorities, and a presidency remembered for little on AI."
-    stories: { works: "The G20 endorses the partner's programme, and the UK gains access to its results.", half: "The endorsement is narrow, and the UK's access limited.", fails: "The partner offers little in return." }
-    collective: true
-    tags: ["technical"]
-    cost: { capacity: 1 }
-    feasibility: "moderate-high"
-    works: { GT: "up a little", X: "up a little", D: "up a little" }
-    fails: {}
-    pleases: ["allies"]
-    angers: { safety: "a little" }
-    commitment: "testing_network"
-    backing: [{ var: "X", atLeast: 2.5 }]
-  C:
-    label: "Keep AI off the presidency's agenda"
-    what: "Give the presidency other priorities, and build testing through the UK's own institute alone, with no international network."
-    hard: "Easy at the G20, but the labs decide which models to share, and one country has little leverage over them."
-    case: "Those who want independence and control over sensitive results."
-    upside: "Full control, and a stronger national institute."
-    risk: "Partners see the UK pass up its moment, and testing stays small."
-    stories: { works: "The national institute grows and tests more systems itself.", half: "Testing expands, but the labs share only some of their models.", fails: "The labs decline to share their models, and testing stays thin." }
+    label: "An AI productivity agenda"
+    what: "Make growth the presidency's AI priority: the UK leads the G20 to agree shared principles for using AI in public services and industry, and to recognise each other's AI standards so that AI products and services can be sold across borders more easily."
+    hard: "The easiest of the three to agree: the US, the leading firms and most members want it. What is hard is making it more than a statement."
+    case: "Business, the Treasury, the US and most G20 members: AI's gains come from using it, and trade barriers slow them."
+    upside: "Faster adoption at home and abroad, new markets for UK firms, and a presidency most members welcome."
+    risk: "Safety groups say the UK has blessed a race; easier trade spreads AI faster than anyone can govern it; it leaves the hard questions for later."
+    stories: { works: "The G20 adopts the productivity agenda, and AI services start to flow more freely between members.", half: "Members agree the principles, but few change their rules.", fails: "The agenda is lost among other summit business, and little changes." }
+    from: "new (growth), 17 December 2026"
     national: true
-    tags: ["technical"]
-    cost: { budget: 2, capacity: 2 }
-    feasibility: "moderate"
-    works: { X: "up some" }
+    tags: ["approval"]
+    cost: { budget: 1, capacity: 1 }
+    feasibility: "high"
+    works: { A: "up some", E: "up a little", FC: "up a little" }
     fails: {}
-    pleases: ["safety"]
-    angers: { allies: "a little" }
-    asymmetries: { A5: -0.5 }
+    pleases: ["firms", "treasury", "allies"]
+    angers: { safety: "some" }
+  C:
+    label: "The right to switch"
+    what: "Make sovereignty the presidency's priority: members commit to common standards that let any country move its data and services between AI providers, to open models and tools where they can, and to buying in ways that keep more than one supplier in play, so that no country depends on a single firm."
+    hard: "Middle powers, the EU and much of the Global South welcome it, but the leading firms lobby against it, Washington quietly resists, and standards take years to agree."
+    case: "Middle powers, the EU and countries worried about depending on a few foreign firms: a country that cannot switch providers cannot say no to them."
+    upside: "Real alternatives to the giants, more bargaining power for every member, and the start of a middle-power bloc."
+    risk: "The leading firms and Washington push back; standards can be met on paper and ignored in practice; open models also spread capability that cannot be recalled."
+    stories: { works: "Members agree common switching standards, and smaller providers win contracts across the G20.", half: "The standards are agreed, but few countries apply them.", fails: "The firms and their governments water the agreement down to a statement." }
+    from: "new (sovereignty and openness), 17 December 2026"
+    ideas: ["interoperability", "middlePowers"]
+    collective: true
+    tags: ["approval"]
+    cost: { capacity: 2 }
+    feasibility: "moderate"
+    works: { GL: "up some", GK: "up a little", Alt: "up a little", D: "down a little" }
+    fails: { GK: "down a little" }
+    pleases: ["challengers", "allies"]
+    angers: { firms: "some" }
+    asymmetries: { A6: -0.5 }
+    commitment: "open_standards"
+    backing: { any: [{ inPlace: "D01-C" }, { var: "Alt", atLeast: 2.5 }] }

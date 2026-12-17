@@ -48,7 +48,7 @@ options:
     pleases: ["safety", "allies"]
     angers: { firms: "a little" }
     asymmetries: { A5: -0.5 }
-    backing: { any: [{ commitment: "testing_network" }, { inPlace: "D01-B" }] }
+    backing: { any: [{ commitment: "testing_network" }, { commitment: "open_standards" }, { inPlace: "D01-B" }] }   # open standards: 17 December 2026
   C:
     label: "Stay outside and keep flexibility"
     what: "Stay out of any shared standards, keep the UK's own rules, and market the UK as a flexible place to build AI."

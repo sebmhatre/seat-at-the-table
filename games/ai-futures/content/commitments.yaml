@@ -20,6 +20,13 @@ commitments:
     name: Coalition
     matches: [D07-B, D09-B, D11-B]
     breaches: [D07-A]
+  # D02-C "The right to switch" (17 December 2026): common switching standards among G20 members.
+  open_standards:
+    name: Open standards
+    # D03-A: a second way into the safety chain (owner's choice, 17 December 2026): a UK that has agreed common
+    # standards abroad finds it easier to pass enforceable rules at home.
+    matches: [D03-A, D05-C, D06-B, D09-B]
+    breaches: [D09-A]
   accountability_compact:
     name: Accountability compact
     matches: [D11-B]
