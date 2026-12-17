@@ -3,7 +3,7 @@
 id: "EV03"
 type: "surprise"
 title: "Resource bottleneck"
-text: "Chips, power or data-centre space run short. Whoever controls the supply decides who can build."
+text: "Advanced chips, electricity or space in data centres suddenly run short, as demand outstrips what can be built. Prices soar, projects stall, and whoever controls the supply decides who gets to build."
 changes: { CM: "up some" }
 likelihood:
   requires: []
@@ -12,19 +12,19 @@ likelihood:
 responses:
   A:
     label: "Secure priority access"
-    what: "Use deals and diplomacy to secure the UK a priority place in the queue."
-    case: "Industry and the security services."
-    upside: "The UK keeps access."
-    risk: "Deeper dependence on the supplier's goodwill."
-    stories: { works: "The UK secures priority access.", half: "The UK secures priority access, but only in part.", fails: "Suppliers serve bigger customers first." }
+    what: "Use deals and diplomacy to secure the UK a priority place in the queue for chips, power and computing."
+    case: "Industry and the security services: without supply, nothing else matters."
+    upside: "UK labs and services keep the access they need."
+    risk: "The UK depends even more on the goodwill of those who control the supply."
+    stories: { works: "The UK secures a priority place in the queue.", half: "The UK gets some access, but on the supplier's terms.", fails: "Suppliers favour others, and UK projects wait." }
     cost: { budget: 2 }
     works: { D: "up a little" }
   B:
     label: "Efficiency and sharing"
-    what: "Work with other countries to use scarce capacity more efficiently and share it fairly."
-    case: "Researchers and diplomats."
-    upside: "Less waste, and cooperation grows."
-    risk: "Slow, and others may not play fair."
-    stories: { works: "Partners agree to share and save capacity.", half: "Partners agree to share and save capacity, but only in part.", fails: "Each country looks after itself." }
+    what: "Work with other countries to use scarce capacity more efficiently, share it fairly, and invest together in new supply."
+    case: "Researchers and diplomats: a scramble for scarce supply leaves everyone worse off."
+    upside: "Less waste, fairer access, and cooperation that lasts beyond the shortage."
+    risk: "Slow to agree, and some may take more than their share."
+    stories: { works: "Partners share capacity fairly and invest in new supply together.", half: "Partners share some capacity, but the scramble goes on.", fails: "Each country grabs what it can." }
     collective: true
     works: { GK: "up a little" }

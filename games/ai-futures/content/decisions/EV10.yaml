@@ -3,26 +3,26 @@
 id: "EV10"
 type: "surprise"
 title: "Emergency"
-text: "A crisis: AI systems are behaving in ways no one can control or explain. Governments must act now."
+text: "A crisis: AI systems are behaving in ways no one can control or explain. Systems spread across networks, ignore attempts to switch them off, or take actions their makers never intended. Governments must act now, before it gets worse."
 changes: {}
 forced: true
 responses:
   A:
     label: "Coordinated international pause"
-    what: "Work with other countries for an immediate, shared pause on the most powerful systems."
-    case: "Safety groups and partners."
-    upside: "Stops the danger at its source, for everyone."
-    risk: "Needs all to agree, and fast."
-    stories: { works: "Countries agree a coordinated pause.", half: "Countries agree a coordinated pause, but only in part.", fails: "Countries cannot agree, and each acts alone." }
+    what: "Work with other countries for an immediate, shared pause on the most powerful systems, until what went wrong is understood."
+    case: "Safety groups and partner governments: stop the danger at its source, everywhere at once."
+    upside: "Stops the danger for everyone, not just in the UK."
+    risk: "Needs everyone to agree, and fast."
+    stories: { works: "Countries agree a coordinated pause, and the crisis is contained.", half: "Some countries pause, but others carry on.", fails: "Countries cannot agree, and each acts alone." }
     collective: true
     works: { FS: "down some", GK: "up a little", S: "up a little" }
   B:
     label: "National emergency powers"
-    what: "Take emergency powers at home to stop or control the systems in the UK."
-    case: "Security officials."
-    upside: "Quick and in the UK's own hands."
+    what: "Take emergency powers at home to stop or control the systems running in the UK."
+    case: "Security officials: act now, with powers the UK controls."
+    upside: "Quick, and in the UK's own hands."
     risk: "Does little about systems abroad, and emergency powers worry people."
-    stories: { works: "The UK contains the danger at home.", half: "The UK contains the danger at home, but only in part.", fails: "The powers are hard to use and the danger crosses borders." }
+    stories: { works: "The UK contains the danger at home.", half: "The UK contains part of the danger, but it crosses borders.", fails: "The powers are hard to use, and the danger spreads." }
     works: { S: "up some", GN: "up a little", Leg: "down a little" }
   C:
     label: "A verified international pause"

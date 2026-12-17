@@ -168,6 +168,9 @@ screens:
     leaves: "leaves {n}"
     back: Back it
     radical: Radical
+    # The bar under each option's chance word (17 December 2026); chanceBar is read aloud by screen readers.
+    chanceBar: "Works {w}%, half works {h}%, fails {f}%"
+    chanceKey: { works: "works", half: "half works", fails: "fails" }
     backNote: "Each {n} extra Resources raise the chance of working by {add} points."
     respond: Respond this way
     closed: Not open

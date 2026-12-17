@@ -134,7 +134,7 @@ describe('feasibility (4.4, G1)', () => {
   it('gives each option its level, modifiers and chance word', () => {
     const g = makeGame(m, 1, tractable);
     const a = opt(g, 'A'), b = opt(g, 'B'), c = opt(g, 'C');
-    expect([a.chance, a.word]).toEqual([[50, 35, 15], 'Likely']);
+    expect([a.chance, a.word]).toEqual([[50, 35, 15], 'Even']);
     // B is a home safeguards option: G 2.24 ≤ 2.5 takes 10 points (fear of acting alone, 2.4.5).
     expect([b.chance, b.word, b.modifiers]).toEqual([[40, 35, 25], 'Even', [{ why: 'world', add: -10 }]]);
     expect([c.chance, c.word]).toEqual([[40, 40, 20], 'Even']);

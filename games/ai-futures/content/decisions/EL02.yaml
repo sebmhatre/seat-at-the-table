@@ -17,17 +17,17 @@ responses:
     case: "Diplomats and partners."
     upside: "The UK's word holds."
     risk: "Costs goodwill at home."
-    stories: { works: "Partners trust the UK's word.", half: "Partners trust the UK's word, but only in part.", fails: "Partners trust the UK's word." }
+    stories: { works: "Partners trust the UK's word, and the commitments hold.", half: "Partners trust the UK's word, but the cost at home is high.", fails: "The commitments hold, but goodwill at home runs low." }
     works: {}
     pleases: ["allies", "safety"]
     angers: { treasury: "some", firms: "a little" }
   B:
     label: "Let them lapse for a fresh start"
-    what: "Let the old commitments lapse for a fresh start."
+    what: "Let the old commitments lapse, for a fresh start under the new government's own priorities."
     case: "The new government's supporters."
     upside: "Goodwill at home."
     risk: "The UK's word counts for less abroad."
-    stories: { works: "A fresh start at home.", half: "A fresh start at home, but only in part.", fails: "A fresh start at home." }
+    stories: { works: "A fresh start at home.", half: "A fresh start at home, but partners take note.", fails: "A fresh start at home, and partners lose faith in the UK's word." }
     lapse: true
     works: {}
     pleases: ["treasury", "firms", "workers"]

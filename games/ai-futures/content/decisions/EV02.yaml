@@ -3,7 +3,7 @@
 id: "EV02"
 type: "surprise"
 title: "Scientific disappointment"
-text: "The latest systems disappoint. Bigger models bring smaller gains, and investors start to ask when the money will come back."
+text: "The latest AI systems disappoint. Bigger and costlier models bring smaller gains, some promised products fail to appear, and investors start to ask when their money will come back. Some say the field has hit a wall; others say it is a pause."
 changes: { FC: "down some", Fin: "down a little" }
 likelihood:
   requires: []
@@ -13,22 +13,22 @@ likelihood:
 responses:
   A:
     label: "Maintain frontier commitments"
-    what: "Keep the UK's frontier investment going through the dip."
-    case: "Those who think the gains will return."
+    what: "Keep the UK's frontier research and investment going through the dip, on the bet that progress will return."
+    case: "Researchers and those who think the slowdown is temporary: the countries that keep going will lead when it picks up."
     upside: "The UK keeps its place if progress resumes."
-    risk: "Money may go into a dead end."
-    stories: { works: "The UK holds its position through the slowdown.", half: "The UK holds its position through the slowdown, but only in part.", fails: "The spending brings little." }
+    risk: "Public money may go into a dead end while others cut their losses."
+    stories: { works: "Progress resumes, and the UK is ready for it.", half: "The UK keeps its place, but at a high cost for little new.", fails: "Progress stays slow, and the money brings little back." }
     from: "old D07-A"
     cost: { budget: 3 }
     works: { Q: "up a little", FS: "up a little" }
     next: { budget: -1 }
   B:
     label: "Redirect investment to applications"
-    what: "Move public money from frontier research to using today's AI in services and business."
-    case: "The Treasury and public services: use what works now."
+    what: "Move public money from frontier research to putting today's AI to work in public services and business."
+    case: "The Treasury and public services: use what already works."
     upside: "Real gains from today's tools, and less exposure to the race."
-    risk: "The UK loses ground at the frontier if progress resumes."
-    stories: { works: "Useful applications spread, and people see benefits.", half: "Useful applications spread, and people see benefits, but only in part.", fails: "The switch is slow and the gains are small." }
+    risk: "The UK loses ground at the frontier if progress picks up again."
+    stories: { works: "Today's tools improve services and productivity.", half: "Some services gain, but the money is spread thin.", fails: "Projects stall, and little changes." }
     from: "old D07-C"
     works: { A: "up a little", W: "up a little", FC: "down a little" }
     angers: { firms: "a little" }

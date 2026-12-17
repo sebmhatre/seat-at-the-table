@@ -5,7 +5,7 @@ id: "TP02"
 type: "surprise"
 tipping: true
 title: "The AI investment bubble bursts"
-text: "The AI investment bubble bursts. Shares collapse, firms fail, and the money stops flowing."
+text: "The AI investment bubble bursts. Shares collapse, firms that promised too much fail, and the money stops flowing. Pension funds and savers take losses, and the question is what is left, and who owns it."
 why: "Frontier returns and incentives weaken (L2 in reverse, L8): S5 to S7, or S5 to S8 if investment is redirected under rules."
 changes: {}
 likelihood:
@@ -16,22 +16,22 @@ unready: { text: "The survivors buy up the wreckage, and jobs and pensions take 
 responses:
   A:
     label: "Redirect investment to public-interest uses"
-    what: "Steer what is left towards useful, public-interest uses of AI."
-    case: "Public services and challengers."
-    upside: "Something better is built from the wreckage."
+    what: "Steer what is left towards useful, public-interest uses of AI: buy or support the valuable parts, and fund applications in services and science."
+    case: "Public services and challengers: build something better from the wreckage."
+    upside: "Something useful is built from the wreckage, under fairer rules."
     risk: "Costly, and the survivors resist."
-    stories: { works: "Investment flows to useful work.", half: "Investment flows to useful work, but only in part.", fails: "The money goes elsewhere." }
+    stories: { works: "Investment flows to useful, public-interest work.", half: "Some valuable work is saved, but most of the money goes elsewhere.", fails: "The money goes elsewhere, and the chance is lost." }
     cost: { budget: 2 }
     works: { W: "up a little", Alt: "up some" }
     pleases: ["challengers", "workers"]
     angers: { firms: "some" }
   B:
     label: "Rescue the national champions"
-    what: "Rescue the national champions."
-    case: "Industry and the Treasury."
-    upside: "Protects jobs and firms."
-    risk: "Public money props up concentrated power."
-    stories: { works: "The champions survive.", half: "The champions survive, but only in part.", fails: "The rescue fails." }
+    what: "Rescue the national champions with public money, to protect jobs and the UK's place in AI."
+    case: "Industry and the Treasury: protect what the UK has built."
+    upside: "Jobs and firms are protected."
+    risk: "Public money props up concentrated power, and the losses fall on taxpayers."
+    stories: { works: "The champions survive and recover.", half: "The champions survive, but much weaker.", fails: "The rescue fails, and the money is lost." }
     cost: { budget: 3 }
     works: { E: "up some", P: "up a little" }
     pleases: ["firms"]

@@ -3,7 +3,7 @@
 id: "EV04"
 type: "surprise"
 title: "Investment correction"
-text: "AI shares and investment fall sharply. Some firms go under, pensions take a hit, and jobs built on the boom are at risk."
+text: "AI shares and investment fall sharply after years of rapid growth. Some firms go under, pension funds that bet on the boom take a hit, and jobs built on it are at risk. The question is who carries the losses."
 changes: { Fin: "down a lot", E: "down some", W: "down a little" }
 likelihood:
   requires: []
@@ -13,18 +13,18 @@ likelihood:
 responses:
   A:
     label: "Strategic rescue"
-    what: "Step in with public money to rescue key AI firms and projects."
-    case: "Industry and the Treasury's growth team."
-    upside: "Protects jobs and capability."
-    risk: "Public money props up firms, and power stays concentrated."
-    stories: { works: "The rescue steadies the sector.", half: "The rescue steadies the sector, but only in part.", fails: "The money is lost and the firms fail anyway." }
+    what: "Step in with public money to rescue key AI firms and projects, so that capability and jobs are not lost."
+    case: "Industry and the Treasury's growth team: let them fail and the UK loses what it has built."
+    upside: "Jobs and capability are protected, and confidence returns sooner."
+    risk: "Public money props up the biggest firms, and power stays concentrated."
+    stories: { works: "The rescue steadies the sector and saves key projects.", half: "Some firms are saved, but at a high cost to the public purse.", fails: "The money is spent, and firms fail anyway." }
     cost: { budget: 3 }
     works: { E: "up a little", P: "up a little" }
   B:
     label: "Managed restructuring"
-    what: "Let weak firms fail, protect workers and savers, and help useful parts find new owners."
-    case: "Regulators and economists."
-    upside: "A healthier market afterwards, with less wasted investment."
-    risk: "Painful in the short run, and some capability is lost."
-    stories: { works: "The sector shrinks to its useful core.", half: "The sector shrinks to its useful core, but only in part.", fails: "The shake-out is messy and slow." }
+    what: "Let weak firms fail, protect workers and savers, and help useful teams and technology find new owners."
+    case: "Regulators and economists: a correction clears out waste, if people are protected."
+    upside: "A healthier market afterwards, with less money wasted on hype."
+    risk: "Painful in the short run, and some capability is lost for good."
+    stories: { works: "Useful teams find new homes, and the market recovers on firmer ground.", half: "Workers are protected, but some capability is lost.", fails: "The fall spreads, and the protections are not enough." }
     works: { FC: "down a little" }

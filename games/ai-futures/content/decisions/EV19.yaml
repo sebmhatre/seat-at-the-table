@@ -4,7 +4,7 @@
 id: "EV19"
 type: "surprise"
 title: "Energy price shock"
-text: "Energy prices spike and the grid is strained, partly by the power data centres use."
+text: "Energy prices spike and the grid is strained, partly by the power that new data centres use. Bills rise for homes and businesses, and some areas face the risk of cuts. People ask why AI comes first."
 why: "Power prices spike and grids strain: material limits bind and frontier spending looks costly (L8; towards S7)."
 changes: { CM: "up some", E: "down a little", FC: "down a little" }
 likelihood:
@@ -14,21 +14,21 @@ likelihood:
 responses:
   A:
     label: "Prioritise power for public services"
-    what: "Make sure public services and homes get power first."
-    case: "The public and local government."
-    upside: "Protects essentials."
-    risk: "AI projects are delayed."
-    stories: { works: "Essential services are protected.", half: "Essential services are protected, but only in part.", fails: "Shortages continue." }
+    what: "Make sure homes and public services get power first, and slow new data-centre connections until supply catches up."
+    case: "The public and local government: keep the lights on and bills down."
+    upside: "Protects homes and essential services."
+    risk: "AI projects are delayed, and investors look elsewhere."
+    stories: { works: "Homes and essential services are protected.", half: "Homes are protected, but bills stay high.", fails: "Shortages continue despite the priorities." }
     works: { R: "up a little" }
     pleases: ["workers"]
     angers: { firms: "a little" }
   B:
     label: "Fast-track data-centre power"
-    what: "Fast-track new power for data centres."
-    case: "Industry."
-    upside: "AI keeps growing."
-    risk: "Bills and public anger rise."
-    stories: { works: "New power comes online.", half: "New power comes online, but only in part.", fails: "Delays and costs mount." }
+    what: "Fast-track new power supply for data centres, so that AI investment is not lost."
+    case: "Industry: the UK cannot afford to turn investment away."
+    upside: "AI investment continues."
+    risk: "Bills and public anger rise further."
+    stories: { works: "New power comes online, and data centres keep growing.", half: "Some new power arrives, but bills keep rising.", fails: "Delays and costs mount, and the public turns against data centres." }
     cost: { budget: 2 }
     works: { A: "up a little", CM: "down a little" }
     pleases: ["firms"]

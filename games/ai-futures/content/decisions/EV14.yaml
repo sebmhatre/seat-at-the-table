@@ -4,7 +4,7 @@
 id: "EV14"
 type: "surprise"
 title: "Break-up ruling abroad"
-text: "A court or regulator abroad orders a dominant AI firm to be broken up."
+text: "A court or competition regulator abroad orders one of the dominant AI firms to be broken up, separating its cloud, models and products. The firm is weakened for now, and other countries must decide whether to follow."
 why: "A court or regulator abroad breaks up a dominant AI firm: power and the frontier's pull both fall, and regulators gain leverage (L6 reversed, S7 to S8)."
 changes: { P: "down some", GL: "up some", FC: "down a little" }
 likelihood:
@@ -14,21 +14,21 @@ likelihood:
 responses:
   A:
     label: "Follow with UK action"
-    what: "Take similar action in the UK while the firm is weakened."
-    case: "Regulators and challengers."
-    upside: "A real chance to open up the market."
-    risk: "The firm fights back here too."
-    stories: { works: "The UK follows with its own remedies.", half: "The UK follows with its own remedies, but only in part.", fails: "The UK case stalls." }
+    what: "Take similar action in the UK while the firm is weakened, through the Competition and Markets Authority."
+    case: "Regulators and challengers: a chance like this may not come again."
+    upside: "A real chance to open up the UK market to competition."
+    risk: "The firm fights back here too, with lawyers and lobbying."
+    stories: { works: "The UK follows with its own remedies, and the market opens up.", half: "The UK wins some remedies, but the firm keeps most of its hold.", fails: "The UK case stalls in the courts." }
     works: { GL: "up a little", P: "down a little" }
     pleases: ["challengers"]
     angers: { firms: "some" }
   B:
     label: "Stay out of it"
-    what: "Stay out of it."
-    case: "The Treasury and the firms."
-    upside: "No fight."
-    risk: "The chance passes."
-    stories: { works: "Nothing changes.", half: "Nothing changes, but only in part.", fails: "Nothing changes." }
+    what: "Stay out of it and leave the UK's approach unchanged."
+    case: "The Treasury and the firms: no need for a fight."
+    upside: "No fight with a powerful firm."
+    risk: "The chance passes, and the firm recovers."
+    stories: { works: "Nothing changes, and the firm stays a partner.", half: "Nothing changes in the UK while others act.", fails: "The firm recovers and grows stronger." }
     works: {}
     pleases: ["firms"]
     angers: { challengers: "a little" }

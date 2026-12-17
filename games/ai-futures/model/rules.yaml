@@ -44,10 +44,12 @@ feasibility:
   minFails: 5      # +10 moves points from fails to works, then from half works once fails reaches this
   minWorks: 10     # −10 moves points from works to fails until works reaches this
   # Chance words from the works figure (G1): the first whose floor it reaches.
+  # Stricter from 17 December 2026 (owner's playtest note: "Likely" options often fell short): the words describe the
+  # chance of fully working, so they follow everyday meaning (was 60 / 45 / 35 / 20).
   words:
-    - { from: 60, word: Very likely }
-    - { from: 45, word: Likely }
-    - { from: 35, word: Even }
+    - { from: 75, word: Very likely }
+    - { from: 60, word: Likely }
+    - { from: 40, word: Even }
     - { from: 20, word: Unlikely }
     - { from: 0, word: Long shot }
 

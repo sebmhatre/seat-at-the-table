@@ -191,3 +191,13 @@
 .fx-window { border: 2px solid var(--gold); }
 .fx-option:has(.fx-radical) { border: 2px solid var(--gold); }
 .fx-radical { margin-left: auto; flex: none; font: 700 .72rem var(--f-display); text-transform: uppercase; letter-spacing: .05em; color: var(--ink); background: var(--gold); border-radius: 999px; padding: 3px 9px; }
+
+/* The chance bar (17 December 2026): works, half works, fails */
+.fx-chance { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 2px 0 10px; background: var(--line); }
+.fx-chance i { display: block; height: 100%; }
+.fx-chance .w, .fx-chance-key .w { background: var(--good); }
+.fx-chance .h, .fx-chance-key .h { background: var(--warn); }
+.fx-chance .f, .fx-chance-key .f { background: var(--bad); }
+.fx-chance-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 8px; }
+.fx-chance-key span { display: inline-block; width: 12px; height: 8px; border-radius: 3px; margin-left: 6px; }
+.fx-chance-key span:first-child { margin-left: 0; }

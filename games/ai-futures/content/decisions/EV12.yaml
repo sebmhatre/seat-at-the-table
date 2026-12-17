@@ -4,7 +4,7 @@
 id: "EV12"
 type: "surprise"
 title: "Chip supply shock"
-text: "A disaster or blockade cuts the supply of advanced chips. Computing power becomes scarce and expensive."
+text: "A natural disaster or a blockade cuts the supply of advanced chips from the few places that make them. Computing power becomes scarce and expensive overnight, and countries scramble for what is left."
 why: "A fab disaster or blockade makes compute scarce: material limits bind (S1 to S5, or towards S7) and the strategic scramble intensifies."
 changes: { CM: "up a lot", FS: "up a little", Fin: "down a little", E: "down a little" }
 likelihood:
@@ -14,22 +14,22 @@ likelihood:
 responses:
   A:
     label: "Secure allied supply"
-    what: "Secure supply through allies."
-    case: "Security officials."
-    upside: "The UK keeps access."
-    risk: "Deeper dependence on allies."
-    stories: { works: "Allies share their supply.", half: "Allies share their supply, but only in part.", fails: "Allies keep it for themselves." }
+    what: "Secure the UK's supply through its closest allies, in return for closer alignment on security."
+    case: "Security officials: in a crisis, stand with those who have the chips."
+    upside: "The UK keeps access to the computing power it needs."
+    risk: "Deeper dependence on allies, and their priorities come first."
+    stories: { works: "Allies share their supply, and UK projects continue.", half: "Allies share some supply, but UK projects slow down.", fails: "Allies keep their supply for themselves." }
     cost: { budget: 2 }
     works: { D: "up a little" }
     pleases: ["allies"]
     angers: { treasury: "a little" }
   B:
     label: "Push for an international supply pact"
-    what: "Push for an international agreement to share supply fairly."
-    case: "Diplomats."
-    upside: "Cools the scramble."
-    risk: "Hard to agree in a crisis."
-    stories: { works: "Countries agree to share supply.", half: "Countries agree to share supply, but only in part.", fails: "Each country grabs what it can." }
+    what: "Push for an international agreement to share the remaining supply fairly and rebuild production together."
+    case: "Diplomats: a scramble for chips helps no one and raises tensions."
+    upside: "Cools the scramble and builds cooperation."
+    risk: "Hard to agree in a crisis, when every country wants its own."
+    stories: { works: "Countries agree to share supply and rebuild production together.", half: "Some countries share, but the scramble goes on.", fails: "Each country grabs what it can." }
     collective: true
     works: { GK: "up a little", FS: "down a little" }
     pleases: ["allies", "safety"]

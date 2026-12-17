@@ -4,7 +4,7 @@
 id: "EV16"
 type: "surprise"
 title: "Rivals strike a deal"
-text: "Rival powers unexpectedly agree limits on the most advanced AI."
+text: "Rival powers unexpectedly agree limits on the most advanced AI: caps on the largest training runs and a channel to report serious incidents. The deal is bilateral for now, and they invite others to join."
 why: "Rival powers unexpectedly agree limits on frontier AI: the strategic race cools sharply and cooperation jumps (L10; S5 to S6, S1 to S2)."
 changes: { FS: "down a lot", GK: "up some" }
 likelihood:
@@ -14,22 +14,22 @@ likelihood:
 responses:
   A:
     label: "Join and help verify"
-    what: "Join the deal and help check that it is kept."
-    case: "Diplomats and safety groups."
-    upside: "A real chance to cool the race."
-    risk: "Ties the UK's hands."
-    stories: { works: "The UK helps make the deal work.", half: "The UK helps make the deal work, but only in part.", fails: "The deal stays between the two powers." }
+    what: "Join the deal and offer the UK's testing expertise to help check that it is kept."
+    case: "Diplomats and safety groups: a deal between rivals is a chance to cool the race."
+    upside: "A real chance to cool the race, with the UK helping to make it work."
+    risk: "Ties the UK's hands on its own frontier work."
+    stories: { works: "The UK joins, and its testing helps the deal hold.", half: "The UK joins, but the checks stay weak.", fails: "The deal stays between the two powers." }
     collective: true
     works: { GK: "up a little", GT: "up a little" }
     pleases: ["allies", "safety"]
     angers: { firms: "a little" }
   B:
     label: "Hedge and keep building"
-    what: "Stay out and keep building."
-    case: "Industry and the security services."
-    upside: "Freedom of action."
-    risk: "The UK looks like a spoiler."
-    stories: { works: "The UK gains a little ground.", half: "The UK gains a little ground, but only in part.", fails: "Partners resent it." }
+    what: "Stay out of the deal and keep building, to gain ground while the rivals hold back."
+    case: "Industry and the security services: their restraint is our opportunity."
+    upside: "Freedom of action, and a chance to gain ground."
+    risk: "The UK looks like a spoiler, and the deal weakens."
+    stories: { works: "The UK gains a little ground.", half: "The UK gains little, and partners are uneasy.", fails: "Partners resent it, and the deal falls apart." }
     works: { FS: "up a little" }
     pleases: ["firms"]
     angers: { safety: "a little" }

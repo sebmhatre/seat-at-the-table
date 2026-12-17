@@ -4,7 +4,7 @@
 id: "EV11"
 type: "surprise"
 title: "Efficiency leap"
-text: "Small, cheap AI models suddenly match the best. The giants' lead shrinks, and anyone can build with AI."
+text: "Small, cheap AI models suddenly match the best. A system that runs on a laptop does what needed a data centre a year ago. The giants' lead shrinks, prices fall, and anyone can build with AI, including those who should not."
 why: "Small, cheap models match the frontier: frontier returns fall (L8 economic face) while adoption and alternatives grow. Opens the expansion futures (S5 to S7 or S8)."
 changes: { FC: "down some", CM: "down a little", Alt: "up some" }
 likelihood:
@@ -15,21 +15,21 @@ likelihood:
 responses:
   A:
     label: "Back open and small models"
-    what: "Back open and small models in public services and business."
-    case: "Start-ups and researchers."
-    upside: "More choice and less dependence on the giants."
-    risk: "Open models are harder to control."
-    stories: { works: "Open and small models spread.", half: "Open and small models spread, but only in part.", fails: "Take-up is slow." }
+    what: "Back open and small models in public services and business, with funding and guidance to use them safely."
+    case: "Start-ups, researchers and public services: more choice and less dependence on the giants."
+    upside: "Cheaper services, more choice and less dependence on a few firms."
+    risk: "Open models are harder to control, and misuse spreads with them."
+    stories: { works: "Open and small models spread through services and business.", half: "Some services switch, but most stay with the big providers.", fails: "Take-up is slow, and misuse makes the headlines." }
     works: { Alt: "up a little", D: "down a little" }
     pleases: ["challengers"]
     angers: { firms: "some" }
   B:
     label: "Stay with the leading providers"
-    what: "Stay with the leading providers."
-    case: "Service managers who value stability."
-    upside: "Stability and support."
-    risk: "Dependence stays high."
-    stories: { works: "Services keep running smoothly.", half: "Services keep running smoothly, but only in part.", fails: "The providers raise prices." }
+    what: "Stay with the leading providers, whose systems are tested and supported."
+    case: "Service managers who value stability and support."
+    upside: "Stability, support and fewer surprises."
+    risk: "Dependence stays high, and the chance to cut costs is missed."
+    stories: { works: "Services keep running smoothly on the providers' systems.", half: "Services run smoothly, but costs stay high.", fails: "The providers raise prices, and services are stuck." }
     works: { A: "up a little", D: "up a little" }
     pleases: ["firms", "treasury"]
     angers: { challengers: "a little" }

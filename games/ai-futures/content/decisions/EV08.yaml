@@ -3,7 +3,7 @@
 id: "EV08"
 type: "surprise"
 title: "Cooperation opportunity"
-text: "Partners invite the UK to join a new cooperation initiative on AI."
+text: "Partners invite the UK to join a new initiative on AI: shared research, common rules and a pooled effort to test the most powerful systems. They want to know how far the UK will commit."
 changes: { GK: "up a little" }
 likelihood:
   requires: [{ var: "GK", atLeast: 2.5 }]
@@ -12,19 +12,19 @@ likelihood:
 responses:
   A:
     label: "Substantial reciprocal commitments"
-    what: "Sign up fully, with binding commitments."
-    case: "Diplomats and safety groups."
-    upside: "Real cooperation and influence."
-    risk: "Ties the UK's hands."
-    stories: { works: "The initiative takes shape with the UK at its heart.", half: "The initiative takes shape with the UK at its heart, but only in part.", fails: "Others commit less than the UK." }
+    what: "Sign up fully, with binding commitments on testing, shared research and common rules."
+    case: "Diplomats and safety groups: commitment is what makes cooperation real."
+    upside: "Real cooperation, and a strong say in how the initiative develops."
+    risk: "Ties the UK's hands on future choices."
+    stories: { works: "The UK becomes a leading member, and the initiative grows.", half: "The UK joins fully, but the initiative stays small.", fails: "Partners fall out, and the commitments mean little." }
     collective: true
     works: { GK: "up some", FS: "down a little" }
   B:
     label: "Participate selectively"
-    what: "Join the parts that suit the UK."
-    case: "Officials who want options kept open."
+    what: "Join the parts that suit the UK, such as shared research, without binding commitments."
+    case: "Officials who want to keep the UK's options open."
     upside: "Some benefit at little cost."
-    risk: "Less influence."
-    stories: { works: "The UK gains from the parts it joins.", half: "The UK gains from the parts it joins, but only in part.", fails: "Partners see the UK as half-hearted." }
+    risk: "Less influence over where the initiative goes."
+    stories: { works: "The UK gains from shared research without being tied.", half: "The UK takes part, but has little say.", fails: "Partners see the UK as half-hearted." }
     collective: true
     works: { GK: "up a little" }

@@ -4,7 +4,7 @@
 id: "EV17"
 type: "surprise"
 title: "Mass public backlash"
-text: "Protests and strikes over jobs, bills and data centres spread across the country."
+text: "Protests and strikes spread across the country: over jobs lost to AI, energy bills driven up by data centres, and decisions about people's lives made by systems they cannot question. The anger is aimed at the firms and at the government."
 why: "Protests and strikes over jobs, bills and data centres: political will rises and the commercial pull falls (L9 economic and political faces)."
 changes: { GP: "up some", FC: "down a little", Leg: "down a little", A: "down a little" }
 likelihood:
@@ -14,21 +14,21 @@ likelihood:
 responses:
   A:
     label: "Listen and slow deployment"
-    what: "Listen, and slow the roll-out of AI where people are hurting."
-    case: "Workers and the public."
-    upside: "Trust recovers."
-    risk: "Slower adoption, and firms complain."
-    stories: { works: "Protests ease, and trust grows.", half: "Protests ease, and trust grows, but only in part.", fails: "Anger continues." }
+    what: "Listen, and slow the roll-out of AI where people are being hurt, with a say for workers and communities in how it is used."
+    case: "Workers, unions and the public: AI should be done with people, not to them."
+    upside: "Trust recovers, and adoption rests on firmer ground."
+    risk: "Slower adoption, and the firms complain."
+    stories: { works: "Protests ease, and trust grows.", half: "Some anger eases, but the protests go on.", fails: "Anger continues, and the slowdown is blamed on the government." }
     works: { Leg: "up some", A: "down a little" }
     pleases: ["workers", "safety"]
     angers: { firms: "some" }
   B:
     label: "Hold the course"
-    what: "Hold the course."
-    case: "Business and the Treasury."
-    upside: "Adoption continues."
-    risk: "Anger grows."
-    stories: { works: "The protests fade.", half: "The protests fade, but only in part.", fails: "Anger grows." }
+    what: "Hold the course: explain the benefits, and keep adoption going."
+    case: "Business and the Treasury: slowing down now would cost the UK dearly."
+    upside: "Adoption and growth continue."
+    risk: "Anger grows, and trust falls."
+    stories: { works: "The protests fade as the benefits show.", half: "The protests shrink, but resentment stays.", fails: "Anger grows, and the protests spread." }
     works: { A: "up a little" }
     pleases: ["firms", "treasury"]
     angers: { workers: "some" }

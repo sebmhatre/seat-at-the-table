@@ -5,7 +5,7 @@ id: "TP05"
 type: "surprise"
 tipping: true
 title: "A public turning point"
-text: "Public anger over AI, jobs, bills and power reaches a turning point. It could become a mandate for change, or a collapse of trust."
+text: "Public anger over AI reaches a turning point: over lost jobs, higher bills, data centres and the power of a few firms. It could become a mandate for change, or a collapse of trust in government and in the technology."
 why: "Mass backlash over jobs, bills and power gives governments a mandate, or erodes trust (L9 political face): towards S8 or S7."
 changes: {}
 likelihood:
@@ -16,21 +16,21 @@ unready: { text: "Anger without direction: trust falls.", changes: { Leg: "down 
 responses:
   A:
     label: "Turn it into a mandate for reform"
-    what: "Turn it into a mandate for reform."
-    case: "Workers, unions and civil society."
-    upside: "A once-in-a-generation chance to change course."
+    what: "Turn the anger into a mandate for reform: new protections for workers, a fair share of AI's gains, and a real say for the public in how AI is used."
+    case: "Workers, unions and civil society: a once-in-a-generation chance to change course."
+    upside: "A chance to change course, with public support behind it."
     risk: "Raises expectations that must be met."
-    stories: { works: "Reform gains momentum.", half: "Reform gains momentum, but only in part.", fails: "Reform stalls, and anger turns on the government." }
+    stories: { works: "Reform gains momentum, and trust begins to recover.", half: "Some reforms pass, but many people feel let down.", fails: "Reform stalls, and the anger turns on the government." }
     works: { GN: "up some", Leg: "up a little" }
     pleases: ["workers", "safety"]
     angers: { firms: "some" }
   B:
     label: "Wait for it to pass"
-    what: "Wait for it to pass."
-    case: "Business and the Treasury."
-    upside: "No conflict."
-    risk: "The chance is lost, and trust may fall."
-    stories: { works: "The anger fades.", half: "The anger fades, but only in part.", fails: "The anger stays." }
+    what: "Wait for the anger to pass, and keep policy as it is."
+    case: "Business and the Treasury: the mood will change."
+    upside: "No conflict, and no new costs."
+    risk: "The chance is lost, and trust may fall further."
+    stories: { works: "The anger fades.", half: "The anger fades, but leaves lasting distrust.", fails: "The anger stays, and grows." }
     works: { A: "up a little" }
     pleases: ["firms"]
     angers: { workers: "some" }

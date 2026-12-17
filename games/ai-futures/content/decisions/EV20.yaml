@@ -4,7 +4,7 @@
 id: "EV20"
 type: "surprise"
 title: "Evaluation breakthrough"
-text: "New methods let outsiders check what frontier AI systems can really do."
+text: "Researchers find new ways to check what frontier AI systems can really do, including abilities their makers did not disclose. For the first time, outsiders can test the claims labs make about their systems."
 why: "New methods let outsiders check frontier systems: technical governability jumps and the information gap narrows (A5; S5 to S6, S1 to S2)."
 changes: { GT: "up some" }
 likelihood:
@@ -15,22 +15,22 @@ likelihood:
 responses:
   A:
     label: "Make independent testing mandatory"
-    what: "Make independent testing mandatory."
-    case: "Safety groups and regulators."
-    upside: "Real oversight."
-    risk: "The firms object."
-    stories: { works: "Testing becomes routine.", half: "Testing becomes routine, but only in part.", fails: "The rules are resisted." }
+    what: "Make independent testing with the new methods mandatory before frontier systems can be sold in the UK."
+    case: "Safety groups and regulators: now that it can be checked, it should be."
+    upside: "Real oversight, and labs that must back up their claims."
+    risk: "The firms object and threaten to delay launches in the UK."
+    stories: { works: "Independent testing becomes routine.", half: "Testing is required, but only for some systems.", fails: "The firms resist, and the rules are weakened." }
     works: { GN: "up a little", S: "up a little" }
     pleases: ["safety"]
     angers: { firms: "some" }
     asymmetries: { A5: -0.5 }
   B:
     label: "Keep it voluntary"
-    what: "Keep testing voluntary."
-    case: "The firms."
-    upside: "No conflict."
-    risk: "Little changes."
-    stories: { works: "Some firms test.", half: "Some firms test, but only in part.", fails: "Few firms test." }
+    what: "Encourage labs to use the new methods, but keep testing voluntary."
+    case: "The firms: cooperation works better than compulsion."
+    upside: "No conflict with the labs."
+    risk: "Little changes, and those who most need testing avoid it."
+    stories: { works: "Most labs test their systems voluntarily.", half: "Some labs test, but the riskiest do not.", fails: "Few labs test." }
     works: { S: "up a little" }
     pleases: ["firms"]
     angers: { safety: "a little" }

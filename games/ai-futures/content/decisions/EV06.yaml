@@ -3,7 +3,7 @@
 id: "EV06"
 type: "surprise"
 title: "Safety or misuse incident"
-text: "An AI system causes serious harm: a dangerous failure, or misuse by criminals. The public wants to know how it happened."
+text: "An AI system causes serious harm: a dangerous failure in a service people rely on, or misuse by criminals to defraud or attack. People were hurt, the story leads the news, and the public wants to know how it happened and who is responsible."
 changes: { H: "up some", S: "down a little" }
 likelihood:
   requires: []
@@ -12,17 +12,17 @@ likelihood:
 responses:
   A:
     label: "Independent investigation and reform"
-    what: "An independent public inquiry, with reforms to oversight once it reports."
-    case: "Safety groups and the public."
-    upside: "Lasting lessons and more trust."
+    what: "Set up an independent public inquiry with the power to call the firms involved, and commit to reforming oversight when it reports."
+    case: "Safety groups, victims and the public: find out what went wrong and stop it happening again."
+    upside: "Lasting lessons, stronger oversight, and more public trust."
     risk: "Slow, and the firms involved resist scrutiny."
-    stories: { works: "The inquiry leads to real reforms.", half: "The inquiry leads to real reforms, but only in part.", fails: "The inquiry drags on and changes little." }
+    stories: { works: "The inquiry finds the causes, and its reforms are adopted.", half: "The inquiry reports, but only some reforms follow.", fails: "The inquiry is blocked and delayed, and little changes." }
     works: { GN: "up a little", Leg: "up a little" }
   B:
     label: "Rapid targeted remediation"
-    what: "Fix the specific problem quickly with the firms involved, and move on."
-    case: "The firms and ministers who want it out of the news."
-    upside: "Quick, with little disruption."
-    risk: "The deeper causes remain."
-    stories: { works: "The problem is fixed quickly.", half: "The problem is fixed quickly, but only in part.", fails: "The fix does not hold, and the harm recurs." }
+    what: "Fix the specific problem quickly with the firms involved, compensate those harmed, and move on."
+    case: "The firms and ministers who want it out of the news: fix it fast, without new rules."
+    upside: "Quick, with little disruption to services or business."
+    risk: "The deeper causes remain, and it may happen again."
+    stories: { works: "The problem is fixed quickly and the harm is put right.", half: "The immediate problem is fixed, but similar failures follow.", fails: "The fix fails, and the harm spreads." }
     works: { S: "up a little" }

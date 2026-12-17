@@ -12,21 +12,21 @@ changes: {}
 responses:
   A:
     label: "Spend the mandate on bold reform"
-    what: "Spend the mandate on bold reform."
-    case: "Reformers."
+    what: "Spend the new mandate on the hardest reforms, while the government's authority is at its highest."
+    case: "Reformers: a fresh mandate is the time for hard choices."
     upside: "Harder reforms become possible."
-    risk: "Uses up goodwill."
-    stories: { works: "Bold reforms go ahead.", half: "Bold reforms go ahead, but only in part.", fails: "Reforms stall." }
+    risk: "It uses up goodwill, and the government may pay for it later."
+    stories: { works: "Bold reforms go ahead with public support.", half: "Some reforms go ahead, but others are dropped.", fails: "The reforms stall, and the mandate is wasted." }
     works: { GN: "up some" }
     pleases: ["safety", "challengers"]
     angers: { firms: "some" }
   B:
     label: "Govern cautiously"
-    what: "Govern cautiously."
-    case: "Those who fear overreach."
-    upside: "Keeps trust and supporters."
-    risk: "Little changes."
-    stories: { works: "Trust holds.", half: "Trust holds, but only in part.", fails: "Trust slips anyway." }
+    what: "Govern cautiously, keeping supporters on side and avoiding new fights."
+    case: "Those who fear overreach after an election."
+    upside: "Trust and support are kept."
+    risk: "Little changes, and the moment passes."
+    stories: { works: "Trust holds.", half: "Trust mostly holds, but critics say nothing changed.", fails: "Trust slips anyway." }
     works: { Leg: "up a little" }
     pleases: ["treasury", "firms"]
     angers: { safety: "a little" }

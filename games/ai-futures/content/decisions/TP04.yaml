@@ -5,7 +5,7 @@ id: "TP04"
 type: "surprise"
 tipping: true
 title: "A breakthrough in evaluating AI"
-text: "A breakthrough in testing lets outsiders check frontier AI systems properly for the first time."
+text: "A breakthrough in testing lets outsiders check frontier AI systems properly for the first time: what they can do, how they fail, and whether their makers' claims are true. Governments must decide whether to make it count."
 why: "New methods let outsiders check frontier systems; the information gap narrows (A5): S6 to S8, S1 to S2."
 changes: {}
 likelihood:
@@ -16,22 +16,22 @@ unready: { text: "The tools exist, but no one is bound to use them.", changes: {
 responses:
   A:
     label: "Make independent testing a condition of market access"
-    what: "Make independent testing a condition of selling AI in the UK."
-    case: "Regulators and safety groups."
-    upside: "Real oversight, and a model for others."
-    risk: "The firms threaten to leave."
-    stories: { works: "Testing becomes a condition of the market.", half: "Testing becomes a condition of the market, but only in part.", fails: "The firms resist and the rule is weakened." }
+    what: "Make independent testing a condition of selling advanced AI in the UK, and invite partners to do the same."
+    case: "Regulators and safety groups: testing only matters if it is required."
+    upside: "Real oversight, and a model for others to follow."
+    risk: "The firms threaten to delay launches or leave."
+    stories: { works: "Testing becomes a condition of the UK market, and partners follow.", half: "Testing is required, but with many exceptions.", fails: "The firms resist, and the rule is weakened." }
     works: { GN: "up some", S: "up a little" }
     pleases: ["safety"]
     angers: { firms: "some" }
     asymmetries: { A5: -0.5 }
   B:
     label: "Keep testing voluntary"
-    what: "Keep testing voluntary."
-    case: "The firms."
-    upside: "No conflict."
-    risk: "Little changes."
-    stories: { works: "Some firms test.", half: "Some firms test, but only in part.", fails: "Few firms test." }
+    what: "Make the new testing methods available, but keep testing voluntary."
+    case: "The firms: cooperation works better than compulsion."
+    upside: "No conflict with the firms."
+    risk: "Little changes, and the breakthrough is wasted."
+    stories: { works: "Most firms test their systems voluntarily.", half: "Some firms test, but the riskiest do not.", fails: "Few firms test." }
     works: { S: "up a little" }
     pleases: ["firms"]
     angers: { safety: "a little" }

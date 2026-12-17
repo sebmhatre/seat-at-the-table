@@ -3,7 +3,7 @@
 id: "EV07"
 type: "surprise"
 title: "Critical service disruption"
-text: "An outage at a major AI or cloud provider takes down public services and businesses for days."
+text: "An outage at a major AI or cloud provider takes down public services and businesses for days: hospital systems, benefits payments, shops and councils all depend on it. It shows how much now runs on a few providers."
 changes: { W: "down a little", R: "down a little", H: "up a little" }
 likelihood:
   requires: []
@@ -13,18 +13,18 @@ likelihood:
 responses:
   A:
     label: "Restore through existing providers"
-    what: "Restore services through the same providers, with promises to do better."
-    case: "Service managers: get things running."
-    upside: "Fast recovery."
-    risk: "Dependence deepens; the next outage will hurt as much."
-    stories: { works: "Services are back quickly.", half: "Services are back quickly, but only in part.", fails: "Recovery is slow, and nothing changes." }
+    what: "Restore services through the same providers as fast as possible, with their promises to do better."
+    case: "Service managers: get things running again, now."
+    upside: "The fastest recovery."
+    risk: "Dependence deepens, and the next outage will hurt as much."
+    stories: { works: "Services are back within days.", half: "Most services return, but some stay down for weeks.", fails: "The recovery drags on, and trust in the providers falls." }
     works: { D: "up a little" }
   B:
     label: "Activate alternatives"
-    what: "Switch to backup systems and other suppliers, even if it costs more."
-    case: "Digital specialists."
+    what: "Switch to backup systems and other suppliers, even where it costs more, and keep them ready for next time."
+    case: "Digital specialists: never again should one provider's failure stop public services."
     upside: "Services keep running, and the UK learns to depend less on one provider."
-    risk: "Costly, and only works if alternatives exist."
-    stories: { works: "Backups take over, and resilience improves.", half: "Backups take over, and resilience improves, but only in part.", fails: "The alternatives are not ready." }
+    risk: "Costly, and only works if alternatives already exist."
+    stories: { works: "Services switch to backups and keep running.", half: "Some services switch, but others wait for the provider.", fails: "There are no working alternatives, and services stay down." }
     works: { R: "up some" }
     worksIf: { any: [{ var: "Alt", atLeast: 3 }, { programme: "fallbacks" }] }

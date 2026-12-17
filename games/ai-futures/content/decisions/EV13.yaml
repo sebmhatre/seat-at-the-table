@@ -4,7 +4,7 @@
 id: "EV13"
 type: "surprise"
 title: "Frontier model released openly"
-text: "A leading lab releases one of its most powerful models openly, for anyone to use and change."
+text: "A leading lab releases one of its most powerful models openly, for anyone to download, run and change. Start-ups and researchers celebrate; security officials warn that it can be stripped of its safeguards and put to dangerous uses."
 why: "A frontier model's weights are published: frontier moats erode (incentives fall), alternatives spread, risks spread too."
 changes: { FC: "down some", Alt: "up some", P: "down a little", Q: "up a little", S: "down a little" }
 likelihood:
@@ -14,21 +14,21 @@ likelihood:
 responses:
   A:
     label: "Restrict access and screen uses"
-    what: "Restrict access to the model and check how it is being used."
-    case: "Safety groups."
-    upside: "Limits misuse."
-    risk: "Hard to enforce once it is out, and start-ups object."
-    stories: { works: "Misuse is contained.", half: "Misuse is contained, but only in part.", fails: "Restrictions are ignored." }
+    what: "Restrict access to the model in the UK and check how it is being used, especially for dangerous purposes."
+    case: "Safety groups and security officials: limit misuse while it can still be limited."
+    upside: "Fewer dangerous uses in the UK."
+    risk: "Hard to enforce once the model is out, and start-ups object."
+    stories: { works: "Dangerous uses are contained.", half: "Some misuse is caught, but copies spread online.", fails: "The restrictions are ignored, and copies spread everywhere." }
     works: { S: "up a little", Alt: "down a little" }
     pleases: ["safety"]
     angers: { challengers: "some" }
   B:
     label: "Build on it"
-    what: "Encourage UK firms and services to build on it."
-    case: "Start-ups and researchers."
-    upside: "Cheap access to powerful AI."
-    risk: "Risks spread with it."
-    stories: { works: "UK firms build useful products on it.", half: "UK firms build useful products on it, but only in part.", fails: "Little comes of it." }
+    what: "Encourage UK firms and public services to build on the model, with guidance on using it safely."
+    case: "Start-ups and researchers: cheap access to powerful AI is a gift."
+    upside: "Cheap access to powerful AI, and less dependence on the giants."
+    risk: "The risks spread along with the model."
+    stories: { works: "UK firms build useful products on the model.", half: "A few useful products appear, alongside some misuse.", fails: "Little useful comes of it, and misuse grows." }
     works: { Alt: "up a little", A: "up a little" }
     pleases: ["challengers"]
     angers: { safety: "a little" }

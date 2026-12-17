@@ -348,9 +348,24 @@ function DecisionScreen({ m, g, step, numbers, onChoose }: { m: FuturesModel; g:
         {d.today && <p class="fx-small"><b>{T.today}:</b> {d.today}{T.check && <i> {T.check}</i>}</p>}</div>}
       {quote && <blockquote class="fx-quote"><p>“{quote.text}”</p><footer>— {quote.source}</footer></blockquote>}
       {step.t === 'decision' && step.level === 'table' && <div class="fx-card">{step.stage === 1 && <p class="fx-note">{m.ui.learn.readiness}</p>}<Readiness m={m} g={g} /></div>}
+      {step.options.some((o) => o.chance) && <ChanceKey m={m} />}
       <div class="fx-options">{step.options.map((o) => <OptionCard m={m} g={g} o={o} numbers={numbers} surprise={step.t === 'surprise'} onChoose={(extra) => onChoose(o, extra)} />)}</div>
     </section>
   );
+}
+
+// The chance of working, half working and failing as one bar (owner's playtest note, 17 December 2026: half works is
+// common, and the word alone hid it), with a key once above the options.
+function ChanceBar({ m, chance: [w, h, f] }: { m: FuturesModel; chance: [number, number, number] }) {
+  return (
+    <div class="fx-chance" role="img" aria-label={fill(m.ui.screens.decision.chanceBar, { w, h, f })}>
+      <i class="w" style={{ width: `${w}%` }} /><i class="h" style={{ width: `${h}%` }} /><i class="f" style={{ width: `${f}%` }} />
+    </div>
+  );
+}
+function ChanceKey({ m }: { m: FuturesModel }) {
+  const K = m.ui.screens.decision.chanceKey;
+  return <p class="fx-small fx-chance-key" aria-hidden="true"><span class="w" />{K.works} <span class="h" />{K.half} <span class="f" />{K.fails}</p>;
 }
 
 function OptionCard({ m, g, o: base, numbers, surprise, onChoose }: { m: FuturesModel; g: Game; o: OptionView; numbers: boolean; surprise: boolean; onChoose: (extra: number) => void }) {
@@ -364,6 +379,7 @@ function OptionCard({ m, g, o: base, numbers, surprise, onChoose }: { m: Futures
     <article class={`fx-option${o.available ? '' : ' closed'}`}>
       <header><span class="fx-letter">{o.letter}</span><h3>{o.label}</h3>{opt.radical && <span class="fx-radical">{T.radical}</span>}</header>
       <p class="fx-odds"><b>{o.chance ? o.word : T.certain}</b>{o.chance && numbers && <span> · {o.chance[0]}% / {o.chance[1]}% / {o.chance[2]}%</span>}{!merged && <span class="fx-cost">{cost}</span>}</p>
+      {o.chance && <ChanceBar m={m} chance={o.chance} />}
       {merged && <p class="fx-price"><span>{T.price}</span><Tokens n={g.st.budget} spend={o.cost.budget} /><b>{o.cost.budget || T.noCost}</b><span class="fx-small">{fill(T.leaves, { n: Math.max(0, g.st.budget - o.cost.budget) })}</span></p>}
       {!o.available && <p class="fx-alert">{o.closed}</p>}
       {opt.what && <p>{opt.what}</p>}
