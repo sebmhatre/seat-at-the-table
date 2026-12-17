@@ -153,6 +153,7 @@ export function story(m: FuturesModel, g: Game, e: { named: string; scenario: st
     const el = st.elections.find((x) => x.stage === s);   // a lost election has no event of its own to tell it
     if (el?.result === 'lost') reflect.push(T.replaced);    // the adviser is replaced by the new government (2.7)
     else if (st.removed && st.removedAt === s) reflect.push(T.removed);
+    if ((st.windows ?? []).some((w) => w.opened === s + 1)) reflect.push(T.windowOpened);   // a window for radical action
     text.push(join(...reflect));
     paras.push({ head: fill(T.stage, { years: def.years, theme: def.theme }), text: text.filter(Boolean) });
   }

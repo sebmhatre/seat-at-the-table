@@ -17,7 +17,7 @@ export function compareWithSpec(model: FuturesModel, spec: string): string[] {
   const num = (s: string) => Number(s.replace('−', '-'));
   const cells = (line: string) => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-  const refs = (s: string) => [...s.matchAll(/D\d\d-[ABC]/g)].map((m) => m[0]);
+  const refs = (s: string) => [...s.matchAll(/D\d\d-[A-D]/g)].map((m) => m[0]);
   const sortObj = (o: Record<string, unknown>) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
 
   // "A +some; FS (n) +a little; supporters −some" → effects with the (n) marks
@@ -45,7 +45,7 @@ export function compareWithSpec(model: FuturesModel, spec: string): string[] {
       else if (d.title !== head[2].trim()) out.push(`${decision}: title "${d.title}" in the file, "${head[2].trim()}" in the specification.`);
       continue;
     }
-    if (!decision || !/^\| [ABC] /.test(line)) continue;
+    if (!decision || !/^\| [A-D] /.test(line)) continue;   // D: a radical option (17 December 2026)
     const c = cells(line);
     const letter = c[0][0], key = `${decision}-${letter}`, where = key;
     const o = model.options[key];

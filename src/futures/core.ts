@@ -63,7 +63,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     environment: opts.environment ?? envs[Math.floor(rng() * envs.length)], starts, world, tBoost: 0,
     budget: m.rules.resources.merged?.start ?? m.rules.resources.budget.start, capacity: m.rules.resources.merged ? 0 : m.rules.resources.capacity.start,
     rel: Object.fromEntries(Object.keys(m.groups).map((g) => [g, m.rules.groups.start])), helpAt: {}, troubleAt: {},
-    recordShift: 0, programmes: [], commitments: {}, pending: [], ratified: [], failedRatification: [], election: null, elections: [], broken: [], flags: [], chosen: {}, played: [], occurred: [], collectiveWorked: 0,
+    recordShift: 0, programmes: [], commitments: {}, pending: [], ratified: [], failedRatification: [], election: null, elections: [], broken: [], flags: [], chosen: {}, played: [], occurred: [], windows: [], collectiveWorked: 0,
     places: [], loopStrengths: {}, rose: {}, warning: 0, criticalRun: 0, supportLowRun: 0, removed: false, removedAt: null,
     next: emptyNext(), now: emptyNext(), ledger: [],
   };
@@ -154,7 +154,8 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   }
   // If nothing is open and affordable, the options not closed by a rule become open at what the player can pay.
   function views(d: Decision, level: Level): OptionView[] {
-    const list = d.options.map((o) => view(d, o, level));
+    // Options shown only under a condition (onlyWhen: the radical options while a window is open) are left out otherwise.
+    const list = d.options.filter((o) => !o.onlyWhen || holds(m, st, o.onlyWhen, level)).map((o) => view(d, o, level));
     if (!list.some((x) => x.available)) for (const x of list) if (!closedWhy(d.options.find((o) => o.letter === x.letter)!)) { x.available = true; x.closed = null; }
     return list;
   }
@@ -423,10 +424,24 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   function endOfStage() {
     worldUpdate();
     recap();
+    openWindow();
     if (st.stage >= m.rules.stages.length) { st.stage++; phase = 'end'; return; }
     if (st.programmes.length && !st.removed && !m.rules.programmes.inBriefing) { phase = 'review'; return; }
     startStage();
     phase = 'home';
+  }
+
+  // A window for radical action (owner's request, 17 December 2026): after a shock in this stage or the last, or with
+  // harm built up, while the world's political will is high, radical options open for the next stages.
+  function openWindow() {
+    const R = m.rules.radical;
+    if (!R?.on || st.removed) return;
+    const s = st.stage, shock = st.occurred.find((o) => R.shocks.includes(o.id) && o.stage >= s - 1 && o.stage <= s);
+    const cause = shock?.id ?? (st.v.H >= R.harm - 1e-9 ? 'harm' : null);
+    if (!cause || st.v.GP < R.politicalWill - 1e-9) return;
+    const open = st.windows.find((w) => w.until >= s + 1);
+    if (open) open.until = Math.max(open.until, s + R.stages);
+    else st.windows.push({ opened: s + 1, until: s + R.stages, cause });
   }
 
   // Ends programmes: the exit cost when change is hard to undo (A3), and the groups that backed each are let down.

@@ -46,6 +46,8 @@ export interface Option {
   case: string; upside: string; risk: string;   // who backs it and why; what it could lead to, good and bad
   stories: { works: string; half: string; fails: string };  // what happened, in real-world terms
   ideas: string[];           // key ideas the option illustrates (content/ui.yaml ideas)
+  onlyWhen: Test[] | null;   // shown only while this holds (the radical options: { window: true })
+  radical: boolean;          // a radical option, marked as such on the screens
 }
 
 export interface Decision {
@@ -135,6 +137,7 @@ function option(decision: any, letter: string, raw: any, rules: any): Option {
     what: raw.what ?? '', hard: raw.hard ?? '', case: raw.case ?? '', upside: raw.upside ?? '', risk: raw.risk ?? '',
     stories: { works: raw.stories?.works ?? '', half: raw.stories?.half ?? '', fails: raw.stories?.fails ?? '' },
     ideas: raw.ideas ?? [],
+    onlyWhen: listOf(raw.onlyWhen), radical: !!raw.radical,
   };
 }
 

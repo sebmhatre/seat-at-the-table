@@ -4,7 +4,8 @@ import { effectNumber, type FutureFiles } from './model.ts';
 
 const DECISION_FIELDS = new Set(['label', 'from', 'collective', 'national', 'tags', 'lockIn', 'cost', 'feasibility', 'modifiers',
   'works', 'half', 'fails', 'supporters', 'pleases', 'angers', 'asymmetries', 'programme', 'commitment', 'flags', 'backing',
-  'closedWhen', 'worksIf', 'breaks', 'next', 'lapse', 'case', 'upside', 'risk', 'stories', 'what', 'hard', 'ideas']);
+  'closedWhen', 'worksIf', 'breaks', 'next', 'lapse', 'case', 'upside', 'risk', 'stories', 'what', 'hard', 'ideas',
+  'onlyWhen', 'radical']);
 const WRITTEN_TAGS = new Set(['technical', 'approval', 'safeguards']);
 const CONDITION_KEYS = ['high', 'low', 'above', 'warning', 'qRoseBelow', 'any', 'all'];
 const WARNING_LEVELS = ['limited', 'serious', 'critical', 'emergency'];
@@ -68,7 +69,7 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
     if ('rose' in t) { if (!vars.has(t.rose)) err(`${where}: unknown variable "${t.rose}".`); return; }
     if ('warning' in t) { if (!WARNING_LEVELS.includes(t.warning)) err(`${where}: unknown warning level "${t.warning}".`); return; }
     if ('betterThanWorld' in t) { for (const v of t.betterThanWorld) if (!vars.has(v)) err(`${where}: unknown variable "${v}".`); return; }
-    if (['flag', 'mode', 'collectiveWorked', 'emergency'].some((k) => k in t)) return;
+    if (['flag', 'mode', 'collectiveWorked', 'emergency', 'window'].some((k) => k in t)) return;
     err(`${where}: unknown condition ${JSON.stringify(t)}.`);
   };
   const tests = (list: any, where: string, before?: string) =>
@@ -201,11 +202,14 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
       }
     }
     const opts = Object.entries<any>((isDecision ? d.options : d.responses) ?? {});
-    if (isDecision && opts.map(([k]) => k).join() !== 'A,B,C') err(`${file}: a decision needs options A, B and C.`);
+    // Options A, B and C, plus a fourth, D, only when it is shown under a condition (the radical options, 17 December 2026).
+    const letters = opts.map(([k]) => k).join();
+    if (isDecision && letters !== 'A,B,C' && !(letters === 'A,B,C,D' && d.options.D?.onlyWhen)) err(`${file}: a decision needs options A, B and C (and D only with onlyWhen).`);
     if (!isDecision && opts.length < 2) err(`${file}: a surprise needs at least two responses.`);
     if (isDecision && d.level === 'table') {
       if (!opts.some(([, o]) => o.collective)) err(`${file}: a table decision needs at least one collective option.`);
-      if (!opts.some(([, o]) => o.national)) err(`${file}: a table decision needs a national option, so the player can decline to commit.`);
+      // Guidance, not a rule (owner, 17 December 2026): a national option gives the player a way not to commit.
+      if (!opts.some(([, o]) => o.national)) warn(`${file}: no national option, so the player cannot decline to commit.`);
     }
     for (const [letter, o] of opts) {
       const key = `${id}-${letter}`, where = `${file} option ${letter}`;
@@ -237,6 +241,7 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
       if (o.collective && isDecision && d.level === 'home') err(`${where}: collective options belong at the table.`);
       if (o.collective && isDecision && !o.backing) warn(`${where}: a collective option with no backing is always unbacked.`);
       if (o.backing) tests(o.backing, `${where} backing`, key);
+      if (o.onlyWhen) tests(o.onlyWhen, `${where} onlyWhen`, key);
       for (const i of o.ideas ?? []) if (!f.ui?.ideas?.[i]) err(`${where}: unknown key idea "${i}" (content/ui.yaml ideas).`);
       if (o.closedWhen) { tests(o.closedWhen.when, `${where} closedWhen`, key); if (!o.closedWhen.reason) err(`${where}: closedWhen needs the reason the player sees.`); }
       if (o.worksIf) tests(o.worksIf, `${where} worksIf`);

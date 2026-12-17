@@ -293,6 +293,10 @@ Voters count for more than lobbies (owner's request, 17 December 2026): with the
 
 Re-elected: every group warms a little, and the player chooses to spend the mandate on bold reform or to govern cautiously. A new government: the groups start afresh and the most recent programme ends; the player chooses to defend the UK's commitments (costing goodwill with the Treasury and the firms) or to let them lapse for a fresh start (a cost to standing, and cooperation falls for each lapsed commitment). Replaced by the new government: the player is the government's adviser, not a politician, so this is told as the incoming ministers blaming the old AI policy and bringing in their own adviser (owner's choice, 17 December 2026); the world plays on without the player (2.5).
 
+### 2.8 Windows for radical action (owner's request, 17 December 2026)
+
+For most of the decade the boldest controls on frontier AI are politically unthinkable. A **window** opens at the end of a stage when the world's political will (GP) is 3.25 or more and, in that stage or the one before, a shock has hit (a major AI incident, TP01; talks on frontier limits, TP03; a public turning point, TP05; the emergency, EV10) or harm (H) has reached 2.5. It stays open for the next two stages, and can open again. While it is open, a fourth, **radical** option appears at D04 (a verified halt above a threshold), D10 (control frontier AI like dual-use goods) and D12 (an international AI authority with inspectors), and TP03 and EV10 offer radical responses (also open when GP is 3.25 or more at the time). The briefing announces it ("The mood has shifted"), the option cards mark it, and the recap and the debrief tell when it opened and closed. Radical options cut the race's incentives far more than any other choice, and are the main route to the pause futures (S3, S4), but they are hard, depend on readiness and backing, and carry real costs. Measured with random play, a window opens in about 79% of games in the sprint, 41% in deeper trust, 24% in the wall, 18% in the power crunch and 12% in thin cooperation (`design/radical-action.md`; `rules.yaml` `radical`).
+
 ---
 
 ## 3. The world model
@@ -593,15 +597,15 @@ Decisions are numbered in campaign order: each stage's home decision is odd and 
 | Commitment | Created by | Matching options (+10, 1 less Capacity) | Breaches (Standing −0.5, GK −a little, commitment ends) |
 |---|---|---|---|
 | Testing network | D02-A | D03-A | D03-C |
-| Safety standards | D04-A | D11-B | EV01 response A, EV05 response A |
+| Safety standards | D04-A, D04-D | D11-B | EV01 response A, EV05 response A |
 | Alliance | D06-A | D07-A, D08-C | D08-A |
 | Coalition | D06-B | D07-B, D09-B, D11-B | D07-A |
 | Open standards | D02-C | D03-A, D05-C, D06-B, D09-B | D09-A |
-| Accountability compact | D10-A | D11-B | EV07 response A |
+| Accountability compact | D10-A, D10-D | D11-B | EV07 response A |
 | Partnership pledge | D01-A | D03-C, D05-A, D07-A, D09-A, D12-A | D03-A, D05-B |
 | Oversight pledge | D01-B | D03-A, D05-B, D07-C, D09-B, D11-B | D03-C, D05-A |
 | Capability pledge | D01-C | D05-C, D07-B, D09-C | D07-A, D09-A |
-| Settlement | D12-B | (the game ends) | none |
+| Settlement | D12-B, D12-D | (the game ends) | none |
 
 A breach is never closed in advance: the option card warns "This breaks the UK's commitment to …" and the player may go ahead.
 
@@ -629,7 +633,7 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
-| A Enforceable safeguards (old D04-A) | C3 | Moderate (+10 if X ≥ 3.5; −10 if P ≥ 4) | GN +some; S +some; GT (n) +a little | supporters −some | Safety | Firms (a lot) | Reduces A4 by 0.5 | Backs D04-A |
+| A Enforceable safeguards (old D04-A) | C3 | Moderate (+10 if X ≥ 3.5; −10 if P ≥ 4) | GN +some; S +some; GT (n) +a little | supporters −some | Safety | Firms (a lot) | Reduces A4 by 0.5 | Backs D04-A and D04-D |
 | B Voluntary commitments (old D04-B) | C2 | High | S +a little | none | Firms | Safety (a little) |  | Contradicts D04-A |
 | C Light-touch, pro-innovation regime (new) | B1 | High | A +some; FC (n) +a little; S −a little | Leg −a little | Firms; Challengers; Treasury | Safety (some) | Raises A4 by 0.25 | Contradicts D04-A |
 
@@ -640,6 +644,7 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 | A Binding reciprocal standards | C2 | Low–moderate | GP +some; GK +some; GT +a little; FS −a little | GK −a little; supporters −some | Allies; Safety | Firms (some); Challengers (a little) | Collective. Reduces A2 by 1. Commitment: safety standards | Backed by D03-A in place. **Closed** after D03-B or D03-C: "The UK cannot ask others to accept binding rules it has not adopted at home." |
 | B Common evaluation methods | C2 | Moderate | GT +some; GK +a little | none | Safety; Allies | Firms (a little) | Collective. Reduces A5 by 0.5 | Backed by the testing network or open standards commitment, or D01-B in place |
 | C Stay outside and keep flexibility | none | High | FC (n) +a little; A +a little | none | Firms; Treasury | Allies (some); Safety (a little) | National. Raises A2 by 0.5 | none needed |
+| D A verified halt above a threshold (radical: shown only while a window for radical action is open, 17 December 2026) | C3 | Low | FS −some; FC −some; FO −a little; GT +some; GK +some | GK −some; FS +a little | Safety; Workers | Firms (a lot); Allies (some) | Collective. Reduces A2 by 1 and A4 by 0.5. Commitment: safety standards | Backed by the testing network or open standards commitment, or D03-A in place |
 
 #### Stage 3 (2030–31): competition and alliances
 
@@ -686,7 +691,7 @@ The old D08 (an allied chip bloc, pooled public-interest compute, national acces
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
 | A One platform (old D09-A, renamed) | B2 | High | A +some; W +a little; D +some | D +some; R −some | Firms; Treasury | Challengers (some) | Raises A3 by 0.5. Programme: platform contract (ongoing: D +0.1) | Contradicts D10-A |
-| B Buy with the right to leave (portability: open standards, data that moves, a tested switching plan in every contract) | C3 B2 | Moderate | D −some; Alt +a little; R +some; GL (n) +a little | W −a little | Challengers | Firms (some); Treasury (a little) | Reduces A3 by 0.5. Operational lock-in applies. Programme: fallbacks (ongoing: R +0.1). GL: suppliers that can be replaced give better terms | Backs D10-A |
+| B Buy with the right to leave (portability: open standards, data that moves, a tested switching plan in every contract) | C3 B2 | Moderate | D −some; Alt +a little; R +some; GL (n) +a little | W −a little | Challengers | Firms (some); Treasury (a little) | Reduces A3 by 0.5. Operational lock-in applies. Programme: fallbacks (ongoing: R +0.1). GL: suppliers that can be replaced give better terms | Backs D10-A and D10-D |
 | C Back British suppliers (the government as first customer; new, replacing Retained public capability) | B3 | Moderate | Alt +some; D −a little; E +a little | W −a little; E −a little | Challengers; Workers | Firms (some); Allies (a little) | Programme: British suppliers (ongoing: Alt +0.1) | none |
 
 **D10 Cross-border resilience and provider accountability** (table; new, grown from old D10)
@@ -696,6 +701,7 @@ The old D08 (an allied chip bloc, pooled public-interest compute, national acces
 | A Provider accountability compact (shared audit, exit and continuity rules) | C2 | Low–moderate | GL +some; GK +a little; D −a little; R +a little | GK −a little | Allies; Safety | Firms (a lot) | Collective. Reduces A3 by 0.5 and A6 by 0.5. Political lock-in applies. Commitment: accountability compact | Backed by D09-B in place. **Closed** after D09-A works: "The UK cannot demand exit rights it has just signed away." |
 | B Shared contingency arrangements (old D10-C) | C2 | Moderate | R +some; GK +a little | GK −a little | Allies | Treasury (a little) | Collective | Backed by Alt ≥ 3 |
 | C Rely on provider assurances (old D10-A) | B1 | High | R +a little | (hidden: sets "weak assurances", which doubles the harm of a service disruption) | Firms; Treasury | Safety (a little); Allies (a little) | National. Half works: no change | none needed |
+| D Control frontier AI like dual-use goods (radical: shown only while a window is open) | C3 | Low–moderate | FS −some; FC −a little; GL +a lot; GT +a little | E −a little; GK −a little | Safety; Allies | Firms (a lot); Treasury (some) | Collective. Reduces A6 by 0.5. Commitment: accountability compact | Backed by D09-B in place, or the alliance or open standards commitment |
 
 #### Stage 6 (2036): renewal and settlement
 
@@ -704,7 +710,7 @@ The old D08 (an allied chip bloc, pooled public-interest compute, national acces
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
 | A Incremental reform | none | Moderate–high | GN +a little; Leg +a little | none | Firms | Safety (a little); Workers (a little) |  | none |
-| B Structural reform | C3 | Moderate (+10 if X ≥ 3.5; +10 if Support ≥ 4; −10 if P ≥ 4; −10 if D ≥ 4; the coalition commitment adds +10, 4.7) | P −some; D −a little; GN +some; GL (n) +some | supporters −some | Challengers; Safety | Firms (a lot) | Reduces A6 by 1 and A3 by 0.5. Political lock-in applies | Backs D12-B |
+| B Structural reform | C3 | Moderate (+10 if X ≥ 3.5; +10 if Support ≥ 4; −10 if P ≥ 4; −10 if D ≥ 4; the coalition commitment adds +10, 4.7) | P −some; D −a little; GN +some; GL (n) +some | supporters −some | Challengers; Safety | Firms (a lot) | Reduces A6 by 1 and A3 by 0.5. Political lock-in applies | Backs D12-B and D12-D |
 | C Coalition-led renewal | C2 | Low–moderate (+10 if Leg ≥ 3.5) | Leg +some; GN +some | Leg −a little | Workers; Safety | Treasury (some); Firms (a little) | Reduces A6 by 0.5 | Backs D12-B |
 
 **D12 Strategic settlement** (table; unchanged apart from backing)
@@ -714,6 +720,7 @@ The old D08 (an allied chip bloc, pooled public-interest compute, national acces
 | A Renew leadership strategy | B3 | Moderate | FS (n) +a little; Q (n) +a little; A +a little | E −some | Firms; Allies | Safety (some) | National | none needed |
 | B Limits backed by market access (old D12-B, recast 17 December 2026) | none | Low–moderate | GK +some; FS −some; GP +a little; GL +a little | GK −a little | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1. Commitment: settlement | Backed by D11-B or D11-C in place, or the safety standards, coalition or open standards commitment |
 | C Public-value settlement | B2 | Moderate | W +a little; Alt +a little; Leg +a little | none | Workers | Firms (some) | National | none needed |
+| D An international AI authority with inspectors (radical: shown only while a window is open) | none | Low | FS −a lot; FC −some; FO −some; GT +a lot; GK +some; GP +a little | GK −some | Safety; Challengers | Firms (a lot); Allies (some) | Collective. Reduces A2 by 1 and A4 by 1. Commitment: settlement | Backed by the safety standards, coalition or open standards commitment, or D11-B in place |
 
 **What happened to Version 3.1's other options.** Old D07-A (maintain frontier commitments) and D07-C (redirect investment) are the responses to EV02. Old D08 (economic adjustment) becomes the new surprise EV09 (4.8). Old D08-C (participatory deployment) is dropped; its effect on legitimacy is covered by D11-C.
 

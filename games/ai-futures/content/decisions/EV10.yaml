@@ -24,3 +24,19 @@ responses:
     risk: "Does little about systems abroad, and emergency powers worry people."
     stories: { works: "The UK contains the danger at home.", half: "The UK contains the danger at home, but only in part.", fails: "The powers are hard to use and the danger crosses borders." }
     works: { S: "up some", GN: "up a little", Leg: "down a little" }
+  C:
+    label: "A verified international pause"
+    what: "Seize the moment for a pause on the most powerful systems that partners can check, by tracking chips and inspecting the largest data centres, and that lasts until their safety can be shown."
+    case: "Safety groups, partners and a frightened public."
+    upside: "Stops the danger at its source and keeps it stopped."
+    risk: "Needs the great powers to accept checks, in a crisis."
+    stories: { works: "Partners agree a verified pause, and inspectors confirm it holds.", half: "A pause is agreed, but the checks are patchy.", fails: "The great powers refuse checks, and the pause falls apart." }
+    radical: true
+    onlyWhen: { any: [{ window: true }, { var: "GP", atLeast: 3.25 }] }
+    ideas: ["verification"]
+    collective: true
+    feasibility: "low-moderate"
+    works: { FS: "down a lot", FO: "down some", GK: "up some", GT: "up some", S: "up some" }
+    fails: { GK: "down a little" }
+    pleases: ["safety"]
+    angers: { firms: "a lot" }

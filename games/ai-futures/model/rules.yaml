@@ -211,6 +211,11 @@ surprises:
 # Tipping points (4.8, decided 16 December 2026): planned chance events whose effect depends on readiness.
 # Each stage, if any tipping point's prerequisites hold, one may open (chance) instead of the ordinary surprise;
 # each happens at most once, and at most max in a game. Readiness is worked out when it opens.
+# Windows for radical action (owner's request, 17 December 2026; design/radical-action.md): at the end of a stage, if
+# the world's political will (GP) is at least politicalWill and, in that stage or the one before, one of the shocks
+# happened or harm (H) reached harm, radical options (onlyWhen: { window: true }) open for the next stages.
+radical: { on: true, politicalWill: 3.25, harm: 2.5, shocks: [TP01, TP03, TP05, EV10], stages: 2 }
+
 tipping:
   chance: 0.35
   max: 2

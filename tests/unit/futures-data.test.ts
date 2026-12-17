@@ -52,10 +52,10 @@ describe('AI Futures data', () => {
     f.decisions.D02.options.A.backing = { inPlace: 'D05-A' };
     f.decisions.D04.options.B.pleases = ['nobody'];
     f.decisions.D03.options.A.feasibility = 'easy';
-    const errs = validateFutures(f).errors.join('\n');
+    const v = validateFutures(f), errs = v.errors.join('\n');
     expect(errs).toContain('D09.yaml option A works: unknown variable "Zz"');
     expect(errs).toContain('D09.yaml option B: every option must anger at least one group');
-    expect(errs).toContain('D10.yaml: a table decision needs a national option');
+    expect(v.warnings.join('\n')).toContain('D10.yaml: no national option');   // guidance, not a rule (17 December 2026)
     expect(errs).toContain('"D05-A" does not come before D02-A');
     expect(errs).toContain('pleases unknown group "nobody"');
     expect(errs).toContain('feasibility "easy" is not a level');

@@ -37,6 +37,9 @@ export interface State {
   // Every decision and surprise response in order, with what it cost and how much of that backed it (the debrief story).
   played: { stage: number; decision: string; option: string; result: Result; price: number; extra: number }[];
   occurred: { id: string; stage: number; ready?: boolean }[];
+  // Windows for radical action (owner's request, 17 December 2026): each opens after a shock while political will is high,
+  // for the stages from opened to until (rules.yaml radical).
+  windows: { opened: number; until: number; cause: string }[];
   collectiveWorked: number;
   places: Place[];                       // where the world was: the start (stage 0), then after each stage
   loopStrengths: Record<string, number>; // after tilt, from the latest world update
@@ -150,6 +153,9 @@ export function read(m: FuturesModel, st: State, id: string, level: Level = null
 }
 
 export const scenarioNow = (st: State) => st.places[st.places.length - 1];
+// Whether a window for radical action is open in the current stage.
+export const windowOpen = (st: State) => (st.windows ?? []).some((w) => st.stage >= w.opened && st.stage <= w.until);
+
 const inPlace = (st: State, key: string) => { const [d, l] = key.split('-'); const c = st.chosen[d]; return !!c && c.letter === l && c.result !== 'fails'; };
 
 // A test from the files (model/rules.yaml lists the forms). A list means all must hold.
@@ -168,6 +174,7 @@ export function holds(m: FuturesModel, st: State, t: Test | Test[] | null | unde
   if ('inPlace' in t) return inPlace(st, t.inPlace);
   if ('chosen' in t) { const [d, l] = t.chosen.split('-'); const c = st.chosen[d]; return !!c && c.letter === l && (!t.result || c.result === t.result); }
   if ('commitment' in t) return t.commitment in st.commitments;
+  if ('window' in t) return windowOpen(st) === !!t.window;
   if ('programme' in t) return st.programmes.some((p) => p.id === t.programme && p.status === 'operational' && !p.paused && !p.eroded);
   if ('occurred' in t) return st.occurred.some((o) => o.id === t.occurred);
   if ('flag' in t) return st.flags.includes(t.flag);

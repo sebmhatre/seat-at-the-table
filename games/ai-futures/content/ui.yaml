@@ -66,6 +66,12 @@ ideas:
   middlePowers:
     name: Middle powers
     text: "Countries such as the UK, Canada, Japan, South Korea and the members of the EU: they matter, but none can shape AI alone the way the US and China can. Together they hold a large share of the world's market, research and talent, enough to set terms the great powers cannot ignore. Holding them together is the hard part."
+  verification:
+    name: Verification
+    text: "How an agreement is checked, so that each side can trust the others are keeping it. Arms control relies on it: inspectors, satellite images, tracking of materials. For frontier AI it could mean tracking the advanced chips that training needs and inspecting the largest data centres. Without it, a halt or a limit is only a promise."
+  dualUse:
+    name: Dual-use controls
+    text: "Rules for goods that can serve peaceful or dangerous ends, such as certain chemicals, machine tools or nuclear materials: exporting or transferring them needs a licence, and countries outside the rules can be cut off. Advanced AI chips are already controlled this way by some countries; frontier models could be next."
   marketLeverage:
     name: Market leverage
     text: "Setting rules for a large market, so that firms that want to sell there must follow them, and often end up following them everywhere. It is how EU data-protection rules spread worldwide, sometimes called the \"Brussels effect\". Enough countries acting together could use it to make limits on frontier AI pay."
@@ -94,6 +100,8 @@ screens:
     bad: [{ from: 4, word: Very high }, { from: 3.25, word: High }, { from: 2.5, word: Moderate }, { from: 0, word: Low }]
     plain: [{ from: 4, word: Very high }, { from: 3.25, word: High }, { from: 2.5, word: Moderate }, { from: 0, word: Low }]
   brief:
+    # A window for radical action (17 December 2026; design/radical-action.md). {cause} is the shock, {when} how long.
+    window: { title: "The mood has shifted", text: "After “{cause}”, governments and the public are ready to consider what was unthinkable a year ago. Radical options are open at the international table {when}. They can change the course of the race, if the world is ready to make them stick.", harm: "the harm AI has done so far", one: "this stage", two: "this stage and the next" }
     title: "Stage {n}: {theme}"
     where: "Where the world is"
     between: "Close to {b}."
@@ -159,6 +167,7 @@ screens:
     price: Price
     leaves: "leaves {n}"
     back: Back it
+    radical: Radical
     backNote: "Each {n} extra Resources raise the chance of working by {add} points."
     respond: Respond this way
     closed: Not open
@@ -182,6 +191,8 @@ screens:
     signed: "Signed. The rest of its effect comes when it is ratified next stage, if it holds."
     next: Continue
   recap:
+    windowOpens: "The mood has shifted: radical options will be open at the international table for the next two stages."
+    windowCloses: "The moment has passed. Radical options are off the table, for now."
     title: "End of stage {n}"
     moved: "The world moved from {a} to {b}."
     stays: "The world stays in {a}."
@@ -259,6 +270,7 @@ screens:
     moved: "By the end of the stage the world had moved from {a} to {b}."
     stayed: "The world stayed in {a}."
     removed: "You lost the post, and the world played on without you."
+    windowOpened: "Then the mood shifted: for a while, options that had been unthinkable were on the table."
     replaced: "Then a new government took office. It blamed the old AI policy and brought in its own adviser, and the world played on without you."
     ending: "By {years}, the world had arrived at {named}. {description}"
     position: "The UK's place in the world at the end: {position}."

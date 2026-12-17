@@ -275,3 +275,19 @@ Tried, with little effect: expertise from the Compact (X +a little), the Compact
 ### A second way into the safety chain (17 December 2026)
 
 At the owner's choice, the open-standards commitment (from D02-C "The right to switch") now also makes D03-A "Enforceable safeguards" easier: a UK that has agreed common standards abroad finds it easier to pass enforceable rules at home. Governed expansion with backing in the shipped worlds: the wall 22% → 34%, the power crunch 17% → 32%, thin cooperation 6% → 14%, deeper trust 45% → 57% (all above where they were before the new D02). The study worlds keep the same steerable endings, with S8 at 38% in the wall and 36% in the power crunch.
+
+## Windows for radical action (17 December 2026)
+
+Built as mocked up (`design/radical-action.md`, specification 2.8): a window opens after a shock while the world's political will is 3.25 or more, for two stages; radical options appear at D04, D10 and D12, and radical responses at TP03 and EV10. Outputs in `review/batch/` (`radical.txt`, `*-radical*`).
+
+| Start world | Window opens: random / governance play | Radical options work, half work, fail: random | Same, governance play |
+|---|---|---|---|
+| The sprint | 79% / 82% | 23 / 43 / 34% | 50 / 37 / 13% |
+| Deeper trust | 40% / 51% | 29 / 40 / 31% | 66 / 27 / 7% |
+| The wall | 26% / 30% | 20 / 43 / 37% | 62 / 26 / 13% |
+| The power crunch | 19% / 26% | 14 / 64 / 21% | 58 / 33 / 9% |
+| Thin cooperation | 13% / 23% | 15 / 38 / 46% | 58 / 21 / 21% |
+
+- **The groundwork matters, as intended:** radical options work about three times as often for players who have built cooperation, testing and standing as for random play, and fail far less.
+- **Governed expansion gains** in games where a window opens and governance play takes it; the shipped worlds keep the same steerable endings (the quiet giant reaches S8 at 20% for the first time), pathways move by about a point (S8 8.6% → 9.9%), T3 holds, and the elections are as before.
+- **The pause futures (S3, S4) are still rare:** S4 appears in about 2% of governance games in the sprint and 0.2% of pathways. Radical options cut the race's strategic and commercial pull, but the pull of the race takes its largest part (scientific and other incentives stay high), so it rarely falls far enough. An open question for the owner: whether a working halt or authority should also cut the scientific pull further, or hold the race down for the rest of the game, so that the pause futures become a real if rare outcome.

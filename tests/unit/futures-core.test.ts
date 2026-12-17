@@ -553,3 +553,25 @@ describe('what backs a table option, in words (17 December 2026)', () => {
     expect(backingLine(m, backed, opt(backed, 'C'))).toBeNull();                   // national: no backing
   });
 });
+
+describe('windows for radical action (17 December 2026)', () => {
+  it('opens after a shock while political will is high, shows the radical options while open, and closes', () => {
+    const g = makeGame(m, 1, tractable);
+    expect(opt(g, 'A')).toBeDefined();
+    expect((g.current() as any).options.map((o: any) => o.letter)).toEqual(['A', 'B', 'C']);
+    // Stage 1 ends with political will high and harm at the bar: the window opens for stages 2 and 3.
+    for (let guard = 0; guard < 10 && g.st.stage === 1; guard++) {
+      if (g.current().t === 'decision' && (g.current() as any).id === 'D02') { g.st.v.GP = 4; g.st.v.H = 2.6; }
+      g.choose(g.autoChoice());
+    }
+    expect(g.st.windows).toEqual([{ opened: 2, until: 3, cause: 'harm' }]);
+    playTo(g, {}, 'D04');
+    expect((g.current() as any).options.map((o: any) => o.letter)).toEqual(['A', 'B', 'C', 'D']);
+    expect(m.options['D04-D'].radical).toBe(true);
+  });
+  it('keeps the radical options hidden when no window is open', () => {
+    const g = makeGame(m, 1, tractable);
+    playTo(g, {}, 'D04');
+    if (!g.st.windows.some((w) => g.st.stage >= w.opened && g.st.stage <= w.until)) expect((g.current() as any).options.map((o: any) => o.letter)).toEqual(['A', 'B', 'C']);
+  });
+});

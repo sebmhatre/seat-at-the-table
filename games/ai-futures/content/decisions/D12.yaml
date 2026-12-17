@@ -60,3 +60,25 @@ options:
     fails: {}
     pleases: ["workers"]
     angers: { firms: "some" }
+  D:
+    label: "An international AI authority with inspectors"
+    what: "Build a lasting institution: an international authority that licenses AI training above an agreed size, inspects data centres and tracks the chips, as the nuclear and chemical weapons inspectors do, with the most advanced work done only in a shared international lab, a CERN for frontier AI."
+    hard: "The hardest agreement of the decade: the great powers must give inspectors access and give up building the most powerful systems alone. It depends on everything built before it."
+    case: "Diplomats, scientists and safety groups, and a public shaken by what the decade has shown: some technologies are too dangerous to leave to a race."
+    upside: "The race at the frontier ends, and the most powerful AI is built in the open, under shared control."
+    risk: "If it fails, it fails publicly; secret programmes may continue; the shared lab may become a target for rivalry; the leading firms and their governments resist to the end."
+    stories: { works: "The authority is founded, inspectors begin work, and the most advanced research moves to the shared lab.", half: "The authority is founded, but some powers keep their own programmes.", fails: "The great powers refuse to give up control, and the talks end without an authority." }
+    from: "radical option (owner's request, 17 December 2026; design/radical-action.md)"
+    radical: true
+    onlyWhen: { window: true }
+    ideas: ["verification"]
+    collective: true
+    tags: ["approval", "technical"]
+    feasibility: "low"
+    works: { FS: "down a lot", FC: "down some", FO: "down some", GT: "up a lot", GK: "up some", GP: "up a little" }
+    fails: { GK: "down some" }
+    pleases: ["safety", "challengers"]
+    angers: { firms: "a lot", allies: "some" }
+    asymmetries: { A2: -1, A4: -1 }
+    commitment: "settlement"
+    backing: { any: [{ commitment: "safety_standards" }, { commitment: "coalition" }, { commitment: "open_standards" }, { inPlace: "D11-B" }] }

@@ -64,3 +64,26 @@ options:
     pleases: ["firms", "treasury"]
     angers: { allies: "some", safety: "a little" }
     asymmetries: { A2: 0.5 }
+  D:
+    label: "A verified halt above a threshold"
+    what: "Go beyond standards: partners agree to stop training AI models above an agreed size until their safety can be shown, and to let each other check, by tracking the advanced chips that such training needs and inspecting the largest data centres."
+    hard: "The great powers must accept that their rivals will also stop, and believe the checks; any one of them can walk away. Verifying it is new and untested at this scale."
+    case: "Safety groups, many scientists and the governments most shaken by the crisis: if no one can show it is safe, no one should build it. Earlier pauses on dangerous pathogen research show the idea can work."
+    upside: "The race at the frontier slows sharply, and the world gains time to learn how to control what it has built."
+    risk: "A rival or a lab breaks the halt in secret; research moves to countries outside the agreement; the leading firms fight it with everything they have; the economy loses some growth."
+    stories: { works: "Partners halt training above the threshold, and inspectors confirm that the largest data centres have stopped.", half: "The halt holds among partners, but research carries on elsewhere.", fails: "A great power refuses, and the halt collapses within months." }
+    from: "radical option (owner's request, 17 December 2026; design/radical-action.md)"
+    radical: true
+    onlyWhen: { window: true }
+    ideas: ["verification"]
+    collective: true
+    tags: ["approval", "technical"]
+    cost: { capacity: 3 }
+    feasibility: "low"
+    works: { FS: "down some", FC: "down some", FO: "down a little", GT: "up some", GK: "up some" }
+    fails: { GK: "down some", FS: "up a little" }
+    pleases: ["safety", "workers"]
+    angers: { firms: "a lot", allies: "some" }
+    asymmetries: { A2: -1, A4: -0.5 }
+    commitment: "safety_standards"
+    backing: { any: [{ commitment: "testing_network" }, { commitment: "open_standards" }, { inPlace: "D03-A" }] }

@@ -36,3 +36,20 @@ responses:
     works: {}
     pleases: ["treasury"]
     angers: { allies: "a little" }
+  C:
+    label: "Push for a verified halt"
+    what: "Use the talks to press for a verified halt on training the most powerful AI models, checked by tracking chips and inspecting the largest data centres, while the mood allows it."
+    case: "Safety groups and the governments most shaken by the crisis."
+    upside: "A chance to stop the race at the frontier, not just slow it."
+    risk: "Asking too much may wreck the talks; a halt is only as good as its checks."
+    stories: { works: "The talks agree a verified halt above an agreed threshold.", half: "The talks agree a halt in principle, with the checks left for later.", fails: "The demand for a halt breaks up the talks." }
+    radical: true
+    onlyWhen: { any: [{ window: true }, { var: "GP", atLeast: 3.25 }] }
+    ideas: ["verification"]
+    collective: true
+    cost: { capacity: 3 }
+    feasibility: "low"
+    works: { FS: "down some", FO: "down a little", GK: "up some", GT: "up some" }
+    fails: { GK: "down some" }
+    pleases: ["safety"]
+    angers: { firms: "a lot", allies: "a little" }

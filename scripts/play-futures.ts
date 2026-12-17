@@ -156,6 +156,7 @@ function briefing() {
   if (Object.keys(s.commitments).length) learn('commitments');
   if (Object.keys(s.commitments).length) out(`  Commitments: ${Object.keys(s.commitments).map((c) => `${m.commitments[c].name}${s.pending.some((p) => p.commitment === c) ? ' (signed, awaiting ratification)' : ''}`).join(', ')}`);
   if (m.rules.election?.on && m.rules.election.stages.includes(s.stage)) out('\n  ! A general election comes at the end of this stage. Public mood decides it.');
+  if ((g.st.windows ?? []).some((w) => g.st.stage >= w.opened && g.st.stage <= w.until)) out('\n  ! The mood has shifted: radical options are open at the international table this stage.');
   if (s.supportLowRun === 1) out(`\n  ! The minister: support is thin. One more stage like this and you are out.`);
 }
 
@@ -185,7 +186,7 @@ function tableSqueeze(o: OptionView): string[] {
 }
 
 function showOption(o: OptionView) {
-  const head = `  ${o.letter}  ${o.label}`;
+  const head = `  ${o.letter}  ${o.label}${m.options[o.key]?.radical ? '  [RADICAL]' : ''}`;
   if (!o.available) { out(`${head}\n     ✗ ${o.closed}`); return; }
   const ch = o.chance ? `${o.word} (${o.chance[0]}% works, ${o.chance[1]}% half, ${o.chance[2]}% fails)` : 'Certain';
   out(`${head}\n     ${ch}`);

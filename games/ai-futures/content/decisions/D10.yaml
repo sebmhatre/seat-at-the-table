@@ -66,3 +66,26 @@ options:
     pleases: ["firms", "treasury"]
     angers: { safety: "a little", allies: "a little" }
     flags: { fails: ["weak_assurances"] }
+  D:
+    label: "Control frontier AI like dual-use goods"
+    what: "Treat the most advanced chips and AI models like weapons-related goods: partners license their export and transfer, bar trade with countries and firms that do not meet agreed safety rules, and make frontier developers carry strict liability and insurance for harm, as nuclear operators do."
+    hard: "Partners must agree common lists and enforce them; trade partners left outside will retaliate; firms will look for ways around the rules."
+    case: "Security officials, safety groups and partners worried about AI falling into the wrong hands: the tools to control dangerous technology already exist, and they work best together."
+    upside: "Real leverage over who builds frontier AI and how, and firms that must account for the harm they cause."
+    risk: "Retaliation and smuggling; trade and growth suffer; firms move to countries outside the controls; it can harden the world into blocs."
+    stories: { works: "Partners license frontier chips and models together, and developers outside the rules lose access to their markets.", half: "Controls cover chips but not models, and enforcement is patchy.", fails: "Smuggling and retaliation undermine the controls, and partners drift apart." }
+    from: "radical option (owner's request, 17 December 2026; design/radical-action.md)"
+    radical: true
+    onlyWhen: { window: true }
+    ideas: ["dualUse"]
+    collective: true
+    tags: ["approval"]
+    cost: { capacity: 3 }
+    feasibility: "low-moderate"
+    works: { FS: "down some", FC: "down a little", GL: "up a lot", GT: "up a little" }
+    fails: { E: "down a little", GK: "down a little" }
+    pleases: ["safety", "allies"]
+    angers: { firms: "a lot", treasury: "some" }
+    asymmetries: { A6: -0.5 }
+    commitment: "accountability_compact"
+    backing: { any: [{ inPlace: "D09-B" }, { commitment: "alliance" }, { commitment: "open_standards" }] }

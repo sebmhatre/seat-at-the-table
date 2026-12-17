@@ -263,6 +263,7 @@ function Briefing({ m, g, seed, onGo, onEnd }: { m: FuturesModel; g: Game; seed:
   const prevV = Object.fromEntries(Object.entries(st.v).map(([k, x]) => [k, x - lastMove(g, k)])), dPrev = derived(m, prevV);
   const loops = Object.entries(st.loopStrengths).filter(([, x]) => x >= m.rules.loops.strength.none).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const commitments = Object.keys(st.commitments);
+  const win = (st.windows ?? []).find((w) => st.stage >= w.opened && st.stage <= w.until);   // a window for radical action
   const last = st.stage > 1 ? [
     ...Object.values(m.decisions).filter((x) => x.stage === st.stage - 1 && x.level).sort((a) => (a.level === 'home' ? -1 : 1)).map((x) => ({ id: x.id, result: st.chosen[x.id]?.result ?? null })),
     ...st.occurred.filter((o) => o.stage === st.stage - 1).map((o) => ({ id: o.id, result: null as string | null })),
@@ -271,6 +272,7 @@ function Briefing({ m, g, seed, onGo, onEnd }: { m: FuturesModel; g: Game; seed:
     <section>
       <h2>{fill(T.title, { n: st.stage, theme: def.theme })}</h2>
       {st.stage === 1 && <div class="fx-card"><p><b>{world.name}.</b> {world.assumption}</p><p>{world.text}</p></div>}
+      {win && <div class="fx-card fx-window"><h3>{T.window.title}</h3><p>{fill(T.window.text, { cause: win.cause === 'harm' ? T.window.harm : m.decisions[win.cause]?.title ?? win.cause, when: win.until > st.stage ? T.window.two : T.window.one })}</p></div>}
       <div class={`fx-where w${p.warning}`}>
         <p class="fx-kicker">{T.where}</p>
         <h3>{scenName(m, p.scenario)}</h3>
@@ -360,7 +362,7 @@ function OptionCard({ m, g, o: base, numbers, surprise, onChoose }: { m: Futures
   const cost = merged ? '' : [o.cost.budget ? `${m.ui.screens.header.budget} ${fill(T.of, { n: o.cost.budget, left: g.st.budget })}` : '', o.cost.capacity ? `${m.ui.screens.header.capacity} ${fill(T.of, { n: o.cost.capacity, left: g.st.capacity })}` : ''].filter(Boolean).join(' · ') || T.noCost;
   return (
     <article class={`fx-option${o.available ? '' : ' closed'}`}>
-      <header><span class="fx-letter">{o.letter}</span><h3>{o.label}</h3></header>
+      <header><span class="fx-letter">{o.letter}</span><h3>{o.label}</h3>{opt.radical && <span class="fx-radical">{T.radical}</span>}</header>
       <p class="fx-odds"><b>{o.chance ? o.word : T.certain}</b>{o.chance && numbers && <span> · {o.chance[0]}% / {o.chance[1]}% / {o.chance[2]}%</span>}{!merged && <span class="fx-cost">{cost}</span>}</p>
       {merged && <p class="fx-price"><span>{T.price}</span><Tokens n={g.st.budget} spend={o.cost.budget} /><b>{o.cost.budget || T.noCost}</b><span class="fx-small">{fill(T.leaves, { n: Math.max(0, g.st.budget - o.cost.budget) })}</span></p>}
       {!o.available && <p class="fx-alert">{o.closed}</p>}
@@ -429,6 +431,8 @@ function Recap({ m, g, onGo }: { m: FuturesModel; g: Game; onGo: () => void }) {
         <p class={st.helpAt[id] === p.stage ? 'fx-good' : 'fx-alert'}>{m.groups[id].name}: {st.helpAt[id] === p.stage ? m.groups[id].help.name : m.groups[id].trouble.name}</p>))}
       {st.ratified.length > 0 && <p class="fx-small">{fill(T.ratified, { x: st.ratified.map((c) => m.commitments[c].name).join(', ') })}</p>}
       {st.failedRatification.length > 0 && <p class="fx-small">{fill(T.failed, { x: st.failedRatification.map((c) => m.commitments[c].name).join(', ') })}</p>}
+      {(st.windows ?? []).some((w) => w.opened === p.stage + 1) && <p class="fx-alert fx-window">{T.windowOpens}</p>}
+      {(st.windows ?? []).some((w) => w.until === p.stage) && !(st.windows ?? []).some((w) => w.opened === p.stage + 1) && <p class="fx-small">{T.windowCloses}</p>}
       {el && <p class="fx-lead">{el.result === 'reelected' ? T.reelected : el.result === 'newGovernment' ? T.newGovernment : T.defeated}</p>}
       {el?.result === 'lost' ? <p class="fx-alert">{T.lostElection}</p> : st.removed && st.removedAt === p.stage && <p class="fx-alert">{T.removed}</p>}
       {g.current().t !== 'end' && !st.removed && <p class="fx-small">{fill(T.next, { b: st.budget })}</p>}

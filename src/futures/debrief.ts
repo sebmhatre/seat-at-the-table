@@ -22,12 +22,13 @@ export function decisiveMoment(m: FuturesModel, st: State) {
 }
 
 // The steps of a game, in order, each with the choice made there ("D03", "EV01", "review").
-export function steps(m: FuturesModel, seed: number, opts: GameOptions, choices: string[]): { key: string; choice: string }[] {
-  const g = makeGame(m, seed, opts), out: { key: string; choice: string }[] = [];
+export function steps(m: FuturesModel, seed: number, opts: GameOptions, choices: string[]): { key: string; choice: string; shown: string[] }[] {
+  const g = makeGame(m, seed, opts), out: { key: string; choice: string; shown: string[] }[] = [];
   for (const c of choices) {
     const s = g.current();
     if (s.t === 'end') break;
-    out.push({ key: s.t === 'review' ? `review${s.stage}` : s.id, choice: c });
+    // shown: the options on screen at that step (a radical option only while its window was open).
+    out.push({ key: s.t === 'review' ? `review${s.stage}` : s.id, choice: c, shown: s.t === 'review' ? [] : s.options.map((o) => o.letter) });
     g.choose(c);
   }
   return out;
@@ -53,8 +54,8 @@ export function playPlan(m: FuturesModel, seed: number, opts: GameOptions, plan:
 export function whatIf(m: FuturesModel, seed: number, opts: GameOptions, choices: string[], decision: string) {
   const seq = steps(m, seed, opts, choices);
   const plan = new Map(seq.map((x) => [x.key, x.choice] as [string, string]));
-  const original = plan.get(decision);
-  return m.decisions[decision].options.map((o) => {
+  const original = plan.get(decision), shown = seq.find((x) => x.key === decision)?.shown;
+  return m.decisions[decision].options.filter((o) => !shown || shown.includes(o.letter)).map((o) => {
     const p = new Map(plan); p.set(decision, o.letter);
     const g = playPlan(m, seed, opts, p);
     const e = ending(m, g.st);
