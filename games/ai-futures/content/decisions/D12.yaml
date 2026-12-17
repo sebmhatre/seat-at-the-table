@@ -26,23 +26,25 @@ options:
     pleases: ["firms", "allies"]
     angers: { safety: "some" }
   B:
-    label: "Cooperative settlement"
-    what: "Seek a lasting international settlement on frontier AI: shared limits, verification and a standing body to oversee them."
-    hard: "The great powers must accept limits together; this depends on how much trust has been built in the decade."
-    case: "Diplomats and safety groups: credible common rules can contain a destructive race."
-    upside: "A more durable international order, and a cooler race."
-    risk: "Hard to reach; security officials distrust it; it depends on earlier groundwork."
-    stories: { works: "Countries agree a lasting settlement on frontier AI.", half: "Only limited arrangements survive.", fails: "Rivalry and weak enforcement undermine the deal." }
+    label: "Limits backed by market access"
+    what: "Seek a lasting settlement on frontier AI: shared limits, verification and a standing body to oversee them. The UK and its partners make access to their markets depend on developers keeping within the limits, so the settlement has teeth before every great power signs."
+    hard: "It works only if enough of the world's market stands together, and the great powers must accept limits or be pressed into them; it depends on the trust and partners built over the decade."
+    case: "Diplomats, safety groups and middle powers: a large enough shared market can make keeping to limits pay."
+    upside: "A cooler race and a more durable order, without waiting for every great power."
+    risk: "Hard to reach; the great powers may build around it; security officials distrust it; open models released elsewhere can undercut the limits."
+    stories: { works: "Partners agree limits, and developers keep to them to stay in their markets.", half: "Limits hold in partners' markets, but the frontier moves on elsewhere.", fails: "Developers and great powers go around the partners, and the deal collapses." }
+    from: "old D12-B, recast around market access (owner's request, 17 December 2026)"
+    ideas: ["marketLeverage"]
     collective: true
     tags: ["approval"]
     feasibility: "low-moderate"
-    works: { GK: "up some", FS: "down some", GP: "up a little" }
+    works: { GK: "up some", FS: "down some", GP: "up a little", GL: "up a little" }
     fails: { GK: "down a little" }
     pleases: ["safety", "challengers"]
     angers: { allies: "some", firms: "a little" }
     asymmetries: { A2: -1 }
     commitment: "settlement"
-    backing: { any: [{ inPlace: "D11-B" }, { inPlace: "D11-C" }, { commitment: "safety_standards" }, { commitment: "coalition" }] }
+    backing: { any: [{ inPlace: "D11-B" }, { inPlace: "D11-C" }, { inPlace: "D09-B" }, { commitment: "safety_standards" }, { commitment: "coalition" }] }
   C:
     label: "Public-value settlement"
     what: "Focus on the UK's own public goals for the next decade: services, jobs, resilience and the freedom to choose, whatever the rest of the world does."

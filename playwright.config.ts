@@ -9,6 +9,8 @@ const sandboxArgs = noServer ? { launchOptions: { args: ['--no-sandbox', '--disa
 const chromiumOnly = /(visual|a11y|art-review)\.spec\.ts/;
 // The city-budget game (games/city-budget) has its own build in dist-city/ on port 4174, and its own test.
 const city = /city\.spec\.ts/;
+// AI Futures (futures/) also runs on a laptop-sized screen.
+const futures = /futures\.spec\.ts/;
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -21,6 +23,7 @@ export default defineConfig({
     // The second game, on the same small phone and on a wide screen (one column without a world picture).
     { name: 'city-360', testMatch: city, use: { ...devices['Pixel 7'], viewport: { width: 360, height: 740 }, baseURL: 'http://localhost:4174' } },
     { name: 'city-wide', testMatch: city, use: { viewport: { width: 1280, height: 800 }, baseURL: 'http://localhost:4174' } },
+    { name: 'futures-wide', testMatch: futures, use: { viewport: { width: 1280, height: 800 }, ...sandboxArgs } },
     // Cross-browser (npm run test:e2e:all; first run: npx playwright install webkit firefox).
     // Phones have no keyboard, and WebKit does not Tab to buttons by default, so no keyboard test here.
     { name: 'iphone-safari', use: { ...devices['iPhone 13'] }, testIgnore: [chromiumOnly, /keyboard\.spec\.ts/, city] },

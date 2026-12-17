@@ -3,7 +3,7 @@
 import type { Game, OptionView } from '../futures/core.ts';
 import { attribution, chanceReasons, DRIVER_PARTS } from '../futures/explain.ts';
 import type { FuturesModel } from '../futures/model.ts';
-import { derived, wordFor } from '../futures/state.ts';
+import { derived, holds, wordFor } from '../futures/state.ts';
 
 export const fill = (s: string, vals: Record<string, string | number> = {}) => String(s ?? '').replace(/\{(\w+)\}/g, (_, k) => String(vals[k] ?? ''));
 
@@ -11,6 +11,28 @@ export const fill = (s: string, vals: Record<string, string | number> = {}) => S
 export function levelWord(m: FuturesModel, id: string, x: number): string {
   const L = m.ui.screens.levels, good = m.variables[id]?.good ?? m.derived[id]?.good ?? 'none';
   return wordFor(good === 'up' ? L.good : good === 'down' ? L.bad : L.plain, x);
+}
+
+// What backs a table option at home, in words (owner's request, 17 December 2026): when it is backed, what backs it
+// ("Easier because of …"); when it is not, what would ("Would help: …"). Backing is a list of tests that must all
+// hold, each a single test or { any: [...] }; the parts are options in place, commitments and values.
+export function backingLine(m: FuturesModel, g: Game, o: OptionView): { backed: boolean; text: string } | null {
+  const tests = m.options[o.key]?.backing;
+  if (!o.backed || !tests) return null;
+  const T = m.ui.screens.decision, st = g.st;
+  const leaves = tests.flatMap((t: any) => ('any' in t ? t.any : [t]));
+  const any = tests.length === 1 && 'any' in tests[0];
+  const quote = (k: string) => `“${m.options[k]?.label ?? k}”`;
+  const part = (t: any) => ('commitment' in t ? fill(T.backingCommitment, { x: String(m.commitments[t.commitment]?.name ?? t.commitment).toLowerCase() })
+    : 'var' in t ? T.backingVars?.[t.var] ?? t.var : quote(t.inPlace));
+  // "“A” or “B” at home, or a strong ability to steer AI": options in place first, grouped, then the rest.
+  const words = (ts: any[], conj: string) => {
+    const home = ts.filter((t) => 'inPlace' in t).map((t) => quote(t.inPlace));
+    const items = [...(home.length ? [fill(T.backingHome, { x: home.join(` ${conj} `) })] : []), ...ts.filter((t) => !('inPlace' in t)).map(part)];
+    return items.length > 1 ? `${items.slice(0, -1).join(', ')}, ${conj} ${items[items.length - 1]}` : items[0] ?? '';
+  };
+  if (o.backed === 'backed') return { backed: true, text: fill(T.backedBy, { x: words(leaves.filter((t: any) => holds(m, st, t)), T.and) }) };
+  return { backed: false, text: fill(T.wouldHelp, { x: words(leaves, any ? T.or : T.and) }) };
 }
 
 // A movement as words: "up a little", from the game's effect sizes.
@@ -82,7 +104,8 @@ const inner = (m: FuturesModel, id: string) => scenName(m, id).replace(/^The /, 
 // elections, and the end. Told only from the game's own record (state.played, occurred, places, elections), so it is
 // accurate; every word comes from content/ui.yaml screens.story and the decision files.
 export function story(m: FuturesModel, g: Game, e: { named: string; scenario: string; position: string; mandate: Record<string, { verdict: string }> }) {
-  const T = m.ui.screens.story, R = m.ui.screens.recap, st = g.st, world = m.starts.worlds[st.world!];
+  const step = m.rules.resources.boost?.price ?? 1;   // Resources per step of backing
+  const T = m.ui.screens.story, st = g.st, world = m.starts.worlds[st.world!];
   // What happened: "It worked." and the option's story; a certain response has no result to announce.
   const told = (key: string, result: string) => {
     const s = (m.options[key]?.stories as any)?.[result] ?? '';
@@ -99,7 +122,7 @@ export function story(m: FuturesModel, g: Game, e: { named: string; scenario: st
       const d = m.decisions[p.decision], o = m.options[p.option];
       if (d.type === 'decision') {
         const res = p.price === 1 ? T.resOne : T.resMany;
-        const cost = p.extra ? fill(T.backed, { price: p.price, n: p.extra, res }) : p.price ? fill(T.price, { price: p.price, res }) : T.free;
+        const cost = p.extra ? fill(T.backed, { price: p.price, n: p.extra * step, res }) : p.price ? fill(T.price, { price: p.price, res }) : T.free;
         text.push(join(fill(d.level === 'home' ? T.home : T.table, { label: o.label, cost }), told(p.option, p.result)));
       } else {
         const occ = st.occurred.find((x) => x.id === p.decision && x.stage === s);
@@ -128,14 +151,14 @@ export function story(m: FuturesModel, g: Game, e: { named: string; scenario: st
     lastLoop = top?.[0] ?? null;
     if (a && b) reflect.push(a.scenario !== b.scenario ? fill(T.moved, { a: inner(m, a.scenario), b: inner(m, b.scenario) }) : fill(T.stayed, { a: inner(m, b.scenario) }));
     const el = st.elections.find((x) => x.stage === s);   // a lost election has no event of its own to tell it
-    if (el?.result === 'lost') reflect.push(R.defeated);
-    if (st.removed && st.removedAt === s) reflect.push(T.removed);
+    if (el?.result === 'lost') reflect.push(T.replaced);    // the adviser is replaced by the new government (2.7)
+    else if (st.removed && st.removedAt === s) reflect.push(T.removed);
     text.push(join(...reflect));
     paras.push({ head: fill(T.stage, { years: def.years, theme: def.theme }), text: text.filter(Boolean) });
   }
   const named = m.endings.named.find((x: any) => x.id === e.named)?.title ?? m.scenarios[e.scenario].name;
   const pos = m.endings.positions.find((x: any) => x.id === e.position)?.title ?? '';
-  const spent = st.played.reduce((t, p) => t + p.price, 0), backedTotal = st.played.reduce((t, p) => t + p.extra, 0);
+  const spent = st.played.reduce((t, p) => t + p.price, 0), backedTotal = st.played.reduce((t, p) => t + p.extra * step, 0);
   const list = Object.entries(e.mandate).map(([id, x]) => `${m.endings.mandate.aims[id].name.toLowerCase()}, ${x.verdict.toLowerCase()}`).join('; ');
   paras.push({ text: [
     fill(T.ending, { years: m.rules.stages[m.rules.stages.length - 1].years, named, description: m.scenarios[e.scenario].description }),

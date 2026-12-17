@@ -1,68 +1,70 @@
-# D01 National strategy (specification 4.7). Text is placeholder until the writing phase.
+# D01 The UK's AI strategy (specification 4.7). Redrafted 17 December 2026 from the analysis of the UK AI debate
+# (design/d01-redraft.md): three rival answers to how the UK gets AI's benefits while keeping a hand on it.
+# Governance stays B so D02's and D04's backing (D01-B in place) still holds.
 
 id: "D01"
 type: "decision"
 stage: 1
 level: "home"
-title: "National strategy"
-question: "What should the UK's national AI strategy put first?"
+title: "The UK's AI strategy"
+question: "The UK will depend on AI for growth, public services and security. How should it get the benefits while keeping a hand on it?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "The UK's AI Opportunities Action Plan (January 2025) puts growth and adoption first. The AI Security Institute tests frontier models by agreement with their developers, but has no legal powers, and the UK has no general AI law."
-stakes: "The first choice sets the direction for everything that follows. Growth, safety and public benefit compete for the same money and attention. The strategy you pick becomes a pledge: later choices that fit it come easier, and U-turns cost trust."
+today: "The UK's AI Opportunities Action Plan (January 2025) puts growth and adoption first, in partnership with the big providers. Most government AI tools run on American models. The Prime Minister's principles for human control of AI rest on voluntary standards: the AI Security Institute has no statutory powers, and there is no general AI law."
+stakes: "Working with the big firms, setting the terms and building British capability will all happen to some degree. This choice decides which comes first, and which cost the UK will bear: dependence on firms it does not control, investment that goes elsewhere, or money it may not get back. The Bank of England warns that AI investment may be a bubble, so every path is a bet. Your strategy becomes a pledge: later choices that fit it come easier, and U-turns cost trust."
 options:
   A:
-    label: "Frontier leadership"
-    what: "Put public money and policy behind the UK being one of the few places where the most advanced AI is built: national compute, deals with the leading labs, visas and tax breaks for AI talent."
-    hard: "Investors and labs have many countries to choose from, and the UK cannot outspend the US or China; success depends on whether they come."
-    case: "Industry and the security services: being at the frontier could bring lasting economic and strategic advantage."
-    upside: "Investment, talent and influence with the leading labs."
-    risk: "Costly; deepens reliance on a few big firms; safety groups will push back."
-    stories: { works: "Major labs expand in the UK and new frontier investment arrives.", half: "Promises of investment run ahead of what actually gets built.", fails: "Investors hold back. The money is spent with little to show, and the government loses face." }
-    commitment: "pledge_growth"
-    from: "old D01-A"
+    label: "Work with the big firms"
+    what: "Back businesses and public services in using the best AI available now, in close partnership with the leading American providers and labs: deals for investment and data centres, fast adoption, and light rules that keep the UK attractive."
+    hard: "Mostly in the government's hands and welcomed by business. The difficulty comes later: the more the UK relies on a few firms, the less it can say no to them."
+    case: "Business, the big providers and a Treasury looking for growth: the gains are available now, stricter rules could cost the UK access to the best models, and the UK cannot outbuild the US."
+    upside: "The fastest gains in services and productivity, and investment that arrives quickly."
+    risk: "Dependence grows each year: providers can raise prices, suffer outages or change terms, and US policy can attach conditions. Safety groups will push back."
+    stories: { works: "Leading firms expand in the UK, AI spreads through services and businesses, and productivity starts to rise.", half: "Gains arrive in a few sectors, while government grows reliant on a handful of providers.", fails: "Promised investment stalls, the gains do not appear, and the UK is left dependent with little to show." }
+    commitment: "pledge_partners"
+    from: "old D01-A and D01-C"
     tags: ["approval"]
-    cost: { budget: 3 }
-    feasibility: "moderate"
-    works: { A: "up some", D: "up a little", FS: "up a little", E: "down a little" }
-    fails: { E: "down some" }
-    supporters: "some"
-    pleases: ["firms", "allies"]
-    angers: { safety: "some" }
-    programme: { id: "frontier_programme", name: "National frontier programme", ongoing: { A: 0.1 } }
-  B:
-    label: "Governance first: a whole-of-government approach"
-    what: "Make safety, accountability and public benefit the first test for AI across government. A central unit sets the direction, every department and regulator works to the same principles, public money for AI comes with conditions, and the AI Security Institute and the regulators gain new legal powers, staff and funding."
-    hard: "It changes the direction of today's growth-first plan and needs every department to pull the same way, with money from a tight Treasury. The leading firms will lobby hard and hint at investing elsewhere."
-    case: "Regulators, the AI Security Institute and public-interest groups: AI touches every part of government, so oversight cannot sit in one institute. Set the direction before risks and dependence pile up."
-    upside: "Government that understands, tests and steers AI as one, more public trust, and credibility abroad."
-    risk: "Slow and costly; departments may resist being coordinated; the leading firms will push back; it can look as if the UK is falling behind."
-    stories: { works: "Government adopts a single direction for AI: departments and regulators share one framework, the AI Security Institute gains legal powers for the first time, and public money for AI comes with clear conditions.", half: "The direction is set on paper, but departments move at different speeds and the regulators stay stretched thin.", fails: "Departments pull in different directions, the Treasury holds back the money, and priorities drift back to growth." }
-    commitment: "pledge_governance"
-    from: "old D01-C and D02-A"
-    tags: ["approval", "technical", "safeguards"]
-    cost: { budget: 3, capacity: 2 }
-    feasibility: "moderate"
-    works: { GN: "up some", X: "up some", Leg: "up a little", GT: "up a little" }
-    fails: {}
-    supporters: "some"
-    pleases: ["safety"]
-    angers: { firms: "some" }
-    asymmetries: { A1: -0.5, A5: -0.5 }
-    programme: { id: "public_institute", name: "Whole-of-government AI governance", ongoing: { X: 0.1 } }
-  C:
-    label: "Applications with industry partners"
-    what: "Keep today's course: back businesses and public services in using AI that already exists, with the big providers as partners, and leave hard rules for later."
-    hard: "Mostly in the government's hands and popular with business; the risk is in what it leaves out, not in getting it done."
-    case: "Businesses and public services: today's AI can already improve services and productivity, so put it to work."
-    upside: "Visible gains in services and productivity, quickly; firms, workers and the Treasury like it."
-    risk: "Little independent expertise, and the UK leans further on providers it does not control."
-    stories: { works: "Useful tools spread through services and businesses, and expertise grows with them.", half: "Gains arrive, but only in a few sectors, and dependence on providers grows.", fails: "Pilots fail to scale, and the promised productivity gains do not appear." }
-    commitment: "pledge_applications"
-    from: "old D01-B and D02-B"
-    cost: { budget: 2, capacity: 1 }
+    cost: { budget: 1, capacity: 1 }
     feasibility: "moderate-high"
-    works: { A: "up some", W: "up a little", X: "up a little" }
-    half: { A: 0.25, W: 0.125, D: 0.25 }
-    fails: {}
-    pleases: ["firms", "workers", "treasury"]
-    angers: { safety: "a little" }
+    works: { A: "up some", W: "up a little", E: "up a little", D: "up a little" }
+    fails: { D: "up a little", E: "down a little" }
+    supporters: "some"
+    pleases: ["firms", "treasury", "allies"]
+    angers: { safety: "some" }
+  B:
+    label: "Set the terms"
+    what: "Turn today's voluntary safety promises into law. A new statutory AI regulator, drawing on the AI Security Institute's expertise, gains powers to check the most advanced models before release and to delay or block those that are not safe. Public money for AI comes with conditions. The UK keeps using the big providers, on terms it sets, and urges its G20 partners to do the same."
+    hard: "It changes today's voluntary course and needs Parliament's time. The firms will lobby hard, and the UK market is smaller than the EU's, where some firms have already held back products over its rules."
+    case: "The Commons business and science committee, safety campaigners and public-interest groups: if the UK is going to depend on these firms, it must be able to check them."
+    upside: "Public trust, safety, and a model others want to copy: the UK leads by example at the G20."
+    risk: "Firms may delay launching models in the UK or invest elsewhere. Writing the rules takes time, and it can look as if the UK is falling behind."
+    stories: { works: "A new AI regulator gains legal powers, firms accept the terms, and other countries ask to copy the UK's model.", half: "The law passes, but the regulators are stretched and some firms delay launches in the UK.", fails: "Firms threaten to leave, the bill is watered down, and the UK ends up with rules that bind little." }
+    commitment: "pledge_governance"
+    from: "old D01-B (whole-of-government governance), recast around the Commons committee's AI Safety and Security Bill"
+    tags: ["approval", "technical", "safeguards"]
+    cost: { budget: 1, capacity: 2 }
+    feasibility: "moderate"
+    works: { GN: "up some", S: "up a little", Leg: "up a little", GT: "up a little" }
+    fails: { A: "down a little" }
+    supporters: "some"
+    pleases: ["safety", "workers"]
+    angers: { firms: "a lot" }
+    asymmetries: { A1: -0.5, A5: -0.5 }
+    programme: { id: "public_institute", name: "AI oversight in law", ongoing: { GN: 0.1 } }
+  C:
+    label: "Build British capability"
+    what: "Build enough British capability that the UK's most critical systems do not depend on any one foreign firm: public compute in AI Growth Zones, a much larger sovereign AI fund for UK models and firms, and UK-run capacity for critical public services. The rest of the economy still uses the big providers."
+    hard: "It needs billions beyond today's £500m and years before it pays off. The UK still depends on foreign chips, and must build where it can win rather than try to match the US."
+    case: "UK tech firms and their industry body, who call reliance on foreign AI a national resilience risk, and those alarmed that most government AI runs on American models: a country that cannot run its own critical systems has little say over them."
+    upside: "Resilience, real alternatives, and a stronger hand in negotiating with providers and allies."
+    risk: "The most expensive path, and the most exposed if the AI boom turns to bust. It may end up a thin British layer on American hardware, and the big providers and Washington may cool."
+    stories: { works: "British compute and models run critical public services, and providers start offering the UK better terms.", half: "Capacity is built, but slowly, and most critical systems still run on foreign platforms.", fails: "Costs overrun, the capacity is soon outdated, and the Treasury pulls the plug." }
+    commitment: "pledge_capability"
+    from: "new (sovereign capability), 17 December 2026"
+    tags: ["approval"]
+    cost: { budget: 3, capacity: 1 }
+    feasibility: "moderate"
+    works: { Alt: "up some", X: "up a little", D: "down a little", E: "down a little", GL: "up a little" }
+    fails: { E: "down some" }
+    pleases: ["challengers"]
+    angers: { treasury: "some", firms: "a little" }
+    programme: { id: "sovereign_capability", name: "British AI capability", ongoing: { Alt: 0.1 } }

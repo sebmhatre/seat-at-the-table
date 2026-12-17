@@ -99,6 +99,13 @@
 .fx-option details { border-top: 1px solid var(--line); padding-top: 8px; margin: 4px 0 4px; font-size: .95rem; }
 .fx-option summary { cursor: pointer; color: var(--accent); font: 600 .9rem var(--f-display); min-height: 32px; display: flex; align-items: center; }
 .fx-option details[open] summary { margin-bottom: 8px; }
+.fx-idea { border-left: 3px solid var(--accent); padding-left: 10px; }
+/* A chevron on every "more" toggle, so it reads as something to open (owner's playtest note, 17 December 2026). */
+.fx-option summary { list-style: none; }
+.fx-option summary::-webkit-details-marker { display: none; }
+.fx-option summary::before { content: ''; flex: none; width: .5em; height: .5em; margin: 0 .65em 0 .15em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+.fx-option details[open] > summary::before { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .fx-option summary::before { transition: none; } }
 .fx-option .fx-btn { margin-bottom: 0; }
 
 /* Resources as tokens, the price on each option, and backing a choice */
@@ -174,3 +181,8 @@
   .fx-option .fx-btn { width: 100%; }
   .fx-sheet-bg { align-items: center; } .fx-sheet { border-radius: 18px; }
 }
+
+/* The feedback card on the ending (17 December 2026) */
+.fx-feedback { border: 2px solid var(--accent); }
+.fx-feedback a.fx-btn { display: block; text-align: center; text-decoration: none; }
+.fx-code { font-family: ui-monospace, monospace; font-size: .85rem; word-break: break-all; background: var(--line); padding: 1px 5px; border-radius: 5px; }

@@ -12,7 +12,7 @@ export interface OptionView {
   letter: string; key: string; label: string;
   available: boolean; closed: string | null;     // why it is closed (lock-in, contradiction or cost), or null
   chance: [number, number, number] | null;        // works, half, fails in percent; null when certain
-  boostMax: number;                               // how many extra Resources can back it (each raises the odds), 0 if none
+  boostMax: number;                               // how many steps of backing it can take (each raises the odds), 0 if none
   word: string | null;                            // the chance word (G1)
   modifiers: { why: string; add: number }[];      // what moved the chance, for the learning mode and tests
   cost: { budget: number; capacity: number };
@@ -99,7 +99,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   const asymBump = (a: string, d: number) => { st.asym[a] = clamp(st.asym[a] + d, 1, 5); };
 
   // Feasibility (4.4): the level, then every modifier, moved point by point within the floors.
-  // extra: Resources spent to back the option, each worth rules.resources.boost.add points.
+  // extra: steps of backing, each costing rules.resources.boost.price Resources (1 if unset) and worth boost.add points.
   function chance(o: Option, level: Level, extra = 0): { chance: [number, number, number] | null; mods: { why: string; add: number }[] } {
     if (!o.feasibility) return { chance: null, mods: [] };
     const r = m.rules, mods: { why: string; add: number }[] = [];
@@ -139,14 +139,15 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
   }
 
   function view(d: Decision, o: Option, level: Level, extra = 0): OptionView {
-    const c = chance(o, level, extra), base = costNow(m, st, o), cost = { budget: base.budget + extra, capacity: base.capacity };
+    const step = m.rules.resources.boost?.price ?? 1;
+    const c = chance(o, level, extra), base = costNow(m, st, o), cost = { budget: base.budget + extra * step, capacity: base.capacity };
     const closed = closedWhy(o);
     const afford = cost.budget <= st.budget && cost.capacity <= st.capacity;
     return {
       letter: o.letter, key: o.key, label: o.label,
       available: !closed && afford, closed: closed ?? (afford ? null : (m.ui?.closed?.cost ?? 'Not enough Budget or Capacity.')),
       chance: c.chance, word: c.chance ? wordFor(m.rules.feasibility.words, c.chance[0]) : null, modifiers: c.mods, cost,
-      boostMax: c.chance && m.rules.resources.boost ? Math.max(0, Math.min(m.rules.resources.boost.max, st.budget - cost.budget)) : 0,
+      boostMax: c.chance && m.rules.resources.boost ? Math.max(0, Math.min(m.rules.resources.boost.max, Math.floor((st.budget - cost.budget) / step))) : 0,
       backed: o.collective && o.backing && d.type === 'decision' ? (holds(m, st, o.backing, level) ? 'backed' : 'unbacked') : null,
       matches: matching(m, st, o), breaches: breaching(m, st, o), pleases: o.pleases, angers: o.angers,
     };
@@ -319,6 +320,7 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     set('H', v.H + tg.harm, 'consequence', 'harm');
     set('W', v.W + c.welfare.rate * (tg.W - v.W), 'consequence', 'welfare');
     set('R', v.R + c.resilience.rate * (tg.R - v.R), 'consequence', 'resilience');
+    if (c.finances) set('E', v.E + c.finances.rate * (tg.E - v.E), 'consequence', 'finances');
     st.rose = { A: st.v.A - before.A, Q: st.v.Q - before.Q };
     const loc = locate(m, st.v);
     const lvl = warningLevel(m, st, loc.scenario);
@@ -396,7 +398,8 @@ export function makeGame(m: FuturesModel, seed: number, opts: GameOptions = {}) 
     const E = m.rules.election;
     if (!electionDue()) return null;
     const s = publicMood(m, st);
-    const result = s < E.loseAt ? 'lost' : s >= E.reelectAt ? 'reelected' : 'newGovernment';
+    const at = E.byStage?.[st.stage] ?? E;   // each election has its own bars: the first is harder to lose
+    const result = s < at.loseAt ? 'lost' : s >= at.reelectAt ? 'reelected' : 'newGovernment';
     st.elections.push({ stage: st.stage, result, mood: s });
     st.election = result;
     if (result === 'lost') { st.removed = true; st.removedAt = st.stage; return null; }

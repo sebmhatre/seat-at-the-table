@@ -10,6 +10,23 @@ const End = ({ bg, children }: { bg: string; children: ComponentChildren }) => <
 const Town = ({ x, n = 3, gap = 26, lit = true }: { x: number; n?: number; gap?: number; lit?: boolean }) => (
   <g>{Array.from({ length: n }, (_, i) => <House x={x + i * gap} y={138} w={20} h={16} lit={lit} roof={[C.coral, C.amber, C.ground2][i % 3]} />)}</g>
 );
+// A rocket with an AI chip in its window, nose up at y - 42, tail at y + 16; for acceleration under pressure.
+const Rocket = ({ x, y, rot = 0 }: { x: number; y: number; rot?: number }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <path d="M-6 16 Q0 40 6 16Z" fill={C.amber} /><path d="M-3 16 Q0 30 3 16Z" fill={C.amber2} />
+    <path d="M-9 2 L-20 20 L-8 16Z M9 2 L20 20 L8 16Z" fill={C.coral} />
+    <path d="M0 -42 C13 -28 13 0 9 16 H-9 C-13 0 -13 -28 0 -42Z" fill={C.card} />
+    <circle cx="0" cy="-14" r="8" fill={C.ink2} /><Chip x={-4.5} y={-18.5} s={9} fill={C.amber} core={C.amber2} />
+  </g>
+);
+// A flower whose head is a chip, on a stem from the ground at y up to top; for governed expansion.
+const ChipFlower = ({ x, top, y = 140 }: { x: number; top: number; y?: number }) => (
+  <g>
+    <path d={`M${x} ${y} V${top + 8}`} stroke={C.ground2} stroke-width="3" />
+    <path d={`M${x} ${(y + top) / 2 + 6} q-10 -2 -12 -10 q10 0 12 8z M${x} ${(y + top) / 2 + 14} q10 -2 12 -10 q-10 0 -12 8z`} fill={C.ground2} />
+    <Chip x={x - 8} y={top - 8} s={16} fill={C.coral} core={C.amber2} />
+  </g>
+);
 // A chess king, for the managed rivalry.
 const King = ({ x, fill }: { x: number; fill: string }) => (
   <g><path d={`M${x - 12} 76 h24 l-4 -6 h-16z`} fill={fill} /><path d={`M${x - 8} 70 l4 -30 h8 l4 30z`} fill={fill} /><circle cx={x} cy="36" r="7" fill={fill} />
@@ -196,6 +213,61 @@ export const ENDINGS: Record<string, () => JSX.Element> = {
       <path d="M142 86 l12 -8 l12 6 l14 -10 l12 4" fill="none" stroke={C.coral} stroke-width="2.4" />
       <Person x={124} y={140} fill={C.coral} /><Person x={212} y={140} fill={A.ink} />
       <path d="M40 112 l6 6 l12 -14" fill="none" stroke={S.ink} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </End>
+  ),
+  // The four worlds without a named ending of their own (owner's request, 17 December 2026): when the world ends in
+  // one of them but meets none of its named endings' conditions, the ending shows the world's own picture.
+  // Acceleration under governance pressure: an AI rocket climbs fast while people on the ground hold it by ropes,
+  // leaning back with all their weight: no one yet knows who will win.
+  'ending-S2': () => (
+    <End bg={C.sky}>
+      <path d="M196 34 l18 -12 M204 46 l18 -10 M186 26 l12 -16" stroke={C.card} stroke-width="3" stroke-linecap="round" opacity=".8" />
+      {[34, 70, 106].map((px) => <path d={`M${px + 4} 118 L162 71`} stroke={C.ink2} stroke-width="2.2" />)}
+      <Rocket x={170} y={60} rot={35} />
+      {[34, 70, 106].map((px, i) => <g transform={`rotate(-18 ${px} 142)`}><Person x={px} y={142} s={1.35} fill={[C.coral, A.ink, C.ground2][i]} /></g>)}
+    </End>
+  ),
+  // The expensive race: two robots sprint for a finish line that carries a price tag, shedding coins as they run.
+  'ending-S5': () => (
+    <End bg={C.dawn}>
+      <path d="M0 140 H240" stroke={C.card} stroke-width="3" />
+      <path d="M212 140 V70 M232 140 V70" stroke={C.ink} stroke-width="3" /><path d="M212 84 Q222 90 232 84" stroke={C.coral} stroke-width="3" fill="none" />
+      <path d="M222 70 V48" stroke={C.ink2} stroke-width="1.5" />
+      <g transform="rotate(-12 222 34)"><path d="M208 22 h22 l8 12 l-8 12 h-22z" fill={C.amber} /><circle cx="232" cy="34" r="2.5" fill={C.card} /><Coin x={218} y={34} r={6} /></g>
+      <g transform="rotate(-14 158 140)"><Robot x={158} y={140} s={0.95} fill={C.coral} /></g>
+      <g transform="rotate(-14 114 140)"><Robot x={114} y={140} s={0.95} fill={A.ink} /></g>
+      <path d="M84 82 h-20 M88 98 h-26 M132 76 h-14" stroke={C.ink3} stroke-width="3" stroke-linecap="round" />
+      <Coin x={74} y={128} r={5} /><Coin x={54} y={134} r={5} /><Coin x={36} y={126} r={4.5} /><Coin x={18} y={133} r={4.5} /><Coin x={96} y={132} r={4} />
+    </End>
+  ),
+  // Ungoverned expansion: cables grow out of a data centre like vines, creeping over the town's roofs, with no fence
+  // and no gardener.
+  'ending-S7': () => (
+    <End bg={C.bg}>
+      <rect x="12" y="96" width="76" height="44" rx="2" fill={C.ink} /><path d="M12 96 l8 -10 h60 l8 10z" fill={C.ink2} />
+      {[22, 38, 54, 70].map((rx) => <g><rect x={rx} y="104" width="10" height="30" rx="1" fill={C.ink2} /><circle cx={rx + 5} cy="110" r="1.6" fill={C.amber} /><circle cx={rx + 5} cy="118" r="1.6" fill={C.light} /><circle cx={rx + 5} cy="126" r="1.6" fill={C.amber} /></g>)}
+      <Town x={116} n={4} gap={28} />
+      <g fill="none" stroke={C.ink2} stroke-width="3.5" stroke-linecap="round">
+        <path d="M60 100 C70 60 110 50 130 104" /><path d="M48 100 C60 40 150 30 158 104" /><path d="M72 100 C100 70 170 60 188 106" />
+        <path d="M36 100 C40 20 200 10 214 106" /><path d="M84 112 C110 112 112 126 124 126" />
+      </g>
+      <Chip x={124} y={96} s={10} fill={C.coral} core={C.amber2} /><Chip x={152} y={96} s={10} fill={C.coral} core={C.amber2} />
+      <Chip x={182} y={98} s={10} fill={C.coral} core={C.amber2} /><Chip x={208} y={98} s={10} fill={C.coral} core={C.amber2} />
+      <Chip x={104} y={52} s={8} fill={C.coral} core={C.amber2} /><Chip x={150} y={30} s={8} fill={C.coral} core={C.amber2} />
+    </End>
+  ),
+  // Governed expansion: AI grows like a tended garden: chip-flowers of every height inside a neat fence, watered by
+  // a gardener, with the town lit up behind.
+  'ending-S8': () => (
+    <End bg={C.sky}>
+      <Town x={190} n={2} gap={24} />
+      <ChipFlower x={40} top={78} /><ChipFlower x={66} top={62} /><ChipFlower x={92} top={86} /><ChipFlower x={118} top={70} />
+      <g fill={C.card}>{Array.from({ length: 17 }, (_, i) => <path d={`M${12 + i * 13} 142 v-22 l4 -5 l4 5 v22z`} />)}</g>
+      <path d="M10 126 H236 M10 136 H236" stroke={C.card} stroke-width="3" />
+      <Person x={176} y={142} s={1.6} fill={C.coral} />
+      <path d="M170 104 L160 96" stroke={C.coral} stroke-width="5" stroke-linecap="round" />
+      <g transform="rotate(-18 150 92)"><path d="M140 84 h22 v16 h-22z" fill={C.ground2} /><path d="M140 88 L124 78" stroke={C.ground2} stroke-width="4" stroke-linecap="round" /><path d="M162 86 q8 0 6 10" fill="none" stroke={C.ground2} stroke-width="3" /></g>
+      <g fill={C.sea}><circle cx="124" cy="86" r="2" /><circle cx="120" cy="94" r="2" /><circle cx="127" cy="98" r="2" /><circle cx="122" cy="104" r="2" /></g>
     </End>
   ),
 };

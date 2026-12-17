@@ -31,18 +31,19 @@ commitments:
 
   # Domestic pledges (realism round, 16 December 2026): the national strategy (D01) is a pledge. Options that fit it
   # are easier; options that contradict it are a U-turn (model/rules.yaml commitments.pledgeBreach).
-  pledge_growth:
-    name: Growth pledge
+  # Redrafted 17 December 2026 (design/d01-redraft.md): each pledge pulls one way across the decade.
+  pledge_partners:
+    name: Partnership pledge
     pledge: true
-    matches: [D03-C, D05-A, D07-A, D12-A]
-    breaches: [D03-A, D05-B, D11-B]
+    matches: [D03-C, D05-A, D07-A, D09-A, D12-A]
+    breaches: [D03-A, D05-B]
   pledge_governance:
-    name: Governance pledge
+    name: Oversight pledge
     pledge: true
-    matches: [D03-A, D05-B, D09-C, D11-B]
-    breaches: [D03-C, D05-A, D09-A]
-  pledge_applications:
-    name: Applications pledge
+    matches: [D03-A, D05-B, D07-C, D09-B, D11-B]
+    breaches: [D03-C, D05-A]
+  pledge_capability:
+    name: Capability pledge
     pledge: true
-    matches: [D03-B, D07-A, D09-A]
-    breaches: [D03-A, D12-A]
+    matches: [D05-C, D07-B, D09-C]
+    breaches: [D07-A, D09-A]

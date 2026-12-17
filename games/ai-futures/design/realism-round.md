@@ -132,3 +132,125 @@ After Budget and Capacity were merged into Resources (start 10, about 6 a stage,
 - **Backing is used a lot:** 45–80% of decisions are backed. It may be too cheap to be a hard choice; a calibration question (price 2 per +10, or a cap of 1).
 - **Pathways** (12,000): governed expansion rises from 4.9% to 8.0% of all pathways, partly from the earlier election-stage fix. The computer players do not back choices there.
 - **T3 holds;** the elections behave as before (a new government in about two thirds; the post is never lost; a new government almost never undoes a governed world).
+
+## Batch test: the new D01 and D08 (17 December 2026)
+
+After the D01 redraft (`design/d01-redraft.md`: work with the big firms, set the terms, build British capability, each with its own pledge) and the new D08 (open models from China). Outputs in `review/batch/` (`*-d01*`, `d01*.txt`).
+
+**The study worlds** (players aiming at each ending; last batch → now):
+
+| World | S1 | S2 | S5 | S6 | S7 | S8 | Steerable at 25% |
+|---|---|---|---|---|---|---|---|
+| The sprint | 79 → 73 | 32 → 38 | 29 → 27 | 17 → 21 | 0 | 1 → 2 | S1 S2 S5 |
+| The wall | 0 | 0 | 53 → 51 | 8 → 9 | 59 → 56 | 25 → **35** | S5 S7 S8 |
+| The power crunch | 0 | 0 | 83 → 76 | 8 | 48 | 21 → **31** | S5 S7 S8 (S8 now at 25%) |
+| Thin cooperation | 6 → 2 | 0 | 87 → 85 | 7 → 9 | 26 → 24 | 4 → 2 | S5 (S7 just under, at 24%) |
+| Deeper trust, worried | 6 → 5 | 6 → 4 | 66 → 63 | 41 → 42 | 31 | 32 → 34 | S5 S6 S7 S8 |
+| The quiet giant | 27 → **17** | 13 → 9 | 83 → 82 | 40 → 46 | 7 → 8 | 10 → 11 | S5 S6 (**lost S1**) |
+
+**The shipped start worlds, players who back their choices** (last batch → now): governed expansion (S8) rises again, wall 39 → 48, power crunch 31 → 41, deeper trust 44 → 46; the sprint's S2 32 → 46. Cost closes an option as often as before (random 19%, S8 seeker 12%); backing is used a little more (random 56%, odds-reader 89%).
+
+**D01's three strategies** (all five shipped worlds pooled):
+
+| D01 | Seekers reach their aim: S1 / S5 / S7 / S8 | UK at the end (random players): resilience, alternatives, dependence, finances, welfare | Standing | Rule-maker |
+|---|---|---|---|---|
+| A Work with the big firms | 14 / 62 / 37 / 28 | 2.48, 2.32, 4.73, **1.71**, 3.05 | 3.08 | 1% |
+| B Set the terms | 12 / 65 / 39 / **36** | 2.56, 2.39, 4.65, 1.52, 3.08 | **3.35** | 4% |
+| C Build British capability | 11 / 56 / 34 / 27 | **2.73, 2.77, 4.57**, 1.41, 2.86 | 3.26 | **6%** |
+
+- **Each strategy has its own signature.** A gives the most adoption and the best finances. B gives the most governance, safety, trust and standing. C gives the most resilience, alternatives and expertise, the least dependence and the most rule-maker positions, at the cost of finances and welfare.
+- **D01 alone barely changes where the world ends** (random players: within 3 points for every ending). That is as intended: it is one decision of twelve.
+- **C is the weakest for reaching an ending** and the computer seekers never choose it. They judge options only by the three world forces, and C works on the UK's own measures. Players who value resilience or the UK's position have a reason to choose it; players aiming at an ending do not. A design question for the owner.
+- **Pledges:** a random player breaks the pledge in 36–44% of games. A fitting option comes up in 90% (partnership), 83% (oversight) and 63% (capability) of games: the capability pledge has the fewest matches.
+- **The quiet giant lost S1 at 25%** (27 → 17%): with D01-A no longer the frontier option, fewer games race all the way.
+- **Pathways** (12,000): endings move by 2 points or less (S1 29.4 → 27.3, S5 29.6 → 31.0, S7 8.8 → 10.0, S8 8.0 → 7.8). **T3 holds** (100%).
+- **Elections:** a new government in 61% at stage 2 and 56% at stage 5 (was about two-thirds); governed worlds still survive a change of government (96%); **the post is still never lost.**
+
+### D01-C given a world effect (17 December 2026)
+
+At the owner's choice, D01-C now raises regulatory leverage (GL +a little, through the national share), and room to differ starts at Alt 3 instead of 3.5. Outputs in `review/batch/` (`*-c.txt`, `pathways-c.json`).
+
+- **Room to differ now fires.** Alternative providers reach 3 in 40% of games after D01-C (10% after A, 15% after B); at the old bar of 3.5 it fired in 2–3% of games overall.
+- **C now competes as a route to an ending, but B is still the best route to governed expansion.** With D01 forced, seekers reach S8 in 36% of games after B, 28% after C (was 27%) and 28% after A; S5 after C rises from 56% to 59%.
+- **A side effect in the computer players:** seekers aiming at S2, S6 and S8 now choose C every time (before: B every time). They look one choice ahead, and C's leverage moves the world's ability to steer more, on expected odds, than B's governability. Over a whole game this is a worse choice for them (S8 36% after B, 28% after C), so their results fall: governed expansion in the shipped worlds with backing, wall 48 → 42%, power crunch 41 → 26%; cost now closes an option for the S8 seeker in 27% of decisions (was 12%), since C costs 4. **This is a limit of the seeker, not of the game.** The forced comparison above is the fair measure; real players weighing the decade should still prefer B for S8.
+- **Study worlds** (last run → now): the wall S8 35 → 30%, thin cooperation S7 24 → 26% (back at 25%), deeper trust S6 42 → 38%, the quiet giant S6 46 → 49%. Steerable endings at 25% unchanged except thin cooperation regaining S7.
+- **The UK's measures and positions** after D01-C are as before (resilience 2.73, alternatives 2.77, rule-maker 5%).
+- **Pathways** (12,000): within half a point of the last run. **T3 holds.** Elections: a new government in 66% and 64%; the post is still never lost.
+- **Decision:** the owner kept both changes (17 December 2026). The seeker is left as it is; read seeker results for D01 with its preference for C in mind.
+
+## Elections rebuilt (17 December 2026)
+
+At the owner's request: public mood is now half the UK's five measures and half the six groups (weights in specification 2.7), and each election has its own bars, so the first is very hard to lose and the second hard but easier. The old mood never fell below 2.17, under the losing bar of 2.1, so the post was never lost. The new mood is just as bunched (the middle half of games within about 0.15), so the bars were set from its measured spread. Outputs in `review/batch/` (`mood-new.txt`, `elect-new2.txt`, `*-elect*`).
+
+**The shipped start worlds** (2,000 games per player, backing their choices):
+
+| Player | First election: re-elected / new government / lost | Second election | Post lost in the game |
+|---|---|---|---|
+| Random | 41 / 59 / 0.5% | 37 / 60 / 3.4% | 3.9% |
+| Reads the odds | 80 / 20 / 0% | 69 / 31 / 0.3% | 0.3% |
+| Always option A | 39 / 60 / 1.1% | 19 / 77 / 3.6% | 4.8% |
+| Aiming at S1 / S5 / S7 | about 67 / 33 / 0.3–0.5% | 36–50 / 48–61 / 1.5–2.7% | 1.9–3.0% |
+| Aiming at S8 | **4** / 95 / 0.3% | 15 / 82 / 2.9% | 3.3% |
+
+- **The targets are met:** the first election is lost in about 1 game in 200 with random play, the second in about 1 in 30, and a careful player almost never loses.
+- **Governance-first play is rarely re-elected** (4% at the first election for the S8 seeker): its choices anger the firms and the Treasury, who now count in the vote, and it spends on safeguards rather than welfare. It still almost never loses the post.
+- **In the narrative pathways** (12,000 games from the study starts, with every candidate surprise switched on, a harsher set than the shipped game) the post is lost in 16% of games, 13% at the second election. A stress test, not what players meet; worth watching if more shocks are switched on.
+- **Endings barely move** (pathways within half a point; study and shipped worlds within a few points, with the same endings steerable). A governed world still keeps its governed ending after the second election in 94–96% of games, whoever wins.
+
+## The middle-power route (17 December 2026)
+
+At the owner's request, four options were recast around interoperability, open source, joint buying and middle powers: D05-C "Open and interoperable market", D06-B "A middle-power coalition for open AI", D09-B "Buy open, buy together" and D12-B "Limits backed by market access" (D09-B in place now backs D12-B). The tension between open source and slowing the frontier is kept light: D05-C's text says open models cut both ways, and its world effects are small and opposite: a brake (FC −a little, because many open models are distilled from frontier ones, so the leaders cannot keep the full reward of racing; and less dependence, D −some and Alt +some, leaves governments freer to rein the leaders in) against a spread (GT −a little: capability that cannot be recalled is harder to govern). Outputs in `review/batch/` (`route.txt`, `*-route*`).
+
+**Random players, all five shipped worlds, 1,500 games each** (endings; world values at the end):
+
+| Forced choices | S5 | S6 | S7 | S8 | Pull of the race (F) | World's ability to steer (G) | Alternatives | Dependence |
+|---|---|---|---|---|---|---|---|---|
+| None | 50% | 5% | 25% | 4% | 3.49 | 2.41 | 2.45 | 4.69 |
+| D05-C open market | 47% | 6% | 26% | 4% | 3.47 | 2.42 | 2.64 | 4.56 |
+| D05-B competition | 47% | 7% | 26% | 4% | 3.47 | 2.42 | 2.46 | 4.70 |
+| D05-A champions | 51% | 5% | 25% | 3% | 3.53 | 2.37 | 2.30 | 4.77 |
+| **The middle-power route** (D05-C, D06-B, D09-B, D12-B) | **44%** | **8%** | **26%** | **6%** | **3.39** | **2.50** | **2.62** | **4.43** |
+| The alliance route (D05-A, D06-A, D09-A, D12-A) | 53% | 5% | 22% | 4% | 3.56 | 2.38 | 2.09 | 4.92 |
+
+- **The open-source tension is balanced, as intended.** D05-C and D05-B leave the race and the world's steering almost identical (F 3.47 both; GT 3.33 against 3.36): neither the brake nor the spread of capability dominates. What D05-C adds is the UK's own alternatives (2.64 against 2.46) and less dependence.
+- **The route is a real strategy without being a sure thing.** Following it cools the race and raises the world's ability to steer more than any single choice, and moves games from the expensive race towards the governed endings (S5 −9 points against the alliance route, S6 +3, S7 +4, S8 +2), with far more alternatives and less dependence.
+- **Nothing else moves much:** the study and shipped worlds keep the same steerable endings (the quiet giant S6 up to 54%); pathways within about 1.5 points; elections as before (random play loses the post in 3.8% of games).
+
+## Public finances and the vote (17 December 2026)
+
+Financial health started at 2.5 and ended around 1.5 in almost every game: nothing let it recover, the race loop (L2) drained it by about 0.5 a game and tipping points by about 0.3. Low finances also cut Resources, welfare and the vote. At the owner's choice:
+
+- **A recovery rule:** each stage finances move 20% of the way towards 2.5 + 0.5 × (A − 3), so they recover when AI is widely used (`rules.yaml` `consequences.finances`).
+- **A smaller race drain:** L2 now costs E −0.05 a stage, not −0.15, since most of the race's money is private.
+- **The vote, rebalanced first** (owner's request): voters over lobbies (firms and the Treasury 0.10 each, workers 0.35, safety groups 0.20; welfare 0.35, safety 0.25, finances 0.15), so governance-first play is re-elected as often as other play. The bars were then reset to the new spread (first election: re-elected at 2.88, lost below 2.57; second: 2.86 and 2.57).
+
+**Finances at the end** (shipped worlds, players backing their choices): random 2.57, reads the odds 2.80, aiming at S1 2.62, S5 2.61, S7 2.52, S8 2.19 (was about 1.2–1.6 for all). Governance-first play ends lowest, as it spends on oversight and angers the firms, but no longer collapses.
+
+**Elections** (1,500 games per player; re-elected / new government / lost at the first, then the second election):
+
+| Player | First | Second |
+|---|---|---|
+| Random | 37 / 63 / 0.5% | 41 / 56 / 3.0% |
+| Reads the odds | 16 / 84 / 0.1% | 27 / 73 / 0.3% |
+| Aiming at S8 | 37 / 63 / 0.1% | 44 / 55 / 1.5% |
+| Aiming at S1, S5, S7 | 56–65 / 35–44 / 0.3% | 40–56 / 44–59 / 0.6–0.9% |
+
+- **Endings barely move:** the study and shipped worlds keep the same steerable endings; pathways within about 1.2 points. **T3 holds.** In the stress-test pathways the post is now lost in 7% of games (was 16%).
+- **Resources loosen:** cost closes an option less often (random 19% → 13%), and a player who reads the odds holds about 9 Resources at a home decision and backs 97% of choices. Backing is now clearly too cheap: the open calibration question (price 2 per +10, or a cap of 1) matters more.
+
+## Backing priced at 2 Resources for 15 points (17 December 2026)
+
+Once finances recovered, backing was too cheap: a player who reads the odds held about 9 Resources at a home decision and backed 97% of choices. Five settings were tried in the shipped worlds (`review/batch/res-boost-*.txt`); `boost.price` is new (Resources per step of backing).
+
+| Setting | Odds-reader backs | Random backs | Governed expansion with backing: wall / power crunch |
+|---|---|---|---|
+| 1 for 10, up to 2 (before) | 97% | 62% | 44% / 32% |
+| 1 for 10, up to 1 | 99% | 71% | 37% / 28% |
+| 2 for 10, up to 2 | 64% | 41% | 32% / 23% (lost at 25%) |
+| 2 for 10, up to 1 | 78% | 44% | 32% / 22% |
+| **2 for 15, up to 2 (chosen)** | **65%** | **41%** | **32% / 25%** |
+| 2 for 20, up to 1 | 79% | 45% | 34% / 28% |
+
+- **Chosen: 2 Resources for 15 points, up to two steps.** Backing becomes a real choice (about two in three for a careful player), the toggle still offers a range (+0, +2, +4), cost closes options about as often as before (random 11%), and governed expansion stays within reach at 25% in both the wall and the power crunch.
+- A cap of 1 alone changes nothing: the price, not the number of steps, was the problem.
+- The browser test now starts from a fixed random sequence, so a run is repeatable (one run had lost the post early and played too few screens to pass).

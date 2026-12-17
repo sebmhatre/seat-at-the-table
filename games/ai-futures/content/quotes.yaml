@@ -3,6 +3,8 @@
 # where it may appear; moments: the register's own list (briefings, endings and others are not yet wired in).
 # Fact-checked 16 December 2026 (design/fact-check.md): wording and sources corrected where the check found slips;
 # Q035 removed (its report could not be found). Every quotation stays unverified until checked against its source.
+# confirmed: the fact check found the wording in, or attributed by, the source (by search, not yet word for word against
+# the document). Only confirmed or verified quotations are shown in the game (owner's choice, 17 December 2026).
 
 quotes:
   - id: Q001
@@ -14,6 +16,7 @@ quotes:
     moments: ["EV01", "briefing (acceleration v limits)", "D03"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q002
     text: "On a key coding benchmark—SWE-bench Verified—performance rose from 60% to near 100% in a single year."
     source: "Stanford HAI, AI Index 2026, report webpage"
@@ -23,6 +26,7 @@ quotes:
     moments: ["EV01", "briefing (A1 speed high)"]
     rating: 4
     verified: false
+    confirmed: true
   - id: Q003
     text: "Governments are making consequential decisions about AI under great uncertainty with rapidly changing, often conflicting sources of evidence and perspectives"
     source: "UN Independent International Scientific Panel on AI, preliminary report launch, 1 July 2026"
@@ -32,6 +36,7 @@ quotes:
     moments: ["D01", "fog (A5 ≥ 4)"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q004
     text: "AI's greatest promise for developing countries lies in amplifying workers rather than replacing them"
     source: "World Bank, World Development Report 2026, press release, 4 August 2026"
@@ -50,6 +55,7 @@ quotes:
     moments: ["D08", "D07"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q006
     text: "Whether market concentration ends up posing competition issues is a question that warrants further analysis"
     source: "OECD, Artificial Intelligence Markets, 2026, full report"
@@ -68,6 +74,7 @@ quotes:
     moments: ["D02", "briefing (G low)"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q008
     text: "Affordable, reliable and sustainable electricity supply will be a crucial determinant of AI development"
     source: "IEA, Energy and AI, 2025, executive summary"
@@ -95,6 +102,7 @@ quotes:
     moments: ["EV02", "briefing (competition v returns)"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q011
     text: "Labor income inequality may increase if the complementarity between AI and high-income workers is strong."
     source: "IMF, Gen-AI: Artificial Intelligence and the Future of Work, 2024, publication summary"
@@ -104,6 +112,7 @@ quotes:
     moments: ["EV09", "ending (Unequal transformation)"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q012
     text: "these are not exogenous effects of technology; rather, they reflect the choices that innovators and companies have made"
     source: "Daron Acemoglu, Institutions, Technology, and Prosperity, 2025, p. 1740"
@@ -122,6 +131,7 @@ quotes:
     moments: ["D03", "D02"]
     rating: 4
     verified: false
+    confirmed: true
   - id: Q014
     text: "human dignity, well-being and the prevention of harm as a compass"
     source: "UNESCO, Recommendation on the Ethics of Artificial Intelligence, 2021"
@@ -149,6 +159,7 @@ quotes:
     moments: ["D04", "D03"]
     rating: 4
     verified: false
+    confirmed: true
   - id: Q017
     text: "Circular financing arrangements further connect equity investment, debt financing, and future revenue commitments across firms."
     source: "IMF, The AI Ecosystem: Structure, Financing, and Financial Stability Considerations, October 2026"
@@ -158,6 +169,7 @@ quotes:
     moments: ["briefing (L2 strong)", "EV04"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q018
     text: "the supply chain exhibits high barriers to entry at many levels due to the capital intensity, technical complexity and economies of scale involved."
     source: "OECD, Competition in Artificial Intelligence Infrastructure, 2025, section 3.2"
@@ -167,6 +179,7 @@ quotes:
     moments: ["D07", "D08", "briefing (L6 strong)"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q019
     text: "Overall, these constraints still permit AI labs to scale at 4x/year through this decade"
     source: "Epoch AI, Can AI Scaling Continue Through 2030?, 2024"
@@ -203,6 +216,7 @@ quotes:
     moments: ["D04", "briefing (A2 high)"]
     rating: 4
     verified: false
+    confirmed: true
   - id: Q023
     text: "balance public safety risks and innovation benefits from advances at the frontier of AI development."
     source: "Anderljung et al., Frontier AI Regulation: Managing Emerging Risks to Public Safety, 2023"
@@ -212,6 +226,7 @@ quotes:
     moments: ["D03"]
     rating: 4
     verified: false
+    confirmed: true
   - id: Q024
     text: "a framework to better manage risks to individuals, organizations, and society associated with artificial intelligence"
     source: "NIST, AI Risk Management Framework, 2023, official overview"
@@ -230,6 +245,7 @@ quotes:
     moments: ["D04", "D11"]
     rating: 4
     verified: false
+    confirmed: true
   - id: Q026
     text: "To win the AI race, the U.S. must lead in innovation, infrastructure, and global partnerships."
     source: "White House, announcement of America's AI Action Plan, 23 July 2025"
@@ -239,6 +255,7 @@ quotes:
     moments: ["EV05", "D06", "D08"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q027
     text: "government should leverage local trusted intermediaries and trade bodies to support business leaders"
     source: "UK Government, AI Opportunities Action Plan, January 2025"
@@ -266,6 +283,7 @@ quotes:
     moments: ["EV07", "D09", "D10"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q030
     text: "financial institutions consider business objectives, operational and technical needs, as well as the materiality and risks of AI use cases."
     source: "FSB, Sound Practices for Responsible Adoption of Artificial Intelligence, October 2026, Practice 6"
@@ -284,6 +302,7 @@ quotes:
     moments: ["D02", "warning (serious)"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q032
     text: "interventions on capabilities are warranted in some circumstances when other interventions are insufficient, the potential harm from misuse is high"
     source: "Anderljung, Hazell and von Knebel, Protecting Society from AI Misuse, AI & Society (published version)"
@@ -293,6 +312,7 @@ quotes:
     moments: ["EV06", "warning (critical)"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q033
     text: "stalling progress due to technical limitations could coincide with high investment and broad societal acceptance."
     source: "OECD, Exploring Possible AI Trajectories Through 2030, February 2026"
@@ -329,6 +349,7 @@ quotes:
     moments: ["EV05 (only if kept: see checks)"]
     rating: 4
     verified: false
+    confirmed: true
   - id: Q038
     text: "As most occupations consist of tasks that require human input, transformation of jobs is the most likely impact of GenAI."
     source: "ILO and NASK, Generative AI and Jobs: A Refined Global Index of Occupational Exposure, May 2025"
@@ -338,6 +359,7 @@ quotes:
     moments: ["EV09"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q039
     text: "Our results suggest that access to generative AI can increase productivity, with large heterogeneity in effects across workers."
     source: "Erik Brynjolfsson, Danielle Li and Lindsey Raymond, Generative AI at Work, 2023 working paper, abstract"
@@ -347,6 +369,7 @@ quotes:
     moments: ["D01", "EV09"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q040
     text: "people tend to believe AI will lead to fewer jobs rather than more jobs and that it will increase rather than decrease inequality"
     source: "Pew Research Center, Globally, More People Expect AI to Cause Job Loss Than Growth, September 2026"
@@ -374,6 +397,7 @@ quotes:
     moments: ["D08", "D06"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q043
     text: "The AI Continent Action Plan outlines a set of bold actions to make the EU a global leader in Artificial Intelligence."
     source: "European Commission, AI Continent Action Plan, April 2025, official Q&A"
@@ -410,6 +434,7 @@ quotes:
     moments: ["D05", "political lock-in (an option closes)"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q047
     text: "The trade-offs call for what we describe as ‘managed interdependence,’ reconciling state autonomy with necessary and beneficial international cooperation and coordination."
     source: "Brookings Institution, Is AI Sovereignty Possible? Balancing Autonomy and Interdependence, February 2026"
@@ -428,6 +453,7 @@ quotes:
     moments: ["EV06", "briefing (L9 strong)", "EV08"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q049
     text: "the extent to which cooperation on AI safety poses such risks, as well as provides benefits, depends on the specific area of cooperation."
     source: "Carnegie Endowment, In Which Areas of Technical AI Safety Could Geopolitical Rivals Cooperate?, April 2025"
@@ -437,6 +463,7 @@ quotes:
     moments: ["D12", "D04"]
     rating: 5
     verified: false
+    confirmed: true
   - id: Q050
     text: "standards can provide the technical and management architecture for implementing outcomes expressed in principles and policies"
     source: "Brookings Institution, Network Architecture for Global AI Policy, 2025"
@@ -464,3 +491,4 @@ quotes:
     moments: ["D08 (only if replaced: see checks)"]
     rating: 4
     verified: false
+    confirmed: true

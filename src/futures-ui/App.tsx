@@ -12,7 +12,8 @@ import { derived, standing, strengthWord, support, weight, wordFor, WARNINGS } f
 import { Picture } from './art/Picture.tsx';
 import { images, themes } from './load.ts';
 import { ICONS } from './icons.tsx';
-import { changes, fill, levelWord, moveWord, recap, resultWhy, scenName, story, tableSqueeze, varName } from './present.ts';
+import { makeCode } from './code.ts';
+import { backingLine, changes, fill, levelWord, moveWord, recap, resultWhy, scenName, story, tableSqueeze, varName } from './present.ts';
 
 const SAVE = 'ai-futures-save-v1';
 interface Saved { seed: number; world: string; choices: string[]; numbers: boolean; rolls: { option: string; chance: number; result: string }[] }
@@ -342,7 +343,7 @@ function DecisionScreen({ m, g, step, numbers, onChoose }: { m: FuturesModel; g:
       {brings.length > 0 && <p class="fx-small"><b>{T.brings}:</b> {brings.map((c) => `${c.name} ${c.word}`).join(', ')}</p>}
       {step.t === 'decision' && step.stage === 1 && step.level === 'home' && <p class="fx-note">{m.ui.learn.resources}</p>}
       {d.stakes && <div class="fx-card"><h3>{T.stakes}</h3><p>{d.stakes}</p>
-        {d.today && <p class="fx-small"><b>{T.today}:</b> {d.today} <i>{T.check}</i></p>}</div>}
+        {d.today && <p class="fx-small"><b>{T.today}:</b> {d.today}{T.check && <i> {T.check}</i>}</p>}</div>}
       {quote && <blockquote class="fx-quote"><p>“{quote.text}”</p><footer>— {quote.source}</footer></blockquote>}
       {step.t === 'decision' && step.level === 'table' && <div class="fx-card">{step.stage === 1 && <p class="fx-note">{m.ui.learn.readiness}</p>}<Readiness m={m} g={g} /></div>}
       <div class="fx-options">{step.options.map((o) => <OptionCard m={m} g={g} o={o} numbers={numbers} surprise={step.t === 'surprise'} onChoose={(extra) => onChoose(o, extra)} />)}</div>
@@ -353,7 +354,7 @@ function DecisionScreen({ m, g, step, numbers, onChoose }: { m: FuturesModel; g:
 function OptionCard({ m, g, o: base, numbers, surprise, onChoose }: { m: FuturesModel; g: Game; o: OptionView; numbers: boolean; surprise: boolean; onChoose: (extra: number) => void }) {
   const [extra, setExtra] = useState(0), o = extra ? g.preview(base.letter, extra) ?? base : base;
   const T = m.ui.screens.decision, opt = m.options[o.key], sizes: Record<string, number> = m.rules.scales.sizes;
-  const why = o.chance ? chanceReasons(m, o.key, o.modifiers) : null, squeeze = tableSqueeze(m, g, o);
+  const why = o.chance ? chanceReasons(m, o.key, o.modifiers) : null, squeeze = tableSqueeze(m, g, o), backs = backingLine(m, g, o);
   const dots = (n: number) => '●'.repeat(Math.max(1, Math.round(n / (sizes.some ?? 0.5))));
   const merged = !!m.rules.resources.merged;
   const cost = merged ? '' : [o.cost.budget ? `${m.ui.screens.header.budget} ${fill(T.of, { n: o.cost.budget, left: g.st.budget })}` : '', o.cost.capacity ? `${m.ui.screens.header.capacity} ${fill(T.of, { n: o.cost.capacity, left: g.st.capacity })}` : ''].filter(Boolean).join(' · ') || T.noCost;
@@ -370,6 +371,7 @@ function OptionCard({ m, g, o: base, numbers, surprise, onChoose }: { m: Futures
       {squeeze.length > 0 && <p class="fx-alert">{fill(T.squeeze, { x: squeeze.map((x) => `“${x}”`).join(' / ') })}</p>}
       {o.breaches.length > 0 && <p class="fx-alert">{fill(T.breaks, { x: o.breaches.map((c) => m.commitments[c].name).join(', ') })}</p>}
       {o.matches.length > 0 && <p class="fx-good">{fill(T.fits, { x: o.matches.map((c) => m.commitments[c].name).join(', ') })}</p>}
+      {backs && <p class={backs.backed ? 'fx-good' : 'fx-alert'}>{backs.text}</p>}
       <details>
         <summary>{T.backs} · {T.lead} · {T.risk}</summary>
         {opt.case && <p><b>{T.backs}:</b> {opt.case}</p>}
@@ -377,12 +379,12 @@ function OptionCard({ m, g, o: base, numbers, surprise, onChoose }: { m: Futures
         {opt.risk && <p><b>{T.risk}:</b> {opt.risk}</p>}
         {why?.base && <p><b>{o.chance![0] >= 50 ? T.easier : T.harder}:</b> {why.base}</p>}
         {why && (why.helps.length > 0 || why.hurts.length > 0) && <p><b>{T.now}:</b> {[...why.helps.map((x) => `+ ${x}`), ...why.hurts.map((x) => `− ${x}`)].join(' ')}</p>}
-        {o.backed && <p class="fx-small">{o.backed === 'backed' ? T.backed : T.unbacked}</p>}
+        {opt.ideas.map((i) => m.ui.ideas[i] && <p class="fx-idea"><b>{fill(T.idea, { x: m.ui.ideas[i].name })}</b> {m.ui.ideas[i].text}</p>)}
         {opt.collective && opt.commitment && m.rules.diplomacy?.on && <p class="fx-small">{T.agreement}</p>}
       </details>
       {base.available && base.boostMax > 0 && <div class="fx-back"><span>{T.back}</span>
-        <div class="fx-toggle">{Array.from({ length: base.boostMax + 1 }, (_, n) => <button class={extra === n ? 'on' : ''} onClick={() => setExtra(n)}>+{n}</button>)}</div>
-        <small class="fx-small">{T.backNote}</small></div>}
+        <div class="fx-toggle">{Array.from({ length: base.boostMax + 1 }, (_, n) => <button class={extra === n ? 'on' : ''} onClick={() => setExtra(n)}>+{n * (m.rules.resources.boost?.price ?? 1)}</button>)}</div>
+        <small class="fx-small">{fill(T.backNote, { n: m.rules.resources.boost?.price ?? 1, add: m.rules.resources.boost?.add ?? 10 })}</small></div>}
       <button class="fx-btn" disabled={!o.available} onClick={() => onChoose(extra)}>{o.available ? (surprise ? T.respond : T.choose) : o.closed === m.ui.closed?.cost ? T.short : T.closed}</button>
     </article>
   );
@@ -464,6 +466,24 @@ function StoryBlock({ m, g, e }: { m: FuturesModel; g: Game; e: Parameters<typeo
 }
 
 // ── Ending and debrief ───────────────────────────────────────────────────────────────────────────────────────────
+// The feedback card on the ending (owner's request, 17 December 2026): a link to the owner's form, when set, and the
+// game code to paste into it.
+function Feedback({ m, code }: { m: FuturesModel; code: string }) {
+  const F = m.ui.screens.feedback, [copied, setCopied] = useState(false);
+  if (!F) return null;
+  const url = F.url ? String(F.url).replace('{code}', encodeURIComponent(code)) : '';
+  const copy = () => { navigator.clipboard?.writeText(code).then(() => setCopied(true), () => {}); };
+  return (
+    <div class="fx-card fx-feedback">
+      <h3>{F.title}</h3>
+      <p>{F.text}</p>
+      {url && <a class="fx-btn" href={url} target="_blank" rel="noopener noreferrer">{F.button}</a>}
+      <p class="fx-small">{F.code}: <code class="fx-code">{code}</code> <button class="fx-link" onClick={copy}>{copied ? F.copied : F.copy}</button></p>
+      <p class="fx-small">{F.codeNote}</p>
+    </div>
+  );
+}
+
 function Ending({ m, g, saved, onAgain }: { m: FuturesModel; g: Game; saved: Saved; onAgain: () => void }) {
   const T = m.ui.screens.ending, e = ending(m, g.st, saved.rolls);
   const named = m.endings.named.find((x: any) => x.id === e.named)?.title ?? m.scenarios[e.scenario].name;
@@ -503,6 +523,7 @@ function Ending({ m, g, saved, onAgain }: { m: FuturesModel; g: Game; saved: Sav
         <div class="fx-card"><h3>{T.worlds}</h3><ul class="fx-list">{deb.worlds.map((w) => <li>{w.name} → <b>{scenName(m, w.scenario)}</b></li>)}</ul></div>
       </>}
       <p class="fx-lead">{T.questions}</p>
+      <Feedback m={m} code={makeCode({ world: saved.world, seed: saved.seed, choices: g.choices })} />
       <button class="fx-btn" onClick={onAgain}>{T.again}</button>
     </section>
   );

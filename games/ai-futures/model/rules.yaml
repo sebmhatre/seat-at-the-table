@@ -28,8 +28,10 @@ resources:
   # adds base + perE × (E − 3) + perGN × (GN − 3), rounded; what is not spent carries over, up to cap. Tighter than the
   # two pools were (start 13, about 8 a stage), so that ambition at home limits the table. [CALIBRATE]
   merged: { start: 10, gain: { base: 6, perE: 1, perGN: 1 }, cap: 12 }
-  # Backing a choice: each extra Resource spent on an option raises its chance of working by add points, up to max.
-  boost: { add: 10, max: 2 }
+  # Backing a choice: each step costs price extra Resources and raises the chance of working by add points, up to max
+  # steps. 1 Resource for 10 points (until 17 December 2026) was too cheap once finances recovered: a careful player
+  # backed 97% of choices. At 2 for 15 it backs about two in three, and governed expansion stays within reach.
+  boost: { add: 15, max: 2, price: 2 }
 
 # Feasibility (4.4): works, half works and fails, in percent, before modifiers.
 feasibility:
@@ -113,16 +115,24 @@ diplomacy:
 
 # General elections (2.7, realism round 16 December 2026): at the end of stages 2 (2028–29) and 5 (2034–35), on the
 # five-year cycle, each in place of that stage's ordinary surprise; a tipping point may still open first, and the vote
-# follows its response (batch test). Voters decide, not lobbies: public mood is groupsWeight × how the public-facing groups feel, plus
-# welfareWeight × public welfare (W) and trustWeight × trust in institutions (Leg). At or above reelectAt:
-# re-elected (EL01); below loseAt: the player loses the post; between: a new government (EL02), which resets the
-# groups and ends the most recent programme.
+# follows its response (batch test). Public mood (owner's choice, 17 December 2026) is measuresWeight × the UK's five
+# measures plus groupsWeight × how the six groups feel, each part a weighted mean. Each election has its own bars
+# (byStage): at or above reelectAt, re-elected (EL01); below loseAt, the player loses the post; between, a new
+# government (EL02), which resets the groups and ends the most recent programme. The first election is very hard to
+# lose, the second hard but easier (owner's choice). The bars are set from the measured spread of mood (batch test).
 election:
   on: true
   stages: [2, 5]
-  vote: { groups: [workers, safety, challengers], groupsWeight: 0.5, welfareWeight: 0.25, trustWeight: 0.25 }
-  reelectAt: 2.9
-  loseAt: 2.1
+  vote:
+    measuresWeight: 0.5
+    # Voters, more than lobbies (17 December 2026): the firms and the Treasury count for less, and welfare and safety
+    # for more, so that governance-first play is no less likely to be re-elected than other play (owner's request).
+    measures: { W: 0.35, S: 0.25, E: 0.15, R: 0.15, V: 0.1 }
+    groupsWeight: 0.5
+    groups: { workers: 0.35, safety: 0.2, challengers: 0.15, allies: 0.1, firms: 0.1, treasury: 0.1 }
+  byStage:
+    2: { reelectAt: 2.88, loseAt: 2.57 }   # loses about 1 game in 200 with random play, almost none played with care
+    5: { reelectAt: 2.86, loseAt: 2.57 }   # about 1 in 33 with random play, 1 in 100 or fewer played with care
   reelected: { id: EL01, relationships: 0.25 }
   newGovernment: { id: EL02, relationships: 3, endsProgramme: 1 }
   lapse: { standingRecord: -0.5, GK: -0.25 }
@@ -144,7 +154,7 @@ standing:
 worldPull:
   vars: [A, P, D]
   rate: 0.2
-  roomToDiffer: { when: [{ var: Alt, atLeast: 3.5 }], rate: 0.1 }
+  roomToDiffer: { when: [{ var: Alt, atLeast: 3 }], rate: 0.1 }   # 3.5 until 17 December 2026: almost never reached
 
 # The groups (2.6; the groups themselves are content/groups.yaml).
 groups:
@@ -177,6 +187,9 @@ consequences:
   harm:       { coef: 0.2 }    # + coef × max(0, Q − safeguards) × A / 5
   welfare:    { rate: 0.3, harmCoef: 0.3, financeFloor: 2.5, financeCoef: 0.5 }
   resilience: { rate: 0.3 }    # towards mean(Alt, 6 − D, X)
+  # Public finances (owner's choice, 17 December 2026): towards base + adoptionCoef × (A − 3). Before it, nothing let
+  # them recover, and they ended around 1.5 in almost every game.
+  finances:   { rate: 0.2, base: 2.5, adoptionCoef: 0.5 }
 
 # The precipice (3.10). Levels: 0 limited, 1 serious, 2 critical, 3 emergency.
 warnings:

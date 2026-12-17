@@ -13,6 +13,7 @@ stakes: "These models are cheap and capable, and because they can run on the UK'
 options:
   A:
     label: "Test them, then use them on UK soil"
+    ideas: ["openModels"]
     what: "The AI Security Institute tests selected Chinese open models for hidden behaviours and security flaws. Those that pass may be used by UK firms and public services, as long as they run on UK computers, so no data leaves the country."
     hard: "Testing a model thoroughly is slow and uncertain, and allies may treat the UK as a weak link."
     case: "UK start-ups, the Treasury and alternative providers: free, capable models are the fastest way to break the American giants' hold."

@@ -20,8 +20,8 @@ export const PICTURES: Record<string, () => JSX.Element> = {
     </Frame>
   ),
 
-  // D01 National strategy: a signpost at a crossroads, its three arms marked frontier (a chip), oversight (a shield)
-  // and services (a cross).
+  // D01 The UK's AI strategy: a signpost at a crossroads, its three arms marked the big firms (a chip), setting the
+  // terms (a shield) and British capability (a Union Jack).
   D01: () => (
     <Closeup theme="institutions">
       <ellipse cx="120" cy="140" rx="46" ry="8" fill={I.ink} opacity=".35" />
@@ -31,7 +31,7 @@ export const PICTURES: Record<string, () => JSX.Element> = {
       <path d="M128 52 H190 L202 64 L190 76 H128Z" fill={C.card} />
       <Shield x={170} y={55} s={0.62} fill={S.ink} />
       <path d="M112 82 H62 L50 94 L62 106 H112Z" fill={C.card} />
-      <path d="M76 88h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill={C.coral} />
+      <UnionJack x={68} y={87} w={28} />
       <circle cx="120" cy="22" r="6" fill={C.ink} />
     </Closeup>
   ),

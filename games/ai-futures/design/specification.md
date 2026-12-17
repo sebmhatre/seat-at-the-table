@@ -142,7 +142,7 @@ A collective option that works or half works creates a **commitment**. A commitm
 
 **Slower diplomacy, sped up by crises** (realism round, 16 December 2026). A new international agreement lands half its effect when signed and the rest at ratification, at the start of the next stage. Ratification fails if the commitment has since been broken or lapsed, or if world cooperation has fallen by more than 0.25 since signing. A tipping point met by a ready world ratifies every pending agreement at once. The player sees a signed agreement as "awaiting ratification" (`model/rules.yaml`, `diplomacy`).
 
-**Domestic pledges** (realism round). The national strategy (D01) is a pledge: growth, governance or applications. Later options that fit it get the matching bonus. Options that contradict it are a U-turn: standing falls by 0.25 and the groups the pledge pleased are let down. Pledges do not count towards standing or readiness, which are about international credibility (`content/commitments.yaml`).
+**Domestic pledges** (realism round). The national strategy (D01) is a pledge: partnership, oversight or capability (redrafted 17 December 2026, `design/d01-redraft.md`). Later options that fit it get the matching bonus. Options that contradict it are a U-turn: standing falls by 0.25 and the groups the pledge pleased are let down. Pledges do not count towards standing or readiness, which are about international credibility (`content/commitments.yaml`).
 
 #### 2.4.5 How the world sets home
 
@@ -156,7 +156,7 @@ The UK's conditions mostly follow the world's. Five channels carry this:
 | Governance (G, GK) | Feasibility at home | Home options that impose safeguards or confront power get +10 when GK ≥ 3.5, and −10 when G ≤ 2.5 (the fear of competitive disadvantage). Commitments add to this (2.4.4). |
 | Events | Everything named | Global events (EV01 to EV05, EV08) hit the UK as they hit everyone |
 
-**Room to differ.** Domestic resilience buys the room to be different from the world. When Alt ≥ 3.5, the world pull is 10% instead of 20%. This is the main way home choices protect the UK from a bad world.
+**Room to differ.** Domestic resilience buys the room to be different from the world. When Alt ≥ 3, the world pull is 10% instead of 20% (the bar was 3.5 until 17 December 2026, when it was lowered after the D01 batch test: it was reached in only 2–3% of games). This is the main way home choices protect the UK from a bad world.
 
 **Scenario reference levels** (A, P and D are used for the world pull; safety, welfare and resilience are used only for the ending's comparison, 5.4). [CALIBRATE all]
 
@@ -269,15 +269,29 @@ No strategy keeps every group friendly (test T16). The player chooses whose trou
 
 ### 2.7 General elections (realism round, 16 December 2026)
 
-General elections are held at the end of stage 2 (2028–29) and stage 5 (2034–35), on the five-year cycle, each in place of that stage's surprise. The second gives a late-arriving governed future a realistic way to be undone, by a new government letting commitments lapse. **Voters decide, not lobbies.** It is decided by public mood: half how the public-facing groups (workers and public services, safety and rights groups, challengers) feel, a quarter public welfare, and a quarter trust in institutions.
+General elections are held at the end of stage 2 (2028–29) and stage 5 (2034–35), on the five-year cycle, each in place of that stage's surprise. The second gives a late-arriving governed future a realistic way to be undone, by a new government letting commitments lapse.
 
-| Public mood | Result | What happens |
-|---|---|---|
-| 2.9 or more | Re-elected (EL01) | Every group warms a little. The player chooses to spend the mandate on bold reform or to govern cautiously. |
-| 2.1 to 2.9 | A new government (EL02) | The groups start afresh and the most recent programme ends. The player chooses to defend the UK's commitments (costing goodwill with the Treasury and the firms) or to let them lapse for a fresh start (a cost to standing, and cooperation falls for each lapsed commitment). |
-| Below 2.1 | The post is lost | The world plays on without the player (2.5). |
+**Public mood decides** (owner's choice, 17 December 2026; it replaced a mood built from three groups, welfare and trust, under which the post was never lost). Half is the UK's five measures, half how the six groups feel, each a weighted mean on the 1–5 scale:
 
-[CALIBRATE the thresholds]
+| Measures (half) | Weight | Groups (half) | Weight |
+|---|---|---|---|
+| Public welfare | 0.35 | Workers and public services | 0.35 |
+| Safety | 0.25 | Safety and rights groups | 0.20 |
+| Financial health | 0.15 | Challengers | 0.15 |
+| Resilience | 0.15 | Allies and security | 0.10 |
+| Society's ability to choose | 0.10 | Leading AI firms | 0.10 |
+| | | The Treasury | 0.10 |
+
+Voters count for more than lobbies (owner's request, 17 December 2026): with the firms and the Treasury at 0.15 each and financial health at 0.25, a governance-first player was re-elected in 4% of first elections against about 65% for other aims, with no good reason. With these weights it is re-elected about as often as random play (about 4 in 10).
+
+**It should be hard to lose an election, but not impossible, and the first should be harder to lose than the second** (owner's choice). Mood is tightly bunched (the middle half of games lie within about 0.15), so the bars are set from its measured spread:
+
+| Election | Re-elected (EL01) | A new government (EL02) | Replaced by the new government | Losing, measured |
+|---|---|---|---|---|
+| First (end of stage 2) | 2.88 or more | 2.57 to 2.88 | below 2.57 | about 1 game in 200 with random play; almost none played with care |
+| Second (end of stage 5) | 2.86 or more | 2.57 to 2.86 | below 2.57 | about 1 game in 33 with random play; 1 in 100 or fewer played with care |
+
+Re-elected: every group warms a little, and the player chooses to spend the mandate on bold reform or to govern cautiously. A new government: the groups start afresh and the most recent programme ends; the player chooses to defend the UK's commitments (costing goodwill with the Treasury and the firms) or to let them lapse for a fresh start (a cost to standing, and cooperation falls for each lapsed commitment). Replaced by the new government: the player is the government's adviser, not a politician, so this is told as the incoming ministers blaming the old AI policy and bringing in their own adviser (owner's choice, 17 December 2026); the world plays on without the player (2.5).
 
 ---
 
@@ -321,7 +335,7 @@ All world variables use one scale, **1 to 5**. Resources use units. Arrows show 
 | S safety and security | 3 | ↑ | towards how well safeguards match capability (3.4) |
 | W public welfare | 3 | ↑ | towards what adoption achieves, given adjustment, harm and finances (3.4) |
 | R resilience | 3 | ↑ | towards alternatives, low dependency and expertise (3.4) |
-| E financial and resource health | 3 | ↑ | by loops, decisions and events |
+| E financial and resource health | 3 | ↑ | by loops, decisions and events, and towards what adoption achieves for the economy (3.4) |
 | V societal agency (derived) | from the others | ↑ | calculated each stage (3.9) |
 
 **Asymmetries** (1 to 5; higher tilts the terrain more towards growth and entrenchment)
@@ -343,7 +357,7 @@ All world variables use one scale, **1 to 5**. Resources use units. Arrows show 
 | Budget, units | 8 | +4, × E/3, rounded |
 | Capacity, units | 5 | restores to 4 + (GN − 3), rounded, at least 2 |
 
-**One pool (owner's decision, 16 December 2026).** Budget and Capacity are merged into one resource, Resources, because the second pool added complexity without useful choices. An option's price is its Budget and Capacity costs below added together. Resources start at 10; each new stage adds 6 + (E − 3) + (GN − 3), rounded, and what is not spent carries over up to 12. A player may back an option with up to 2 extra Resources, each raising its chance of working by 10 points (`model/rules.yaml` `resources.merged` and `boost`) [CALIBRATE]. The catalogue keeps the two costs, so the split can return.
+**One pool (owner's decision, 16 December 2026).** Budget and Capacity are merged into one resource, Resources, because the second pool added complexity without useful choices. An option's price is its Budget and Capacity costs below added together. Resources start at 10; each new stage adds 6 + (E − 3) + (GN − 3), rounded, and what is not spent carries over up to 12. A player may back an option with up to two steps of 2 extra Resources, each step raising its chance of working by 15 points (`model/rules.yaml` `resources.merged` and `boost`; 1 Resource for 10 points until 17 December 2026, when a careful player backed 97% of choices) [CALIBRATE]. The catalogue keeps the two costs, so the split can return.
 
 Costs in Budget and Capacity are low 1, medium 2, high 3 units. Paying a cost takes effect at once. Support is not spent: options please and anger groups (2.6.3). Each option's groups are in the catalogue (4.7).
 
@@ -371,7 +385,7 @@ Costs in Budget and Capacity are low 1, medium 2, high 3 units. Paying a cost ta
 | Loop | Family | Active when | Moves (coefficient) | Contest | Tilted by |
 |---|---|---|---|---|---|
 | L1 Technological acceleration | Growth | F high; Fin high | Q +0.4·T; CS −0.2·T; FC +0.1 (T = scientific tractability, 3.6) | Acceleration vs limits | A1 |
-| L2 Financial and expectational reinforcement | Growth | FC high; Fin high | FC +0.2; Fin +0.2; E −0.15 (exposure builds) | Competition vs returns | A4 |
+| L2 Financial and expectational reinforcement | Growth | FC high; Fin high | FC +0.2; Fin +0.2; E −0.05 (exposure builds; −0.15 until 17 December 2026, as most of the race's money is private) | Competition vs returns | A4 |
 | L3 Technological adoption | Growth | Q high; A high | A +0.3; FC +0.1; D +0.1 × (Alt low score) | (national terrain) | A1 |
 | L4 Competitive escalation | Entrenchment | FS high; GK low | FS +0.2; GK −0.15 | Competition vs returns; entrenchment vs renewal | A2 |
 | L5 Governance erosion | Entrenchment | F high; GL low | GP −0.15; GL −0.1; GN −0.1 | Entrenchment vs renewal | A4 |
@@ -390,6 +404,7 @@ The **operational distinctions** of Version 2.0 hold: L1 is real progress and L2
 - **Harm** rises by 0.2 × max(0, Q − Safeguards) × A/5, plus event harm. It never falls.
 - **Welfare** moves 30% of the way towards 3 + (A − 3)·(adjustment − 2.5)/2 − 0.3·(H − 1) − 0.5·max(0, 2.5 − E), where adjustment = mean(GN, Leg). Adoption helps welfare only where adjustment is good.
 - **Resilience** moves 30% of the way towards mean(Alt, 6 − D, X).
+- **Public finances** move 20% of the way towards 2.5 + 0.5 × (A − 3): they recover when AI is widely used, as productivity and tax receipts grow (owner's choice, 17 December 2026). Before this rule nothing let them recover, and they ended around 1.5 in almost every game, which also cut Resources, welfare and the vote.
 
 **Actors as narrative.** The autonomous actor groups of Version 2.0 (leading firms, alternative providers, investors, foreign governments, domestic institutions, citizens) appear in briefings as the faces of the loops, and as the six groups lobbying the player (2.6): "A leading developer raised investment despite poor returns; it fears a rival breakthrough" explains a strong L4. They have no decision equations in the first version (Version 2.0's M09 to M12 are deferred).
 
@@ -480,7 +495,7 @@ In S1 and S2 the warning rises one level, since the framework places existential
 
 | Asymmetry | Tilts | Also shows itself as | Reduced by (examples) |
 |---|---|---|---|
-| A1 Speed | L1, L3 up; L11 down | At 4 or more, new programmes take one stage to become operational | D01-B governance first |
+| A1 Speed | L1, L3 up; L11 down | At 4 or more, new programmes take one stage to become operational | D01-B set the terms |
 | A2 Collective action | L4 up; L10 down | Collective options are 10 points less feasible at 4 or more | D04-A, D06-B, D12-B (agreements) |
 | A3 Reversibility | L7 up | Ending a programme or leaving a commitment costs its upkeep again | D05-C, D06-C, D09-B, D10-A, D11-B |
 | A4 Incentives | L2, L5 up; L8 down | | D03-A, D07-C, EV09 response B |
@@ -499,7 +514,7 @@ Six stages over about ten years. Each stage has a decision at home and then one 
 
 | Stage | Years | Theme | At home | At the table |
 |---|---|---|---|---|
-| 1 | 2027 | Choosing the UK's stance | D01 National strategy | D02 The G20 presidency |
+| 1 | 2027 | Choosing the UK's stance | D01 The UK's AI strategy | D02 The G20 presidency |
 | 2 | 2028–29 | Frontier safeguards | D03 Frontier safeguards | D04 International safety standards |
 | 3 | 2030–31 | Competition and alliances | D05 Market structure | D06 Alliances and coalitions |
 | 4 | 2032–33 | Compute and investment | D07 Compute and investment | D08 Open models from China |
@@ -582,22 +597,22 @@ Decisions are numbered in campaign order: each stage's home decision is odd and 
 | Alliance | D06-A | D07-A, D08-C | D08-A |
 | Coalition | D06-B | D07-B, D09-B, D11-B | D07-A |
 | Accountability compact | D10-A | D11-B | EV07 response A |
-| Growth pledge | D01-A | D03-C, D05-A, D07-A, D12-A | D03-A, D05-B, D11-B |
-| Governance pledge | D01-B | D03-A, D05-B, D09-C, D11-B | D03-C, D05-A, D09-A |
-| Applications pledge | D01-C | D03-B, D07-A, D09-A | D03-A, D12-A |
+| Partnership pledge | D01-A | D03-C, D05-A, D07-A, D09-A, D12-A | D03-A, D05-B |
+| Oversight pledge | D01-B | D03-A, D05-B, D07-C, D09-B, D11-B | D03-C, D05-A |
+| Capability pledge | D01-C | D05-C, D07-B, D09-C | D07-A, D09-A |
 | Settlement | D12-B | (the game ends) | none |
 
 A breach is never closed in advance: the option card warns "This breaks the UK's commitment to …" and the player may go ahead.
 
 #### Stage 1 (2027): choosing the UK's stance
 
-**D01 National strategy** (home; takes in Version 3.1's D02 expertise options)
+**D01 The UK's AI strategy** (home; redrafted 17 December 2026 from the analysis of the UK AI debate, `design/d01-redraft.md`: three rival answers to how the UK gets AI's benefits while keeping a hand on it, each paying a different cost)
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
-| A Frontier leadership (old D01-A) | B3 | Moderate | A +some; D +a little; FS (n) +a little; E −a little | E −some; supporters −some | Firms; Allies | Safety (some) | Programme: national frontier programme (ongoing: A +0.1). Commitment: growth pledge | Backs D06-A |
-| B Governance first: a whole-of-government approach (old D01-C and D02-A) | B3 C2 | Moderate | GN +some; X +some; Leg +a little; GT (n) +a little | supporters −some | Safety | Firms (some) | Reduces A1 by 0.5 and A5 by 0.5. Programme: whole-of-government AI governance (ongoing: X +0.1). Commitment: governance pledge | Backs D02-A and D04-B |
-| C Applications with industry partners (old D01-B and D02-B) | B2 C1 | Moderate–high | A +some; W +a little; X +a little | none | Firms; Workers; Treasury | Safety (a little) | Half works: D +a little instead of X. Commitment: applications pledge | none |
+| A Work with the big firms (old D01-A and D01-C) | B1 C1 | Moderate–high | A +some; W +a little; E +a little; D +a little | D +a little; E −a little; supporters −some | Firms; Treasury; Allies | Safety (some) | No programme. Commitment: partnership pledge | Backs D06-A |
+| B Set the terms (old D01-B, recast around the Commons committee's AI Safety and Security Bill) | B1 C2 | Moderate | GN +some; S +a little; Leg +a little; GT (n) +a little | A −a little; supporters −some | Safety; Workers | Firms (a lot) | Reduces A1 by 0.5 and A5 by 0.5. Programme: AI oversight in law (ongoing: GN +0.1). Commitment: oversight pledge | Backs D02-A and D04-B |
+| C Build British capability (new) | B3 C1 | Moderate | Alt +some; X +a little; D −a little; E −a little; GL (n) +a little | E −some | Challengers | Treasury (some); Firms (a little) | GL is bargaining power: a country that can walk away sets terms that carry weight. Programme: British AI capability (ongoing: Alt +0.1). Commitment: capability pledge | none |
 
 **D02 The G20 presidency** (table; new, grown from old D02-C; recast around the UK's 2027 G20 presidency at the owner's request, 16 December 2026, with the mechanics unchanged)
 
@@ -633,14 +648,14 @@ A breach is never closed in advance: the option card warns "This breaks the UK's
 |---|---|---|---|---|---|---|---|---|
 | A Strategic champions (old D06-A) | B3 | Moderate–high | A +some; P +some; FS (n) +a little | E −a little; P +a little | Firms; Allies | Challengers (some) | Raises A6 by 0.5 | Backs D06-A; contradicts D06-B |
 | B Competition enforcement (old D06-B) | C3 | Moderate | P −some; Alt +a little; GL (n) +a little | supporters −some | Challengers | Firms (a lot) | Reduces A6 by 1. Political lock-in applies | Backs D06-B |
-| C Interoperability (old D06-C) | C2 B2 | Moderate | D −some; Alt +a little | none | Challengers | Firms (some) | Reduces A3 by 0.5 | Backs D06-B |
+| C Open and interoperable market (old D06-C, recast around openness 17 December 2026) | C2 B2 | Moderate | D −some; Alt +some; FC (n) −a little; GT (n) −a little | none | Challengers | Firms (some) | Reduces A3 by 0.5. Open models cut both ways for the race: a brake, because open models shrink the profits that pay for racing and distillation means the leaders cannot keep its full reward (FC) and less dependence leaves governments freer to rein them in (D, Alt); and a spread of capability that cannot be recalled and is harder to govern (GT). Small and opposite | Backs D06-B |
 
 **D06 Alliances and coalitions** (table; old D05)
 
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
 | A Strategic alliance with a leading power (old D05-A) | none | Moderate–high | GK +a little; A +a little; D +a little; FS +a little | none | Allies; Firms | Safety (some) | Collective. Commitment: alliance | Backed by D01-A or D05-A in place, or A ≥ 3.5 |
-| B Broad public-interest coalition (old D05-B) | C3 | Low–moderate | GK +some; GL +some | GK −a little; supporters −some | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1 and A6 by 0.5. Commitment: coalition | Backed by D05-B or D05-C in place, or GN ≥ 3.5. **Closed** after D05-A: "The UK cannot argue against concentration while building its own champions." |
+| B A middle-power coalition for open AI (old D05-B, recast 17 December 2026) | C3 | Low–moderate | GK +some; GL +some; Alt +a little | GK −a little; supporters −some | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1 and A6 by 0.5. Commitment: coalition | Backed by D05-B or D05-C in place, or GN ≥ 3.5. **Closed** after D05-A: "The UK cannot argue against concentration while building its own champions." |
 | C Go it alone: national capability (old D05-C) | B3 | Moderate | Alt +some; D −some | E −a little | Challengers | Allies (some); Treasury (a little) | National. Reduces A3 by 0.5. Programme: national capability (ongoing: Alt +0.1) | none needed |
 
 #### Stage 4 (2032–33): compute and investment
@@ -670,7 +685,7 @@ The old D08 (an allied chip bloc, pooled public-interest compute, national acces
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | At the table |
 |---|---|---|---|---|---|---|---|---|
 | A Integrated platform (old D09-A) | B2 | High | A +some; W +a little; D +some | D +some; R −some | Firms; Treasury | Challengers (some) | Raises A3 by 0.5. Programme: platform contract (ongoing: D +0.1) | Contradicts D10-A |
-| B Modular suppliers with independent fallbacks (old D09-B and D10-B) | C3 B2 | Moderate | D −some; Alt +a little; R +some | W −a little | Challengers | Firms (some); Treasury (a little) | Reduces A3 by 0.5. Operational lock-in applies. Programme: fallbacks (ongoing: R +0.1) | Backs D10-A |
+| B Buy open, buy together (old D09-B and D10-B, recast 17 December 2026) | C3 B2 | Moderate | D −some; Alt +a little; R +some; GL (n) +a little | W −a little | Challengers | Firms (some); Treasury (a little) | Reduces A3 by 0.5. Operational lock-in applies. Programme: fallbacks (ongoing: R +0.1) | Backs D10-A and D12-B |
 | C Retained public capability (old D09-C) | B3 | Moderate | X +some; R +a little | E −a little | Workers; Safety | Treasury (some) | Reduces A5 by 0.5. Programme: in-house expertise (ongoing: X +0.1) | Backs D10-A |
 
 **D10 Cross-border resilience and provider accountability** (table; new, grown from old D10)
@@ -696,7 +711,7 @@ The old D08 (an allied chip bloc, pooled public-interest compute, national acces
 | Option | Cost | Feasibility | Works | Fails | Pleases | Angers | Also | Backing |
 |---|---|---|---|---|---|---|---|---|
 | A Renew leadership strategy | B3 | Moderate | FS (n) +a little; Q (n) +a little; A +a little | E −some | Firms; Allies | Safety (some) | National | none needed |
-| B Cooperative settlement | none | Low–moderate | GK +some; FS −some; GP +a little | GK −a little | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1. Commitment: settlement | Backed by D11-B or D11-C in place, or the safety standards or coalition commitment |
+| B Limits backed by market access (old D12-B, recast 17 December 2026) | none | Low–moderate | GK +some; FS −some; GP +a little; GL +a little | GK −a little | Safety; Challengers | Allies (some); Firms (a little) | Collective. Reduces A2 by 1. Commitment: settlement | Backed by D11-B, D11-C or D09-B in place, or the safety standards or coalition commitment |
 | C Public-value settlement | B2 | Moderate | W +a little; Alt +a little; Leg +a little | none | Workers | Firms (some) | National | none needed |
 
 **What happened to Version 3.1's other options.** Old D07-A (maintain frontier commitments) and D07-C (redirect investment) are the responses to EV02. Old D08 (economic adjustment) becomes the new surprise EV09 (4.8). Old D08-C (participatory deployment) is dropped; its effect on legitimacy is covered by D11-C.
@@ -1025,7 +1040,7 @@ Building the data files and the model core (build plan, steps 1 and 2) needed an
 | G5 | Your contribution (5.1) | Each decision's direct effects as recorded, summed as absolute changes to driver components and outcomes (after the national share). The two or three largest are named. Luck: a "works" when its chance was below 35%, or a "fails" when it was 60% or more. No counterfactual replay in the first version. |
 | G6 | Test thresholds (section 9) | In the build plan's test table (step 4); the main ones: "reachable" means the final scenario in at least 2% of games for some player in some environment; "rarely last" means an average stay under two stages; "more" or "differ" means by at least 0.3 on the 1–5 scale or 10 points of chance. |
 | G7 | Order within a stage (3.3) | (1) Start: Budget and Capacity refill, programme upkeep is paid or the programme erodes, relationships drift. (2) Home decision: costs and angered groups at once, roll, effects, pleased or let-down groups, programmes and flags; standing recalculated. (3) Table decision: the same, plus commitments made or breached; standing recalculated. (4) Surprise: draw, response, effects. (5) World: the world pull, then the loops, then the consequence rules, then drivers, agency, safeguards, the warning and the scenario. (6) Recap: help and trouble, Support, the removal check, the standing record fades, programme review. |
-| G8 | Which options are "technical" or "need approval" (4.4) | Tagged in each decision file. Technical (+10 at X ≥ 3.5): D01-B, D02-A, D02-B, D02-C, D04-B, D08-A, D09-C. Needs approval (+10 at Support ≥ 4): D01-A, D01-B, D04-A, D05-A, D05-B, D06-B, D07-B, D10-A, D11-C, D12-B. Options whose own modifiers already use X or Support (D03-A, D11-B) do not count it twice. |
+| G8 | Which options are "technical" or "need approval" (4.4) | Tagged in each decision file. Technical (+10 at X ≥ 3.5): D01-B, D02-A, D02-B, D02-C, D04-B, D08-A, D09-C. Needs approval (+10 at Support ≥ 4): D01-A, D01-B, D01-C, D04-A, D05-A, D05-B, D06-B, D07-B, D10-A, D11-C, D12-B. Options whose own modifiers already use X or Support (D03-A, D11-B) do not count it twice. |
 | G9 | Surprise responses (4.8) | Certain: no roll, unless the file says otherwise (EV07's "activate alternatives" works only if its condition holds). |
 | G10 | Emergency (3.10) | "An emergency response is offered as a surprise": a tenth surprise, **EV10 Emergency**, forced (not drawn) when the warning has been critical for two stages running. Its two responses are placeholders in its file. [DECIDE] |
 | G11 | "Q rose little last stage" (L8) | Q rose by less than 0.1. |

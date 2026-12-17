@@ -30,7 +30,7 @@ loops:
     tilt: A4
     contests: [race]
     when: [{ high: FC }, { high: Fin }]
-    moves: { FC: 0.2, Fin: 0.2, E: -0.15 }
+    moves: { FC: 0.2, Fin: 0.2, E: -0.05 }   # E was −0.15: most of the race's money is private (owner's choice, 17 December 2026)
   L3:
     name: Use spreads use
     framework: Technological adoption

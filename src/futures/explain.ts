@@ -77,8 +77,9 @@ export function tilt(m: FuturesModel, st: State, loopId: string) {
 }
 
 // A quotation for a decision or surprise (6.4): one tagged to it that this game has not shown, highest rating first.
+// Only quotations the fact check confirmed (or verified word for word) are shown (owner's choice, 17 December 2026).
 export function quoteFor(m: FuturesModel, id: string, shown: Set<string>) {
-  return [...m.quotes].filter((q) => (q.at ?? []).includes(id) && !shown.has(q.id)).sort((a, b) => b.rating - a.rating || a.id.localeCompare(b.id))[0] ?? null;
+  return [...m.quotes].filter((q) => (q.confirmed || q.verified) && (q.at ?? []).includes(id) && !shown.has(q.id)).sort((a, b) => b.rating - a.rating || a.id.localeCompare(b.id))[0] ?? null;
 }
 
 // An option's chance in real-world words (playtest round, 16 December 2026): how hard it is to begin with, then what

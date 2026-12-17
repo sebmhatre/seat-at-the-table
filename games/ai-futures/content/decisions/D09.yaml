@@ -28,18 +28,19 @@ options:
     asymmetries: { A3: 0.5 }
     programme: { id: "platform_contract", name: "Platform contract", ongoing: { D: 0.1 } }
   B:
-    label: "Modular suppliers with independent fallbacks"
-    what: "Buy AI services in parts from several suppliers, built to common standards, with tested ways to switch and to keep running if one fails."
-    hard: "It costs more to design and manage, and departments have little experience of buying this way."
-    case: "Digital specialists: interchangeable suppliers and tested fallbacks keep services safe."
-    upside: "Less dependence and real resilience."
-    risk: "Costly to set up; the big firms and the Treasury object; impossible once dependence is too deep."
-    stories: { works: "Services can switch suppliers, and keep running if one fails.", half: "Migration is slow and costly.", fails: "Fragmented systems make services worse." }
-    from: "old D09-B and D10-B"
+    label: "Buy open, buy together"
+    what: "Buy AI services in parts from several suppliers, built to open standards, preferring open-source tools where they do the job, and buy jointly with partner governments on common terms, with tested ways to switch and to keep running if one supplier fails."
+    hard: "It costs more to design and manage, departments have little experience of buying this way, and joint buying means agreeing terms with other governments."
+    case: "Digital specialists and partner governments: interchangeable suppliers keep services safe, and buying together gives smaller countries the bargaining power of a big one."
+    upside: "Less dependence, real resilience, and better terms from the big providers."
+    risk: "Costly to set up; joint deals move at the pace of the slowest partner; the big firms and the Treasury object; impossible once dependence is too deep."
+    stories: { works: "Services can switch suppliers and keep running if one fails, and joint contracts with partners win better terms.", half: "Migration is slow, and joint buying covers only a few services.", fails: "Fragmented systems make services worse, and the joint deals stall." }
+    from: "old D09-B and D10-B, recast around open standards and joint buying (owner's request, 17 December 2026)"
+    ideas: ["buyersClub"]
     lockIn: "operational"
     cost: { capacity: 3, budget: 2 }
     feasibility: "moderate"
-    works: { D: "down some", Alt: "up a little", R: "up some" }
+    works: { D: "down some", Alt: "up a little", R: "up some", GL: "up a little" }
     fails: { W: "down a little" }
     pleases: ["challengers"]
     angers: { firms: "some", treasury: "a little" }

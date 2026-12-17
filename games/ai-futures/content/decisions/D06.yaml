@@ -28,19 +28,20 @@ options:
     commitment: "alliance"
     backing: { any: [{ inPlace: "D01-A" }, { inPlace: "D05-A" }, { var: "A", atLeast: 3.5 }] }
   B:
-    label: "Broad public-interest coalition"
-    what: "Build a coalition of middle powers, such as the EU, Canada, Japan, Korea and others, to set common rules on AI markets and safety and to bargain together with the largest firms."
+    label: "A middle-power coalition for open AI"
+    what: "Build a coalition of middle powers, such as the EU, Canada, Japan, Korea and others, around shared open standards, joint buying and pooled computing power, so that together they are a market the largest AI firms cannot ignore, and can bargain with them on rules for markets and safety."
     hard: "Many governments with different interests must agree and stay together, under pressure from both great powers."
-    case: "Diplomats and regulators: many countries together can shape the rules and resist concentration."
-    upside: "Collective leverage over the largest firms, and a commitment that eases reform at home."
+    case: "Diplomats and regulators: together, middle powers are a big enough market to shape the rules and resist concentration."
+    upside: "Collective bargaining power over the largest firms, real alternatives, and a commitment that eases reform at home."
     risk: "Hard to hold together; the security establishment prefers a close ally; closed if the UK is building its own champions."
-    stories: { works: "A coalition of countries agrees common rules on AI markets and safety.", half: "The coalition agrees only limited standards.", fails: "Members' priorities clash, and the coalition stalls." }
-    from: "old D05-B"
+    stories: { works: "Middle powers agree open standards and buy together, and the largest firms negotiate with them.", half: "The coalition agrees only limited standards.", fails: "Members' priorities clash, and the coalition stalls." }
+    from: "old D05-B, recast around open standards and joint buying (owner's request, 17 December 2026)"
+    ideas: ["middlePowers"]
     collective: true
     tags: ["approval"]
     cost: { capacity: 3 }
     feasibility: "low-moderate"
-    works: { GK: "up some", GL: "up some" }
+    works: { GK: "up some", GL: "up some", Alt: "up a little" }
     fails: { GK: "down a little" }
     supporters: "some"
     pleases: ["safety", "challengers"]

@@ -12,6 +12,8 @@ const GAME = process.env.GAME || 'seat-2042';
 // SITE_URL (for example https://seat2042.netlify.app) makes the link preview's picture address absolute, which
 // most sites need; without it the address is relative.
 const PUBLIC = !!process.env.PUBLIC, SITE_URL = (process.env.SITE_URL ?? '').replace(/\/$/, '');
+// FUTURES=1 builds only AI Futures (futures/), for publishing it on its own (npm run build:futures, docs/publish.md).
+const FUTURES = !!process.env.FUTURES;
 
 // The page's title and link preview (what shows when someone shares the address), from the game's own words in
 // content/ui.yaml: its title and subtitle. The picture is public/share.png (scripts/make-share-image.ts).
@@ -33,9 +35,15 @@ function preview(): Plugin {
   return {
     name: 'link-preview',
     // Only the game's own page; the developer pages keep their titles.
-    transformIndexHtml: { order: 'pre', handler: (html, ctx) => (ctx.filename === resolve(import.meta.dirname, 'index.html')
-      ? html.replace(/<title>.*<\/title>/, `<title>${esc(ui.title)}</title>\n    ${tags.join('\n    ')}`)
-      : html) },
+    transformIndexHtml: { order: 'pre', handler: (html, ctx) => {
+      if (ctx.filename === resolve(import.meta.dirname, 'index.html')) return html.replace(/<title>.*<\/title>/, `<title>${esc(ui.title)}</title>\n    ${tags.join('\n    ')}`);
+      // AI Futures: its own title and subtitle for the link preview (no share picture yet).
+      if (ctx.filename === resolve(import.meta.dirname, 'futures', 'index.html')) {
+        const fu = parse(readFileSync(resolve(import.meta.dirname, 'games', 'ai-futures', 'content', 'ui.yaml'), 'utf8'));
+        return html.replace(/<title>.*<\/title>/, `<title>${esc(fu.title)}</title>\n    <meta name="description" content="${esc(fu.subtitle)}" />\n    <meta property="og:title" content="${esc(fu.title)}" />\n    <meta property="og:description" content="${esc(fu.subtitle)}" />`);
+      }
+      return html;
+    } },
   };
 }
 
@@ -48,7 +56,7 @@ export default defineConfig({
     // The oldest browsers the game supports (also stated in CLAUDE.md): roughly 2022 and later.
     target: ['chrome107', 'edge107', 'firefox104', 'safari16'],
     rollupOptions: {
-      input: PUBLIC ? { main: resolve(import.meta.dirname, 'index.html') } : {
+      input: FUTURES ? { futures: resolve(import.meta.dirname, 'futures/index.html') } : PUBLIC ? { main: resolve(import.meta.dirname, 'index.html') } : {
         main: resolve(import.meta.dirname, 'index.html'),
         futures: resolve(import.meta.dirname, 'futures/index.html'),
         smoke: resolve(import.meta.dirname, 'smoke.html'),

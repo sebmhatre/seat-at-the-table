@@ -128,12 +128,15 @@ export function readiness(m: FuturesModel, st: State): number {
   return r.terms.reduce((s: number, t: any) => s + t.w * (t.commitments ? c : read(m, st, t.var)), 0);
 }
 
-// Public mood for the general election (2.7): voters, not lobbies. How the public-facing groups feel, with public
-// welfare and trust in institutions, on the 1-5 scale.
+// Public mood for the general election (2.7), on the 1-5 scale: the UK's five measures and how the six groups feel,
+// each weighted (rules.yaml election.vote; owner's choice, 17 December 2026). Society's ability to choose (V) is derived.
 export function publicMood(m: FuturesModel, st: State): number {
-  const v = m.rules.election.vote;
-  const g = v.groups.reduce((s: number, id: string) => s + st.rel[id], 0) / v.groups.length;
-  return v.groupsWeight * g + v.welfareWeight * st.v.W + v.trustWeight * st.v.Leg;
+  const v = m.rules.election.vote, d = derived(m, st.v);
+  const part = (ws: Record<string, number>, val: (k: string) => number) => {
+    const total = Object.values(ws).reduce((a, b) => a + b, 0);
+    return Object.entries(ws).reduce((s, [k, w]) => s + w * val(k), 0) / total;
+  };
+  return v.measuresWeight * part(v.measures, (k) => (k in d ? d[k] : st.v[k])) + v.groupsWeight * part(v.groups, (k) => st.rel[k]);
 }
 
 // Reads a value for a test: a variable, a derived value, standing, Support or readiness.
@@ -266,6 +269,9 @@ export function consequenceTargets(m: FuturesModel, v: Record<string, number>) {
     W: 3 + (v.A - 3) * (d.adjustment - 2.5) / 2 - c.welfare.harmCoef * (v.H - 1) - c.welfare.financeCoef * Math.max(0, c.welfare.financeFloor - v.E),
     R: (v.Alt + (6 - v.D) + v.X) / 3,
     harm: c.harm.coef * Math.max(0, v.Q - d.safeguards) * v.A / 5,
+    // Public finances recover towards a level set by the economy: higher when AI is widely used, as productivity and
+    // tax receipts grow (owner's choice, 17 December 2026). Without the rule (no consequences.finances), they never recover.
+    E: c.finances ? clamp(c.finances.base + c.finances.adoptionCoef * (v.A - 3), 1, 5) : v.E,
   };
 }
 

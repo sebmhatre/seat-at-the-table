@@ -53,7 +53,8 @@ export function backing(player: Player, keepForTable = 4): Player {
     if (s.t !== 'decision' && s.t !== 'surprise') return c;
     const v = s.options.find((o) => o.letter === c);
     if (!v || !v.boostMax) return c;
-    const n = s.t === 'decision' && s.level === 'home' ? (g.st.budget - v.cost.budget - 1 >= keepForTable ? 1 : 0) : v.boostMax;
+    const step = g.model?.rules.resources.boost?.price ?? 1;
+    const n = s.t === 'decision' && s.level === 'home' ? (g.st.budget - v.cost.budget - step >= keepForTable ? 1 : 0) : v.boostMax;
     return n ? `${c}+${n}` : c;
   };
 }

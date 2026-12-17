@@ -16,7 +16,7 @@ themes:
 
 slots:
   opening: { draw: opening, alt: "A chip rises like a sun over data centres, while two rival towers fly their flags." }
-  D01: { draw: D01, theme: institutions, alt: "A signpost with three arms: one marked with a chip, one with a shield, one with a hospital cross." }
+  D01: { draw: D01, theme: institutions, alt: "A signpost with three arms: one marked with a chip, one with a shield, one with a Union Jack." }
   D02: { draw: D02, theme: safety, alt: "A giant magnifying glass examines a chip with a warning sign, with threads running out to partners' flags." }
   D03: { draw: D03, theme: safety, alt: "A glowing, powerful chip sits inside a birdcage whose door hangs open." }
   D04: { draw: D04, theme: safety, alt: "Four hands from different countries hold one sealed sheet of common rules." }
@@ -74,6 +74,12 @@ slots:
   ending-shared_progress: { draw: ending-shared_progress, alt: "People gather around a pie cut into equal slices, with the AI brain at its centre." }
   ending-pause_without_plan: { draw: ending-pause_without_plan, alt: "A giant pause button surrounded by question marks." }
   ending-deliberate_pause: { draw: ending-deliberate_pause, alt: "A pause button, and people around a table drawing up a plan." }
+  # The worlds without a named ending of their own (17 December 2026): shown when the world ends there but meets none
+  # of its named endings' conditions.
+  ending-S2: { draw: ending-S2, alt: "An AI rocket climbs steeply while three people on the ground lean back on ropes tied to it." }
+  ending-S5: { draw: ending-S5, alt: "Two robots sprint towards a finish line that carries a price tag, shedding coins behind them." }
+  ending-S7: { draw: ending-S7, alt: "Cables grow out of a data centre like vines and creep over the roofs of a town." }
+  ending-S8: { draw: ending-S8, alt: "Chip-flowers of different heights grow in a fenced garden, watered by a gardener, with a lit town behind." }
 
   # The UK's position at the ending (content/endings.yaml positions); the UK is the figure carrying the Union Jack.
   position-rule_maker: { draw: position-rule_maker, alt: "The UK, at the lectern with the Union Jack, holds up its rulebook, and every country around it holds a copy of the same book." }

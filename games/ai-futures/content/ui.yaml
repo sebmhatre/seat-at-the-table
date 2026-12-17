@@ -51,8 +51,26 @@ learn:
   commitments: "What you promise becomes a commitment: choices that fit it come easier, and breaking it costs trust."
   resources: "Resources are the money, time and expertise the government can put behind AI. Each choice has a price, and your home and table decisions share one pool each stage, so a costly choice at home can leave too little for the table. Anything left over can back a choice to make it more likely to work. What you do not spend carries over, and each stage adds more, depending on the public finances and how well the UK can steer AI."
 # The browser screens (build plan step 6, playtest version). {x} marks a value filled in by the game. Placeholder.
+
+# Key ideas (owner's request, 17 December 2026): one line in the options that illustrate them (an option's ideas).
+ideas:
+  interoperability:
+    name: Interoperability
+    text: "Common technical standards that let customers move their data and services from one AI provider to another. When switching is easy, no provider can lock customers in, so prices and terms stay competitive. The catch: providers can meet a standard on paper while making switching hard in practice."
+  openModels:
+    name: Open models
+    text: "AI models whose workings are published for anyone to download, run and adapt. They lower costs and dependence on a few providers, and because many are distilled from frontier models, they cut the reward for racing. But once released, they cannot be recalled or controlled."
+  buyersClub:
+    name: "Buyers' club"
+    text: "Governments buying AI together on common terms. Public services are among the biggest customers for AI. By pooling their purchases, smaller countries gain the bargaining power of a large one, and can insist on open standards, independent audits and the right to leave."
+  middlePowers:
+    name: Middle powers
+    text: "Countries such as the UK, Canada, Japan, South Korea and the members of the EU: they matter, but none can shape AI alone the way the US and China can. Together they hold a large share of the world's market, research and talent, enough to set terms the great powers cannot ignore. Holding them together is the hard part."
+  marketLeverage:
+    name: Market leverage
+    text: "Setting rules for a large market, so that firms that want to sell there must follow them, and often end up following them everywhere. It is how EU data-protection rules spread worldwide, sometimes called the \"Brussels effect\". Enough countries acting together could use it to make limits on frontier AI pay."
 screens:
-  playtest: "Playtest version: placeholder words and uncalibrated numbers."
+  playtest: "Test version. Your feedback shapes the final game."
   move: { up: up, down: down }
   start:
     begin: Begin
@@ -110,7 +128,7 @@ screens:
     election: General election
     stakes: Why it matters
     today: "Today"
-    check: "(to be checked)"
+    check: ""   # was "(to be checked)"; the Today lines were fact-checked on 16 December 2026 (design/fact-check.md)
     what: What it means
     backs: Who backs it
     lead: Could lead to
@@ -123,6 +141,15 @@ screens:
     now: Right now
     backed: "Backed at home: the UK does what it asks of others."
     unbacked: "Not backed at home: failure costs standing."
+    # What backs a table option, named (owner's request, 17 December 2026; present.ts backingLine)
+    backedBy: "Easier because of {x}."
+    wouldHelp: "Would help: {x}. Without backing, failure costs standing."
+    backingHome: "{x} at home"
+    backingCommitment: "the {x} commitment"
+    backingVars: { GN: "a strong ability to steer AI", X: "the government's own AI expertise", Alt: "real alternative providers", A: "widespread use of AI" }
+    and: and
+    or: or
+    idea: "Key idea: {x}."
     fits: "Fits the {x}"
     breaks: "Breaks the {x}"
     squeeze: "Leaves too little for {x} at the table this stage."
@@ -132,7 +159,7 @@ screens:
     price: Price
     leaves: "leaves {n}"
     back: Back it
-    backNote: "Each extra Resource raises the chance of working by 10 points."
+    backNote: "Each {n} extra Resources raise the chance of working by {add} points."
     respond: Respond this way
     closed: Not open
     short: Insufficient resources
@@ -167,8 +194,8 @@ screens:
     failed: "Agreements that failed: {x}"
     reelected: "General election: the government is re-elected."
     newGovernment: "General election: a new government takes office."
-    defeated: "General election: the government is defeated."
-    lostElection: "You lost the general election, and with it the post. The world plays on without you."
+    defeated: "General election: a new government takes office, and replaces you."
+    lostElection: "The new government blames the old AI policy and brings in its own adviser. You are out, and the world plays on without you."
     removed: "You have lost the post. The world plays on without you."
     next: "Resources left: {b}. Next stage adds more, depending on the public finances and how well the UK can steer AI."
     go: Continue
@@ -199,6 +226,17 @@ screens:
     working: Working out the debrief…
     questions: "Which of these worlds do you think we are in today? Which of your decisions would you make again, and why?"
     again: Play again
+  # Feedback from testers (owner's request, 17 December 2026). url: the owner's form; the button is hidden while it is
+  # empty. A {code} in the url is replaced by the game code, for forms that can fill in an answer from the address.
+  feedback:
+    url: ""
+    title: Tell us what you thought
+    text: "This is a test version, and your views will shape the final game. The form takes about five minutes."
+    button: Give feedback
+    code: Your game code
+    codeNote: "Paste it into the form, so we can replay your game exactly. It holds only your choices, nothing about you."
+    copy: Copy
+    copied: Copied
   # The debrief as a story (owner's request): the start, each stage's choices, events and Resources, and the end,
   # told from the game's own record. {x} marks a value the game fills in. Placeholder.
   story:
@@ -221,6 +259,7 @@ screens:
     moved: "By the end of the stage the world had moved from {a} to {b}."
     stayed: "The world stayed in {a}."
     removed: "You lost the post, and the world played on without you."
+    replaced: "Then a new government took office. It blamed the old AI policy and brought in its own adviser, and the world played on without you."
     ending: "By {years}, the world had arrived at {named}. {description}"
     position: "The UK's place in the world at the end: {position}."
     mandate: "Against the aims ministers gave you: {list}."

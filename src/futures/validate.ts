@@ -4,7 +4,7 @@ import { effectNumber, type FutureFiles } from './model.ts';
 
 const DECISION_FIELDS = new Set(['label', 'from', 'collective', 'national', 'tags', 'lockIn', 'cost', 'feasibility', 'modifiers',
   'works', 'half', 'fails', 'supporters', 'pleases', 'angers', 'asymmetries', 'programme', 'commitment', 'flags', 'backing',
-  'closedWhen', 'worksIf', 'breaks', 'next', 'lapse', 'case', 'upside', 'risk', 'stories', 'what', 'hard']);
+  'closedWhen', 'worksIf', 'breaks', 'next', 'lapse', 'case', 'upside', 'risk', 'stories', 'what', 'hard', 'ideas']);
 const WRITTEN_TAGS = new Set(['technical', 'approval', 'safeguards']);
 const CONDITION_KEYS = ['high', 'low', 'above', 'warning', 'qRoseBelow', 'any', 'all'];
 const WARNING_LEVELS = ['limited', 'serious', 'critical', 'emergency'];
@@ -237,6 +237,7 @@ export function validateFutures(f: FutureFiles): { errors: string[]; warnings: s
       if (o.collective && isDecision && d.level === 'home') err(`${where}: collective options belong at the table.`);
       if (o.collective && isDecision && !o.backing) warn(`${where}: a collective option with no backing is always unbacked.`);
       if (o.backing) tests(o.backing, `${where} backing`, key);
+      for (const i of o.ideas ?? []) if (!f.ui?.ideas?.[i]) err(`${where}: unknown key idea "${i}" (content/ui.yaml ideas).`);
       if (o.closedWhen) { tests(o.closedWhen.when, `${where} closedWhen`, key); if (!o.closedWhen.reason) err(`${where}: closedWhen needs the reason the player sees.`); }
       if (o.worksIf) tests(o.worksIf, `${where} worksIf`);
       for (const part of ['works', 'half', 'fails']) for (const fl of o.flags?.[part] ?? []) if (typeof fl !== 'string') err(`${where}: flags must be names.`);

@@ -45,6 +45,7 @@ export interface Option {
   what: string; hard: string;                  // what it means in practice; why it is hard, or easy
   case: string; upside: string; risk: string;   // who backs it and why; what it could lead to, good and bad
   stories: { works: string; half: string; fails: string };  // what happened, in real-world terms
+  ideas: string[];           // key ideas the option illustrates (content/ui.yaml ideas)
 }
 
 export interface Decision {
@@ -133,6 +134,7 @@ function option(decision: any, letter: string, raw: any, rules: any): Option {
     lapse: !!raw.lapse,
     what: raw.what ?? '', hard: raw.hard ?? '', case: raw.case ?? '', upside: raw.upside ?? '', risk: raw.risk ?? '',
     stories: { works: raw.stories?.works ?? '', half: raw.stories?.half ?? '', fails: raw.stories?.fails ?? '' },
+    ideas: raw.ideas ?? [],
   };
 }
 

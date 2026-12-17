@@ -47,17 +47,22 @@ options:
     angers: { firms: "a lot" }
     asymmetries: { A6: -1 }
   C:
-    label: "Interoperability"
-    what: "Require common standards so that customers can move their data and services between AI providers, making it easy to switch."
-    hard: "Standards take time to agree, and providers can comply on paper while making switching hard in practice."
-    case: "Buyers and smaller firms: if switching is easy, no one gets locked in."
-    upside: "Less dependence and more choice, without a fight in court."
-    risk: "Standards take time and can be ignored, and the big firms still dislike it."
-    stories: { works: "Common standards make it possible to switch providers.", half: "Standards exist, but few use them.", fails: "Standards add complexity without improving choice." }
-    from: "old D06-C"
+    label: "Open and interoperable market"
+    what: "Require common standards so that customers can move their data and services between AI providers, and fund open-source AI models and tools as shared public infrastructure that any UK firm or public service can build on."
+    hard: "Standards take time to agree, providers can comply on paper while making switching hard in practice, and open models need steady public money to keep up."
+    case: "Buyers, smaller firms and open-source developers: if switching is easy and good open models exist, no one gets locked in."
+    upside: "Less dependence on a few providers, which leaves the government freer to rein them in, and more choice and a cheaper foundation for UK firms, without a fight in court."
+    risk: "The big firms dislike it. Open models also cut both ways for the race: they spread advanced capability that cannot be recalled, but they shrink the profits that pay for racing, and because many are distilled from frontier models, the leaders cannot keep the full reward of racing. No one knows which effect is stronger."
+    stories: { works: "Common standards make switching easy, and UK firms and services build on open models.", half: "Standards exist and open models improve, but few switch.", fails: "Standards add complexity, and the open models fall behind." }
+    from: "old D06-C, recast around openness (owner's request, 17 December 2026)"
+    ideas: ["interoperability", "openModels"]
     cost: { capacity: 2, budget: 2 }
     feasibility: "moderate"
-    works: { D: "down some", Alt: "up a little" }
+    # Open models cut both ways for the race (owner's notes, 17 December 2026). The brake: distillation means the
+    # leaders cannot keep the full reward of racing and open models shrink the profits that pay for it (FC down), and less dependence leaves governments freer to rein them
+    # in (D down, Alt up, which feed standing and room to differ). The spread: capability that cannot be recalled is
+    # harder to govern (GT down). Small and opposite, so neither clearly dominates.
+    works: { D: "down some", Alt: "up some", FC: "down a little", GT: "down a little" }
     fails: {}
     pleases: ["challengers"]
     angers: { firms: "some" }

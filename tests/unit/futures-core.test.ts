@@ -123,39 +123,43 @@ describe('the consequence rules (3.4)', () => {
     expect(t.W).toBeCloseTo(3 + 1 * (3 - 2.5) / 2 - 0.3 * 1 - 0.5 * 0.5, 9);          // adjustment mean(GN 3, Leg 3)
     expect(t.R).toBeCloseTo((2 + 3 + 2) / 3, 9);                                      // Alt 2, 6 − D 3, X 2
   });
+  it('lets public finances recover towards a level set by how widely AI is used (17 December 2026)', () => {
+    const v = { ...makeGame(m, 1, tractable).st.v, A: 4.5, E: 1.5 };
+    expect(consequenceTargets(m, v).E).toBeCloseTo(2.5 + 0.5 * (4.5 - 3), 9);           // 3.25
+    expect(consequenceTargets(m, { ...v, A: 1 }).E).toBeCloseTo(1.5, 9);
+  });
 });
 
 describe('feasibility (4.4, G1)', () => {
   it('gives each option its level, modifiers and chance word', () => {
     const g = makeGame(m, 1, tractable);
     const a = opt(g, 'A'), b = opt(g, 'B'), c = opt(g, 'C');
-    expect([a.chance, a.word]).toEqual([[40, 40, 20], 'Even']);
+    expect([a.chance, a.word]).toEqual([[50, 35, 15], 'Likely']);
     // B is a home safeguards option: G 2.24 ≤ 2.5 takes 10 points (fear of acting alone, 2.4.5).
     expect([b.chance, b.word, b.modifiers]).toEqual([[30, 40, 30], 'Unlikely', [{ why: 'world', add: -10 }]]);
-    expect([c.chance, c.word]).toEqual([[50, 35, 15], 'Likely']);
+    expect([c.chance, c.word]).toEqual([[40, 40, 20], 'Even']);
   });
   it('moves points from fails to works, then from half works, within the floors', () => {
     const g = makeGame(m, 1, tractable);
     g.st.now.feasibility = [{ tag: 'raisesAdoption', add: 20 }];
-    expect(opt(g, 'A').chance).toEqual([60, 35, 5]);     // [40, 40, 20]: 15 from fails, then 5 from half
-    expect(opt(g, 'C').chance).toEqual([70, 25, 5]);     // [50, 35, 15]: 10 from fails, then 10 from half
+    expect(opt(g, 'A').chance).toEqual([70, 25, 5]);     // [50, 35, 15]: 10 from fails, then 10 from half
+    expect(opt(g, 'C').chance).toEqual([40, 40, 20]);    // C does not raise adoption
     g.st.now.feasibility = [{ tag: 'raisesAdoption', add: -40 }];
-    expect(opt(g, 'A').chance).toEqual([10, 40, 50]);    // works stops at 10
+    expect(opt(g, 'A').chance).toEqual([10, 35, 55]);    // works stops at 10
   });
 });
 
 describe('resolving a decision (2.6.3, G13, G15)', () => {
   it('pays, angers, rolls, applies effects and pleases', () => {
-    const g = makeGame(m, seedWhere((u) => u < 0.4), tractable);   // D01-A works below 40
+    const g = makeGame(m, seedWhere((u) => u < 0.5), tractable);   // D01-A works below 50
     const r = g.choose('A');
     expect(r.result).toBe('works');
-    expect(g.st.budget).toBe(7);                                     // one pool of Resources: 10 − 3
+    expect(g.st.budget).toBe(8);                                     // one pool of Resources: 10 − 2
     expect(g.st.v.A).toBeCloseTo(3.5, 9);
     expect(g.st.v.D).toBeCloseTo(3.25, 9);
-    expect(g.st.v.E).toBeCloseTo(2.75, 9);
-    expect(g.st.v.FS).toBe(5);                                       // already at the top of the scale
-    expect(g.st.rel).toMatchObject({ firms: 3.25, allies: 3.25, safety: 2.5 });
-    expect(g.st.programmes).toMatchObject([{ id: 'frontier_programme', status: 'developing' }]);   // A1 ≥ 4 (4.6)
+    expect(g.st.v.E).toBeCloseTo(3.25, 9);
+    expect(g.st.rel).toMatchObject({ firms: 3.25, allies: 3.25, treasury: 3.25, safety: 2.5 });
+    expect(g.st.programmes).toEqual([]);                             // D01-A runs no programme
   });
   it('lets a national option reach a global variable only through the share', () => {
     const g = makeGame(m, seedWhere((u) => u < 0.3), tractable);   // D01-B works below 30
@@ -164,10 +168,10 @@ describe('resolving a decision (2.6.3, G13, G15)', () => {
     expect(g.st.asym).toMatchObject({ A1: 3.5, A5: 3.5 });
   });
   it('lets down the supporters of a failure, twice as much for "supporters −some"', () => {
-    const g = makeGame(m, seedWhere((u) => u >= 0.8), tractable);  // D01-A fails at 80 and above
+    const g = makeGame(m, seedWhere((u) => u >= 0.85), tractable); // D01-A fails at 85 and above
     expect(g.choose('A').result).toBe('fails');
-    expect(g.st.v.E).toBeCloseTo(2.5, 9);
-    expect(g.st.rel).toMatchObject({ firms: 2.5, allies: 2.5, safety: 2.5 });
+    expect(g.st.v.E).toBeCloseTo(2.75, 9);
+    expect(g.st.rel).toMatchObject({ firms: 2.5, allies: 2.5, treasury: 2.5, safety: 2.5 });
   });
 });
 
@@ -267,7 +271,7 @@ describe('the groups at the recap (2.6.5, 2.6.6)', () => {
   it('a hostile Treasury squeezes next stage\'s budget', () => {
     const g = makeGame(m, 1, tractable);
     g.st.rel.treasury = 1;
-    g.choose('C'); g.choose('C');                                     // 10 − 3 − 4 = 3 left (Budget and Capacity costs together)
+    g.choose('A'); g.choose('C');                                     // 10 − 2 − 4 = 4 left (Budget and Capacity costs together)
     let before = g.st.budget;
     if (g.current().t === 'surprise') {
       const s = g.current();
@@ -282,7 +286,9 @@ describe('the groups at the recap (2.6.5, 2.6.6)', () => {
     expect(g.st.budget).toBe(Math.min(12, Math.max(0, before + gain - 2)));
   });
   it('removes the player when two heavyweight groups are hostile, and the world plays on', () => {
-    const g = makeGame(m, 1, tractable);
+    // Without the finance recovery rule, so finances stay at 1 and the Treasury keeps its weight to the recap.
+    const noRecovery = structuredClone(m); delete noRecovery.rules.consequences.finances;
+    const g = makeGame(noRecovery, 1, tractable);
     g.st.rel.firms = 1; g.st.rel.treasury = 1;
     g.st.v.P = 5; g.st.v.E = 1;                                       // both weigh 1.5 or more
     expect(weight(m, g.st, 'firms')).toBeGreaterThanOrEqual(1.5);
@@ -313,19 +319,19 @@ describe('realism round (16 December 2026)', () => {
     expect(moverOf({ stage: 1, cause: 'surprise', source: 'EV01-A', v: 'FS', before: 4, after: 4.1 })).toBe('uk');
   });
   it('makes the national strategy a pledge: fitting options are easier, a U-turn costs standing and supporters', () => {
-    const g = makeGame(m, seedWhere((u) => u < 0.4), tractable);   // D01-A works
+    const g = makeGame(m, seedWhere((u) => u < 0.5), tractable);   // D01-A works
     stage1(g, 'A', 'C');
     while (g.current().t === 'review') g.choose('keep');
-    expect(g.st.commitments).toHaveProperty('pledge_growth');
+    expect(g.st.commitments).toHaveProperty('pledge_partners');
     const s = g.current();
     if (s.t !== 'decision') throw new Error(s.t);
-    expect(s.options.find((o) => o.letter === 'C')!.matches).toContain('pledge_growth');   // D03-C light touch fits
-    expect(s.options.find((o) => o.letter === 'A')!.breaches).toContain('pledge_growth');  // D03-A safeguards is a U-turn
+    expect(s.options.find((o) => o.letter === 'C')!.matches).toContain('pledge_partners');   // D03-C light touch fits
+    expect(s.options.find((o) => o.letter === 'A')!.breaches).toContain('pledge_partners');  // D03-A safeguards is a U-turn
     const before = { shift: g.st.recordShift, firms: g.st.rel.firms };
     g.choose('A');
     expect(g.st.recordShift).toBeCloseTo(before.shift - 0.25, 9);
     expect(g.st.rel.firms).toBeLessThan(before.firms);                                    // let down, and angered by D03-A
-    expect(g.st.commitments).not.toHaveProperty('pledge_growth');
+    expect(g.st.commitments).not.toHaveProperty('pledge_partners');
   });
   it('holds the election at the end of stage 2, decided by public mood: re-elected, a new government, or the post lost', () => {
     const at = (rel: number) => {
@@ -337,8 +343,9 @@ describe('realism round (16 December 2026)', () => {
       g.choose((g.current() as any).options.find((o: any) => o.available).letter);
       return g;
     };
-    // Public mood = 0.5 × the public-facing groups + 0.25 × welfare + 0.25 × trust (welfare and trust near 3 here).
-    const high = at(4), mid = at(2.25), low = at(1);
+    // Public mood = 0.5 × the five measures + 0.5 × the six groups (the measures near 2.4 by the vote here); the first
+    // election re-elects at 2.86 and loses below 2.56.
+    const high = at(4), mid = at(2.9), low = at(1);   // mid not 3, so "the groups start afresh" is a real change
     expect(high.st.election).toBe('reelected');
     expect((high.current() as any).id).toBe('EL01');
     expect(mid.st.election).toBe('newGovernment');
@@ -434,28 +441,28 @@ describe('one pool of Resources, backing and programmes in the briefing (16 Dece
     const g = makeGame(m, 4, tractable), s = g.current();
     if (s.t !== 'decision') throw new Error('expected a decision');
     expect(g.st.budget).toBe(10);
-    expect(s.options.find((o) => o.letter === 'B')!.cost).toEqual({ budget: 5, capacity: 0 });   // D01-B: B3 C2
+    expect(s.options.find((o) => o.letter === 'B')!.cost).toEqual({ budget: 3, capacity: 0 });   // D01-B: B1 C2
   });
-  it('lets extra Resources back a choice, raising its odds by 10 points each', () => {
+  it('lets extra Resources back a choice: each step costs 2 and raises its odds by 15 points', () => {
     const g = makeGame(m, 4, tractable), s = g.current();
     if (s.t !== 'decision') throw new Error('expected a decision');
     const a = s.options.find((o) => o.letter === 'A')!, p = g.preview('A', 2)!;
     expect(a.boostMax).toBe(2);
-    expect(p.chance![0]).toBe(a.chance![0] + 20);
-    expect(p.cost.budget).toBe(a.cost.budget + 2);
+    expect(p.chance![0]).toBe(a.chance![0] + 30);
+    expect(p.cost.budget).toBe(a.cost.budget + 4);
     g.choose('A+2');
-    expect(g.st.budget).toBe(10 - a.cost.budget - 2);
+    expect(g.st.budget).toBe(10 - a.cost.budget - 4);
     expect(() => makeGame(m, 4, tractable).choose('A+3')).toThrow();
   });
   it('ends a programme from the briefing, letting down the groups that backed it', () => {
     const g = makeGame(m, seedWhere((u) => u < 0.4), tractable);
-    g.choose('A');                                                    // D01-A creates the frontier programme
+    g.choose('C');                                                    // D01-C creates the British capability programme
     for (let i = 0; i < 10 && g.st.stage === 1; i++) g.choose(g.autoChoice());
     expect(g.current().t).toBe('decision');                         // no separate review screen
-    const firms = g.st.rel.firms;
-    g.choose('end:frontier_programme');
+    const challengers = g.st.rel.challengers;
+    g.choose('end:sovereign_capability');
     expect(g.st.programmes.length).toBe(0);
-    expect(g.st.rel.firms).toBeCloseTo(firms - 0.25, 9);
+    expect(g.st.rel.challengers).toBeCloseTo(challengers - 0.25, 9);
     expect(g.current().t).toBe('decision');                         // still the home decision
   });
 });
@@ -523,5 +530,25 @@ describe('whole games', () => {
     st.v.GN = 1; st.v.X = 1; st.v.Alt = 1; st.recordShift = 0; st.commitments = {};
     expect(holds(m, st, [{ var: 'standing', below: 2 }])).toBe(true);
     expect(ending(m, st).position).toBe('client_state');      // D ≥ 4 and standing < 2.5 comes before bystander
+  });
+});
+
+describe('what backs a table option, in words (17 December 2026)', () => {
+  it('names what would help when unbacked, and what backs it when backed', async () => {
+    const { backingLine } = await import('../../src/futures-ui/present.ts');
+    const reach = (d05: string) => {
+      for (let s = 1; s < 300; s++) {
+        const g = makeGame(m, s, tractable);
+        playTo(g, { D05: d05 }, 'D06');
+        if (g.st.chosen.D05?.letter === d05 && g.st.chosen.D05.result !== 'fails' && g.current().t === 'decision') return g;
+      }
+      throw new Error('no seed');
+    };
+    const g = makeGame(m, 1, tractable);
+    playTo(g, { D09: 'A' }, 'D10');                                         // the integrated platform backs nothing
+    expect(backingLine(m, g, opt(g, 'A'))).toEqual({ backed: false, text: 'Would help: “Buy open, buy together” or “Retained public capability” at home. Without backing, failure costs standing.' });
+    const backed = reach('C');
+    expect(backingLine(m, backed, opt(backed, 'B'))).toEqual({ backed: true, text: 'Easier because of “Open and interoperable market” at home.' });
+    expect(backingLine(m, backed, opt(backed, 'C'))).toBeNull();                   // national: no backing
   });
 });

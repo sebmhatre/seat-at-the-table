@@ -54,6 +54,18 @@ From then on, every `git push` publishes the new version. To go back to an earli
 1. Run `SITE_URL=https://<your-site>.netlify.app npm run build:public`. (Without `SITE_URL` the game works, but some sites show no picture in the link preview.)
 2. On netlify.com, open **Sites** and drag the `dist-public` folder onto the page.
 
+## AI Futures on GitHub Pages
+
+AI Futures (`futures/`) is published by the same GitHub Pages workflow, at `https://<your-name>.github.io/seat-at-the-table/futures/`.
+
+1. Do the GitHub Pages steps 1 and 2 above, but name the variable `PUBLISH_FUTURES` (value `yes`). Add `PUBLISH_PAGES` too only if the 2042 game should also be published there; without it, the site's root page sends visitors straight to AI Futures.
+2. Push. The workflow runs the unit tests and the AI Futures content and specification checks, then builds `dist-futures/` (`npm run build:futures`: the game alone, about 660 KB, no developer pages) and publishes it.
+3. GitHub Pages is free for public repositories; a private repository needs a paid GitHub plan. The address is not listed anywhere, but anyone who has it can play.
+
+To try the public build on this Mac first: `npm run build:futures`, then `npx vite preview --outDir dist-futures` and open the `futures/` address it prints.
+
+Testers' feedback: put the form's address in `games/ai-futures/content/ui.yaml` (`screens.feedback.url`) and the ending shows a "Give feedback" button. Each ending also shows a game code; `node scripts/futures-code.ts <code>` replays that game. The suggested form questions are in `games/ai-futures/design/feedback-form.md`.
+
 ## Step 3: check it
 
 On the published address:

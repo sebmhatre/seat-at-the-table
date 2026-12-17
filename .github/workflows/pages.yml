@@ -1,6 +1,7 @@
-# GitHub Pages (docs/publish.md): on every push to main, checks the game, builds the public version and publishes
-# it. Runs only when the repository variable PUBLISH_PAGES is set to yes (Settings, Secrets and variables, Actions,
-# Variables), so it does nothing if the game is hosted elsewhere.
+# GitHub Pages (docs/publish.md): on every push to main, checks the games, builds the public versions and publishes
+# them. Runs only when a repository variable says so (Settings, Secrets and variables, Actions, Variables):
+# PUBLISH_PAGES = yes publishes the 2042 game at the site's root; PUBLISH_FUTURES = yes publishes AI Futures at
+# futures/ (with a root page that sends visitors there when the 2042 game is hosted elsewhere).
 name: Publish the game
 on:
   push:
@@ -15,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: vars.PUBLISH_PAGES == 'yes'
+    if: vars.PUBLISH_PAGES == 'yes' || vars.PUBLISH_FUTURES == 'yes'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,12 +30,24 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm test
-      - run: npm run check:content -- --quiet
-      - run: npm run check:wording
-      - run: npm run build:public
+      - if: vars.PUBLISH_PAGES == 'yes'
+        run: npm run check:content -- --quiet && npm run check:wording
+      - if: vars.PUBLISH_PAGES == 'yes'
+        run: npm run build:public
         env:
           GAME: seat-2042
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - if: vars.PUBLISH_FUTURES == 'yes'
+        run: npm run check:content -- --quiet && node scripts/check-futures-spec.ts && npm run build:futures
+        env:
+          GAME: ai-futures
+      - if: vars.PUBLISH_FUTURES == 'yes'
+        run: |
+          mkdir -p dist-public
+          cp -R dist-futures/. dist-public/
+          if [ ! -f dist-public/index.html ]; then
+            printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=futures/"><title>AI Futures</title><a href="futures/">AI Futures</a>\n' > dist-public/index.html
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-public
