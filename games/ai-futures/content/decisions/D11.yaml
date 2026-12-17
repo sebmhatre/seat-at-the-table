@@ -5,14 +5,14 @@ type: "decision"
 stage: 6
 level: "home"
 title: "Institutional renewal"
-question: "How far should the UK go in renewing its institutions?"
+question: "By now, a few firms hold great power over AI, and the bodies meant to oversee them are stretched. How far should the UK go in rebuilding the institutions that govern AI?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "Trust in UK government is low, and oversight of AI is spread across many sector regulators."
-stakes: "By now, power and dependence have built up. Renewing institutions can restore the country's ability to steer, but the deeper the reform, the stronger the resistance."
+stakes: "Oversight of AI is spread across many regulators, each with a slice of the problem and few experts, while the firms they oversee have grown more powerful. Renewing these institutions can restore the country's ability to steer AI, but the deeper the change, the harder those who hold power will resist."
 options:
   A:
     label: "Incremental reform"
-    what: "Improve the institutions the UK has: better coordination between regulators, more expertise and clearer accountability."
+    what: "Make the institutions the UK already has work better: regulators that coordinate instead of working alone, more technical experts in government, and clearer lines of who is accountable for what."
     hard: "Mostly within the government's own reach, with little resistance."
     case: "Existing institutions: improving what we have is more realistic than starting again."
     upside: "Steady improvement with little conflict."
@@ -25,7 +25,7 @@ options:
     angers: { safety: "a little", workers: "a little" }
   B:
     label: "Structural reform"
-    what: "Change the balance of power: a single strong AI regulator, powers to break up or restrict dominant firms, and public alternatives in key services."
+    what: "Change the balance of power: a single strong regulator for AI, powers to restrict or break up dominant firms where they block competition or put services at risk, and public alternatives in key services such as health and benefits."
     hard: "Those who hold power fight hardest when it is threatened; the more concentrated power already is, the harder this is."
     case: "Regulators and challengers: the underlying balance of power has to change."
     upside: "Real leverage and alternatives restored."
@@ -43,7 +43,7 @@ options:
     asymmetries: { A6: -1, A3: -0.5 }
   C:
     label: "Coalition-led renewal"
-    what: "Build a broad public coalition, with unions, civil society, local government and business, behind long-term reform, and give it a real say in how AI is used."
+    what: "Build a broad coalition, with unions, civil society, local government and business, behind long-term reform, and give it a real say in how AI is used in work and public services, through standing citizens' panels and a seat for workers on AI decisions."
     hard: "Coalitions are slow to build and easy to split, and the government must share control."
     case: "Civil society and workers: lasting reform needs broad public backing."
     upside: "Durable legitimacy and stronger institutions."

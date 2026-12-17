@@ -5,14 +5,14 @@ type: "decision"
 stage: 6
 level: "table"
 title: "Strategic settlement"
-question: "What settlement should the UK seek for the decade ahead?"
+question: "The decade ends. What lasting settlement should the UK commit to, to shape AI in the decade ahead?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
 today: "There is no international agreement on limits to frontier AI. In 2026 the US and China agreed to start a dialogue on advanced AI and a channel for serious AI incidents, but nothing binding."
-stakes: "This is the last big choice of the decade. What the UK commits to now shapes the next one."
+stakes: "This is the last big choice, and it sets the course beyond the game: a bet on staying at the frontier, an international settlement that limits the race, or a focus on the UK's own public goals whatever the world does. What is possible now depends on everything built over the decade: trust, partners, institutions and standing."
 options:
   A:
     label: "Renew leadership strategy"
-    what: "Commit to the frontier for the next decade: new investment, compute and partnerships to keep the UK among the leaders."
+    what: "Commit to staying at the frontier for the next decade: new public investment in computing power and research, and deep partnerships with the leading labs, to keep the UK among the countries that build the most advanced AI."
     hard: "It depends on money, and on whether the UK is still in the race at all."
     case: "Industry and security advocates: the next wave of AI may reward staying at the frontier."
     upside: "The UK keeps its place at the frontier."
@@ -47,7 +47,7 @@ options:
     backing: { any: [{ inPlace: "D11-B" }, { inPlace: "D11-C" }, { commitment: "safety_standards" }, { commitment: "coalition" }, { commitment: "open_standards" }] }
   C:
     label: "Public-value settlement"
-    what: "Focus on the UK's own public goals for the next decade: services, jobs, resilience and the freedom to choose, whatever the rest of the world does."
+    what: "Set the UK's course by its own public goals for the next decade, whatever the rest of the world does: AI that improves public services and jobs, resilience against failures and shocks, and keeping the country free to choose which technologies it depends on."
     hard: "Within the UK's reach, but how much it gains depends on the institutions and choices it has inherited."
     case: "Public institutions and workers: public welfare, resilience and the freedom to choose should guide what comes next."
     upside: "Broad public benefit and resilience at home."

@@ -325,6 +325,8 @@ screens:
     groupsText: "Each choice pleases some groups and angers others. Angry, influential groups make your next choices harder."
     feeling: Feeling
     weight: Influence
+    weightOf: "Influence {n}"
+    weightNote: "Influence (●): how much a group's feelings count. It shifts with the state of the world: the firms count for more as power concentrates, the Treasury when money is tight."
     mood: "Public mood (decides elections): {x}"
     more: Under the surface
 

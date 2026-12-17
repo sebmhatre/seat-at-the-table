@@ -196,10 +196,15 @@ function Groups({ m, g, seed, more }: { m: FuturesModel; g: Game; seed: number; 
   return (
     <div class="fx-groups">
       {more && <p class="fx-small">{T.groupsText}</p>}
-      <ul>{Object.keys(m.groups).map((id) => (
-        <li><span>{m.groups[id].name}</span><b class={`rel r${Math.round(st.rel[id])}`}>{wordFor(m.rules.groups.words, st.rel[id])}</b>
-          <span class="fx-dots" title={T.weight}>{'●'.repeat(Math.max(1, Math.round(weight(m, st, id) * 2)))}</span></li>
-      ))}</ul>
+      {/* A header row names the two columns: how each group feels, and how much it counts (owner's playtest note,
+          17 December 2026: the dots were unexplained). */}
+      <ul><li class="fx-groups-head" aria-hidden="true"><span /><span>{T.feeling}</span><span>{T.weight}</span></li>
+        {Object.keys(m.groups).map((id) => {
+          const n = Math.max(1, Math.round(weight(m, st, id) * 2));
+          return <li><span>{m.groups[id].name}</span><b class={`rel r${Math.round(st.rel[id])}`}>{wordFor(m.rules.groups.words, st.rel[id])}</b>
+            <span class="fx-dots" title={T.weight} aria-label={fill(T.weightOf, { n })}>{'●'.repeat(n)}</span></li>;
+        })}</ul>
+      <p class="fx-small">{T.weightNote}</p>
       {more && <>
         <p class="fx-small">{fill(T.mood, { x: wordFor(m.rules.groups.words, g.publicMood()) })}</p>
         <Readiness m={m} g={g} />
