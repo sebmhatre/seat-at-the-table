@@ -34,6 +34,7 @@
 .fx-start { max-width: 720px; padding-top: 12px; }
 .fx-hero h1 { font-size: 2.2rem; margin: 18px 0 4px; }
 .fx-hero p { color: var(--ink2); margin: 0 0 16px; }
+.fx-hero p.fx-intro { color: var(--ink); max-width: 62ch; }
 .fx-beats p { margin: 0 0 12px; }
 .fx-worlds { display: grid; gap: 8px; margin: 0 0 12px; }
 .fx-worlds label { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; background: var(--surface); }

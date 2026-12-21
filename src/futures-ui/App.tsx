@@ -102,7 +102,7 @@ function Start({ m, saved, onBegin, onResume }: { m: FuturesModel; saved: Saved 
   const T = m.ui.screens.start, [world, setWorld] = useState('random'), [numbers, setNumbers] = useState(false);
   return (
     <div class="fx fx-start">
-      <header class="fx-hero"><h1>{m.ui.title}</h1><p>{m.ui.subtitle}</p></header>
+      <header class="fx-hero"><h1>{m.ui.title}</h1><p>{m.ui.subtitle}</p>{m.ui.intro && <p class="fx-intro">{m.ui.intro}</p>}</header>
       <Picture slot="opening" />
       {saved && saved.choices.length > 0 && <button class="fx-btn" onClick={() => onResume(saved)}>{T.resume}</button>}
       <section class="fx-card fx-beats">{(m.starts.beats ?? [m.starts.common]).map((b: string) => <p>{b}</p>)}
