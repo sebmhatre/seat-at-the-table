@@ -9,7 +9,7 @@ level: "home"
 title: "The UK's AI strategy"
 question: "The UK will depend on AI for growth, public services and security. How should it get the benefits while keeping a hand on it?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "The UK's AI Opportunities Action Plan (January 2025) puts growth and adoption first, in partnership with the big providers. Most government AI tools run on American models. The Prime Minister's principles for human control of AI rest on voluntary standards: the AI Security Institute has no statutory powers, and there is no general AI law."
+today: "The UK's AI Opportunities Action Plan (January 2025) puts growth and adoption first, in partnership with the big providers. The Prime Minister's principles for human control of AI rest on voluntary standards: the AI Security Institute has no statutory powers, and there is no general AI law."
 stakes: "Working with the big firms, setting the terms and building British capability will all happen to some degree. This choice decides which comes first, and which cost the UK will bear: dependence on firms it does not control, investment that goes elsewhere, or money it may not get back. The Bank of England warns that AI investment may be a bubble, so every path is a bet. Your strategy becomes a pledge: later choices that fit it come easier, and U-turns cost trust."
 options:
   A:
@@ -54,7 +54,7 @@ options:
     label: "Build British capability"
     what: "Build enough British capability that the UK's most critical systems do not depend on any one foreign firm: public compute in AI Growth Zones, a much larger sovereign AI fund for UK models and firms, and UK-run capacity for critical public services. The rest of the economy still uses the big providers."
     hard: "It needs billions beyond today's £500m and years before it pays off. The UK still depends on foreign chips, and must build where it can win rather than try to match the US."
-    case: "UK tech firms and their industry body, who call reliance on foreign AI a national resilience risk, and those alarmed that most government AI runs on American models: a country that cannot run its own critical systems has little say over them."
+    case: "UK tech firms and their industry body, who call reliance on foreign AI a national resilience risk: a country that cannot run its own critical systems has little say over them."
     upside: "Resilience, real alternatives, and a stronger hand in negotiating with providers and allies."
     risk: "The most expensive path, and the most exposed if the AI boom turns to bust. It may end up a thin British layer on American hardware, and the big providers and Washington may cool."
     stories: { works: "British compute and models run critical public services, and providers start offering the UK better terms.", half: "Capacity is built, but slowly, and most critical systems still run on foreign platforms.", fails: "Costs overrun, the capacity is soon outdated, and the Treasury pulls the plug." }

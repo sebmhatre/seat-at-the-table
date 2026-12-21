@@ -115,3 +115,5 @@ Model: national; moderate; tags approval; cost B3; works Alt +some, D −a littl
 **Why these three:** each is a different way to keep a hand on suppliers, with a different cost. A is fast and cheapest now but locks services in; B keeps them free to switch through contract terms; C grows new suppliers through public demand. They match D01's strategies: A works with the big firms, B sets the terms, C builds British capability.
 
 **Links that change:** the pledges stay as they are (Partnership matches A; Oversight matches B; Capability matches C and breaks with A). D10-A "Provider accountability compact" (audits, leaving without penalty) stays backed by B; I would drop C from its backing, since growing UK suppliers does not back a compact on exit rights. D12-B "Limits backed by market access" loses D09-B as a backing route (it came from joint buying) and keeps the coalition commitment, and gains D02-C's open-standards commitment.
+
+**Superseded wording (21 December 2026):** D02-A and D02-C were reworded after review; the decision file is the current text.

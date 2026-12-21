@@ -9,17 +9,17 @@ level: "table"
 title: "The G20 presidency"
 question: "The UK holds the G20 presidency in 2027, and AI is on the agenda. What should the presidency put first?"
 # today: where the issue stands in the real world. [CHECK every claim against a source before release]
-today: "The UK holds the G20 presidency in 2027, with the leaders' summit in Manchester. The Prime Minister has proposed a \"Manchester Compact\" on keeping advanced AI under human control. The G20 agreed shared AI principles in 2019, but they bind no one, and the AI Security Institute coordinates an international network of institutes that test and evaluate AI."
+today: "The UK holds the G20 presidency in 2027, with the leaders' summit in Manchester. The Prime Minister has proposed a \"Manchester Compact\" on keeping advanced AI under human control. The G20 agreed shared AI principles in 2019, but they bind no one. Some governments, the UK's among them, already test the most powerful models before release, but only with the developers' agreement, and there is no shared international system for it."
 stakes: "A presidency sets the agenda for the world's largest economies, the US and China among them. What it produces is mostly signals and mandates: easy to announce, hard to make count, and hardest of all when they ask countries to commit money or accept checks. Which priority the UK chooses says what it thinks AI should serve, and who it expects to stand with."
 options:
   A:
     label: "The Manchester Compact"
-    what: "Make safety the presidency's flagship: G20 leaders sign the Manchester Compact, committing to keep advanced AI under human control, to have the most powerful models tested independently before release through the existing network of institutes, and to share what the tests find."
-    hard: "The US is wary of new rules and China of outside testing, and either can block it. The labs must open their best models to several governments. Pushing hard spends goodwill the UK may need later."
+    what: "Make safety the presidency's flagship: G20 leaders sign the Manchester Compact, with three commitments. Testing of the most powerful AI becomes a legal duty, not a voluntary arrangement. Members pool their testing experts and facilities, so that countries without an institute of their own can still check the models that reach them. And oversight reaches the most dangerous models wherever they are, including those still in development or used only inside the labs that build them, not just those about to go on sale. Each country keeps the final say on what it allows."
+    hard: "The US is wary of new rules and China of outside testing, and either can block it. Each member must pass its own law, and the labs must open up models they have never shown anyone. Pushing hard spends goodwill the UK may need later."
     case: "The AI Security Institute, the EU, safety groups and several middle powers: a presidency is the moment to lead, and testing shared by many countries is more credible than any one country's."
-    upside: "A world better able to test and steer frontier AI, and the UK at the centre of it."
-    risk: "A public failure if the great powers balk; the leading firms resist outside testing; a compact without checks may be ignored."
-    stories: { works: "The G20 signs the Manchester Compact, and the network of institutes starts testing new models before release.", half: "Leaders sign the principles, but the testing is left for later and the leading labs keep their best models out.", fails: "The great powers block it, and the summit ends with a vague statement and a bruised UK." }
+    upside: "Testing no developer can avoid, capacity smaller countries could never afford alone, and the most dangerous models brought into the open, with the UK at the centre."
+    risk: "A public failure if the great powers balk; the leading firms fight compulsory testing; some members may pass weak laws, or none."
+    stories: { works: "The G20 signs the Manchester Compact: members pass testing laws, pool their testing capacity, and the most dangerous models are checked, including those kept inside the labs.", half: "Leaders sign the Compact and pool some testing capacity, but few members pass laws, and testing stays largely voluntary.", fails: "The great powers block it, and the summit ends with a vague statement and a bruised UK." }
     from: "old D02-A, recast as the Manchester Compact"
     collective: true
     tags: ["technical", "approval"]
@@ -53,12 +53,12 @@ options:
     angers: { safety: "some" }
   C:
     label: "The right to switch"
-    what: "Make sovereignty the presidency's priority: members commit to common standards that let any country move its data and services between AI providers, to open models and tools where they can, and to buying in ways that keep more than one supplier in play, so that no country depends on a single firm."
+    what: "Make sovereignty the presidency's priority: members agree common standards for how governments buy AI, requiring systems that work together, data that can move between providers, and open models where they do the job. Together, their buying power keeps the AI market competitive, cuts their dependence on a few firms and makes their public services more resilient."
     hard: "Middle powers, the EU and much of the Global South welcome it, but the leading firms lobby against it, Washington quietly resists, and standards take years to agree."
     case: "Middle powers, the EU and countries worried about depending on a few foreign firms: a country that cannot switch providers cannot say no to them."
     upside: "Real alternatives to the giants, more bargaining power for every member, and the start of a middle-power bloc."
     risk: "The leading firms and Washington push back; standards can be met on paper and ignored in practice; open models also spread capability that cannot be recalled."
-    stories: { works: "Members agree common switching standards, and smaller providers win contracts across the G20.", half: "The standards are agreed, but few countries apply them.", fails: "The firms and their governments water the agreement down to a statement." }
+    stories: { works: "Members agree common switching standards, and smaller providers win contracts across the G20.", half: "The standards are agreed, but few governments buy by them.", fails: "The firms and their governments water the agreement down to a statement." }
     from: "new (sovereignty and openness), 17 December 2026"
     ideas: ["interoperability", "middlePowers"]
     collective: true

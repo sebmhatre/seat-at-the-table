@@ -74,7 +74,7 @@ ideas:
     text: "Rules for goods that can serve peaceful or dangerous ends, such as certain chemicals, machine tools or nuclear materials: exporting or transferring them needs a licence, and countries outside the rules can be cut off. Advanced AI chips are already controlled this way by some countries; frontier models could be next."
   marketLeverage:
     name: Market leverage
-    text: "Setting rules for a large market, so that firms that want to sell there must follow them, and often end up following them everywhere. It is how EU data-protection rules spread worldwide, sometimes called the \"Brussels effect\". Enough countries acting together could use it to make limits on frontier AI pay."
+    text: "Setting rules for a large market, so that firms that want to sell there must follow them, and often find it simpler to follow them everywhere. The EU's data-protection rules are the best-known example: many firms and countries have adapted to them, an effect known as the \"Brussels effect\". Enough countries acting together could use the same leverage to shape frontier AI markets."
 screens:
   playtest: "Test version. Your feedback shapes the final game."
   move: { up: up, down: down }

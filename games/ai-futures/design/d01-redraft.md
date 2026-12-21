@@ -10,7 +10,7 @@ Option letters: governance stays **B**, so D02's and D04's backing ("D01-B in pl
 
 **Question:** The UK will depend on AI for growth, public services and security. How should it get the benefits while keeping a hand on it?
 
-**Today** *(every claim to check before release)*: The UK's AI Opportunities Action Plan (January 2025) puts growth and adoption first, in partnership with the big providers. Most government AI tools run on American models. The Prime Minister's principles for human control of AI rest on voluntary standards: the AI Security Institute has no statutory powers, and there is no general AI law.
+**Today** *(every claim to check before release)*: The UK's AI Opportunities Action Plan (January 2025) puts growth and adoption first, in partnership with the big providers. The Prime Minister's principles for human control of AI rest on voluntary standards: the AI Security Institute has no statutory powers, and there is no general AI law.
 
 **Stakes:** Working with the big firms, setting the terms and building British capability will all happen to some degree. This choice decides which comes first, and which cost the UK will bear: dependence on firms it does not control, investment that goes elsewhere, or money it may not get back. The Bank of England warns that AI investment may be a bubble, so every path is a bet. Your strategy becomes a pledge: later choices that fit it come easier, and U-turns cost trust.
 
