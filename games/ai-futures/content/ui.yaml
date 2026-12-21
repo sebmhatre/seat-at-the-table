@@ -2,7 +2,7 @@
 title: AI Futures
 subtitle: Steer the UK through a decade of AI, at home and internationally.
 # What the game is for, under the title on the start screen (owner's request, 21 December 2026).
-intro: "A short game about the choices the UK faces on AI, at home and internationally. Over ten years and twelve decisions, you see where your choices might lead. The decisions and scenarios are not meant to be predictions but to make you think about the choices we have, the tradeoffs they represent and the futures they might lead to. It takes about 25 minutes."
+intro: "Over ten years and twelve decisions, you see where your choices might lead. The decisions and scenarios are not meant to be predictions but to make you think about the choices we have, the tradeoffs they represent and the futures they might lead to. It takes about 25 minutes."
 # Why an option is closed, when no decision file gives the reason (3.9).
 closed:
   political: "Closed: power is too concentrated to confront. Reopens if our ability to steer AI and trust in public institutions recover."
