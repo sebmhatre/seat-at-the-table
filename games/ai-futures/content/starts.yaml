@@ -5,8 +5,7 @@
 
 common: >-
   It is 2027. A handful of companies, most of them American, are spending on artificial intelligence on a scale with
-  few parallels in history. Governments in Washington and Beijing call it a race they cannot afford to lose.
-  Every few months the systems get better, and no one can say for sure how far that will go. The UK has world-class
+  few parallels in history. Every few months the systems get better, and no one can say for sure how far that will go. The UK has world-class
   researchers and one of the best AI safety institutes anywhere. But its public services and businesses run on other
   countries' technology, its public finances are tight, and trust in government is fragile. You are a senior adviser
   on AI. Ministers want three things from you: keep people safe from the worst risks, make sure ordinary people gain,
@@ -15,7 +14,7 @@ common: >-
 # The opening as three short beats for the screens and text play (playtest round): the same story as common, told in
 # the order a player needs it. Placeholder.
 beats:
-  - "2027. A handful of companies, most of them American, are spending on AI on a scale with few parallels in history. Washington and Beijing call it a race. No one knows how far the systems will go."
+  - "2027. A handful of companies, most of them American, are spending on AI on a scale with few parallels in history. No one knows how far the systems will go."
   - "The UK has world-class researchers and one of the best AI safety institutes anywhere. But it runs on other countries' technology, money is tight, and trust in government is fragile."
   - "You are the government's senior adviser on AI. Ministers want three things: keep people safe from the worst risks, make sure ordinary people gain, and keep the country free to choose its own path."
 
